@@ -25,6 +25,7 @@ namespace Gs2::Chat::Request
         PasswordValue(TOptional<FString>()),
         WhiteListUserIdsValue(nullptr),
         UserIdValue(TOptional<FString>()),
+        VerifyActionsValue(nullptr),
         TimeOffsetTokenValue(TOptional<FString>())
     {
     }
@@ -38,6 +39,7 @@ namespace Gs2::Chat::Request
         PasswordValue(From.PasswordValue),
         WhiteListUserIdsValue(From.WhiteListUserIdsValue),
         UserIdValue(From.UserIdValue),
+        VerifyActionsValue(From.VerifyActionsValue),
         TimeOffsetTokenValue(From.TimeOffsetTokenValue)
     {
     }
@@ -98,6 +100,14 @@ namespace Gs2::Chat::Request
         return SharedThis(this);
     }
 
+    TSharedPtr<FUpdateRoomFromBackendRequest> FUpdateRoomFromBackendRequest::WithVerifyActions(
+        const TSharedPtr<TArray<TSharedPtr<Model::FVerifyAction>>> VerifyActions
+    )
+    {
+        this->VerifyActionsValue = VerifyActions;
+        return SharedThis(this);
+    }
+
     TSharedPtr<FUpdateRoomFromBackendRequest> FUpdateRoomFromBackendRequest::WithTimeOffsetToken(
         const TOptional<FString> TimeOffsetToken
     )
@@ -151,6 +161,15 @@ namespace Gs2::Chat::Request
     TOptional<FString> FUpdateRoomFromBackendRequest::GetUserId() const
     {
         return UserIdValue;
+    }
+
+    TSharedPtr<TArray<TSharedPtr<Model::FVerifyAction>>> FUpdateRoomFromBackendRequest::GetVerifyActions() const
+    {
+        if (!VerifyActionsValue.IsValid())
+        {
+            return nullptr;
+        }
+        return VerifyActionsValue;
     }
 
     TOptional<FString> FUpdateRoomFromBackendRequest::GetTimeOffsetToken() const
@@ -228,6 +247,19 @@ namespace Gs2::Chat::Request
                   }
                   return TOptional<FString>();
               }() : TOptional<FString>())
+          ->WithVerifyActions(Data->HasField(ANSI_TO_TCHAR("verifyActions")) ? [Data]() -> TSharedPtr<TArray<Model::FVerifyActionPtr>>
+              {
+                  if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("verifyActions")))
+                  {
+                      return nullptr;
+                  }
+                  auto v = MakeShared<TArray<Model::FVerifyActionPtr>>();
+                  for (auto JsonObjectValue : Data->GetArrayField(ANSI_TO_TCHAR("verifyActions")))
+                      {
+                      v->Add(Model::FVerifyAction::FromJson(JsonObjectValue->AsObject()));
+                      }
+                  return v;
+              }() : nullptr)
             ->WithTimeOffsetToken(Data->HasField(ANSI_TO_TCHAR("timeOffsetToken")) ? [Data]() -> TOptional<FString>
               {
                   FString v("");
@@ -275,6 +307,15 @@ namespace Gs2::Chat::Request
         if (UserIdValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("userId"), UserIdValue.GetValue());
+        }
+        if (VerifyActionsValue != nullptr && VerifyActionsValue.IsValid())
+        {
+            TArray<TSharedPtr<FJsonValue>> v;
+            for (auto JsonObjectValue : *VerifyActionsValue)
+            {
+                v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+            }
+            JsonRootObject->SetArrayField(TEXT("verifyActions"), v);
         }
         if (TimeOffsetTokenValue.IsSet())
         {

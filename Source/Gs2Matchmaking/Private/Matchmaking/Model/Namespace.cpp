@@ -36,6 +36,8 @@ namespace Gs2::Matchmaking::Model
         EnableCollaborateSeasonRatingValue(TOptional<FString>()),
         CollaborateSeasonRatingNamespaceIdValue(TOptional<FString>()),
         CollaborateSeasonRatingTtlValue(TOptional<int32>()),
+        EnableCollaborateChatValue(TOptional<FString>()),
+        CollaborateChatNamespaceIdValue(TOptional<FString>()),
         ChangeRatingScriptValue(nullptr),
         JoinNotificationValue(nullptr),
         LeaveNotificationValue(nullptr),
@@ -68,6 +70,8 @@ namespace Gs2::Matchmaking::Model
         EnableCollaborateSeasonRatingValue(From.EnableCollaborateSeasonRatingValue),
         CollaborateSeasonRatingNamespaceIdValue(From.CollaborateSeasonRatingNamespaceIdValue),
         CollaborateSeasonRatingTtlValue(From.CollaborateSeasonRatingTtlValue),
+        EnableCollaborateChatValue(From.EnableCollaborateChatValue),
+        CollaborateChatNamespaceIdValue(From.CollaborateChatNamespaceIdValue),
         ChangeRatingScriptValue(From.ChangeRatingScriptValue),
         JoinNotificationValue(From.JoinNotificationValue),
         LeaveNotificationValue(From.LeaveNotificationValue),
@@ -213,6 +217,22 @@ namespace Gs2::Matchmaking::Model
     )
     {
         this->CollaborateSeasonRatingTtlValue = CollaborateSeasonRatingTtl;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FNamespace> FNamespace::WithEnableCollaborateChat(
+        const TOptional<FString> EnableCollaborateChat
+    )
+    {
+        this->EnableCollaborateChatValue = EnableCollaborateChat;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FNamespace> FNamespace::WithCollaborateChatNamespaceId(
+        const TOptional<FString> CollaborateChatNamespaceId
+    )
+    {
+        this->CollaborateChatNamespaceIdValue = CollaborateChatNamespaceId;
         return SharedThis(this);
     }
 
@@ -381,6 +401,14 @@ namespace Gs2::Matchmaking::Model
             return FString("null");
         }
         return FString::Printf(TEXT("%d"), CollaborateSeasonRatingTtlValue.GetValue());
+    }
+    TOptional<FString> FNamespace::GetEnableCollaborateChat() const
+    {
+        return EnableCollaborateChatValue;
+    }
+    TOptional<FString> FNamespace::GetCollaborateChatNamespaceId() const
+    {
+        return CollaborateChatNamespaceIdValue;
     }
     TSharedPtr<FScriptSetting> FNamespace::GetChangeRatingScript() const
     {
@@ -636,6 +664,24 @@ namespace Gs2::Matchmaking::Model
                     }
                     return TOptional<int32>();
                 }() : TOptional<int32>())
+            ->WithEnableCollaborateChat(Data->HasField(ANSI_TO_TCHAR("enableCollaborateChat")) ? [Data]() -> TOptional<FString>
+                {
+                    FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("enableCollaborateChat"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<FString>();
+                }() : TOptional<FString>())
+            ->WithCollaborateChatNamespaceId(Data->HasField(ANSI_TO_TCHAR("collaborateChatNamespaceId")) ? [Data]() -> TOptional<FString>
+                {
+                    FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("collaborateChatNamespaceId"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<FString>();
+                }() : TOptional<FString>())
             ->WithChangeRatingScript(Data->HasField(ANSI_TO_TCHAR("changeRatingScript")) ? [Data]() -> Model::FScriptSettingPtr
                 {
                     if (Data->HasTypedField<EJson::Null>(ANSI_TO_TCHAR("changeRatingScript")))
@@ -783,6 +829,14 @@ namespace Gs2::Matchmaking::Model
         if (CollaborateSeasonRatingTtlValue.IsSet())
         {
             JsonRootObject->SetNumberField(TEXT("collaborateSeasonRatingTtl"), CollaborateSeasonRatingTtlValue.GetValue());
+        }
+        if (EnableCollaborateChatValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("enableCollaborateChat"), EnableCollaborateChatValue.GetValue());
+        }
+        if (CollaborateChatNamespaceIdValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("collaborateChatNamespaceId"), CollaborateChatNamespaceIdValue.GetValue());
         }
         if (ChangeRatingScriptValue != nullptr && ChangeRatingScriptValue.IsValid())
         {

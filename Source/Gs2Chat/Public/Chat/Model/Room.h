@@ -18,6 +18,7 @@
 
 #include "CoreMinimal.h"
 #include "Core/Gs2Object.h"
+#include "VerifyAction.h"
 
 namespace Gs2::Chat::Model
 {
@@ -29,6 +30,7 @@ namespace Gs2::Chat::Model
         TOptional<FString> MetadataValue;
         TOptional<FString> PasswordValue;
         TSharedPtr<TArray<FString>> WhiteListUserIdsValue;
+        TSharedPtr<TArray<TSharedPtr<FVerifyAction>>> VerifyActionsValue;
         TOptional<int64> CreatedAtValue;
         TOptional<int64> UpdatedAtValue;
         TOptional<int64> RevisionValue;
@@ -46,6 +48,7 @@ namespace Gs2::Chat::Model
         TSharedPtr<FRoom> WithMetadata(const TOptional<FString> Metadata);
         TSharedPtr<FRoom> WithPassword(const TOptional<FString> Password);
         TSharedPtr<FRoom> WithWhiteListUserIds(const TSharedPtr<TArray<FString>> WhiteListUserIds);
+        TSharedPtr<FRoom> WithVerifyActions(const TSharedPtr<TArray<TSharedPtr<FVerifyAction>>> VerifyActions);
         TSharedPtr<FRoom> WithCreatedAt(const TOptional<int64> CreatedAt);
         TSharedPtr<FRoom> WithUpdatedAt(const TOptional<int64> UpdatedAt);
         TSharedPtr<FRoom> WithRevision(const TOptional<int64> Revision);
@@ -56,6 +59,7 @@ namespace Gs2::Chat::Model
         TOptional<FString> GetMetadata() const;
         TOptional<FString> GetPassword() const;
         TSharedPtr<TArray<FString>> GetWhiteListUserIds() const;
+        TSharedPtr<TArray<TSharedPtr<FVerifyAction>>> GetVerifyActions() const;
         TOptional<int64> GetCreatedAt() const;
         FString GetCreatedAtString() const;
         TOptional<int64> GetUpdatedAt() const;

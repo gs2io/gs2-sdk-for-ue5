@@ -152,6 +152,14 @@ namespace Gs2::Guild::Task::Rest
             {
                 JsonRootObject->SetObjectField(TEXT("deleteGuildScript"), this->Request->GetDeleteGuildScript()->ToJson());
             }
+            if (this->Request->GetEnableCollaborateChat().IsSet())
+            {
+                JsonRootObject->SetStringField(TEXT("enableCollaborateChat"), this->Request->GetEnableCollaborateChat().GetValue());
+            }
+            if (this->Request->GetCollaborateChatNamespaceId().IsSet())
+            {
+                JsonRootObject->SetStringField(TEXT("collaborateChatNamespaceId"), this->Request->GetCollaborateChatNamespaceId().GetValue());
+            }
             if (this->Request->GetLogSetting() != nullptr && this->Request->GetLogSetting().IsValid())
             {
                 JsonRootObject->SetObjectField(TEXT("logSetting"), this->Request->GetLogSetting()->ToJson());

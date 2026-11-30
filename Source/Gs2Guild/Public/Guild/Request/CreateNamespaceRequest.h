@@ -49,6 +49,8 @@ namespace Gs2::Guild::Request
         TSharedPtr<Model::FScriptSetting> LeaveGuildScriptValue;
         TSharedPtr<Model::FScriptSetting> ChangeRoleScriptValue;
         TSharedPtr<Model::FScriptSetting> DeleteGuildScriptValue;
+        TOptional<FString> EnableCollaborateChatValue;
+        TOptional<FString> CollaborateChatNamespaceIdValue;
         TSharedPtr<Model::FLogSetting> LogSettingValue;
         
     public:
@@ -78,6 +80,8 @@ namespace Gs2::Guild::Request
         TSharedPtr<FCreateNamespaceRequest> WithLeaveGuildScript(const TSharedPtr<Model::FScriptSetting> LeaveGuildScript);
         TSharedPtr<FCreateNamespaceRequest> WithChangeRoleScript(const TSharedPtr<Model::FScriptSetting> ChangeRoleScript);
         TSharedPtr<FCreateNamespaceRequest> WithDeleteGuildScript(const TSharedPtr<Model::FScriptSetting> DeleteGuildScript);
+        TSharedPtr<FCreateNamespaceRequest> WithEnableCollaborateChat(const TOptional<FString> EnableCollaborateChat);
+        TSharedPtr<FCreateNamespaceRequest> WithCollaborateChatNamespaceId(const TOptional<FString> CollaborateChatNamespaceId);
         TSharedPtr<FCreateNamespaceRequest> WithLogSetting(const TSharedPtr<Model::FLogSetting> LogSetting);
 
         TOptional<FString> GetContextStack() const;
@@ -100,6 +104,8 @@ namespace Gs2::Guild::Request
         TSharedPtr<Model::FScriptSetting> GetLeaveGuildScript() const;
         TSharedPtr<Model::FScriptSetting> GetChangeRoleScript() const;
         TSharedPtr<Model::FScriptSetting> GetDeleteGuildScript() const;
+        TOptional<FString> GetEnableCollaborateChat() const;
+        TOptional<FString> GetCollaborateChatNamespaceId() const;
         TSharedPtr<Model::FLogSetting> GetLogSetting() const;
 
         static TSharedPtr<FCreateNamespaceRequest> FromJson(const TSharedPtr<FJsonObject> Data);

@@ -25,6 +25,7 @@ namespace Gs2::Chat::Model
         MetadataValue(TOptional<FString>()),
         PasswordValue(TOptional<FString>()),
         WhiteListUserIdsValue(nullptr),
+        VerifyActionsValue(nullptr),
         CreatedAtValue(TOptional<int64>()),
         UpdatedAtValue(TOptional<int64>()),
         RevisionValue(TOptional<int64>())
@@ -40,6 +41,7 @@ namespace Gs2::Chat::Model
         MetadataValue(From.MetadataValue),
         PasswordValue(From.PasswordValue),
         WhiteListUserIdsValue(From.WhiteListUserIdsValue),
+        VerifyActionsValue(From.VerifyActionsValue),
         CreatedAtValue(From.CreatedAtValue),
         UpdatedAtValue(From.UpdatedAtValue),
         RevisionValue(From.RevisionValue)
@@ -94,6 +96,14 @@ namespace Gs2::Chat::Model
         return SharedThis(this);
     }
 
+    TSharedPtr<FRoom> FRoom::WithVerifyActions(
+        const TSharedPtr<TArray<TSharedPtr<Model::FVerifyAction>>> VerifyActions
+    )
+    {
+        this->VerifyActionsValue = VerifyActions;
+        return SharedThis(this);
+    }
+
     TSharedPtr<FRoom> FRoom::WithCreatedAt(
         const TOptional<int64> CreatedAt
     )
@@ -140,6 +150,10 @@ namespace Gs2::Chat::Model
     TSharedPtr<TArray<FString>> FRoom::GetWhiteListUserIds() const
     {
         return WhiteListUserIdsValue;
+    }
+    TSharedPtr<TArray<TSharedPtr<Model::FVerifyAction>>> FRoom::GetVerifyActions() const
+    {
+        return VerifyActionsValue;
     }
     TOptional<int64> FRoom::GetCreatedAt() const
     {
@@ -289,6 +303,19 @@ namespace Gs2::Chat::Model
                     }
                     return v;
                  }() : nullptr)
+            ->WithVerifyActions(Data->HasField(ANSI_TO_TCHAR("verifyActions")) ? [Data]() -> TSharedPtr<TArray<Model::FVerifyActionPtr>>
+                {
+                    if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("verifyActions")))
+                    {
+                        return nullptr;
+                    }
+                    auto v = MakeShared<TArray<Model::FVerifyActionPtr>>();
+                    for (auto JsonObjectValue : Data->GetArrayField(ANSI_TO_TCHAR("verifyActions")))
+                    {
+                        v->Add(Model::FVerifyAction::FromJson(JsonObjectValue->AsObject()));
+                    }
+                    return v;
+                 }() : nullptr)
             ->WithCreatedAt(Data->HasField(ANSI_TO_TCHAR("createdAt")) ? [Data]() -> TOptional<int64>
                 {
                     int64 v;
@@ -349,6 +376,15 @@ namespace Gs2::Chat::Model
                 v.Add(MakeShared<FJsonValueString>(JsonObjectValue));
             }
             JsonRootObject->SetArrayField(TEXT("whiteListUserIds"), v);
+        }
+        if (VerifyActionsValue != nullptr && VerifyActionsValue.IsValid())
+        {
+            TArray<TSharedPtr<FJsonValue>> v;
+            for (auto JsonObjectValue : *VerifyActionsValue)
+            {
+                v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+            }
+            JsonRootObject->SetArrayField(TEXT("verifyActions"), v);
         }
         if (CreatedAtValue.IsSet())
         {

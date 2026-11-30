@@ -47,6 +47,8 @@ namespace Gs2::Matchmaking::Request
         TOptional<FString> EnableCollaborateSeasonRatingValue;
         TOptional<FString> CollaborateSeasonRatingNamespaceIdValue;
         TOptional<int32> CollaborateSeasonRatingTtlValue;
+        TOptional<FString> EnableCollaborateChatValue;
+        TOptional<FString> CollaborateChatNamespaceIdValue;
         TSharedPtr<Model::FScriptSetting> ChangeRatingScriptValue;
         TSharedPtr<Model::FNotificationSetting> JoinNotificationValue;
         TSharedPtr<Model::FNotificationSetting> LeaveNotificationValue;
@@ -79,6 +81,8 @@ namespace Gs2::Matchmaking::Request
         TSharedPtr<FUpdateNamespaceRequest> WithEnableCollaborateSeasonRating(const TOptional<FString> EnableCollaborateSeasonRating);
         TSharedPtr<FUpdateNamespaceRequest> WithCollaborateSeasonRatingNamespaceId(const TOptional<FString> CollaborateSeasonRatingNamespaceId);
         TSharedPtr<FUpdateNamespaceRequest> WithCollaborateSeasonRatingTtl(const TOptional<int32> CollaborateSeasonRatingTtl);
+        TSharedPtr<FUpdateNamespaceRequest> WithEnableCollaborateChat(const TOptional<FString> EnableCollaborateChat);
+        TSharedPtr<FUpdateNamespaceRequest> WithCollaborateChatNamespaceId(const TOptional<FString> CollaborateChatNamespaceId);
         TSharedPtr<FUpdateNamespaceRequest> WithChangeRatingScript(const TSharedPtr<Model::FScriptSetting> ChangeRatingScript);
         TSharedPtr<FUpdateNamespaceRequest> WithJoinNotification(const TSharedPtr<Model::FNotificationSetting> JoinNotification);
         TSharedPtr<FUpdateNamespaceRequest> WithLeaveNotification(const TSharedPtr<Model::FNotificationSetting> LeaveNotification);
@@ -106,6 +110,8 @@ namespace Gs2::Matchmaking::Request
         TOptional<FString> GetCollaborateSeasonRatingNamespaceId() const;
         TOptional<int32> GetCollaborateSeasonRatingTtl() const;
         FString GetCollaborateSeasonRatingTtlString() const;
+        TOptional<FString> GetEnableCollaborateChat() const;
+        TOptional<FString> GetCollaborateChatNamespaceId() const;
         TSharedPtr<Model::FScriptSetting> GetChangeRatingScript() const;
         TSharedPtr<Model::FNotificationSetting> GetJoinNotification() const;
         TSharedPtr<Model::FNotificationSetting> GetLeaveNotification() const;

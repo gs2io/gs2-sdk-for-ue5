@@ -32,6 +32,7 @@
 #include "Model/TransactionSetting.h"
 #include "Model/TransactionSettingV2.h"
 #include "Model/GitHubCheckoutSetting.h"
+#include "Model/VerifyAction.h"
 
 // DescribeNamespaces
 #include "Request/DescribeNamespacesRequest.h"

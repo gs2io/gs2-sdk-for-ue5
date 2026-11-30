@@ -110,6 +110,15 @@ namespace Gs2::Chat::Task::Rest
             {
                 JsonRootObject->SetStringField(TEXT("userId"), this->Request->GetUserId().GetValue());
             }
+            if (this->Request->GetVerifyActions() != nullptr && this->Request->GetVerifyActions().IsValid())
+            {
+                TArray<TSharedPtr<FJsonValue>> v;
+                for (auto JsonObjectValue : *this->Request->GetVerifyActions())
+                {
+                    v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+                }
+                JsonRootObject->SetArrayField(TEXT("verifyActions"), v);
+            }
             if (this->Request->GetContextStack().IsSet())
             {
                 JsonRootObject->SetStringField(TEXT("contextStack"), this->Request->GetContextStack().GetValue());

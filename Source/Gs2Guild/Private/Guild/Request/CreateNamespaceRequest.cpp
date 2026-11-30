@@ -37,6 +37,8 @@ namespace Gs2::Guild::Request
         LeaveGuildScriptValue(nullptr),
         ChangeRoleScriptValue(nullptr),
         DeleteGuildScriptValue(nullptr),
+        EnableCollaborateChatValue(TOptional<FString>()),
+        CollaborateChatNamespaceIdValue(TOptional<FString>()),
         LogSettingValue(nullptr)
     {
     }
@@ -62,6 +64,8 @@ namespace Gs2::Guild::Request
         LeaveGuildScriptValue(From.LeaveGuildScriptValue),
         ChangeRoleScriptValue(From.ChangeRoleScriptValue),
         DeleteGuildScriptValue(From.DeleteGuildScriptValue),
+        EnableCollaborateChatValue(From.EnableCollaborateChatValue),
+        CollaborateChatNamespaceIdValue(From.CollaborateChatNamespaceIdValue),
         LogSettingValue(From.LogSettingValue)
     {
     }
@@ -215,6 +219,22 @@ namespace Gs2::Guild::Request
     )
     {
         this->DeleteGuildScriptValue = DeleteGuildScript;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FCreateNamespaceRequest> FCreateNamespaceRequest::WithEnableCollaborateChat(
+        const TOptional<FString> EnableCollaborateChat
+    )
+    {
+        this->EnableCollaborateChatValue = EnableCollaborateChat;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FCreateNamespaceRequest> FCreateNamespaceRequest::WithCollaborateChatNamespaceId(
+        const TOptional<FString> CollaborateChatNamespaceId
+    )
+    {
+        this->CollaborateChatNamespaceIdValue = CollaborateChatNamespaceId;
         return SharedThis(this);
     }
 
@@ -390,6 +410,16 @@ namespace Gs2::Guild::Request
         return DeleteGuildScriptValue;
     }
 
+    TOptional<FString> FCreateNamespaceRequest::GetEnableCollaborateChat() const
+    {
+        return EnableCollaborateChatValue;
+    }
+
+    TOptional<FString> FCreateNamespaceRequest::GetCollaborateChatNamespaceId() const
+    {
+        return CollaborateChatNamespaceIdValue;
+    }
+
     TSharedPtr<Model::FLogSetting> FCreateNamespaceRequest::GetLogSetting() const
     {
         if (!LogSettingValue.IsValid())
@@ -553,6 +583,24 @@ namespace Gs2::Guild::Request
                   }
                   return Model::FScriptSetting::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("deleteGuildScript")));
               }() : nullptr)
+            ->WithEnableCollaborateChat(Data->HasField(ANSI_TO_TCHAR("enableCollaborateChat")) ? [Data]() -> TOptional<FString>
+              {
+                  FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("enableCollaborateChat"), v))
+                  {
+                        return TOptional(v);
+                  }
+                  return TOptional<FString>();
+              }() : TOptional<FString>())
+            ->WithCollaborateChatNamespaceId(Data->HasField(ANSI_TO_TCHAR("collaborateChatNamespaceId")) ? [Data]() -> TOptional<FString>
+              {
+                  FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("collaborateChatNamespaceId"), v))
+                  {
+                        return TOptional(v);
+                  }
+                  return TOptional<FString>();
+              }() : TOptional<FString>())
           ->WithLogSetting(Data->HasField(ANSI_TO_TCHAR("logSetting")) ? [Data]() -> Model::FLogSettingPtr
               {
                   if (Data->HasTypedField<EJson::Null>(ANSI_TO_TCHAR("logSetting")))
@@ -641,6 +689,14 @@ namespace Gs2::Guild::Request
         if (DeleteGuildScriptValue != nullptr && DeleteGuildScriptValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("deleteGuildScript"), DeleteGuildScriptValue->ToJson());
+        }
+        if (EnableCollaborateChatValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("enableCollaborateChat"), EnableCollaborateChatValue.GetValue());
+        }
+        if (CollaborateChatNamespaceIdValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("collaborateChatNamespaceId"), CollaborateChatNamespaceIdValue.GetValue());
         }
         if (LogSettingValue != nullptr && LogSettingValue.IsValid())
         {

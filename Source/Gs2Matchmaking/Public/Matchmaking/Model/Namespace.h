@@ -45,6 +45,8 @@ namespace Gs2::Matchmaking::Model
         TOptional<FString> EnableCollaborateSeasonRatingValue;
         TOptional<FString> CollaborateSeasonRatingNamespaceIdValue;
         TOptional<int32> CollaborateSeasonRatingTtlValue;
+        TOptional<FString> EnableCollaborateChatValue;
+        TOptional<FString> CollaborateChatNamespaceIdValue;
         TSharedPtr<FScriptSetting> ChangeRatingScriptValue;
         TSharedPtr<FNotificationSetting> JoinNotificationValue;
         TSharedPtr<FNotificationSetting> LeaveNotificationValue;
@@ -79,6 +81,8 @@ namespace Gs2::Matchmaking::Model
         TSharedPtr<FNamespace> WithEnableCollaborateSeasonRating(const TOptional<FString> EnableCollaborateSeasonRating);
         TSharedPtr<FNamespace> WithCollaborateSeasonRatingNamespaceId(const TOptional<FString> CollaborateSeasonRatingNamespaceId);
         TSharedPtr<FNamespace> WithCollaborateSeasonRatingTtl(const TOptional<int32> CollaborateSeasonRatingTtl);
+        TSharedPtr<FNamespace> WithEnableCollaborateChat(const TOptional<FString> EnableCollaborateChat);
+        TSharedPtr<FNamespace> WithCollaborateChatNamespaceId(const TOptional<FString> CollaborateChatNamespaceId);
         TSharedPtr<FNamespace> WithChangeRatingScript(const TSharedPtr<FScriptSetting> ChangeRatingScript);
         TSharedPtr<FNamespace> WithJoinNotification(const TSharedPtr<FNotificationSetting> JoinNotification);
         TSharedPtr<FNamespace> WithLeaveNotification(const TSharedPtr<FNotificationSetting> LeaveNotification);
@@ -109,6 +113,8 @@ namespace Gs2::Matchmaking::Model
         TOptional<FString> GetCollaborateSeasonRatingNamespaceId() const;
         TOptional<int32> GetCollaborateSeasonRatingTtl() const;
         FString GetCollaborateSeasonRatingTtlString() const;
+        TOptional<FString> GetEnableCollaborateChat() const;
+        TOptional<FString> GetCollaborateChatNamespaceId() const;
         TSharedPtr<FScriptSetting> GetChangeRatingScript() const;
         TSharedPtr<FNotificationSetting> GetJoinNotification() const;
         TSharedPtr<FNotificationSetting> GetLeaveNotification() const;

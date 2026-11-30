@@ -144,6 +144,14 @@ namespace Gs2::Matchmaking::Task::Rest
             {
                 JsonRootObject->SetNumberField(TEXT("collaborateSeasonRatingTtl"), this->Request->GetCollaborateSeasonRatingTtl().GetValue());
             }
+            if (this->Request->GetEnableCollaborateChat().IsSet())
+            {
+                JsonRootObject->SetStringField(TEXT("enableCollaborateChat"), this->Request->GetEnableCollaborateChat().GetValue());
+            }
+            if (this->Request->GetCollaborateChatNamespaceId().IsSet())
+            {
+                JsonRootObject->SetStringField(TEXT("collaborateChatNamespaceId"), this->Request->GetCollaborateChatNamespaceId().GetValue());
+            }
             if (this->Request->GetChangeRatingScript() != nullptr && this->Request->GetChangeRatingScript().IsValid())
             {
                 JsonRootObject->SetObjectField(TEXT("changeRatingScript"), this->Request->GetChangeRatingScript()->ToJson());

@@ -18,6 +18,7 @@
 
 #include "CoreMinimal.h"
 #include "Dom/JsonObject.h"
+#include "../Model/VerifyAction.h"
 
 namespace Gs2::Chat::Request
 {
@@ -32,6 +33,7 @@ namespace Gs2::Chat::Request
         TOptional<FString> MetadataValue;
         TOptional<FString> PasswordValue;
         TSharedPtr<TArray<FString>> WhiteListUserIdsValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FVerifyAction>>> VerifyActionsValue;
         TOptional<FString> TimeOffsetTokenValue;
         TOptional<FString> DuplicationAvoiderValue;
         
@@ -51,6 +53,7 @@ namespace Gs2::Chat::Request
         TSharedPtr<FCreateRoomFromBackendRequest> WithPassword(const TOptional<FString> Password);
         TSharedPtr<FCreateRoomFromBackendRequest> WithWhiteListUserIds(
             const TSharedPtr<TArray<FString>> WhiteListUserIds);
+        TSharedPtr<FCreateRoomFromBackendRequest> WithVerifyActions(const TSharedPtr<TArray<TSharedPtr<Model::FVerifyAction>>> VerifyActions);
         TSharedPtr<FCreateRoomFromBackendRequest> WithTimeOffsetToken(const TOptional<FString> TimeOffsetToken);
         TSharedPtr<FCreateRoomFromBackendRequest> WithDuplicationAvoider(const TOptional<FString> DuplicationAvoider);
 
@@ -60,7 +63,7 @@ namespace Gs2::Chat::Request
         TOptional<FString> GetUserId() const;
         TOptional<FString> GetMetadata() const;
         TOptional<FString> GetPassword() const;
-        TSharedPtr<TArray<FString>> GetWhiteListUserIds() const;
+        TSharedPtr<TArray<FString>> GetWhiteListUserIds() const;TSharedPtr<TArray<TSharedPtr<Model::FVerifyAction>>> GetVerifyActions() const;
         TOptional<FString> GetTimeOffsetToken() const;
         TOptional<FString> GetDuplicationAvoider() const;
 
