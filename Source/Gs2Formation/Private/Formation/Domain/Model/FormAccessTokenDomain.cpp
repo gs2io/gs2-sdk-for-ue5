@@ -579,6 +579,125 @@ namespace Gs2::Formation::Domain::Model
         return Gs2::Core::Util::New<FAsyncTask<FSetWithSignatureTask>>(this->AsShared(), Request);
     }
 
+    FFormAccessTokenDomain::FSetWithVerifyTask::FSetWithVerifyTask(
+        const TSharedPtr<FFormAccessTokenDomain>& Self,
+        const Request::FSetFormWithVerifyRequestPtr Request
+    ): Self(Self), Request(Request)
+    {
+
+    }
+
+    FFormAccessTokenDomain::FSetWithVerifyTask::FSetWithVerifyTask(
+        const FSetWithVerifyTask& From
+    ): TGs2Future(From), Self(From.Self), Request(From.Request)
+    {
+    }
+
+    Gs2::Core::Model::FGs2ErrorPtr FFormAccessTokenDomain::FSetWithVerifyTask::Action(
+        TSharedPtr<TSharedPtr<Gs2::Formation::Domain::Model::FFormAccessTokenDomain>> Result
+    )
+    {
+        Request
+            ->WithContextStack((!Request->GetContextStack().IsSet() || Request->GetContextStack()->IsEmpty()) ? Self->Gs2->DefaultContextStack : Request->GetContextStack())
+            ->WithNamespaceName(Self->NamespaceName)
+            ->WithAccessToken(Self->AccessToken->GetToken())
+            ->WithMoldModelName(Self->MoldModelName)
+            ->WithIndex(Self->Index);
+        const auto CacheOwnerSnapshotUserId = Self->AccessToken.IsValid() ? Self->UserId() : TOptional<FString>();
+        const auto CacheOwnerSnapshotTimeOffset = Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>();
+        const auto Future = Self->Client->SetFormWithVerify(
+            Request
+        );
+        Future->StartSynchronousTask();
+        if (Future->GetTask().IsError())
+        {
+            return Future->GetTask().Error();
+        }
+        const auto ResultModel = Future->GetTask().Result();
+        Future->EnsureCompletion();
+
+            if (ResultModel.IsValid() && ResultModel->GetItem() != nullptr)
+            {
+
+        if (!ResultModel.IsValid() || !ResultModel->GetItem().IsValid())
+            {
+              const auto Details = MakeShared<TArray<TSharedPtr<Gs2::Core::Model::FGs2ErrorDetail>>>();
+                Details->Add(MakeShared<Gs2::Core::Model::FGs2ErrorDetail>(TEXT("result.item"), TEXT("result.item is invalid."), TEXT("invalid_response")));
+                return MakeShared<Gs2::Core::Model::FUnknownError>(Details);
+              }if (!((CacheOwnerSnapshotUserId)).IsSet())
+            {
+              const auto Details = MakeShared<TArray<TSharedPtr<Gs2::Core::Model::FGs2ErrorDetail>>>();
+                Details->Add(MakeShared<Gs2::Core::Model::FGs2ErrorDetail>(TEXT("userId"), TEXT("userId is invalid."), TEXT("invalid_response")));
+                return MakeShared<Gs2::Core::Model::FUnknownError>(Details);
+              }
+        Gs2::Formation::Model::Cache::FFormCache::Put(
+            Self->Gs2->Cache,
+
+            Request->GetNamespaceName(),
+            (CacheOwnerSnapshotUserId),
+            Request->GetMoldModelName(),
+            ResultModel->GetItem()->GetIndex().Get(int32{}),
+            CacheOwnerSnapshotTimeOffset,
+            ResultModel->GetItem()
+        );
+            }
+            if (ResultModel.IsValid() && ResultModel->GetMold() != nullptr)
+            {
+
+        if (!((CacheOwnerSnapshotUserId)).IsSet())
+            {
+              const auto Details = MakeShared<TArray<TSharedPtr<Gs2::Core::Model::FGs2ErrorDetail>>>();
+                Details->Add(MakeShared<Gs2::Core::Model::FGs2ErrorDetail>(TEXT("userId"), TEXT("userId is invalid."), TEXT("invalid_response")));
+                return MakeShared<Gs2::Core::Model::FUnknownError>(Details);
+              }
+        Gs2::Formation::Model::Cache::FMoldCache::Put(
+            Self->Gs2->Cache,
+
+            Request->GetNamespaceName(),
+            (CacheOwnerSnapshotUserId),
+            Request->GetMoldModelName(),
+            CacheOwnerSnapshotTimeOffset,
+            ResultModel->GetMold()
+        );
+            }
+            if (ResultModel.IsValid() && ResultModel->GetMoldModel() != nullptr)
+            {
+
+
+        Gs2::Formation::Model::Cache::FMoldModelCache::Put(
+            Self->Gs2->Cache,
+
+            Request->GetNamespaceName(),
+            Request->GetMoldModelName(),
+            CacheOwnerSnapshotTimeOffset,
+            ResultModel->GetMoldModel()
+        );
+            }
+            if (ResultModel.IsValid() && ResultModel->GetFormModel() != nullptr)
+            {
+
+
+        Gs2::Formation::Model::Cache::FFormModelCache::Put(
+            Self->Gs2->Cache,
+
+            Request->GetNamespaceName(),
+            Request->GetMoldModelName(),
+            CacheOwnerSnapshotTimeOffset,
+            ResultModel->GetFormModel()
+        );
+            }
+        auto Domain = Self;
+
+        *Result = Domain;
+        return nullptr;
+    }
+
+    TSharedPtr<FAsyncTask<FFormAccessTokenDomain::FSetWithVerifyTask>> FFormAccessTokenDomain::SetWithVerify(
+        Request::FSetFormWithVerifyRequestPtr Request
+    ) {
+        return Gs2::Core::Util::New<FAsyncTask<FSetWithVerifyTask>>(this->AsShared(), Request);
+    }
+
     FFormAccessTokenDomain::FDeleteTask::FDeleteTask(
         const TSharedPtr<FFormAccessTokenDomain>& Self,
         const Request::FDeleteFormRequestPtr Request

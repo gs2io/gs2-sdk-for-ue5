@@ -568,6 +568,15 @@ namespace Gs2::Formation
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::Rest::FSetFormWithVerifyTask>> FGs2FormationRestClient::SetFormWithVerify(
+        const Request::FSetFormWithVerifyRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FSetFormWithVerifyTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::Rest::FAcquireActionsToFormPropertiesTask>> FGs2FormationRestClient::AcquireActionsToFormProperties(
         const Request::FAcquireActionsToFormPropertiesRequestPtr Request) const
     {
@@ -716,6 +725,15 @@ namespace Gs2::Formation
         const Request::FSetPropertyFormWithSignatureRequestPtr Request) const
     {
         return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FSetPropertyFormWithSignatureTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FSetPropertyFormWithVerifyTask>> FGs2FormationRestClient::SetPropertyFormWithVerify(
+        const Request::FSetPropertyFormWithVerifyRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FSetPropertyFormWithVerifyTask>>(
             Session,
             Request
         );

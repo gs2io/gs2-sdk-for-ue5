@@ -568,6 +568,15 @@ namespace Gs2::Formation
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::WebSocket::FSetFormWithVerifyTask>> FGs2FormationWebSocketClient::SetFormWithVerify(
+        const Request::FSetFormWithVerifyRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FSetFormWithVerifyTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::WebSocket::FAcquireActionsToFormPropertiesTask>> FGs2FormationWebSocketClient::AcquireActionsToFormProperties(
         const Request::FAcquireActionsToFormPropertiesRequestPtr Request) const
     {
@@ -716,6 +725,15 @@ namespace Gs2::Formation
         const Request::FSetPropertyFormWithSignatureRequestPtr Request) const
     {
         return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FSetPropertyFormWithSignatureTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FSetPropertyFormWithVerifyTask>> FGs2FormationWebSocketClient::SetPropertyFormWithVerify(
+        const Request::FSetPropertyFormWithVerifyRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FSetPropertyFormWithVerifyTask>>(
             Session,
             Request
         );

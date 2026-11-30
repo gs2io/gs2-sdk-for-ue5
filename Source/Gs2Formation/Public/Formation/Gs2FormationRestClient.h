@@ -140,6 +140,8 @@
 #include "Task/Rest/SetFormByUserIdTask.h"
 #include "Request/SetFormWithSignatureRequest.h"
 #include "Task/Rest/SetFormWithSignatureTask.h"
+#include "Request/SetFormWithVerifyRequest.h"
+#include "Task/Rest/SetFormWithVerifyTask.h"
 #include "Request/AcquireActionsToFormPropertiesRequest.h"
 #include "Task/Rest/AcquireActionsToFormPropertiesTask.h"
 #include "Request/DeleteFormRequest.h"
@@ -174,6 +176,8 @@
 #include "Task/Rest/SetPropertyFormByUserIdTask.h"
 #include "Request/SetPropertyFormWithSignatureRequest.h"
 #include "Task/Rest/SetPropertyFormWithSignatureTask.h"
+#include "Request/SetPropertyFormWithVerifyRequest.h"
+#include "Task/Rest/SetPropertyFormWithVerifyTask.h"
 #include "Request/AcquireActionsToPropertyFormPropertiesRequest.h"
 #include "Task/Rest/AcquireActionsToPropertyFormPropertiesTask.h"
 #include "Request/DeletePropertyFormRequest.h"
@@ -438,6 +442,10 @@ namespace Gs2::Formation
             const Request::FSetFormWithSignatureRequestPtr Request
         ) const;
 
+        TSharedPtr<FAsyncTask<Task::Rest::FSetFormWithVerifyTask>> SetFormWithVerify(
+            const Request::FSetFormWithVerifyRequestPtr Request
+        ) const;
+
         TSharedPtr<FAsyncTask<Task::Rest::FAcquireActionsToFormPropertiesTask>> AcquireActionsToFormProperties(
             const Request::FAcquireActionsToFormPropertiesRequestPtr Request
         ) const;
@@ -504,6 +512,10 @@ namespace Gs2::Formation
 
         TSharedPtr<FAsyncTask<Task::Rest::FSetPropertyFormWithSignatureTask>> SetPropertyFormWithSignature(
             const Request::FSetPropertyFormWithSignatureRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FSetPropertyFormWithVerifyTask>> SetPropertyFormWithVerify(
+            const Request::FSetPropertyFormWithVerifyRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::Rest::FAcquireActionsToPropertyFormPropertiesTask>> AcquireActionsToPropertyFormProperties(

@@ -448,6 +448,93 @@ namespace Gs2::Formation::Domain::Model
         return Gs2::Core::Util::New<FAsyncTask<FSetWithSignatureTask>>(this->AsShared(), Request);
     }
 
+    FPropertyFormAccessTokenDomain::FSetWithVerifyTask::FSetWithVerifyTask(
+        const TSharedPtr<FPropertyFormAccessTokenDomain>& Self,
+        const Request::FSetPropertyFormWithVerifyRequestPtr Request
+    ): Self(Self), Request(Request)
+    {
+
+    }
+
+    FPropertyFormAccessTokenDomain::FSetWithVerifyTask::FSetWithVerifyTask(
+        const FSetWithVerifyTask& From
+    ): TGs2Future(From), Self(From.Self), Request(From.Request)
+    {
+    }
+
+    Gs2::Core::Model::FGs2ErrorPtr FPropertyFormAccessTokenDomain::FSetWithVerifyTask::Action(
+        TSharedPtr<TSharedPtr<Gs2::Formation::Domain::Model::FPropertyFormAccessTokenDomain>> Result
+    )
+    {
+        Request
+            ->WithContextStack((!Request->GetContextStack().IsSet() || Request->GetContextStack()->IsEmpty()) ? Self->Gs2->DefaultContextStack : Request->GetContextStack())
+            ->WithNamespaceName(Self->NamespaceName)
+            ->WithAccessToken(Self->AccessToken->GetToken())
+            ->WithPropertyFormModelName(Self->PropertyFormModelName)
+            ->WithPropertyId(Self->PropertyId);
+        const auto CacheOwnerSnapshotUserId = Self->AccessToken.IsValid() ? Self->UserId() : TOptional<FString>();
+        const auto CacheOwnerSnapshotTimeOffset = Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>();
+        const auto Future = Self->Client->SetPropertyFormWithVerify(
+            Request
+        );
+        Future->StartSynchronousTask();
+        if (Future->GetTask().IsError())
+        {
+            return Future->GetTask().Error();
+        }
+        const auto ResultModel = Future->GetTask().Result();
+        Future->EnsureCompletion();
+
+            if (ResultModel.IsValid() && ResultModel->GetItem() != nullptr)
+            {
+
+        if (!ResultModel.IsValid() || !ResultModel->GetItem().IsValid())
+            {
+              const auto Details = MakeShared<TArray<TSharedPtr<Gs2::Core::Model::FGs2ErrorDetail>>>();
+                Details->Add(MakeShared<Gs2::Core::Model::FGs2ErrorDetail>(TEXT("result.item"), TEXT("result.item is invalid."), TEXT("invalid_response")));
+                return MakeShared<Gs2::Core::Model::FUnknownError>(Details);
+              }if (!((CacheOwnerSnapshotUserId)).IsSet())
+            {
+              const auto Details = MakeShared<TArray<TSharedPtr<Gs2::Core::Model::FGs2ErrorDetail>>>();
+                Details->Add(MakeShared<Gs2::Core::Model::FGs2ErrorDetail>(TEXT("userId"), TEXT("userId is invalid."), TEXT("invalid_response")));
+                return MakeShared<Gs2::Core::Model::FUnknownError>(Details);
+              }
+        Gs2::Formation::Model::Cache::FPropertyFormCache::Put(
+            Self->Gs2->Cache,
+
+            Request->GetNamespaceName(),
+            (CacheOwnerSnapshotUserId),
+            Request->GetPropertyFormModelName(),
+            ResultModel->GetItem()->GetPropertyId(),
+            CacheOwnerSnapshotTimeOffset,
+            ResultModel->GetItem()
+        );
+            }
+            if (ResultModel.IsValid() && ResultModel->GetProeprtyFormModel() != nullptr)
+            {
+
+
+        Gs2::Formation::Model::Cache::FPropertyFormModelCache::Put(
+            Self->Gs2->Cache,
+
+            Request->GetNamespaceName(),
+            Request->GetPropertyFormModelName(),
+            CacheOwnerSnapshotTimeOffset,
+            ResultModel->GetProeprtyFormModel()
+        );
+            }
+        auto Domain = Self;
+
+        *Result = Domain;
+        return nullptr;
+    }
+
+    TSharedPtr<FAsyncTask<FPropertyFormAccessTokenDomain::FSetWithVerifyTask>> FPropertyFormAccessTokenDomain::SetWithVerify(
+        Request::FSetPropertyFormWithVerifyRequestPtr Request
+    ) {
+        return Gs2::Core::Util::New<FAsyncTask<FSetWithVerifyTask>>(this->AsShared(), Request);
+    }
+
     FPropertyFormAccessTokenDomain::FDeleteTask::FDeleteTask(
         const TSharedPtr<FPropertyFormAccessTokenDomain>& Self,
         const Request::FDeletePropertyFormRequestPtr Request

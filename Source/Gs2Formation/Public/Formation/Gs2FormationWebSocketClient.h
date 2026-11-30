@@ -140,6 +140,8 @@
 #include "Task/WebSocket/SetFormByUserIdTask.h"
 #include "Request/SetFormWithSignatureRequest.h"
 #include "Task/WebSocket/SetFormWithSignatureTask.h"
+#include "Request/SetFormWithVerifyRequest.h"
+#include "Task/WebSocket/SetFormWithVerifyTask.h"
 #include "Request/AcquireActionsToFormPropertiesRequest.h"
 #include "Task/WebSocket/AcquireActionsToFormPropertiesTask.h"
 #include "Request/DeleteFormRequest.h"
@@ -174,6 +176,8 @@
 #include "Task/WebSocket/SetPropertyFormByUserIdTask.h"
 #include "Request/SetPropertyFormWithSignatureRequest.h"
 #include "Task/WebSocket/SetPropertyFormWithSignatureTask.h"
+#include "Request/SetPropertyFormWithVerifyRequest.h"
+#include "Task/WebSocket/SetPropertyFormWithVerifyTask.h"
 #include "Request/AcquireActionsToPropertyFormPropertiesRequest.h"
 #include "Task/WebSocket/AcquireActionsToPropertyFormPropertiesTask.h"
 #include "Request/DeletePropertyFormRequest.h"
@@ -438,6 +442,10 @@ namespace Gs2::Formation
             const Request::FSetFormWithSignatureRequestPtr Request
         ) const;
 
+        TSharedPtr<FAsyncTask<Task::WebSocket::FSetFormWithVerifyTask>> SetFormWithVerify(
+            const Request::FSetFormWithVerifyRequestPtr Request
+        ) const;
+
         TSharedPtr<FAsyncTask<Task::WebSocket::FAcquireActionsToFormPropertiesTask>> AcquireActionsToFormProperties(
             const Request::FAcquireActionsToFormPropertiesRequestPtr Request
         ) const;
@@ -504,6 +512,10 @@ namespace Gs2::Formation
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FSetPropertyFormWithSignatureTask>> SetPropertyFormWithSignature(
             const Request::FSetPropertyFormWithSignatureRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FSetPropertyFormWithVerifyTask>> SetPropertyFormWithVerify(
+            const Request::FSetPropertyFormWithVerifyRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FAcquireActionsToPropertyFormPropertiesTask>> AcquireActionsToPropertyFormProperties(

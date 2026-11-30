@@ -36,7 +36,7 @@ namespace Gs2::Formation
             return Source;
         }
         Core::Model::FGs2ErrorPtr Resolved;
-        if (Method == TEXT("SetForm") || Method == TEXT("SetFormByUserId") || Method == TEXT("SetFormWithSignature") || Method == TEXT("SetPropertyForm") || Method == TEXT("SetPropertyFormByUserId") || Method == TEXT("SetPropertyFormWithSignature"))
+        if (Method == TEXT("SetForm") || Method == TEXT("SetFormByUserId") || Method == TEXT("SetFormWithSignature") || Method == TEXT("SetFormWithVerify") || Method == TEXT("SetPropertyForm") || Method == TEXT("SetPropertyFormByUserId") || Method == TEXT("SetPropertyFormWithSignature") || Method == TEXT("SetPropertyFormWithVerify"))
         {
             if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("formation.slot.propertyId.notMatchRegex")))
             {

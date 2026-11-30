@@ -112,6 +112,29 @@ namespace Gs2::UE5::Formation::Domain::Model
             TOptional<FString> KeyId = TOptional<FString>()
         );
 
+        class EZGS2_API FSetPropertyFormWithVerifyTask :
+            public Gs2::Core::Util::TGs2Future<Gs2::UE5::Formation::Domain::Model::FEzPropertyFormGameSessionDomain>,
+            public TSharedFromThis<FSetPropertyFormWithVerifyTask>
+        {
+            TSharedPtr<FEzPropertyFormGameSessionDomain> Self;
+            TArray<TSharedPtr<Gs2::UE5::Formation::Model::FEzSlot>> Slots;
+
+        public:
+            explicit FSetPropertyFormWithVerifyTask(
+                TSharedPtr<FEzPropertyFormGameSessionDomain> Self,
+                TArray<TSharedPtr<Gs2::UE5::Formation::Model::FEzSlot>> Slots
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::UE5::Formation::Domain::Model::FEzPropertyFormGameSessionDomain>> Result
+            ) override;
+        };
+        friend FSetPropertyFormWithVerifyTask;
+
+        TSharedPtr<FAsyncTask<FSetPropertyFormWithVerifyTask>> SetPropertyFormWithVerify(
+            TArray<TSharedPtr<Gs2::UE5::Formation::Model::FEzSlot>> Slots
+        );
+
         class EZGS2_API FDeletePropertyFormTask :
             public Gs2::Core::Util::TGs2Future<Gs2::UE5::Formation::Domain::Model::FEzPropertyFormGameSessionDomain>,
             public TSharedFromThis<FDeletePropertyFormTask>

@@ -222,6 +222,34 @@ namespace Gs2::Formation::Domain::Model
 
 
 
+        class GS2FORMATION_API FSetWithVerifyTask final :
+            public Gs2::Core::Util::TGs2Future<Gs2::Formation::Domain::Model::FPropertyFormAccessTokenDomain>,
+            public TSharedFromThis<FSetWithVerifyTask>
+        {
+            const TSharedPtr<FPropertyFormAccessTokenDomain> Self;
+            const Request::FSetPropertyFormWithVerifyRequestPtr Request;
+        public:
+            explicit FSetWithVerifyTask(
+                const TSharedPtr<FPropertyFormAccessTokenDomain>& Self,
+                const Request::FSetPropertyFormWithVerifyRequestPtr Request
+            );
+
+            FSetWithVerifyTask(
+                const FSetWithVerifyTask& From
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::Formation::Domain::Model::FPropertyFormAccessTokenDomain>> Result
+            ) override;
+        };
+        friend FSetWithVerifyTask;
+
+        TSharedPtr<FAsyncTask<FSetWithVerifyTask>> SetWithVerify(
+            Request::FSetPropertyFormWithVerifyRequestPtr Request
+        );
+
+
+
         class GS2FORMATION_API FDeleteTask final :
             public Gs2::Core::Util::TGs2Future<Gs2::Formation::Domain::Model::FPropertyFormAccessTokenDomain>,
             public TSharedFromThis<FDeleteTask>

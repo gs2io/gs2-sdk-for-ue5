@@ -409,6 +409,12 @@
 #include "Task/Rest/SetFormWithSignatureTask.h"
 #include "Task/WebSocket/SetFormWithSignatureTask.h"
 
+// SetFormWithVerify
+#include "Request/SetFormWithVerifyRequest.h"
+#include "Result/SetFormWithVerifyResult.h"
+#include "Task/Rest/SetFormWithVerifyTask.h"
+#include "Task/WebSocket/SetFormWithVerifyTask.h"
+
 // AcquireActionsToFormProperties
 #include "Request/AcquireActionsToFormPropertiesRequest.h"
 #include "Result/AcquireActionsToFormPropertiesResult.h"
@@ -510,6 +516,12 @@
 #include "Result/SetPropertyFormWithSignatureResult.h"
 #include "Task/Rest/SetPropertyFormWithSignatureTask.h"
 #include "Task/WebSocket/SetPropertyFormWithSignatureTask.h"
+
+// SetPropertyFormWithVerify
+#include "Request/SetPropertyFormWithVerifyRequest.h"
+#include "Result/SetPropertyFormWithVerifyResult.h"
+#include "Task/Rest/SetPropertyFormWithVerifyTask.h"
+#include "Task/WebSocket/SetPropertyFormWithVerifyTask.h"
 
 // AcquireActionsToPropertyFormProperties
 #include "Request/AcquireActionsToPropertyFormPropertiesRequest.h"

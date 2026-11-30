@@ -179,6 +179,66 @@ namespace Gs2::UE5::Formation::Domain::Model
         );
     }
 
+    FEzFormGameSessionDomain::FSetFormWithVerifyTask::FSetFormWithVerifyTask(
+        TSharedPtr<FEzFormGameSessionDomain> Self,
+        TArray<TSharedPtr<Gs2::UE5::Formation::Model::FEzSlot>> Slots
+    ): Self(Self), Slots(Slots)
+    {
+
+    }
+
+    Gs2::Core::Model::FGs2ErrorPtr FEzFormGameSessionDomain::FSetFormWithVerifyTask::Action(
+        TSharedPtr<TSharedPtr<Gs2::UE5::Formation::Domain::Model::FEzFormGameSessionDomain>> Result
+    )
+    {
+        const auto Future = Self->ConnectionValue->Run(
+            [&]() -> Gs2::Core::Model::FGs2ErrorPtr {
+                const auto Task = Self->Domain->SetWithVerify(
+                    MakeShared<Gs2::Formation::Request::FSetFormWithVerifyRequest>()
+                        ->WithSlots([&]{
+                            auto Arr = MakeShared<TArray<TSharedPtr<Gs2::Formation::Model::FSlot>>>();
+                            for (auto Value : Slots) {
+                                Arr->Add(Value->ToModel());
+                            }
+                            return Arr;
+                        }())
+                );
+                Task->StartSynchronousTask();
+                if (Task->GetTask().IsError())
+                {
+                    Task->EnsureCompletion();
+                    return Task->GetTask().Error();
+                }
+                *Result = MakeShared<Gs2::UE5::Formation::Domain::Model::FEzFormGameSessionDomain>(
+                    Task->GetTask().Result(),
+                    Self->GameSession,
+                    Self->ConnectionValue
+                );
+                Task->EnsureCompletion();
+                return nullptr;
+            },
+            nullptr
+        );
+        Future->StartSynchronousTask();
+        if (Future->GetTask().IsError())
+        {
+            Future->EnsureCompletion();
+            return Future->GetTask().Error();
+        }
+        Future->EnsureCompletion();
+        return nullptr;
+    }
+
+    TSharedPtr<FAsyncTask<FEzFormGameSessionDomain::FSetFormWithVerifyTask>> FEzFormGameSessionDomain::SetFormWithVerify(
+        TArray<TSharedPtr<Gs2::UE5::Formation::Model::FEzSlot>> Slots
+    )
+    {
+        return Gs2::Core::Util::New<FAsyncTask<FSetFormWithVerifyTask>>(
+            this->AsShared(),
+            Slots
+        );
+    }
+
     FEzFormGameSessionDomain::FDeleteFormTask::FDeleteFormTask(
         TSharedPtr<FEzFormGameSessionDomain> Self
     ): Self(Self)
