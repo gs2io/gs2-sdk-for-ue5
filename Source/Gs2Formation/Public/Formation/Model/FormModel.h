@@ -28,6 +28,8 @@ namespace Gs2::Formation::Model
         TOptional<FString> NameValue;
         TOptional<FString> MetadataValue;
         TSharedPtr<TArray<TSharedPtr<FSlotModel>>> SlotsValue;
+        TOptional<FString> EnableUniquePropertyIdValue;
+        TOptional<FString> UniquePropertyIdRegexValue;
 
     public:
         FFormModel();
@@ -40,11 +42,15 @@ namespace Gs2::Formation::Model
         TSharedPtr<FFormModel> WithName(const TOptional<FString> Name);
         TSharedPtr<FFormModel> WithMetadata(const TOptional<FString> Metadata);
         TSharedPtr<FFormModel> WithSlots(const TSharedPtr<TArray<TSharedPtr<FSlotModel>>> Slots);
+        TSharedPtr<FFormModel> WithEnableUniquePropertyId(const TOptional<FString> EnableUniquePropertyId);
+        TSharedPtr<FFormModel> WithUniquePropertyIdRegex(const TOptional<FString> UniquePropertyIdRegex);
 
         TOptional<FString> GetFormModelId() const;
         TOptional<FString> GetName() const;
         TOptional<FString> GetMetadata() const;
         TSharedPtr<TArray<TSharedPtr<FSlotModel>>> GetSlots() const;
+        TOptional<FString> GetEnableUniquePropertyId() const;
+        TOptional<FString> GetUniquePropertyIdRegex() const;
 
         static TOptional<FString> GetRegionFromGrn(const FString Grn);
         static TOptional<FString> GetOwnerIdFromGrn(const FString Grn);

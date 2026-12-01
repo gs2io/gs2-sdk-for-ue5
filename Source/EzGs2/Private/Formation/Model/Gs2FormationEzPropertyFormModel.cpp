@@ -42,6 +42,22 @@ namespace Gs2::UE5::Formation::Model
         this->SlotsValue = Slots;
         return SharedThis(this);
     }
+
+    TSharedPtr<FEzPropertyFormModel> FEzPropertyFormModel::WithEnableUniquePropertyId(
+        const TOptional<FString> EnableUniquePropertyId
+    )
+    {
+        this->EnableUniquePropertyIdValue = EnableUniquePropertyId;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FEzPropertyFormModel> FEzPropertyFormModel::WithUniquePropertyIdRegex(
+        const TOptional<FString> UniquePropertyIdRegex
+    )
+    {
+        this->UniquePropertyIdRegexValue = UniquePropertyIdRegex;
+        return SharedThis(this);
+    }
     TOptional<FString> FEzPropertyFormModel::GetName() const
     {
         return NameValue;
@@ -53,6 +69,14 @@ namespace Gs2::UE5::Formation::Model
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Formation::Model::FEzSlotModel>>> FEzPropertyFormModel::GetSlots() const
     {
         return SlotsValue;
+    }
+    TOptional<FString> FEzPropertyFormModel::GetEnableUniquePropertyId() const
+    {
+        return EnableUniquePropertyIdValue;
+    }
+    TOptional<FString> FEzPropertyFormModel::GetUniquePropertyIdRegex() const
+    {
+        return UniquePropertyIdRegexValue;
     }
 
     Gs2::Formation::Model::FPropertyFormModelPtr FEzPropertyFormModel::ToModel() const
@@ -73,7 +97,9 @@ namespace Gs2::UE5::Formation::Model
                     }
                     return v;
                 }()
-            );
+            )
+            ->WithEnableUniquePropertyId(EnableUniquePropertyIdValue)
+            ->WithUniquePropertyIdRegex(UniquePropertyIdRegexValue);
     }
 
     TSharedPtr<FEzPropertyFormModel> FEzPropertyFormModel::FromModel(const Gs2::Formation::Model::FPropertyFormModelPtr Model)
@@ -98,6 +124,8 @@ namespace Gs2::UE5::Formation::Model
                     }
                     return v;
                 }()
-            );
+            )
+            ->WithEnableUniquePropertyId(Model->GetEnableUniquePropertyId())
+            ->WithUniquePropertyIdRegex(Model->GetUniquePropertyIdRegex());
     }
 }

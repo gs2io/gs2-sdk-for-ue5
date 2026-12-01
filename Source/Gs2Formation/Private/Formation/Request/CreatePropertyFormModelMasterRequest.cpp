@@ -23,7 +23,9 @@ namespace Gs2::Formation::Request
         NameValue(TOptional<FString>()),
         DescriptionValue(TOptional<FString>()),
         MetadataValue(TOptional<FString>()),
-        SlotsValue(nullptr)
+        SlotsValue(nullptr),
+        EnableUniquePropertyIdValue(TOptional<FString>()),
+        UniquePropertyIdRegexValue(TOptional<FString>())
     {
     }
 
@@ -34,7 +36,9 @@ namespace Gs2::Formation::Request
         NameValue(From.NameValue),
         DescriptionValue(From.DescriptionValue),
         MetadataValue(From.MetadataValue),
-        SlotsValue(From.SlotsValue)
+        SlotsValue(From.SlotsValue),
+        EnableUniquePropertyIdValue(From.EnableUniquePropertyIdValue),
+        UniquePropertyIdRegexValue(From.UniquePropertyIdRegexValue)
     {
     }
 
@@ -86,6 +90,22 @@ namespace Gs2::Formation::Request
         return SharedThis(this);
     }
 
+    TSharedPtr<FCreatePropertyFormModelMasterRequest> FCreatePropertyFormModelMasterRequest::WithEnableUniquePropertyId(
+        const TOptional<FString> EnableUniquePropertyId
+    )
+    {
+        this->EnableUniquePropertyIdValue = EnableUniquePropertyId;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FCreatePropertyFormModelMasterRequest> FCreatePropertyFormModelMasterRequest::WithUniquePropertyIdRegex(
+        const TOptional<FString> UniquePropertyIdRegex
+    )
+    {
+        this->UniquePropertyIdRegexValue = UniquePropertyIdRegex;
+        return SharedThis(this);
+    }
+
     TOptional<FString> FCreatePropertyFormModelMasterRequest::GetContextStack() const
     {
         return ContextStackValue;
@@ -118,6 +138,16 @@ namespace Gs2::Formation::Request
             return nullptr;
         }
         return SlotsValue;
+    }
+
+    TOptional<FString> FCreatePropertyFormModelMasterRequest::GetEnableUniquePropertyId() const
+    {
+        return EnableUniquePropertyIdValue;
+    }
+
+    TOptional<FString> FCreatePropertyFormModelMasterRequest::GetUniquePropertyIdRegex() const
+    {
+        return UniquePropertyIdRegexValue;
     }
 
     TSharedPtr<FCreatePropertyFormModelMasterRequest> FCreatePropertyFormModelMasterRequest::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -175,7 +205,25 @@ namespace Gs2::Formation::Request
                       v->Add(Model::FSlotModel::FromJson(JsonObjectValue->AsObject()));
                       }
                   return v;
-              }() : nullptr);
+              }() : nullptr)
+            ->WithEnableUniquePropertyId(Data->HasField(ANSI_TO_TCHAR("enableUniquePropertyId")) ? [Data]() -> TOptional<FString>
+              {
+                  FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("enableUniquePropertyId"), v))
+                  {
+                        return TOptional(v);
+                  }
+                  return TOptional<FString>();
+              }() : TOptional<FString>())
+            ->WithUniquePropertyIdRegex(Data->HasField(ANSI_TO_TCHAR("uniquePropertyIdRegex")) ? [Data]() -> TOptional<FString>
+              {
+                  FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("uniquePropertyIdRegex"), v))
+                  {
+                        return TOptional(v);
+                  }
+                  return TOptional<FString>();
+              }() : TOptional<FString>());
     }
 
     TSharedPtr<FJsonObject> FCreatePropertyFormModelMasterRequest::ToJson() const
@@ -209,6 +257,14 @@ namespace Gs2::Formation::Request
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("slots"), v);
+        }
+        if (EnableUniquePropertyIdValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("enableUniquePropertyId"), EnableUniquePropertyIdValue.GetValue());
+        }
+        if (UniquePropertyIdRegexValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("uniquePropertyIdRegex"), UniquePropertyIdRegexValue.GetValue());
         }
         return JsonRootObject;
     }

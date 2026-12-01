@@ -29,6 +29,8 @@ namespace Gs2::Formation::Model
         TOptional<FString> DescriptionValue;
         TOptional<FString> MetadataValue;
         TSharedPtr<TArray<TSharedPtr<FSlotModel>>> SlotsValue;
+        TOptional<FString> EnableUniquePropertyIdValue;
+        TOptional<FString> UniquePropertyIdRegexValue;
         TOptional<int64> CreatedAtValue;
         TOptional<int64> UpdatedAtValue;
         TOptional<int64> RevisionValue;
@@ -45,6 +47,8 @@ namespace Gs2::Formation::Model
         TSharedPtr<FPropertyFormModelMaster> WithDescription(const TOptional<FString> Description);
         TSharedPtr<FPropertyFormModelMaster> WithMetadata(const TOptional<FString> Metadata);
         TSharedPtr<FPropertyFormModelMaster> WithSlots(const TSharedPtr<TArray<TSharedPtr<FSlotModel>>> Slots);
+        TSharedPtr<FPropertyFormModelMaster> WithEnableUniquePropertyId(const TOptional<FString> EnableUniquePropertyId);
+        TSharedPtr<FPropertyFormModelMaster> WithUniquePropertyIdRegex(const TOptional<FString> UniquePropertyIdRegex);
         TSharedPtr<FPropertyFormModelMaster> WithCreatedAt(const TOptional<int64> CreatedAt);
         TSharedPtr<FPropertyFormModelMaster> WithUpdatedAt(const TOptional<int64> UpdatedAt);
         TSharedPtr<FPropertyFormModelMaster> WithRevision(const TOptional<int64> Revision);
@@ -54,6 +58,8 @@ namespace Gs2::Formation::Model
         TOptional<FString> GetDescription() const;
         TOptional<FString> GetMetadata() const;
         TSharedPtr<TArray<TSharedPtr<FSlotModel>>> GetSlots() const;
+        TOptional<FString> GetEnableUniquePropertyId() const;
+        TOptional<FString> GetUniquePropertyIdRegex() const;
         TOptional<int64> GetCreatedAt() const;
         FString GetCreatedAtString() const;
         TOptional<int64> GetUpdatedAt() const;

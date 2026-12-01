@@ -27,17 +27,25 @@ namespace Gs2::UE5::Formation::Model
         TOptional<FString> NameValue;
         TOptional<FString> MetadataValue;
         TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Formation::Model::FEzSlotModel>>> SlotsValue;
+        TOptional<FString> EnableUniquePropertyIdValue;
+        TOptional<FString> UniquePropertyIdRegexValue;
 
 	public:
         TSharedPtr<FEzFormModel> WithName(const TOptional<FString> Name);
         TSharedPtr<FEzFormModel> WithMetadata(const TOptional<FString> Metadata);
         TSharedPtr<FEzFormModel> WithSlots(const TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Formation::Model::FEzSlotModel>>> Slots);
+        TSharedPtr<FEzFormModel> WithEnableUniquePropertyId(const TOptional<FString> EnableUniquePropertyId);
+        TSharedPtr<FEzFormModel> WithUniquePropertyIdRegex(const TOptional<FString> UniquePropertyIdRegex);
 
         TOptional<FString> GetName() const;
 
         TOptional<FString> GetMetadata() const;
 
         TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Formation::Model::FEzSlotModel>>> GetSlots() const;
+
+        TOptional<FString> GetEnableUniquePropertyId() const;
+
+        TOptional<FString> GetUniquePropertyIdRegex() const;
 
         Gs2::Formation::Model::FFormModelPtr ToModel() const;
         static TSharedPtr<FEzFormModel> FromModel(Gs2::Formation::Model::FFormModelPtr Model);

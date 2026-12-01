@@ -32,6 +32,8 @@ namespace Gs2::Formation::Request
         TOptional<FString> DescriptionValue;
         TOptional<FString> MetadataValue;
         TSharedPtr<TArray<TSharedPtr<Model::FSlotModel>>> SlotsValue;
+        TOptional<FString> EnableUniquePropertyIdValue;
+        TOptional<FString> UniquePropertyIdRegexValue;
         
     public:
         
@@ -47,12 +49,16 @@ namespace Gs2::Formation::Request
         TSharedPtr<FUpdateFormModelMasterRequest> WithDescription(const TOptional<FString> Description);
         TSharedPtr<FUpdateFormModelMasterRequest> WithMetadata(const TOptional<FString> Metadata);
         TSharedPtr<FUpdateFormModelMasterRequest> WithSlots(const TSharedPtr<TArray<TSharedPtr<Model::FSlotModel>>> Slots);
+        TSharedPtr<FUpdateFormModelMasterRequest> WithEnableUniquePropertyId(const TOptional<FString> EnableUniquePropertyId);
+        TSharedPtr<FUpdateFormModelMasterRequest> WithUniquePropertyIdRegex(const TOptional<FString> UniquePropertyIdRegex);
 
         TOptional<FString> GetContextStack() const;
         TOptional<FString> GetNamespaceName() const;
         TOptional<FString> GetFormModelName() const;
         TOptional<FString> GetDescription() const;
         TOptional<FString> GetMetadata() const;TSharedPtr<TArray<TSharedPtr<Model::FSlotModel>>> GetSlots() const;
+        TOptional<FString> GetEnableUniquePropertyId() const;
+        TOptional<FString> GetUniquePropertyIdRegex() const;
 
         static TSharedPtr<FUpdateFormModelMasterRequest> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

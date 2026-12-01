@@ -18,6 +18,7 @@
 
 #include "Core/Model/Gs2ErrorResolver.h"
 #include "Formation/Error/PropertyIdNotMatchRegexError.h"
+#include "Formation/Error/PropertyIdDuplicatedError.h"
 
 namespace Gs2::Formation
 {
@@ -41,6 +42,10 @@ namespace Gs2::Formation
             if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("formation.slot.propertyId.notMatchRegex")))
             {
                 Resolved = MakeShared<Gs2::Formation::Error::FPropertyIdNotMatchRegexError>(Source);
+            }
+            else if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("formation.slot.propertyId.duplicated")))
+            {
+                Resolved = MakeShared<Gs2::Formation::Error::FPropertyIdDuplicatedError>(Source);
             }
         }
         if (!Resolved.IsValid())

@@ -22,7 +22,9 @@ namespace Gs2::Formation::Model
         FormModelIdValue(TOptional<FString>()),
         NameValue(TOptional<FString>()),
         MetadataValue(TOptional<FString>()),
-        SlotsValue(nullptr)
+        SlotsValue(nullptr),
+        EnableUniquePropertyIdValue(TOptional<FString>()),
+        UniquePropertyIdRegexValue(TOptional<FString>())
     {
     }
 
@@ -32,7 +34,9 @@ namespace Gs2::Formation::Model
         FormModelIdValue(From.FormModelIdValue),
         NameValue(From.NameValue),
         MetadataValue(From.MetadataValue),
-        SlotsValue(From.SlotsValue)
+        SlotsValue(From.SlotsValue),
+        EnableUniquePropertyIdValue(From.EnableUniquePropertyIdValue),
+        UniquePropertyIdRegexValue(From.UniquePropertyIdRegexValue)
     {
     }
 
@@ -67,6 +71,22 @@ namespace Gs2::Formation::Model
         this->SlotsValue = Slots;
         return SharedThis(this);
     }
+
+    TSharedPtr<FFormModel> FFormModel::WithEnableUniquePropertyId(
+        const TOptional<FString> EnableUniquePropertyId
+    )
+    {
+        this->EnableUniquePropertyIdValue = EnableUniquePropertyId;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FFormModel> FFormModel::WithUniquePropertyIdRegex(
+        const TOptional<FString> UniquePropertyIdRegex
+    )
+    {
+        this->UniquePropertyIdRegexValue = UniquePropertyIdRegex;
+        return SharedThis(this);
+    }
     TOptional<FString> FFormModel::GetFormModelId() const
     {
         return FormModelIdValue;
@@ -82,6 +102,14 @@ namespace Gs2::Formation::Model
     TSharedPtr<TArray<TSharedPtr<Model::FSlotModel>>> FFormModel::GetSlots() const
     {
         return SlotsValue;
+    }
+    TOptional<FString> FFormModel::GetEnableUniquePropertyId() const
+    {
+        return EnableUniquePropertyIdValue;
+    }
+    TOptional<FString> FFormModel::GetUniquePropertyIdRegex() const
+    {
+        return UniquePropertyIdRegexValue;
     }
 
     TOptional<FString> FFormModel::GetRegionFromGrn(const FString Grn)
@@ -173,7 +201,25 @@ namespace Gs2::Formation::Model
                         v->Add(Model::FSlotModel::FromJson(JsonObjectValue->AsObject()));
                     }
                     return v;
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithEnableUniquePropertyId(Data->HasField(ANSI_TO_TCHAR("enableUniquePropertyId")) ? [Data]() -> TOptional<FString>
+                {
+                    FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("enableUniquePropertyId"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<FString>();
+                }() : TOptional<FString>())
+            ->WithUniquePropertyIdRegex(Data->HasField(ANSI_TO_TCHAR("uniquePropertyIdRegex")) ? [Data]() -> TOptional<FString>
+                {
+                    FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("uniquePropertyIdRegex"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<FString>();
+                }() : TOptional<FString>());
     }
 
     TSharedPtr<FJsonObject> FFormModel::ToJson() const
@@ -199,6 +245,14 @@ namespace Gs2::Formation::Model
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("slots"), v);
+        }
+        if (EnableUniquePropertyIdValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("enableUniquePropertyId"), EnableUniquePropertyIdValue.GetValue());
+        }
+        if (UniquePropertyIdRegexValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("uniquePropertyIdRegex"), UniquePropertyIdRegexValue.GetValue());
         }
         return JsonRootObject;
     }

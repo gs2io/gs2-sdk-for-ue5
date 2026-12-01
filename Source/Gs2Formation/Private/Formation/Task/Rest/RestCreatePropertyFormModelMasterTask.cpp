@@ -105,6 +105,14 @@ namespace Gs2::Formation::Task::Rest
                 }
                 JsonRootObject->SetArrayField(TEXT("slots"), v);
             }
+            if (this->Request->GetEnableUniquePropertyId().IsSet())
+            {
+                JsonRootObject->SetStringField(TEXT("enableUniquePropertyId"), this->Request->GetEnableUniquePropertyId().GetValue());
+            }
+            if (this->Request->GetUniquePropertyIdRegex().IsSet())
+            {
+                JsonRootObject->SetStringField(TEXT("uniquePropertyIdRegex"), this->Request->GetUniquePropertyIdRegex().GetValue());
+            }
             if (this->Request->GetContextStack().IsSet())
             {
                 JsonRootObject->SetStringField(TEXT("contextStack"), this->Request->GetContextStack().GetValue());

@@ -41,6 +41,10 @@ struct FGs2FormationPropertyFormModelValue
     FString Metadata = "";
     UPROPERTY(Category = Gs2, BlueprintReadOnly)
     TArray<FGs2FormationSlotModel> Slots = TArray<FGs2FormationSlotModel>();
+    UPROPERTY(Category = Gs2, BlueprintReadOnly)
+    FString EnableUniquePropertyId = "";
+    UPROPERTY(Category = Gs2, BlueprintReadOnly)
+    FString UniquePropertyIdRegex = "";
 };
 
 inline FGs2FormationPropertyFormModelValue EzPropertyFormModelToFGs2FormationPropertyFormModelValue(
@@ -63,6 +67,8 @@ inline FGs2FormationPropertyFormModelValue EzPropertyFormModelToFGs2FormationPro
         }
         return r;
     }() : TArray<FGs2FormationSlotModel>();
+    Value.EnableUniquePropertyId = Model->GetEnableUniquePropertyId() ? *Model->GetEnableUniquePropertyId() : "";
+    Value.UniquePropertyIdRegex = Model->GetUniquePropertyIdRegex() ? *Model->GetUniquePropertyIdRegex() : "";
     return Value;
 }
 
@@ -79,7 +85,9 @@ inline Gs2::UE5::Formation::Model::FEzPropertyFormModelPtr FGs2FormationProperty
                 r->Add(FGs2FormationSlotModelToEzSlotModel(v));
             }
             return r;
-        }());
+        }())
+        ->WithEnableUniquePropertyId(Model.EnableUniquePropertyId)
+        ->WithUniquePropertyIdRegex(Model.UniquePropertyIdRegex);
 }
 
 UCLASS()

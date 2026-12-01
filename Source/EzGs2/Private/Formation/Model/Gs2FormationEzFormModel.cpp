@@ -42,6 +42,22 @@ namespace Gs2::UE5::Formation::Model
         this->SlotsValue = Slots;
         return SharedThis(this);
     }
+
+    TSharedPtr<FEzFormModel> FEzFormModel::WithEnableUniquePropertyId(
+        const TOptional<FString> EnableUniquePropertyId
+    )
+    {
+        this->EnableUniquePropertyIdValue = EnableUniquePropertyId;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FEzFormModel> FEzFormModel::WithUniquePropertyIdRegex(
+        const TOptional<FString> UniquePropertyIdRegex
+    )
+    {
+        this->UniquePropertyIdRegexValue = UniquePropertyIdRegex;
+        return SharedThis(this);
+    }
     TOptional<FString> FEzFormModel::GetName() const
     {
         return NameValue;
@@ -53,6 +69,14 @@ namespace Gs2::UE5::Formation::Model
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Formation::Model::FEzSlotModel>>> FEzFormModel::GetSlots() const
     {
         return SlotsValue;
+    }
+    TOptional<FString> FEzFormModel::GetEnableUniquePropertyId() const
+    {
+        return EnableUniquePropertyIdValue;
+    }
+    TOptional<FString> FEzFormModel::GetUniquePropertyIdRegex() const
+    {
+        return UniquePropertyIdRegexValue;
     }
 
     Gs2::Formation::Model::FFormModelPtr FEzFormModel::ToModel() const
@@ -73,7 +97,9 @@ namespace Gs2::UE5::Formation::Model
                     }
                     return v;
                 }()
-            );
+            )
+            ->WithEnableUniquePropertyId(EnableUniquePropertyIdValue)
+            ->WithUniquePropertyIdRegex(UniquePropertyIdRegexValue);
     }
 
     TSharedPtr<FEzFormModel> FEzFormModel::FromModel(const Gs2::Formation::Model::FFormModelPtr Model)
@@ -98,6 +124,8 @@ namespace Gs2::UE5::Formation::Model
                     }
                     return v;
                 }()
-            );
+            )
+            ->WithEnableUniquePropertyId(Model->GetEnableUniquePropertyId())
+            ->WithUniquePropertyIdRegex(Model->GetUniquePropertyIdRegex());
     }
 }
