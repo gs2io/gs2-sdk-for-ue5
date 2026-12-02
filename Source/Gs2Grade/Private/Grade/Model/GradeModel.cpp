@@ -24,6 +24,7 @@ namespace Gs2::Grade::Model
         MetadataValue(TOptional<FString>()),
         DefaultGradesValue(nullptr),
         ExperienceModelIdValue(TOptional<FString>()),
+        AcquireExperienceSuffixValue(TOptional<FString>()),
         GradeEntriesValue(nullptr),
         AcquireActionRatesValue(nullptr)
     {
@@ -37,6 +38,7 @@ namespace Gs2::Grade::Model
         MetadataValue(From.MetadataValue),
         DefaultGradesValue(From.DefaultGradesValue),
         ExperienceModelIdValue(From.ExperienceModelIdValue),
+        AcquireExperienceSuffixValue(From.AcquireExperienceSuffixValue),
         GradeEntriesValue(From.GradeEntriesValue),
         AcquireActionRatesValue(From.AcquireActionRatesValue)
     {
@@ -82,6 +84,14 @@ namespace Gs2::Grade::Model
         return SharedThis(this);
     }
 
+    TSharedPtr<FGradeModel> FGradeModel::WithAcquireExperienceSuffix(
+        const TOptional<FString> AcquireExperienceSuffix
+    )
+    {
+        this->AcquireExperienceSuffixValue = AcquireExperienceSuffix;
+        return SharedThis(this);
+    }
+
     TSharedPtr<FGradeModel> FGradeModel::WithGradeEntries(
         const TSharedPtr<TArray<TSharedPtr<Model::FGradeEntryModel>>> GradeEntries
     )
@@ -116,6 +126,10 @@ namespace Gs2::Grade::Model
     TOptional<FString> FGradeModel::GetExperienceModelId() const
     {
         return ExperienceModelIdValue;
+    }
+    TOptional<FString> FGradeModel::GetAcquireExperienceSuffix() const
+    {
+        return AcquireExperienceSuffixValue;
     }
     TSharedPtr<TArray<TSharedPtr<Model::FGradeEntryModel>>> FGradeModel::GetGradeEntries() const
     {
@@ -225,6 +239,15 @@ namespace Gs2::Grade::Model
                     }
                     return TOptional<FString>();
                 }() : TOptional<FString>())
+            ->WithAcquireExperienceSuffix(Data->HasField(ANSI_TO_TCHAR("acquireExperienceSuffix")) ? [Data]() -> TOptional<FString>
+                {
+                    FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("acquireExperienceSuffix"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<FString>();
+                }() : TOptional<FString>())
             ->WithGradeEntries(Data->HasField(ANSI_TO_TCHAR("gradeEntries")) ? [Data]() -> TSharedPtr<TArray<Model::FGradeEntryModelPtr>>
                 {
                     if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("gradeEntries")))
@@ -280,6 +303,10 @@ namespace Gs2::Grade::Model
         if (ExperienceModelIdValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("experienceModelId"), ExperienceModelIdValue.GetValue());
+        }
+        if (AcquireExperienceSuffixValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("acquireExperienceSuffix"), AcquireExperienceSuffixValue.GetValue());
         }
         if (GradeEntriesValue != nullptr && GradeEntriesValue.IsValid())
         {

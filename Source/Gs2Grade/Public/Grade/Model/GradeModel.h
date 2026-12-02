@@ -31,6 +31,7 @@ namespace Gs2::Grade::Model
         TOptional<FString> MetadataValue;
         TSharedPtr<TArray<TSharedPtr<FDefaultGradeModel>>> DefaultGradesValue;
         TOptional<FString> ExperienceModelIdValue;
+        TOptional<FString> AcquireExperienceSuffixValue;
         TSharedPtr<TArray<TSharedPtr<FGradeEntryModel>>> GradeEntriesValue;
         TSharedPtr<TArray<TSharedPtr<FAcquireActionRate>>> AcquireActionRatesValue;
 
@@ -46,6 +47,7 @@ namespace Gs2::Grade::Model
         TSharedPtr<FGradeModel> WithMetadata(const TOptional<FString> Metadata);
         TSharedPtr<FGradeModel> WithDefaultGrades(const TSharedPtr<TArray<TSharedPtr<FDefaultGradeModel>>> DefaultGrades);
         TSharedPtr<FGradeModel> WithExperienceModelId(const TOptional<FString> ExperienceModelId);
+        TSharedPtr<FGradeModel> WithAcquireExperienceSuffix(const TOptional<FString> AcquireExperienceSuffix);
         TSharedPtr<FGradeModel> WithGradeEntries(const TSharedPtr<TArray<TSharedPtr<FGradeEntryModel>>> GradeEntries);
         TSharedPtr<FGradeModel> WithAcquireActionRates(const TSharedPtr<TArray<TSharedPtr<FAcquireActionRate>>> AcquireActionRates);
 
@@ -54,6 +56,7 @@ namespace Gs2::Grade::Model
         TOptional<FString> GetMetadata() const;
         TSharedPtr<TArray<TSharedPtr<FDefaultGradeModel>>> GetDefaultGrades() const;
         TOptional<FString> GetExperienceModelId() const;
+        TOptional<FString> GetAcquireExperienceSuffix() const;
         TSharedPtr<TArray<TSharedPtr<FGradeEntryModel>>> GetGradeEntries() const;
         TSharedPtr<TArray<TSharedPtr<FAcquireActionRate>>> GetAcquireActionRates() const;
 

@@ -43,6 +43,14 @@ namespace Gs2::UE5::Grade::Model
         return SharedThis(this);
     }
 
+    TSharedPtr<FEzGradeModel> FEzGradeModel::WithAcquireExperienceSuffix(
+        const TOptional<FString> AcquireExperienceSuffix
+    )
+    {
+        this->AcquireExperienceSuffixValue = AcquireExperienceSuffix;
+        return SharedThis(this);
+    }
+
     TSharedPtr<FEzGradeModel> FEzGradeModel::WithGradeEntries(
         const TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Grade::Model::FEzGradeEntryModel>>> GradeEntries
     )
@@ -70,6 +78,10 @@ namespace Gs2::UE5::Grade::Model
     {
         return ExperienceModelIdValue;
     }
+    TOptional<FString> FEzGradeModel::GetAcquireExperienceSuffix() const
+    {
+        return AcquireExperienceSuffixValue;
+    }
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Grade::Model::FEzGradeEntryModel>>> FEzGradeModel::GetGradeEntries() const
     {
         return GradeEntriesValue;
@@ -85,6 +97,7 @@ namespace Gs2::UE5::Grade::Model
             ->WithName(NameValue)
             ->WithMetadata(MetadataValue)
             ->WithExperienceModelId(ExperienceModelIdValue)
+            ->WithAcquireExperienceSuffix(AcquireExperienceSuffixValue)
             ->WithGradeEntries([&]
                 {
                     auto v = MakeShared<TArray<TSharedPtr<Gs2::Grade::Model::FGradeEntryModel>>>();
@@ -125,6 +138,7 @@ namespace Gs2::UE5::Grade::Model
             ->WithName(Model->GetName())
             ->WithMetadata(Model->GetMetadata())
             ->WithExperienceModelId(Model->GetExperienceModelId())
+            ->WithAcquireExperienceSuffix(Model->GetAcquireExperienceSuffix())
             ->WithGradeEntries([&]
                 {
                     auto v = MakeShared<TArray<TSharedPtr<FEzGradeEntryModel>>>();

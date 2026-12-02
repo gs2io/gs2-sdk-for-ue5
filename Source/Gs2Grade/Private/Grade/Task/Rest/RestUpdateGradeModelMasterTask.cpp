@@ -110,6 +110,10 @@ namespace Gs2::Grade::Task::Rest
             {
                 JsonRootObject->SetStringField(TEXT("experienceModelId"), this->Request->GetExperienceModelId().GetValue());
             }
+            if (this->Request->GetAcquireExperienceSuffix().IsSet())
+            {
+                JsonRootObject->SetStringField(TEXT("acquireExperienceSuffix"), this->Request->GetAcquireExperienceSuffix().GetValue());
+            }
             if (this->Request->GetGradeEntries() != nullptr && this->Request->GetGradeEntries().IsValid())
             {
                 TArray<TSharedPtr<FJsonValue>> v;

@@ -35,6 +35,7 @@ namespace Gs2::Grade::Request
         TOptional<FString> MetadataValue;
         TSharedPtr<TArray<TSharedPtr<Model::FDefaultGradeModel>>> DefaultGradesValue;
         TOptional<FString> ExperienceModelIdValue;
+        TOptional<FString> AcquireExperienceSuffixValue;
         TSharedPtr<TArray<TSharedPtr<Model::FGradeEntryModel>>> GradeEntriesValue;
         TSharedPtr<TArray<TSharedPtr<Model::FAcquireActionRate>>> AcquireActionRatesValue;
         
@@ -53,6 +54,7 @@ namespace Gs2::Grade::Request
         TSharedPtr<FUpdateGradeModelMasterRequest> WithMetadata(const TOptional<FString> Metadata);
         TSharedPtr<FUpdateGradeModelMasterRequest> WithDefaultGrades(const TSharedPtr<TArray<TSharedPtr<Model::FDefaultGradeModel>>> DefaultGrades);
         TSharedPtr<FUpdateGradeModelMasterRequest> WithExperienceModelId(const TOptional<FString> ExperienceModelId);
+        TSharedPtr<FUpdateGradeModelMasterRequest> WithAcquireExperienceSuffix(const TOptional<FString> AcquireExperienceSuffix);
         TSharedPtr<FUpdateGradeModelMasterRequest> WithGradeEntries(const TSharedPtr<TArray<TSharedPtr<Model::FGradeEntryModel>>> GradeEntries);
         TSharedPtr<FUpdateGradeModelMasterRequest> WithAcquireActionRates(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireActionRate>>> AcquireActionRates);
 
@@ -61,7 +63,8 @@ namespace Gs2::Grade::Request
         TOptional<FString> GetGradeName() const;
         TOptional<FString> GetDescription() const;
         TOptional<FString> GetMetadata() const;TSharedPtr<TArray<TSharedPtr<Model::FDefaultGradeModel>>> GetDefaultGrades() const;
-        TOptional<FString> GetExperienceModelId() const;TSharedPtr<TArray<TSharedPtr<Model::FGradeEntryModel>>> GetGradeEntries() const;TSharedPtr<TArray<TSharedPtr<Model::FAcquireActionRate>>> GetAcquireActionRates() const;
+        TOptional<FString> GetExperienceModelId() const;
+        TOptional<FString> GetAcquireExperienceSuffix() const;TSharedPtr<TArray<TSharedPtr<Model::FGradeEntryModel>>> GetGradeEntries() const;TSharedPtr<TArray<TSharedPtr<Model::FAcquireActionRate>>> GetAcquireActionRates() const;
 
         static TSharedPtr<FUpdateGradeModelMasterRequest> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

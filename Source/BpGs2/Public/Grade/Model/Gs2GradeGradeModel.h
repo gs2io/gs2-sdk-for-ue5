@@ -43,6 +43,8 @@ struct FGs2GradeGradeModelValue
     UPROPERTY(Category = Gs2, BlueprintReadOnly)
     FString ExperienceModelId = "";
     UPROPERTY(Category = Gs2, BlueprintReadOnly)
+    FString AcquireExperienceSuffix = "";
+    UPROPERTY(Category = Gs2, BlueprintReadOnly)
     TArray<FGs2GradeGradeEntryModel> GradeEntries = TArray<FGs2GradeGradeEntryModel>();
     UPROPERTY(Category = Gs2, BlueprintReadOnly)
     TArray<FGs2GradeAcquireActionRate> AcquireActionRates = TArray<FGs2GradeAcquireActionRate>();
@@ -60,6 +62,7 @@ inline FGs2GradeGradeModelValue EzGradeModelToFGs2GradeGradeModelValue(
     Value.Name = Model->GetName() ? *Model->GetName() : "";
     Value.Metadata = Model->GetMetadata() ? *Model->GetMetadata() : "";
     Value.ExperienceModelId = Model->GetExperienceModelId() ? *Model->GetExperienceModelId() : "";
+    Value.AcquireExperienceSuffix = Model->GetAcquireExperienceSuffix() ? *Model->GetAcquireExperienceSuffix() : "";
     Value.GradeEntries = Model->GetGradeEntries() ? [&]
     {
         TArray<FGs2GradeGradeEntryModel> r;
@@ -89,6 +92,7 @@ inline Gs2::UE5::Grade::Model::FEzGradeModelPtr FGs2GradeGradeModelValueToEzGrad
         ->WithName(Model.Name)
         ->WithMetadata(Model.Metadata)
         ->WithExperienceModelId(Model.ExperienceModelId)
+        ->WithAcquireExperienceSuffix(Model.AcquireExperienceSuffix)
         ->WithGradeEntries([&]{
             auto r = MakeShared<TArray<Gs2::UE5::Grade::Model::FEzGradeEntryModelPtr>>();
             for (auto v : Model.GradeEntries) {
