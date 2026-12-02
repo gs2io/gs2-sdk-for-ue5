@@ -28,6 +28,8 @@ namespace Gs2::LoginReward::Model
         TOptional<FString> UserIdValue;
         TSharedPtr<TArray<bool>> ReceivedStepsValue;
         TOptional<int64> LastReceivedAtValue;
+        TOptional<bool> ReceivableValue;
+        TOptional<int64> NextReceivableAtValue;
         TOptional<int64> CreatedAtValue;
         TOptional<int64> UpdatedAtValue;
         TOptional<int64> RevisionValue;
@@ -44,6 +46,8 @@ namespace Gs2::LoginReward::Model
         TSharedPtr<FReceiveStatus> WithUserId(const TOptional<FString> UserId);
         TSharedPtr<FReceiveStatus> WithReceivedSteps(const TSharedPtr<TArray<bool>> ReceivedSteps);
         TSharedPtr<FReceiveStatus> WithLastReceivedAt(const TOptional<int64> LastReceivedAt);
+        TSharedPtr<FReceiveStatus> WithReceivable(const TOptional<bool> Receivable);
+        TSharedPtr<FReceiveStatus> WithNextReceivableAt(const TOptional<int64> NextReceivableAt);
         TSharedPtr<FReceiveStatus> WithCreatedAt(const TOptional<int64> CreatedAt);
         TSharedPtr<FReceiveStatus> WithUpdatedAt(const TOptional<int64> UpdatedAt);
         TSharedPtr<FReceiveStatus> WithRevision(const TOptional<int64> Revision);
@@ -54,6 +58,10 @@ namespace Gs2::LoginReward::Model
         TSharedPtr<TArray<bool>> GetReceivedSteps() const;
         TOptional<int64> GetLastReceivedAt() const;
         FString GetLastReceivedAtString() const;
+        TOptional<bool> GetReceivable() const;
+        FString GetReceivableString() const;
+        TOptional<int64> GetNextReceivableAt() const;
+        FString GetNextReceivableAtString() const;
         TOptional<int64> GetCreatedAt() const;
         FString GetCreatedAtString() const;
         TOptional<int64> GetUpdatedAt() const;

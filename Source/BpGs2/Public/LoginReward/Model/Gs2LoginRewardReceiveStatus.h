@@ -40,6 +40,10 @@ struct FGs2LoginRewardReceiveStatusValue
     TArray<bool> ReceivedSteps = TArray<bool>();
     UPROPERTY(Category = Gs2, BlueprintReadOnly)
     int64 LastReceivedAt = 0;
+    UPROPERTY(Category = Gs2, BlueprintReadOnly)
+    bool Receivable = false;
+    UPROPERTY(Category = Gs2, BlueprintReadOnly)
+    int64 NextReceivableAt = 0;
 };
 
 inline FGs2LoginRewardReceiveStatusValue EzReceiveStatusToFGs2LoginRewardReceiveStatusValue(
@@ -62,6 +66,8 @@ inline FGs2LoginRewardReceiveStatusValue EzReceiveStatusToFGs2LoginRewardReceive
         return r;
     }() : TArray<bool>();
     Value.LastReceivedAt = Model->GetLastReceivedAt() ? *Model->GetLastReceivedAt() : 0;
+    Value.Receivable = Model->GetReceivable() ? *Model->GetReceivable() : false;
+    Value.NextReceivableAt = Model->GetNextReceivableAt() ? *Model->GetNextReceivableAt() : 0;
     return Value;
 }
 
@@ -78,7 +84,9 @@ inline Gs2::UE5::LoginReward::Model::FEzReceiveStatusPtr FGs2LoginRewardReceiveS
             }
             return r;
         }())
-        ->WithLastReceivedAt(Model.LastReceivedAt);
+        ->WithLastReceivedAt(Model.LastReceivedAt)
+        ->WithReceivable(Model.Receivable)
+        ->WithNextReceivableAt(Model.NextReceivableAt);
 }
 
 UCLASS()

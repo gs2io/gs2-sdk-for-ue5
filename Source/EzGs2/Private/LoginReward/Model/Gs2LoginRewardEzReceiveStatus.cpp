@@ -42,6 +42,22 @@ namespace Gs2::UE5::LoginReward::Model
         this->LastReceivedAtValue = LastReceivedAt;
         return SharedThis(this);
     }
+
+    TSharedPtr<FEzReceiveStatus> FEzReceiveStatus::WithReceivable(
+        const TOptional<bool> Receivable
+    )
+    {
+        this->ReceivableValue = Receivable;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FEzReceiveStatus> FEzReceiveStatus::WithNextReceivableAt(
+        const TOptional<int64> NextReceivableAt
+    )
+    {
+        this->NextReceivableAtValue = NextReceivableAt;
+        return SharedThis(this);
+    }
     TOptional<FString> FEzReceiveStatus::GetBonusModelName() const
     {
         return BonusModelNameValue;
@@ -63,13 +79,41 @@ namespace Gs2::UE5::LoginReward::Model
         }
         return FString::Printf(TEXT("%lld"), LastReceivedAtValue.GetValue());
     }
+    TOptional<bool> FEzReceiveStatus::GetReceivable() const
+    {
+        return ReceivableValue;
+    }
+
+    FString FEzReceiveStatus::GetReceivableString() const
+    {
+        if (!ReceivableValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString(ReceivableValue.GetValue() ? "true" : "false");
+    }
+    TOptional<int64> FEzReceiveStatus::GetNextReceivableAt() const
+    {
+        return NextReceivableAtValue;
+    }
+
+    FString FEzReceiveStatus::GetNextReceivableAtString() const
+    {
+        if (!NextReceivableAtValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString::Printf(TEXT("%lld"), NextReceivableAtValue.GetValue());
+    }
 
     Gs2::LoginReward::Model::FReceiveStatusPtr FEzReceiveStatus::ToModel() const
     {
         return MakeShared<Gs2::LoginReward::Model::FReceiveStatus>()
             ->WithBonusModelName(BonusModelNameValue)
             ->WithReceivedSteps(ReceivedStepsValue)
-            ->WithLastReceivedAt(LastReceivedAtValue);
+            ->WithLastReceivedAt(LastReceivedAtValue)
+            ->WithReceivable(ReceivableValue)
+            ->WithNextReceivableAt(NextReceivableAtValue);
     }
 
     TSharedPtr<FEzReceiveStatus> FEzReceiveStatus::FromModel(const Gs2::LoginReward::Model::FReceiveStatusPtr Model)
@@ -81,6 +125,8 @@ namespace Gs2::UE5::LoginReward::Model
         return MakeShared<FEzReceiveStatus>()
             ->WithBonusModelName(Model->GetBonusModelName())
             ->WithReceivedSteps(Model->GetReceivedSteps())
-            ->WithLastReceivedAt(Model->GetLastReceivedAt());
+            ->WithLastReceivedAt(Model->GetLastReceivedAt())
+            ->WithReceivable(Model->GetReceivable())
+            ->WithNextReceivableAt(Model->GetNextReceivableAt());
     }
 }

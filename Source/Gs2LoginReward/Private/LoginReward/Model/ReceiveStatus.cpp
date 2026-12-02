@@ -24,6 +24,8 @@ namespace Gs2::LoginReward::Model
         UserIdValue(TOptional<FString>()),
         ReceivedStepsValue(nullptr),
         LastReceivedAtValue(TOptional<int64>()),
+        ReceivableValue(TOptional<bool>()),
+        NextReceivableAtValue(TOptional<int64>()),
         CreatedAtValue(TOptional<int64>()),
         UpdatedAtValue(TOptional<int64>()),
         RevisionValue(TOptional<int64>())
@@ -38,6 +40,8 @@ namespace Gs2::LoginReward::Model
         UserIdValue(From.UserIdValue),
         ReceivedStepsValue(From.ReceivedStepsValue),
         LastReceivedAtValue(From.LastReceivedAtValue),
+        ReceivableValue(From.ReceivableValue),
+        NextReceivableAtValue(From.NextReceivableAtValue),
         CreatedAtValue(From.CreatedAtValue),
         UpdatedAtValue(From.UpdatedAtValue),
         RevisionValue(From.RevisionValue)
@@ -81,6 +85,22 @@ namespace Gs2::LoginReward::Model
     )
     {
         this->LastReceivedAtValue = LastReceivedAt;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FReceiveStatus> FReceiveStatus::WithReceivable(
+        const TOptional<bool> Receivable
+    )
+    {
+        this->ReceivableValue = Receivable;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FReceiveStatus> FReceiveStatus::WithNextReceivableAt(
+        const TOptional<int64> NextReceivableAt
+    )
+    {
+        this->NextReceivableAtValue = NextReceivableAt;
         return SharedThis(this);
     }
 
@@ -135,6 +155,32 @@ namespace Gs2::LoginReward::Model
             return FString("null");
         }
         return FString::Printf(TEXT("%lld"), LastReceivedAtValue.GetValue());
+    }
+    TOptional<bool> FReceiveStatus::GetReceivable() const
+    {
+        return ReceivableValue;
+    }
+
+    FString FReceiveStatus::GetReceivableString() const
+    {
+        if (!ReceivableValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString(ReceivableValue.GetValue() ? "true" : "false");
+    }
+    TOptional<int64> FReceiveStatus::GetNextReceivableAt() const
+    {
+        return NextReceivableAtValue;
+    }
+
+    FString FReceiveStatus::GetNextReceivableAtString() const
+    {
+        if (!NextReceivableAtValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString::Printf(TEXT("%lld"), NextReceivableAtValue.GetValue());
     }
     TOptional<int64> FReceiveStatus::GetCreatedAt() const
     {
@@ -286,6 +332,24 @@ namespace Gs2::LoginReward::Model
                     }
                     return TOptional<int64>();
                 }() : TOptional<int64>())
+            ->WithReceivable(Data->HasField(ANSI_TO_TCHAR("receivable")) ? [Data]() -> TOptional<bool>
+                {
+                    bool v;
+                    if (Data->TryGetBoolField(ANSI_TO_TCHAR("receivable"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<bool>();
+                }() : TOptional<bool>())
+            ->WithNextReceivableAt(Data->HasField(ANSI_TO_TCHAR("nextReceivableAt")) ? [Data]() -> TOptional<int64>
+                {
+                    int64 v;
+                    if (Data->TryGetNumberField(ANSI_TO_TCHAR("nextReceivableAt"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<int64>();
+                }() : TOptional<int64>())
             ->WithCreatedAt(Data->HasField(ANSI_TO_TCHAR("createdAt")) ? [Data]() -> TOptional<int64>
                 {
                     int64 v;
@@ -342,6 +406,14 @@ namespace Gs2::LoginReward::Model
         if (LastReceivedAtValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("lastReceivedAt"), FString::Printf(TEXT("%lld"), LastReceivedAtValue.GetValue()));
+        }
+        if (ReceivableValue.IsSet())
+        {
+            JsonRootObject->SetBoolField(TEXT("receivable"), ReceivableValue.GetValue());
+        }
+        if (NextReceivableAtValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("nextReceivableAt"), FString::Printf(TEXT("%lld"), NextReceivableAtValue.GetValue()));
         }
         if (CreatedAtValue.IsSet())
         {

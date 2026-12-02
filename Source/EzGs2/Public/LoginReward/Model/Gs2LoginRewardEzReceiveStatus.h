@@ -26,11 +26,15 @@ namespace Gs2::UE5::LoginReward::Model
         TOptional<FString> BonusModelNameValue;
         TSharedPtr<TArray<bool>> ReceivedStepsValue;
         TOptional<int64> LastReceivedAtValue;
+        TOptional<bool> ReceivableValue;
+        TOptional<int64> NextReceivableAtValue;
 
 	public:
         TSharedPtr<FEzReceiveStatus> WithBonusModelName(const TOptional<FString> BonusModelName);
         TSharedPtr<FEzReceiveStatus> WithReceivedSteps(const TSharedPtr<TArray<bool>> ReceivedSteps);
         TSharedPtr<FEzReceiveStatus> WithLastReceivedAt(const TOptional<int64> LastReceivedAt);
+        TSharedPtr<FEzReceiveStatus> WithReceivable(const TOptional<bool> Receivable);
+        TSharedPtr<FEzReceiveStatus> WithNextReceivableAt(const TOptional<int64> NextReceivableAt);
 
         TOptional<FString> GetBonusModelName() const;
 
@@ -38,6 +42,12 @@ namespace Gs2::UE5::LoginReward::Model
 
         TOptional<int64> GetLastReceivedAt() const;
         FString GetLastReceivedAtString() const;
+
+        TOptional<bool> GetReceivable() const;
+        FString GetReceivableString() const;
+
+        TOptional<int64> GetNextReceivableAt() const;
+        FString GetNextReceivableAtString() const;
 
         Gs2::LoginReward::Model::FReceiveStatusPtr ToModel() const;
         static TSharedPtr<FEzReceiveStatus> FromModel(Gs2::LoginReward::Model::FReceiveStatusPtr Model);
