@@ -33,6 +33,7 @@ namespace Gs2::Experience::Request
         TOptional<FString> PropertyIdValue;
         TOptional<int64> RankValueValue;
         TOptional<bool> MultiplyValueSpecifyingQuantityValue;
+        TOptional<bool> UseEffectiveRankValue;
         TOptional<FString> DuplicationAvoiderValue;
         
     public:
@@ -51,6 +52,7 @@ namespace Gs2::Experience::Request
         TSharedPtr<FVerifyRankRequest> WithPropertyId(const TOptional<FString> PropertyId);
         TSharedPtr<FVerifyRankRequest> WithRankValue(const TOptional<int64> RankValue);
         TSharedPtr<FVerifyRankRequest> WithMultiplyValueSpecifyingQuantity(const TOptional<bool> MultiplyValueSpecifyingQuantity);
+        TSharedPtr<FVerifyRankRequest> WithUseEffectiveRank(const TOptional<bool> UseEffectiveRank);
         TSharedPtr<FVerifyRankRequest> WithDuplicationAvoider(const TOptional<FString> DuplicationAvoider);
 
         TOptional<FString> GetContextStack() const;
@@ -63,6 +65,8 @@ namespace Gs2::Experience::Request
         FString GetRankValueString() const;
         TOptional<bool> GetMultiplyValueSpecifyingQuantity() const;
         FString GetMultiplyValueSpecifyingQuantityString() const;
+        TOptional<bool> GetUseEffectiveRank() const;
+        FString GetUseEffectiveRankString() const;
         TOptional<FString> GetDuplicationAvoider() const;
 
         static TSharedPtr<FVerifyRankRequest> FromJson(const TSharedPtr<FJsonObject> Data);

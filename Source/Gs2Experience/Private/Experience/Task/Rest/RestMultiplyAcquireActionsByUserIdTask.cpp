@@ -117,6 +117,10 @@ namespace Gs2::Experience::Task::Rest
             {
                 JsonRootObject->SetNumberField(TEXT("baseRate"), this->Request->GetBaseRate().GetValue());
             }
+            if (this->Request->GetUseEffectiveRank().IsSet())
+            {
+                JsonRootObject->SetBoolField(TEXT("useEffectiveRank"), this->Request->GetUseEffectiveRank().GetValue());
+            }
             if (this->Request->GetContextStack().IsSet())
             {
                 JsonRootObject->SetStringField(TEXT("contextStack"), this->Request->GetContextStack().GetValue());

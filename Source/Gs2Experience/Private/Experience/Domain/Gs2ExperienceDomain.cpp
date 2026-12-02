@@ -33,7 +33,10 @@
 #include "Experience/Domain/Model/User.h"
 #include "Experience/Domain/Model/UserAccessToken.h"
 #include "Experience/Domain/Model/Status.h"
+#include "Experience/Domain/Model/LevelSync.h"
 #include "Experience/Model/Cache/Status.h"
+#include "Experience/Model/Cache/LevelSync.h"
+#include "Experience/Model/Cache/ExperienceModel.h"
 
 #include "Experience/Model/Cache/Namespace.h"
 #include "Experience/Model/Cache/ThresholdMaster.h"
@@ -41,6 +44,8 @@
 #include "Experience/Model/Cache/CurrentExperienceMaster.h"
 #include "Experience/Model/Cache/ExperienceModel.h"
 #include "Experience/Model/Cache/Status.h"
+#include "Experience/Model/Cache/LevelSync.h"
+#include "Experience/Model/Cache/LevelSync.h"
 #include "Experience/Model/Cache/Status.h"
 
 #include "Core/Domain/Gs2.h"
@@ -737,6 +742,116 @@ namespace Gs2::Experience::Domain
             const auto ResultModel = Gs2::Experience::Result::FMultiplyAcquireActionsByUserIdResult::FromJson(ResultModelJson);
 
         }
+        if (Method == "AddLevelSyncCapacityByUserId") {
+            TSharedPtr<FJsonObject> RequestModelJson;
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(Request);
+                !FJsonSerializer::Deserialize(JsonReader, RequestModelJson))
+            {
+                return;
+            }
+            TSharedPtr<FJsonObject> ResultModelJson;
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(Result);
+                !FJsonSerializer::Deserialize(JsonReader, ResultModelJson))
+            {
+                return;
+            }
+            const auto RequestModel = Gs2::Experience::Request::FAddLevelSyncCapacityByUserIdRequest::FromJson(RequestModelJson);
+            const auto ResultModel = Gs2::Experience::Result::FAddLevelSyncCapacityByUserIdResult::FromJson(ResultModelJson);
+
+                    if (ResultModel.IsValid() && ResultModel->GetItem() != nullptr)
+                    {
+
+                if (!ResultModel.IsValid() || !ResultModel->GetItem().IsValid())
+                    {
+                      return;
+                      }if (!ResultModel.IsValid() || !((ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>())).IsSet())
+                    {
+                      return;
+                      }
+                Gs2::Experience::Model::Cache::FLevelSyncCache::Put(
+                    Gs2->Cache,
+
+                    RequestModel->GetNamespaceName(),
+                    (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
+                    ResultModel->GetItem()->GetExperienceName(),
+                    TimeOffset,
+                    ResultModel->GetItem()
+                );
+                    }
+                    if (ResultModel.IsValid() && ResultModel->GetExperienceModel() != nullptr)
+                    {
+
+                if (!ResultModel.IsValid() || !ResultModel->GetItem().IsValid())
+                    {
+                      return;
+                      }
+                Gs2::Experience::Model::Cache::FExperienceModelCache::Put(
+                    Gs2->Cache,
+
+                    RequestModel->GetNamespaceName(),
+                    ResultModel->GetItem()->GetExperienceName(),
+                    TimeOffset,
+                    ResultModel->GetExperienceModel()
+                );
+                    }
+
+
+        }
+        if (Method == "SetLevelSyncCapacityByUserId") {
+            TSharedPtr<FJsonObject> RequestModelJson;
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(Request);
+                !FJsonSerializer::Deserialize(JsonReader, RequestModelJson))
+            {
+                return;
+            }
+            TSharedPtr<FJsonObject> ResultModelJson;
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(Result);
+                !FJsonSerializer::Deserialize(JsonReader, ResultModelJson))
+            {
+                return;
+            }
+            const auto RequestModel = Gs2::Experience::Request::FSetLevelSyncCapacityByUserIdRequest::FromJson(RequestModelJson);
+            const auto ResultModel = Gs2::Experience::Result::FSetLevelSyncCapacityByUserIdResult::FromJson(ResultModelJson);
+
+                    if (ResultModel.IsValid() && ResultModel->GetItem() != nullptr)
+                    {
+
+                if (!ResultModel.IsValid() || !ResultModel->GetItem().IsValid())
+                    {
+                      return;
+                      }if (!ResultModel.IsValid() || !((ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>())).IsSet())
+                    {
+                      return;
+                      }
+                Gs2::Experience::Model::Cache::FLevelSyncCache::Put(
+                    Gs2->Cache,
+
+                    RequestModel->GetNamespaceName(),
+                    (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
+                    ResultModel->GetItem()->GetExperienceName(),
+                    TimeOffset,
+                    ResultModel->GetItem()
+                );
+                    }
+                    if (ResultModel.IsValid() && ResultModel->GetExperienceModel() != nullptr)
+                    {
+
+                if (!ResultModel.IsValid() || !ResultModel->GetItem().IsValid())
+                    {
+                      return;
+                      }
+                Gs2::Experience::Model::Cache::FExperienceModelCache::Put(
+                    Gs2->Cache,
+
+                    RequestModel->GetNamespaceName(),
+                    ResultModel->GetItem()->GetExperienceName(),
+                    TimeOffset,
+                    ResultModel->GetExperienceModel()
+                );
+                    }
+
+
+        }
     }
 
     TOptional<FString> FGs2ExperienceDomain::PutUserData(
@@ -751,6 +866,18 @@ namespace Gs2::Experience::Domain
             !FJsonSerializer::Deserialize(JsonReader, PayloadJson) || !PayloadJson.IsValid())
         {
             return TOptional<FString>();
+        }
+        if (Kind == "levelSync") {
+            const auto Item = Gs2::Experience::Model::FLevelSync::FromJson(PayloadJson);
+            if (!Item.IsValid()) return TOptional<FString>();
+            const auto ParentKey = Gs2::Experience::Model::Cache::FLevelSyncCache::PutUserData(
+                Gs2->Cache,
+                NamespaceName,
+                UserId,
+                TimeOffset,
+                Item
+            );
+            return ParentKey.IsEmpty() ? TOptional<FString>() : TOptional<FString>(ParentKey);
         }
         if (Kind == "status") {
             const auto Item = Gs2::Experience::Model::FStatus::FromJson(PayloadJson);
@@ -772,6 +899,10 @@ namespace Gs2::Experience::Domain
         const FString Kind,
         const FString ParentKey
     ) {
+        if (Kind == "levelSync") {
+            Gs2->Cache->SetListCached(Gs2::Experience::Model::FLevelSync::TypeName, ParentKey);
+            return true;
+        }
         if (Kind == "status") {
             Gs2->Cache->SetListCached(Gs2::Experience::Model::FStatus::TypeName, ParentKey);
             return true;
@@ -861,6 +992,61 @@ namespace Gs2::Experience::Domain
                     ResultModel->GetItem()
                 );
                     }
+
+        }
+        if (Method == "SubLevelSyncCapacityByUserId") {
+            TSharedPtr<FJsonObject> RequestModelJson;
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(Request);
+                !FJsonSerializer::Deserialize(JsonReader, RequestModelJson))
+            {
+                return;
+            }
+            TSharedPtr<FJsonObject> ResultModelJson;
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(Result);
+                !FJsonSerializer::Deserialize(JsonReader, ResultModelJson))
+            {
+                return;
+            }
+            const auto RequestModel = Gs2::Experience::Request::FSubLevelSyncCapacityByUserIdRequest::FromJson(RequestModelJson);
+            const auto ResultModel = Gs2::Experience::Result::FSubLevelSyncCapacityByUserIdResult::FromJson(ResultModelJson);
+
+                    if (ResultModel.IsValid() && ResultModel->GetItem() != nullptr)
+                    {
+
+                if (!ResultModel.IsValid() || !ResultModel->GetItem().IsValid())
+                    {
+                      return;
+                      }if (!ResultModel.IsValid() || !((ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>())).IsSet())
+                    {
+                      return;
+                      }
+                Gs2::Experience::Model::Cache::FLevelSyncCache::Put(
+                    Gs2->Cache,
+
+                    RequestModel->GetNamespaceName(),
+                    (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
+                    ResultModel->GetItem()->GetExperienceName(),
+                    TimeOffset,
+                    ResultModel->GetItem()
+                );
+                    }
+                    if (ResultModel.IsValid() && ResultModel->GetExperienceModel() != nullptr)
+                    {
+
+                if (!ResultModel.IsValid() || !ResultModel->GetItem().IsValid())
+                    {
+                      return;
+                      }
+                Gs2::Experience::Model::Cache::FExperienceModelCache::Put(
+                    Gs2->Cache,
+
+                    RequestModel->GetNamespaceName(),
+                    ResultModel->GetItem()->GetExperienceName(),
+                    TimeOffset,
+                    ResultModel->GetExperienceModel()
+                );
+                    }
+
 
         }
         if (Method == "VerifyRankByUserId") {
@@ -1168,6 +1354,132 @@ namespace Gs2::Experience::Domain
             }
             const auto RequestModel = Gs2::Experience::Request::FMultiplyAcquireActionsByUserIdRequest::FromJson(RequestModelJson);
             const auto ResultModel = Gs2::Experience::Result::FMultiplyAcquireActionsByUserIdResult::FromJson(ResultModelJson);
+
+        }
+        if (Method == "add_level_sync_capacity_by_user_id") {
+            TSharedPtr<FJsonObject> RequestModelJson;
+            if (!Job->GetArgs().IsSet())
+            {
+                return;
+            }
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(*Job->GetArgs());
+                !FJsonSerializer::Deserialize(JsonReader, RequestModelJson))
+            {
+                return;
+            }
+            TSharedPtr<FJsonObject> ResultModelJson;
+            if (!Result->GetResult().IsSet())
+            {
+                return;
+            }
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(*Result->GetResult());
+                !FJsonSerializer::Deserialize(JsonReader, ResultModelJson))
+            {
+                return;
+            }
+            const auto RequestModel = Gs2::Experience::Request::FAddLevelSyncCapacityByUserIdRequest::FromJson(RequestModelJson);
+            const auto ResultModel = Gs2::Experience::Result::FAddLevelSyncCapacityByUserIdResult::FromJson(ResultModelJson);
+
+                    if (ResultModel.IsValid() && ResultModel->GetItem() != nullptr)
+                    {
+
+                if (!ResultModel.IsValid() || !ResultModel->GetItem().IsValid())
+                    {
+                      return;
+                      }if (!ResultModel.IsValid() || !((ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>())).IsSet())
+                    {
+                      return;
+                      }
+                Gs2::Experience::Model::Cache::FLevelSyncCache::Put(
+                    Gs2->Cache,
+
+                    RequestModel->GetNamespaceName(),
+                    (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
+                    ResultModel->GetItem()->GetExperienceName(),
+                    TimeOffset,
+                    ResultModel->GetItem()
+                );
+                    }
+                    if (ResultModel.IsValid() && ResultModel->GetExperienceModel() != nullptr)
+                    {
+
+                if (!ResultModel.IsValid() || !ResultModel->GetItem().IsValid())
+                    {
+                      return;
+                      }
+                Gs2::Experience::Model::Cache::FExperienceModelCache::Put(
+                    Gs2->Cache,
+
+                    RequestModel->GetNamespaceName(),
+                    ResultModel->GetItem()->GetExperienceName(),
+                    TimeOffset,
+                    ResultModel->GetExperienceModel()
+                );
+                    }
+
+
+        }
+        if (Method == "set_level_sync_capacity_by_user_id") {
+            TSharedPtr<FJsonObject> RequestModelJson;
+            if (!Job->GetArgs().IsSet())
+            {
+                return;
+            }
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(*Job->GetArgs());
+                !FJsonSerializer::Deserialize(JsonReader, RequestModelJson))
+            {
+                return;
+            }
+            TSharedPtr<FJsonObject> ResultModelJson;
+            if (!Result->GetResult().IsSet())
+            {
+                return;
+            }
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(*Result->GetResult());
+                !FJsonSerializer::Deserialize(JsonReader, ResultModelJson))
+            {
+                return;
+            }
+            const auto RequestModel = Gs2::Experience::Request::FSetLevelSyncCapacityByUserIdRequest::FromJson(RequestModelJson);
+            const auto ResultModel = Gs2::Experience::Result::FSetLevelSyncCapacityByUserIdResult::FromJson(ResultModelJson);
+
+                    if (ResultModel.IsValid() && ResultModel->GetItem() != nullptr)
+                    {
+
+                if (!ResultModel.IsValid() || !ResultModel->GetItem().IsValid())
+                    {
+                      return;
+                      }if (!ResultModel.IsValid() || !((ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>())).IsSet())
+                    {
+                      return;
+                      }
+                Gs2::Experience::Model::Cache::FLevelSyncCache::Put(
+                    Gs2->Cache,
+
+                    RequestModel->GetNamespaceName(),
+                    (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
+                    ResultModel->GetItem()->GetExperienceName(),
+                    TimeOffset,
+                    ResultModel->GetItem()
+                );
+                    }
+                    if (ResultModel.IsValid() && ResultModel->GetExperienceModel() != nullptr)
+                    {
+
+                if (!ResultModel.IsValid() || !ResultModel->GetItem().IsValid())
+                    {
+                      return;
+                      }
+                Gs2::Experience::Model::Cache::FExperienceModelCache::Put(
+                    Gs2->Cache,
+
+                    RequestModel->GetNamespaceName(),
+                    ResultModel->GetItem()->GetExperienceName(),
+                    TimeOffset,
+                    ResultModel->GetExperienceModel()
+                );
+                    }
+
 
         }
     }

@@ -45,6 +45,8 @@ struct FGs2ExperienceStatusValue
     UPROPERTY(Category = Gs2, BlueprintReadOnly)
     int64 RankCapValue = 0;
     UPROPERTY(Category = Gs2, BlueprintReadOnly)
+    int64 EffectiveRankValue = 0;
+    UPROPERTY(Category = Gs2, BlueprintReadOnly)
     int64 NextRankUpExperienceValue = 0;
 };
 
@@ -62,6 +64,7 @@ inline FGs2ExperienceStatusValue EzStatusToFGs2ExperienceStatusValue(
     Value.ExperienceValue = Model->GetExperienceValue() ? *Model->GetExperienceValue() : 0;
     Value.RankValue = Model->GetRankValue() ? *Model->GetRankValue() : 0;
     Value.RankCapValue = Model->GetRankCapValue() ? *Model->GetRankCapValue() : 0;
+    Value.EffectiveRankValue = Model->GetEffectiveRankValue() ? *Model->GetEffectiveRankValue() : 0;
     Value.NextRankUpExperienceValue = Model->GetNextRankUpExperienceValue() ? *Model->GetNextRankUpExperienceValue() : 0;
     return Value;
 }
@@ -76,6 +79,7 @@ inline Gs2::UE5::Experience::Model::FEzStatusPtr FGs2ExperienceStatusValueToEzSt
         ->WithExperienceValue(Model.ExperienceValue)
         ->WithRankValue(Model.RankValue)
         ->WithRankCapValue(Model.RankCapValue)
+        ->WithEffectiveRankValue(Model.EffectiveRankValue)
         ->WithNextRankUpExperienceValue(Model.NextRankUpExperienceValue);
 }
 

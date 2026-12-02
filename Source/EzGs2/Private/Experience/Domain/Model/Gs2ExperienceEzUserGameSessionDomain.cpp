@@ -88,4 +88,17 @@ namespace Gs2::UE5::Experience::Domain::Model
             ConnectionValue
         );
     }
+
+    Gs2::UE5::Experience::Domain::Model::FEzLevelSyncGameSessionDomainPtr FEzUserGameSessionDomain::LevelSync(
+        const FString ExperienceName
+    ) const
+    {
+        return MakeShared<Gs2::UE5::Experience::Domain::Model::FEzLevelSyncGameSessionDomain>(
+            Domain->LevelSync(
+                ExperienceName
+            ),
+            GameSession,
+            ConnectionValue
+        );
+    }
 }

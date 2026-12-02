@@ -19,6 +19,7 @@
 #include "CoreMinimal.h"
 #include "Core/Gs2Object.h"
 #include "Threshold.h"
+#include "LevelSyncSetting.h"
 #include "AcquireActionRate.h"
 
 namespace Gs2::Experience::Model
@@ -32,6 +33,7 @@ namespace Gs2::Experience::Model
         TOptional<int64> DefaultRankCapValue;
         TOptional<int64> MaxRankCapValue;
         TSharedPtr<FThreshold> RankThresholdValue;
+        TSharedPtr<FLevelSyncSetting> LevelSyncValue;
         TSharedPtr<TArray<TSharedPtr<FAcquireActionRate>>> AcquireActionRatesValue;
 
     public:
@@ -48,6 +50,7 @@ namespace Gs2::Experience::Model
         TSharedPtr<FExperienceModel> WithDefaultRankCap(const TOptional<int64> DefaultRankCap);
         TSharedPtr<FExperienceModel> WithMaxRankCap(const TOptional<int64> MaxRankCap);
         TSharedPtr<FExperienceModel> WithRankThreshold(const TSharedPtr<FThreshold> RankThreshold);
+        TSharedPtr<FExperienceModel> WithLevelSync(const TSharedPtr<FLevelSyncSetting> LevelSync);
         TSharedPtr<FExperienceModel> WithAcquireActionRates(const TSharedPtr<TArray<TSharedPtr<FAcquireActionRate>>> AcquireActionRates);
 
         TOptional<FString> GetExperienceModelId() const;
@@ -60,6 +63,7 @@ namespace Gs2::Experience::Model
         TOptional<int64> GetMaxRankCap() const;
         FString GetMaxRankCapString() const;
         TSharedPtr<FThreshold> GetRankThreshold() const;
+        TSharedPtr<FLevelSyncSetting> GetLevelSync() const;
         TSharedPtr<TArray<TSharedPtr<FAcquireActionRate>>> GetAcquireActionRates() const;
 
         static TOptional<FString> GetRegionFromGrn(const FString Grn);

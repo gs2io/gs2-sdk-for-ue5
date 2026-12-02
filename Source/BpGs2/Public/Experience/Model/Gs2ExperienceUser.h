@@ -40,4 +40,10 @@ class BPGS2_API UGs2ExperienceUserFunctionLibrary : public UBlueprintFunctionLib
         FString ExperienceName,
         FString PropertyId
     );
+
+    UFUNCTION(BlueprintCallable, DisplayName="Gs2::Experience::OwnLevelSync", Category="Game Server Services|GS2-Experience|Namespace|User|LevelSync", meta=(WorldContext="WorldContextObject"))
+    static UPARAM(DisplayName="LevelSync") FGs2ExperienceOwnLevelSync OwnLevelSync(
+        FGs2ExperienceOwnUser User,
+        FString ExperienceName
+    );
 };

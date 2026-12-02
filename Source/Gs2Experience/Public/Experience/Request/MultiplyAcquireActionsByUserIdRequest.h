@@ -34,6 +34,7 @@ namespace Gs2::Experience::Request
         TOptional<FString> RateNameValue;
         TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> AcquireActionsValue;
         TOptional<float> BaseRateValue;
+        TOptional<bool> UseEffectiveRankValue;
         TOptional<FString> TimeOffsetTokenValue;
         TOptional<FString> DuplicationAvoiderValue;
         
@@ -53,6 +54,7 @@ namespace Gs2::Experience::Request
         TSharedPtr<FMultiplyAcquireActionsByUserIdRequest> WithRateName(const TOptional<FString> RateName);
         TSharedPtr<FMultiplyAcquireActionsByUserIdRequest> WithAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> AcquireActions);
         TSharedPtr<FMultiplyAcquireActionsByUserIdRequest> WithBaseRate(const TOptional<float> BaseRate);
+        TSharedPtr<FMultiplyAcquireActionsByUserIdRequest> WithUseEffectiveRank(const TOptional<bool> UseEffectiveRank);
         TSharedPtr<FMultiplyAcquireActionsByUserIdRequest> WithTimeOffsetToken(const TOptional<FString> TimeOffsetToken);
         TSharedPtr<FMultiplyAcquireActionsByUserIdRequest> WithDuplicationAvoider(const TOptional<FString> DuplicationAvoider);
 
@@ -64,6 +66,8 @@ namespace Gs2::Experience::Request
         TOptional<FString> GetRateName() const;TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetAcquireActions() const;
         TOptional<float> GetBaseRate() const;
         FString GetBaseRateString() const;
+        TOptional<bool> GetUseEffectiveRank() const;
+        FString GetUseEffectiveRankString() const;
         TOptional<FString> GetTimeOffsetToken() const;
         TOptional<FString> GetDuplicationAvoider() const;
 

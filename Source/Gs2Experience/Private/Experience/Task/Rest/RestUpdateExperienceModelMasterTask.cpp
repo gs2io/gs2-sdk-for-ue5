@@ -113,6 +113,10 @@ namespace Gs2::Experience::Task::Rest
             {
                 JsonRootObject->SetStringField(TEXT("rankThresholdName"), this->Request->GetRankThresholdName().GetValue());
             }
+            if (this->Request->GetLevelSync() != nullptr && this->Request->GetLevelSync().IsValid())
+            {
+                JsonRootObject->SetObjectField(TEXT("levelSync"), this->Request->GetLevelSync()->ToJson());
+            }
             if (this->Request->GetAcquireActionRates() != nullptr && this->Request->GetAcquireActionRates().IsValid())
             {
                 TArray<TSharedPtr<FJsonValue>> v;

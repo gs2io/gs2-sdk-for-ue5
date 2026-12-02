@@ -50,6 +50,8 @@ namespace Gs2::Experience::Domain::Model
     class FUserAccessTokenDomain;
     class FStatusDomain;
     class FStatusAccessTokenDomain;
+    class FLevelSyncDomain;
+    class FLevelSyncAccessTokenDomain;
 
     class GS2EXPERIENCE_API FExperienceModelMasterDomain:
         public TSharedFromThis<FExperienceModelMasterDomain>

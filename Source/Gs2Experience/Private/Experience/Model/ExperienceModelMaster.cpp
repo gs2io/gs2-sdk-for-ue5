@@ -27,6 +27,7 @@ namespace Gs2::Experience::Model
         DefaultRankCapValue(TOptional<int64>()),
         MaxRankCapValue(TOptional<int64>()),
         RankThresholdNameValue(TOptional<FString>()),
+        LevelSyncValue(nullptr),
         AcquireActionRatesValue(nullptr),
         CreatedAtValue(TOptional<int64>()),
         UpdatedAtValue(TOptional<int64>()),
@@ -45,6 +46,7 @@ namespace Gs2::Experience::Model
         DefaultRankCapValue(From.DefaultRankCapValue),
         MaxRankCapValue(From.MaxRankCapValue),
         RankThresholdNameValue(From.RankThresholdNameValue),
+        LevelSyncValue(From.LevelSyncValue),
         AcquireActionRatesValue(From.AcquireActionRatesValue),
         CreatedAtValue(From.CreatedAtValue),
         UpdatedAtValue(From.UpdatedAtValue),
@@ -113,6 +115,14 @@ namespace Gs2::Experience::Model
     )
     {
         this->RankThresholdNameValue = RankThresholdName;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FExperienceModelMaster> FExperienceModelMaster::WithLevelSync(
+        const TSharedPtr<FLevelSyncSetting> LevelSync
+    )
+    {
+        this->LevelSyncValue = LevelSync;
         return SharedThis(this);
     }
 
@@ -205,6 +215,10 @@ namespace Gs2::Experience::Model
     TOptional<FString> FExperienceModelMaster::GetRankThresholdName() const
     {
         return RankThresholdNameValue;
+    }
+    TSharedPtr<FLevelSyncSetting> FExperienceModelMaster::GetLevelSync() const
+    {
+        return LevelSyncValue;
     }
     TSharedPtr<TArray<TSharedPtr<Model::FAcquireActionRate>>> FExperienceModelMaster::GetAcquireActionRates() const
     {
@@ -372,6 +386,14 @@ namespace Gs2::Experience::Model
                     }
                     return TOptional<FString>();
                 }() : TOptional<FString>())
+            ->WithLevelSync(Data->HasField(ANSI_TO_TCHAR("levelSync")) ? [Data]() -> Model::FLevelSyncSettingPtr
+                {
+                    if (Data->HasTypedField<EJson::Null>(ANSI_TO_TCHAR("levelSync")))
+                    {
+                        return nullptr;
+                    }
+                    return Model::FLevelSyncSetting::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("levelSync")));
+                 }() : nullptr)
             ->WithAcquireActionRates(Data->HasField(ANSI_TO_TCHAR("acquireActionRates")) ? [Data]() -> TSharedPtr<TArray<Model::FAcquireActionRatePtr>>
                 {
                     if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("acquireActionRates")))
@@ -448,6 +470,10 @@ namespace Gs2::Experience::Model
         if (RankThresholdNameValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("rankThresholdName"), RankThresholdNameValue.GetValue());
+        }
+        if (LevelSyncValue != nullptr && LevelSyncValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("levelSync"), LevelSyncValue->ToJson());
         }
         if (AcquireActionRatesValue != nullptr && AcquireActionRatesValue.IsValid())
         {

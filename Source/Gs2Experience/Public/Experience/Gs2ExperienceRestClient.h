@@ -138,6 +138,30 @@
 #include "Task/Rest/VerifyRankByStampTaskTask.h"
 #include "Request/VerifyRankCapByStampTaskRequest.h"
 #include "Task/Rest/VerifyRankCapByStampTaskTask.h"
+#include "Request/GetLevelSyncRequest.h"
+#include "Task/Rest/GetLevelSyncTask.h"
+#include "Request/GetLevelSyncByUserIdRequest.h"
+#include "Task/Rest/GetLevelSyncByUserIdTask.h"
+#include "Request/SetLevelSyncRequest.h"
+#include "Task/Rest/SetLevelSyncTask.h"
+#include "Request/SetLevelSyncByUserIdRequest.h"
+#include "Task/Rest/SetLevelSyncByUserIdTask.h"
+#include "Request/SetLevelSyncCapacityByUserIdRequest.h"
+#include "Task/Rest/SetLevelSyncCapacityByUserIdTask.h"
+#include "Request/AddLevelSyncCapacityByUserIdRequest.h"
+#include "Task/Rest/AddLevelSyncCapacityByUserIdTask.h"
+#include "Request/SubLevelSyncCapacityRequest.h"
+#include "Task/Rest/SubLevelSyncCapacityTask.h"
+#include "Request/SubLevelSyncCapacityByUserIdRequest.h"
+#include "Task/Rest/SubLevelSyncCapacityByUserIdTask.h"
+#include "Request/DeleteLevelSyncByUserIdRequest.h"
+#include "Task/Rest/DeleteLevelSyncByUserIdTask.h"
+#include "Request/AddLevelSyncCapacityByStampSheetRequest.h"
+#include "Task/Rest/AddLevelSyncCapacityByStampSheetTask.h"
+#include "Request/SubLevelSyncCapacityByStampTaskRequest.h"
+#include "Task/Rest/SubLevelSyncCapacityByStampTaskTask.h"
+#include "Request/SetLevelSyncCapacityByStampSheetRequest.h"
+#include "Task/Rest/SetLevelSyncCapacityByStampSheetTask.h"
 
 namespace Gs2::Experience
 {
@@ -388,6 +412,54 @@ namespace Gs2::Experience
 
         TSharedPtr<FAsyncTask<Task::Rest::FVerifyRankCapByStampTaskTask>> VerifyRankCapByStampTask(
             const Request::FVerifyRankCapByStampTaskRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FGetLevelSyncTask>> GetLevelSync(
+            const Request::FGetLevelSyncRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FGetLevelSyncByUserIdTask>> GetLevelSyncByUserId(
+            const Request::FGetLevelSyncByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FSetLevelSyncTask>> SetLevelSync(
+            const Request::FSetLevelSyncRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FSetLevelSyncByUserIdTask>> SetLevelSyncByUserId(
+            const Request::FSetLevelSyncByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FSetLevelSyncCapacityByUserIdTask>> SetLevelSyncCapacityByUserId(
+            const Request::FSetLevelSyncCapacityByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FAddLevelSyncCapacityByUserIdTask>> AddLevelSyncCapacityByUserId(
+            const Request::FAddLevelSyncCapacityByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FSubLevelSyncCapacityTask>> SubLevelSyncCapacity(
+            const Request::FSubLevelSyncCapacityRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FSubLevelSyncCapacityByUserIdTask>> SubLevelSyncCapacityByUserId(
+            const Request::FSubLevelSyncCapacityByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FDeleteLevelSyncByUserIdTask>> DeleteLevelSyncByUserId(
+            const Request::FDeleteLevelSyncByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FAddLevelSyncCapacityByStampSheetTask>> AddLevelSyncCapacityByStampSheet(
+            const Request::FAddLevelSyncCapacityByStampSheetRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FSubLevelSyncCapacityByStampTaskTask>> SubLevelSyncCapacityByStampTask(
+            const Request::FSubLevelSyncCapacityByStampTaskRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FSetLevelSyncCapacityByStampSheetTask>> SetLevelSyncCapacityByStampSheet(
+            const Request::FSetLevelSyncCapacityByStampSheetRequestPtr Request
         ) const;
     };
     typedef TSharedPtr<FGs2ExperienceRestClient, ESPMode::ThreadSafe> FGs2ExperienceRestClientPtr;

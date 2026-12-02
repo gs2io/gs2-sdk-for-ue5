@@ -1,0 +1,137 @@
+/*
+ * Copyright 2016 Game Server Services, Inc. or its affiliates. All Rights
+ * Reserved.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License").
+ * You may not use this file except in compliance with the License.
+ * A copy of the License is located at
+ *
+ *  http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * or in the "license" file accompanying this file. This file is distributed
+ * on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+ * express or implied. See the License for the specific language governing
+ * permissions and limitations under the License.
+ */
+
+#include "Experience/Result/SetLevelSyncCapacityByUserIdResult.h"
+
+namespace Gs2::Experience::Result
+{
+    FSetLevelSyncCapacityByUserIdResult::FSetLevelSyncCapacityByUserIdResult():
+        ItemValue(nullptr),
+        OldValue(nullptr),
+        ExperienceModelValue(nullptr)
+    {
+    }
+
+    FSetLevelSyncCapacityByUserIdResult::FSetLevelSyncCapacityByUserIdResult(
+        const FSetLevelSyncCapacityByUserIdResult& From
+    ):
+        ItemValue(From.ItemValue),
+        OldValue(From.OldValue),
+        ExperienceModelValue(From.ExperienceModelValue)
+    {
+    }
+
+    TSharedPtr<FSetLevelSyncCapacityByUserIdResult> FSetLevelSyncCapacityByUserIdResult::WithItem(
+        const TSharedPtr<Model::FLevelSync> Item
+    )
+    {
+        this->ItemValue = Item;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FSetLevelSyncCapacityByUserIdResult> FSetLevelSyncCapacityByUserIdResult::WithOld(
+        const TSharedPtr<Model::FLevelSync> Old
+    )
+    {
+        this->OldValue = Old;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FSetLevelSyncCapacityByUserIdResult> FSetLevelSyncCapacityByUserIdResult::WithExperienceModel(
+        const TSharedPtr<Model::FExperienceModel> ExperienceModel
+    )
+    {
+        this->ExperienceModelValue = ExperienceModel;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<Model::FLevelSync> FSetLevelSyncCapacityByUserIdResult::GetItem() const
+    {
+        if (!ItemValue.IsValid())
+        {
+            return nullptr;
+        }
+        return ItemValue;
+    }
+
+    TSharedPtr<Model::FLevelSync> FSetLevelSyncCapacityByUserIdResult::GetOld() const
+    {
+        if (!OldValue.IsValid())
+        {
+            return nullptr;
+        }
+        return OldValue;
+    }
+
+    TSharedPtr<Model::FExperienceModel> FSetLevelSyncCapacityByUserIdResult::GetExperienceModel() const
+    {
+        if (!ExperienceModelValue.IsValid())
+        {
+            return nullptr;
+        }
+        return ExperienceModelValue;
+    }
+
+    TSharedPtr<FSetLevelSyncCapacityByUserIdResult> FSetLevelSyncCapacityByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
+    {
+        if (Data == nullptr) {
+            return nullptr;
+        }
+        return MakeShared<FSetLevelSyncCapacityByUserIdResult>()
+            ->WithItem(Data->HasField(ANSI_TO_TCHAR("item")) ? [Data]() -> Model::FLevelSyncPtr
+                 {
+                    if (Data->HasTypedField<EJson::Null>(ANSI_TO_TCHAR("item")))
+                    {
+                        return nullptr;
+                    }
+                    return Model::FLevelSync::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("item")));
+                 }() : nullptr)
+            ->WithOld(Data->HasField(ANSI_TO_TCHAR("old")) ? [Data]() -> Model::FLevelSyncPtr
+                 {
+                    if (Data->HasTypedField<EJson::Null>(ANSI_TO_TCHAR("old")))
+                    {
+                        return nullptr;
+                    }
+                    return Model::FLevelSync::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("old")));
+                 }() : nullptr)
+            ->WithExperienceModel(Data->HasField(ANSI_TO_TCHAR("experienceModel")) ? [Data]() -> Model::FExperienceModelPtr
+                 {
+                    if (Data->HasTypedField<EJson::Null>(ANSI_TO_TCHAR("experienceModel")))
+                    {
+                        return nullptr;
+                    }
+                    return Model::FExperienceModel::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("experienceModel")));
+                 }() : nullptr);
+    }
+
+    TSharedPtr<FJsonObject> FSetLevelSyncCapacityByUserIdResult::ToJson() const
+    {
+        const TSharedPtr<FJsonObject> JsonRootObject = MakeShared<FJsonObject>();
+        if (ItemValue != nullptr && ItemValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("item"), ItemValue->ToJson());
+        }
+        if (OldValue != nullptr && OldValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("old"), OldValue->ToJson());
+        }
+        if (ExperienceModelValue != nullptr && ExperienceModelValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("experienceModel"), ExperienceModelValue->ToJson());
+        }
+        return JsonRootObject;
+    }
+}

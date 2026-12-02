@@ -25,7 +25,8 @@ namespace Gs2::Experience::Request
         VerifyTypeValue(TOptional<FString>()),
         PropertyIdValue(TOptional<FString>()),
         RankValueValue(TOptional<int64>()),
-        MultiplyValueSpecifyingQuantityValue(TOptional<bool>())
+        MultiplyValueSpecifyingQuantityValue(TOptional<bool>()),
+        UseEffectiveRankValue(TOptional<bool>())
     {
     }
 
@@ -38,7 +39,8 @@ namespace Gs2::Experience::Request
         VerifyTypeValue(From.VerifyTypeValue),
         PropertyIdValue(From.PropertyIdValue),
         RankValueValue(From.RankValueValue),
-        MultiplyValueSpecifyingQuantityValue(From.MultiplyValueSpecifyingQuantityValue)
+        MultiplyValueSpecifyingQuantityValue(From.MultiplyValueSpecifyingQuantityValue),
+        UseEffectiveRankValue(From.UseEffectiveRankValue)
     {
     }
 
@@ -106,6 +108,14 @@ namespace Gs2::Experience::Request
         return SharedThis(this);
     }
 
+    TSharedPtr<FVerifyRankRequest> FVerifyRankRequest::WithUseEffectiveRank(
+        const TOptional<bool> UseEffectiveRank
+    )
+    {
+        this->UseEffectiveRankValue = UseEffectiveRank;
+        return SharedThis(this);
+    }
+
     TSharedPtr<FVerifyRankRequest> FVerifyRankRequest::WithDuplicationAvoider(
         const TOptional<FString> DuplicationAvoider
     )
@@ -170,6 +180,20 @@ namespace Gs2::Experience::Request
             return FString("null");
         }
         return FString(MultiplyValueSpecifyingQuantityValue.GetValue() ? "true" : "false");
+    }
+
+    TOptional<bool> FVerifyRankRequest::GetUseEffectiveRank() const
+    {
+        return UseEffectiveRankValue;
+    }
+
+    FString FVerifyRankRequest::GetUseEffectiveRankString() const
+    {
+        if (!UseEffectiveRankValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString(UseEffectiveRankValue.GetValue() ? "true" : "false");
     }
 
     TOptional<FString> FVerifyRankRequest::GetDuplicationAvoider() const
@@ -247,6 +271,15 @@ namespace Gs2::Experience::Request
                   }
                   return TOptional<bool>();
               }() : TOptional<bool>())
+            ->WithUseEffectiveRank(Data->HasField(ANSI_TO_TCHAR("useEffectiveRank")) ? [Data]() -> TOptional<bool>
+              {
+                  bool v;
+                    if (Data->TryGetBoolField(ANSI_TO_TCHAR("useEffectiveRank"), v))
+                  {
+                        return TOptional(v);
+                  }
+                  return TOptional<bool>();
+              }() : TOptional<bool>())
           ->WithDuplicationAvoider(Data->HasField(ANSI_TO_TCHAR("duplicationAvoider")) ? TOptional<FString>(Data->GetStringField(ANSI_TO_TCHAR("duplicationAvoider"))) : TOptional<FString>());
     }
 
@@ -284,6 +317,10 @@ namespace Gs2::Experience::Request
         if (MultiplyValueSpecifyingQuantityValue.IsSet())
         {
             JsonRootObject->SetBoolField(TEXT("multiplyValueSpecifyingQuantity"), MultiplyValueSpecifyingQuantityValue.GetValue());
+        }
+        if (UseEffectiveRankValue.IsSet())
+        {
+            JsonRootObject->SetBoolField(TEXT("useEffectiveRank"), UseEffectiveRankValue.GetValue());
         }
         if (DuplicationAvoiderValue.IsSet())
         {

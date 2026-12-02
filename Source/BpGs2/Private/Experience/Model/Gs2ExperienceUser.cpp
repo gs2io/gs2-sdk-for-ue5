@@ -17,8 +17,10 @@
 #include "Experience/Model/Gs2ExperienceUser.h"
 #include "Experience/Domain/EzGs2Experience.h"
 #include "Experience/Model/Gs2ExperienceStatus.h"
+#include "Experience/Model/Gs2ExperienceLevelSync.h"
 #include "Core/Model/Gs2AccessToken.h"
 #include "Experience/Model/Gs2ExperienceStatus.h"
+#include "Experience/Model/Gs2ExperienceLevelSync.h"
 #include "Core/BpGs2Constant.h"
 
 FGs2ExperienceOwnStatus UGs2ExperienceUserFunctionLibrary::OwnStatus(
@@ -43,6 +45,26 @@ FGs2ExperienceOwnStatus UGs2ExperienceUserFunctionLibrary::OwnStatus(
     Return.Value = User.Value->Status(
         ExperienceName,
         PropertyId
+    );
+    return Return;
+}
+
+FGs2ExperienceOwnLevelSync UGs2ExperienceUserFunctionLibrary::OwnLevelSync(
+    FGs2ExperienceOwnUser User,
+    FString ExperienceName
+)
+{
+    FGs2ExperienceOwnLevelSync Return;
+    if (User.Value == nullptr) {
+        UE_LOG(BpGs2Log, Error, TEXT("[UGs2ExperienceUserFunctionLibrary::OwnLevelSync] User parameter specification is missing."))
+        return Return;
+    }
+    if (ExperienceName == "") {
+        UE_LOG(BpGs2Log, Error, TEXT("[UGs2ExperienceUserFunctionLibrary::OwnLevelSync] ExperienceName parameter specification is missing."))
+        return Return;
+    }
+    Return.Value = User.Value->LevelSync(
+        ExperienceName
     );
     return Return;
 }

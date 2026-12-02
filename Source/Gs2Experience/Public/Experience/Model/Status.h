@@ -30,6 +30,7 @@ namespace Gs2::Experience::Model
         TOptional<int64> ExperienceValueValue;
         TOptional<int64> RankValueValue;
         TOptional<int64> RankCapValueValue;
+        TOptional<int64> EffectiveRankValueValue;
         TOptional<int64> NextRankUpExperienceValueValue;
         TOptional<int64> CreatedAtValue;
         TOptional<int64> UpdatedAtValue;
@@ -49,6 +50,7 @@ namespace Gs2::Experience::Model
         TSharedPtr<FStatus> WithExperienceValue(const TOptional<int64> ExperienceValue);
         TSharedPtr<FStatus> WithRankValue(const TOptional<int64> RankValue);
         TSharedPtr<FStatus> WithRankCapValue(const TOptional<int64> RankCapValue);
+        TSharedPtr<FStatus> WithEffectiveRankValue(const TOptional<int64> EffectiveRankValue);
         TSharedPtr<FStatus> WithNextRankUpExperienceValue(const TOptional<int64> NextRankUpExperienceValue);
         TSharedPtr<FStatus> WithCreatedAt(const TOptional<int64> CreatedAt);
         TSharedPtr<FStatus> WithUpdatedAt(const TOptional<int64> UpdatedAt);
@@ -64,6 +66,8 @@ namespace Gs2::Experience::Model
         FString GetRankValueString() const;
         TOptional<int64> GetRankCapValue() const;
         FString GetRankCapValueString() const;
+        TOptional<int64> GetEffectiveRankValue() const;
+        FString GetEffectiveRankValueString() const;
         TOptional<int64> GetNextRankUpExperienceValue() const;
         FString GetNextRankUpExperienceValueString() const;
         TOptional<int64> GetCreatedAt() const;

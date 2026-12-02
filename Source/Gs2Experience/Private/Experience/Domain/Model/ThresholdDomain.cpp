@@ -32,6 +32,8 @@
 #include "Experience/Domain/Model/UserAccessToken.h"
 #include "Experience/Domain/Model/Status.h"
 #include "Experience/Domain/Model/StatusAccessToken.h"
+#include "Experience/Domain/Model/LevelSync.h"
+#include "Experience/Domain/Model/LevelSyncAccessToken.h"
 
 #include "Core/Domain/Gs2.h"
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"

@@ -138,6 +138,30 @@
 #include "Task/WebSocket/VerifyRankByStampTaskTask.h"
 #include "Request/VerifyRankCapByStampTaskRequest.h"
 #include "Task/WebSocket/VerifyRankCapByStampTaskTask.h"
+#include "Request/GetLevelSyncRequest.h"
+#include "Task/WebSocket/GetLevelSyncTask.h"
+#include "Request/GetLevelSyncByUserIdRequest.h"
+#include "Task/WebSocket/GetLevelSyncByUserIdTask.h"
+#include "Request/SetLevelSyncRequest.h"
+#include "Task/WebSocket/SetLevelSyncTask.h"
+#include "Request/SetLevelSyncByUserIdRequest.h"
+#include "Task/WebSocket/SetLevelSyncByUserIdTask.h"
+#include "Request/SetLevelSyncCapacityByUserIdRequest.h"
+#include "Task/WebSocket/SetLevelSyncCapacityByUserIdTask.h"
+#include "Request/AddLevelSyncCapacityByUserIdRequest.h"
+#include "Task/WebSocket/AddLevelSyncCapacityByUserIdTask.h"
+#include "Request/SubLevelSyncCapacityRequest.h"
+#include "Task/WebSocket/SubLevelSyncCapacityTask.h"
+#include "Request/SubLevelSyncCapacityByUserIdRequest.h"
+#include "Task/WebSocket/SubLevelSyncCapacityByUserIdTask.h"
+#include "Request/DeleteLevelSyncByUserIdRequest.h"
+#include "Task/WebSocket/DeleteLevelSyncByUserIdTask.h"
+#include "Request/AddLevelSyncCapacityByStampSheetRequest.h"
+#include "Task/WebSocket/AddLevelSyncCapacityByStampSheetTask.h"
+#include "Request/SubLevelSyncCapacityByStampTaskRequest.h"
+#include "Task/WebSocket/SubLevelSyncCapacityByStampTaskTask.h"
+#include "Request/SetLevelSyncCapacityByStampSheetRequest.h"
+#include "Task/WebSocket/SetLevelSyncCapacityByStampSheetTask.h"
 
 namespace Gs2::Experience
 {
@@ -388,6 +412,54 @@ namespace Gs2::Experience
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FVerifyRankCapByStampTaskTask>> VerifyRankCapByStampTask(
             const Request::FVerifyRankCapByStampTaskRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FGetLevelSyncTask>> GetLevelSync(
+            const Request::FGetLevelSyncRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FGetLevelSyncByUserIdTask>> GetLevelSyncByUserId(
+            const Request::FGetLevelSyncByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FSetLevelSyncTask>> SetLevelSync(
+            const Request::FSetLevelSyncRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FSetLevelSyncByUserIdTask>> SetLevelSyncByUserId(
+            const Request::FSetLevelSyncByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FSetLevelSyncCapacityByUserIdTask>> SetLevelSyncCapacityByUserId(
+            const Request::FSetLevelSyncCapacityByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FAddLevelSyncCapacityByUserIdTask>> AddLevelSyncCapacityByUserId(
+            const Request::FAddLevelSyncCapacityByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FSubLevelSyncCapacityTask>> SubLevelSyncCapacity(
+            const Request::FSubLevelSyncCapacityRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FSubLevelSyncCapacityByUserIdTask>> SubLevelSyncCapacityByUserId(
+            const Request::FSubLevelSyncCapacityByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteLevelSyncByUserIdTask>> DeleteLevelSyncByUserId(
+            const Request::FDeleteLevelSyncByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FAddLevelSyncCapacityByStampSheetTask>> AddLevelSyncCapacityByStampSheet(
+            const Request::FAddLevelSyncCapacityByStampSheetRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FSubLevelSyncCapacityByStampTaskTask>> SubLevelSyncCapacityByStampTask(
+            const Request::FSubLevelSyncCapacityByStampTaskRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FSetLevelSyncCapacityByStampSheetTask>> SetLevelSyncCapacityByStampSheet(
+            const Request::FSetLevelSyncCapacityByStampSheetRequestPtr Request
         ) const;
     };
     typedef TSharedPtr<FGs2ExperienceWebSocketClient, ESPMode::ThreadSafe> FGs2ExperienceWebSocketClientPtr;

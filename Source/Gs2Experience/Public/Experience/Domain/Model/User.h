@@ -50,6 +50,8 @@ namespace Gs2::Experience::Domain::Model
     class FUserAccessTokenDomain;
     class FStatusDomain;
     class FStatusAccessTokenDomain;
+    class FLevelSyncDomain;
+    class FLevelSyncAccessTokenDomain;
 
     class GS2EXPERIENCE_API FUserDomain:
         public TSharedFromThis<FUserDomain>
@@ -125,6 +127,10 @@ namespace Gs2::Experience::Domain::Model
         TSharedPtr<Gs2::Experience::Domain::Model::FStatusDomain> Status(
             const FString ExperienceName,
             const FString PropertyId
+        );
+
+        TSharedPtr<Gs2::Experience::Domain::Model::FLevelSyncDomain> LevelSync(
+            const FString ExperienceName
         );
 
         static FString CreateCacheParentKey(

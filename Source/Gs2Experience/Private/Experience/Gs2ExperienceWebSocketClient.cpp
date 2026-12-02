@@ -558,4 +558,112 @@ namespace Gs2::Experience
             Request
         );
     }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FGetLevelSyncTask>> FGs2ExperienceWebSocketClient::GetLevelSync(
+        const Request::FGetLevelSyncRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FGetLevelSyncTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FGetLevelSyncByUserIdTask>> FGs2ExperienceWebSocketClient::GetLevelSyncByUserId(
+        const Request::FGetLevelSyncByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FGetLevelSyncByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FSetLevelSyncTask>> FGs2ExperienceWebSocketClient::SetLevelSync(
+        const Request::FSetLevelSyncRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FSetLevelSyncTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FSetLevelSyncByUserIdTask>> FGs2ExperienceWebSocketClient::SetLevelSyncByUserId(
+        const Request::FSetLevelSyncByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FSetLevelSyncByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FSetLevelSyncCapacityByUserIdTask>> FGs2ExperienceWebSocketClient::SetLevelSyncCapacityByUserId(
+        const Request::FSetLevelSyncCapacityByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FSetLevelSyncCapacityByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FAddLevelSyncCapacityByUserIdTask>> FGs2ExperienceWebSocketClient::AddLevelSyncCapacityByUserId(
+        const Request::FAddLevelSyncCapacityByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FAddLevelSyncCapacityByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FSubLevelSyncCapacityTask>> FGs2ExperienceWebSocketClient::SubLevelSyncCapacity(
+        const Request::FSubLevelSyncCapacityRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FSubLevelSyncCapacityTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FSubLevelSyncCapacityByUserIdTask>> FGs2ExperienceWebSocketClient::SubLevelSyncCapacityByUserId(
+        const Request::FSubLevelSyncCapacityByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FSubLevelSyncCapacityByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteLevelSyncByUserIdTask>> FGs2ExperienceWebSocketClient::DeleteLevelSyncByUserId(
+        const Request::FDeleteLevelSyncByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FDeleteLevelSyncByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FAddLevelSyncCapacityByStampSheetTask>> FGs2ExperienceWebSocketClient::AddLevelSyncCapacityByStampSheet(
+        const Request::FAddLevelSyncCapacityByStampSheetRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FAddLevelSyncCapacityByStampSheetTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FSubLevelSyncCapacityByStampTaskTask>> FGs2ExperienceWebSocketClient::SubLevelSyncCapacityByStampTask(
+        const Request::FSubLevelSyncCapacityByStampTaskRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FSubLevelSyncCapacityByStampTaskTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FSetLevelSyncCapacityByStampSheetTask>> FGs2ExperienceWebSocketClient::SetLevelSyncCapacityByStampSheet(
+        const Request::FSetLevelSyncCapacityByStampSheetRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FSetLevelSyncCapacityByStampSheetTask>>(
+            Session,
+            Request
+        );
+    }
 }

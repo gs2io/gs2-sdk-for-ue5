@@ -21,6 +21,8 @@
 #include "Experience/Model/Gs2ExperienceEzExperienceModel.h"
 #include "Experience/Model/Gs2ExperienceEzThreshold.h"
 #include "Experience/Model/Gs2ExperienceEzStatus.h"
+#include "Experience/Model/Gs2ExperienceEzLevelSync.h"
+#include "Experience/Model/Gs2ExperienceEzLevelSyncSetting.h"
 #include "Experience/Model/Gs2ExperienceEzAcquireAction.h"
 #include "Experience/Model/Gs2ExperienceEzAcquireActionRate.h"
 #include "Experience/Model/Gs2ExperienceEzVerifyActionResult.h"
@@ -29,6 +31,7 @@
 #include "Experience/Model/Gs2ExperienceEzTransactionResult.h"
 #include "Gs2ExperienceEzStatusGameSessionDomain.h"
 #include "Experience/Domain/Iterator/Gs2ExperienceEzDescribeStatusesIterator.h"
+#include "Gs2ExperienceEzLevelSyncGameSessionDomain.h"
 #include "Gs2ExperienceEzUserGameSessionDomain.h"
 #include "Core/EzTransactionGameSessionDomain.h"
 #include "Util/Net/GameSession.h"
@@ -68,6 +71,10 @@ namespace Gs2::UE5::Experience::Domain::Model
         Gs2::UE5::Experience::Domain::Model::FEzStatusGameSessionDomainPtr Status(
             const FString ExperienceName,
             const FString PropertyId
+        ) const;
+
+        Gs2::UE5::Experience::Domain::Model::FEzLevelSyncGameSessionDomainPtr LevelSync(
+            const FString ExperienceName
         ) const;
 
     };

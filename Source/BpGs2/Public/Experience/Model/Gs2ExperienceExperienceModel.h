@@ -19,6 +19,7 @@
 #include "CoreMinimal.h"
 #include "Experience/Domain/Model/Gs2ExperienceEzExperienceModelDomain.h"
 #include "Experience/Model/Gs2ExperienceThreshold.h"
+#include "Experience/Model/Gs2ExperienceLevelSyncSetting.h"
 #include "Experience/Model/Gs2ExperienceAcquireActionRate.h"
 #include "Core/BpGs2Constant.h"
 #include "Gs2ExperienceExperienceModel.generated.h"
@@ -49,6 +50,8 @@ struct FGs2ExperienceExperienceModelValue
     UPROPERTY(Category = Gs2, BlueprintReadOnly)
     FGs2ExperienceThreshold RankThreshold = FGs2ExperienceThreshold();
     UPROPERTY(Category = Gs2, BlueprintReadOnly)
+    FGs2ExperienceLevelSyncSetting LevelSync = FGs2ExperienceLevelSyncSetting();
+    UPROPERTY(Category = Gs2, BlueprintReadOnly)
     TArray<FGs2ExperienceAcquireActionRate> AcquireActionRates = TArray<FGs2ExperienceAcquireActionRate>();
 };
 
@@ -67,6 +70,7 @@ inline FGs2ExperienceExperienceModelValue EzExperienceModelToFGs2ExperienceExper
     Value.DefaultRankCap = Model->GetDefaultRankCap() ? *Model->GetDefaultRankCap() : 0;
     Value.MaxRankCap = Model->GetMaxRankCap() ? *Model->GetMaxRankCap() : 0;
     Value.RankThreshold = Model->GetRankThreshold() ? EzThresholdToFGs2ExperienceThreshold(Model->GetRankThreshold()) : FGs2ExperienceThreshold();
+    Value.LevelSync = Model->GetLevelSync() ? EzLevelSyncSettingToFGs2ExperienceLevelSyncSetting(Model->GetLevelSync()) : FGs2ExperienceLevelSyncSetting();
     Value.AcquireActionRates = Model->GetAcquireActionRates() ? [&]
     {
         TArray<FGs2ExperienceAcquireActionRate> r;
@@ -90,6 +94,7 @@ inline Gs2::UE5::Experience::Model::FEzExperienceModelPtr FGs2ExperienceExperien
         ->WithDefaultRankCap(Model.DefaultRankCap)
         ->WithMaxRankCap(Model.MaxRankCap)
         ->WithRankThreshold(FGs2ExperienceThresholdToEzThreshold(Model.RankThreshold))
+        ->WithLevelSync(FGs2ExperienceLevelSyncSettingToEzLevelSyncSetting(Model.LevelSync))
         ->WithAcquireActionRates([&]{
             auto r = MakeShared<TArray<Gs2::UE5::Experience::Model::FEzAcquireActionRatePtr>>();
             for (auto v : Model.AcquireActionRates) {

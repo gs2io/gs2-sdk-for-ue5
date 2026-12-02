@@ -111,6 +111,10 @@ namespace Gs2::Experience::Task::Rest
             {
                 JsonRootObject->SetBoolField(TEXT("multiplyValueSpecifyingQuantity"), this->Request->GetMultiplyValueSpecifyingQuantity().GetValue());
             }
+            if (this->Request->GetUseEffectiveRank().IsSet())
+            {
+                JsonRootObject->SetBoolField(TEXT("useEffectiveRank"), this->Request->GetUseEffectiveRank().GetValue());
+            }
             if (this->Request->GetContextStack().IsSet())
             {
                 JsonRootObject->SetStringField(TEXT("contextStack"), this->Request->GetContextStack().GetValue());

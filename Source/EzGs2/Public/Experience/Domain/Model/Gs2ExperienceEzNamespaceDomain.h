@@ -21,6 +21,8 @@
 #include "Experience/Model/Gs2ExperienceEzExperienceModel.h"
 #include "Experience/Model/Gs2ExperienceEzThreshold.h"
 #include "Experience/Model/Gs2ExperienceEzStatus.h"
+#include "Experience/Model/Gs2ExperienceEzLevelSync.h"
+#include "Experience/Model/Gs2ExperienceEzLevelSyncSetting.h"
 #include "Experience/Model/Gs2ExperienceEzAcquireAction.h"
 #include "Experience/Model/Gs2ExperienceEzAcquireActionRate.h"
 #include "Experience/Model/Gs2ExperienceEzVerifyActionResult.h"

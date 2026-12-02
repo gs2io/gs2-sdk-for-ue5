@@ -18,6 +18,7 @@
 
 #include "CoreMinimal.h"
 #include "Dom/JsonObject.h"
+#include "../Model/LevelSyncSetting.h"
 #include "../Model/AcquireActionRate.h"
 
 namespace Gs2::Experience::Request
@@ -35,6 +36,7 @@ namespace Gs2::Experience::Request
         TOptional<int64> DefaultRankCapValue;
         TOptional<int64> MaxRankCapValue;
         TOptional<FString> RankThresholdNameValue;
+        TSharedPtr<Model::FLevelSyncSetting> LevelSyncValue;
         TSharedPtr<TArray<TSharedPtr<Model::FAcquireActionRate>>> AcquireActionRatesValue;
         
     public:
@@ -54,6 +56,7 @@ namespace Gs2::Experience::Request
         TSharedPtr<FUpdateExperienceModelMasterRequest> WithDefaultRankCap(const TOptional<int64> DefaultRankCap);
         TSharedPtr<FUpdateExperienceModelMasterRequest> WithMaxRankCap(const TOptional<int64> MaxRankCap);
         TSharedPtr<FUpdateExperienceModelMasterRequest> WithRankThresholdName(const TOptional<FString> RankThresholdName);
+        TSharedPtr<FUpdateExperienceModelMasterRequest> WithLevelSync(const TSharedPtr<Model::FLevelSyncSetting> LevelSync);
         TSharedPtr<FUpdateExperienceModelMasterRequest> WithAcquireActionRates(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireActionRate>>> AcquireActionRates);
 
         TOptional<FString> GetContextStack() const;
@@ -67,7 +70,8 @@ namespace Gs2::Experience::Request
         FString GetDefaultRankCapString() const;
         TOptional<int64> GetMaxRankCap() const;
         FString GetMaxRankCapString() const;
-        TOptional<FString> GetRankThresholdName() const;TSharedPtr<TArray<TSharedPtr<Model::FAcquireActionRate>>> GetAcquireActionRates() const;
+        TOptional<FString> GetRankThresholdName() const;
+        TSharedPtr<Model::FLevelSyncSetting> GetLevelSync() const;TSharedPtr<TArray<TSharedPtr<Model::FAcquireActionRate>>> GetAcquireActionRates() const;
 
         static TSharedPtr<FUpdateExperienceModelMasterRequest> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

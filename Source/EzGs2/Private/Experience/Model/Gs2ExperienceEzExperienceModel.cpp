@@ -67,6 +67,14 @@ namespace Gs2::UE5::Experience::Model
         return SharedThis(this);
     }
 
+    TSharedPtr<FEzExperienceModel> FEzExperienceModel::WithLevelSync(
+        const TSharedPtr<Gs2::UE5::Experience::Model::FEzLevelSyncSetting> LevelSync
+    )
+    {
+        this->LevelSyncValue = LevelSync;
+        return SharedThis(this);
+    }
+
     TSharedPtr<FEzExperienceModel> FEzExperienceModel::WithAcquireActionRates(
         const TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Experience::Model::FEzAcquireActionRate>>> AcquireActionRates
     )
@@ -125,6 +133,10 @@ namespace Gs2::UE5::Experience::Model
     {
         return RankThresholdValue;
     }
+    TSharedPtr<Gs2::UE5::Experience::Model::FEzLevelSyncSetting> FEzExperienceModel::GetLevelSync() const
+    {
+        return LevelSyncValue;
+    }
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Experience::Model::FEzAcquireActionRate>>> FEzExperienceModel::GetAcquireActionRates() const
     {
         return AcquireActionRatesValue;
@@ -139,6 +151,7 @@ namespace Gs2::UE5::Experience::Model
             ->WithDefaultRankCap(DefaultRankCapValue)
             ->WithMaxRankCap(MaxRankCapValue)
             ->WithRankThreshold(RankThresholdValue == nullptr ? nullptr : RankThresholdValue->ToModel())
+            ->WithLevelSync(LevelSyncValue == nullptr ? nullptr : LevelSyncValue->ToModel())
             ->WithAcquireActionRates([&]
                 {
                     auto v = MakeShared<TArray<TSharedPtr<Gs2::Experience::Model::FAcquireActionRate>>>();
@@ -168,6 +181,7 @@ namespace Gs2::UE5::Experience::Model
             ->WithDefaultRankCap(Model->GetDefaultRankCap())
             ->WithMaxRankCap(Model->GetMaxRankCap())
             ->WithRankThreshold(Model->GetRankThreshold() != nullptr ? Gs2::UE5::Experience::Model::FEzThreshold::FromModel(Model->GetRankThreshold()) : nullptr)
+            ->WithLevelSync(Model->GetLevelSync() != nullptr ? Gs2::UE5::Experience::Model::FEzLevelSyncSetting::FromModel(Model->GetLevelSync()) : nullptr)
             ->WithAcquireActionRates([&]
                 {
                     auto v = MakeShared<TArray<TSharedPtr<FEzAcquireActionRate>>>();

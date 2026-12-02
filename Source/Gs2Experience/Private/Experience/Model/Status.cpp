@@ -26,6 +26,7 @@ namespace Gs2::Experience::Model
         ExperienceValueValue(TOptional<int64>()),
         RankValueValue(TOptional<int64>()),
         RankCapValueValue(TOptional<int64>()),
+        EffectiveRankValueValue(TOptional<int64>()),
         NextRankUpExperienceValueValue(TOptional<int64>()),
         CreatedAtValue(TOptional<int64>()),
         UpdatedAtValue(TOptional<int64>()),
@@ -43,6 +44,7 @@ namespace Gs2::Experience::Model
         ExperienceValueValue(From.ExperienceValueValue),
         RankValueValue(From.RankValueValue),
         RankCapValueValue(From.RankCapValueValue),
+        EffectiveRankValueValue(From.EffectiveRankValueValue),
         NextRankUpExperienceValueValue(From.NextRankUpExperienceValueValue),
         CreatedAtValue(From.CreatedAtValue),
         UpdatedAtValue(From.UpdatedAtValue),
@@ -103,6 +105,14 @@ namespace Gs2::Experience::Model
     )
     {
         this->RankCapValueValue = RankCapValue;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FStatus> FStatus::WithEffectiveRankValue(
+        const TOptional<int64> EffectiveRankValue
+    )
+    {
+        this->EffectiveRankValueValue = EffectiveRankValue;
         return SharedThis(this);
     }
 
@@ -191,6 +201,19 @@ namespace Gs2::Experience::Model
             return FString("null");
         }
         return FString::Printf(TEXT("%lld"), RankCapValueValue.GetValue());
+    }
+    TOptional<int64> FStatus::GetEffectiveRankValue() const
+    {
+        return EffectiveRankValueValue;
+    }
+
+    FString FStatus::GetEffectiveRankValueString() const
+    {
+        if (!EffectiveRankValueValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString::Printf(TEXT("%lld"), EffectiveRankValueValue.GetValue());
     }
     TOptional<int64> FStatus::GetNextRankUpExperienceValue() const
     {
@@ -380,6 +403,15 @@ namespace Gs2::Experience::Model
                     }
                     return TOptional<int64>();
                 }() : TOptional<int64>())
+            ->WithEffectiveRankValue(Data->HasField(ANSI_TO_TCHAR("effectiveRankValue")) ? [Data]() -> TOptional<int64>
+                {
+                    int64 v;
+                    if (Data->TryGetNumberField(ANSI_TO_TCHAR("effectiveRankValue"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<int64>();
+                }() : TOptional<int64>())
             ->WithNextRankUpExperienceValue(Data->HasField(ANSI_TO_TCHAR("nextRankUpExperienceValue")) ? [Data]() -> TOptional<int64>
                 {
                     int64 v;
@@ -448,6 +480,10 @@ namespace Gs2::Experience::Model
         if (RankCapValueValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("rankCapValue"), FString::Printf(TEXT("%lld"), RankCapValueValue.GetValue()));
+        }
+        if (EffectiveRankValueValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("effectiveRankValue"), FString::Printf(TEXT("%lld"), EffectiveRankValueValue.GetValue()));
         }
         if (NextRankUpExperienceValueValue.IsSet())
         {

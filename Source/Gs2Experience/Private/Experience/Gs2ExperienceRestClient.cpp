@@ -558,4 +558,112 @@ namespace Gs2::Experience
             Request
         );
     }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FGetLevelSyncTask>> FGs2ExperienceRestClient::GetLevelSync(
+        const Request::FGetLevelSyncRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FGetLevelSyncTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FGetLevelSyncByUserIdTask>> FGs2ExperienceRestClient::GetLevelSyncByUserId(
+        const Request::FGetLevelSyncByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FGetLevelSyncByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FSetLevelSyncTask>> FGs2ExperienceRestClient::SetLevelSync(
+        const Request::FSetLevelSyncRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FSetLevelSyncTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FSetLevelSyncByUserIdTask>> FGs2ExperienceRestClient::SetLevelSyncByUserId(
+        const Request::FSetLevelSyncByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FSetLevelSyncByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FSetLevelSyncCapacityByUserIdTask>> FGs2ExperienceRestClient::SetLevelSyncCapacityByUserId(
+        const Request::FSetLevelSyncCapacityByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FSetLevelSyncCapacityByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FAddLevelSyncCapacityByUserIdTask>> FGs2ExperienceRestClient::AddLevelSyncCapacityByUserId(
+        const Request::FAddLevelSyncCapacityByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FAddLevelSyncCapacityByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FSubLevelSyncCapacityTask>> FGs2ExperienceRestClient::SubLevelSyncCapacity(
+        const Request::FSubLevelSyncCapacityRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FSubLevelSyncCapacityTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FSubLevelSyncCapacityByUserIdTask>> FGs2ExperienceRestClient::SubLevelSyncCapacityByUserId(
+        const Request::FSubLevelSyncCapacityByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FSubLevelSyncCapacityByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FDeleteLevelSyncByUserIdTask>> FGs2ExperienceRestClient::DeleteLevelSyncByUserId(
+        const Request::FDeleteLevelSyncByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FDeleteLevelSyncByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FAddLevelSyncCapacityByStampSheetTask>> FGs2ExperienceRestClient::AddLevelSyncCapacityByStampSheet(
+        const Request::FAddLevelSyncCapacityByStampSheetRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FAddLevelSyncCapacityByStampSheetTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FSubLevelSyncCapacityByStampTaskTask>> FGs2ExperienceRestClient::SubLevelSyncCapacityByStampTask(
+        const Request::FSubLevelSyncCapacityByStampTaskRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FSubLevelSyncCapacityByStampTaskTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FSetLevelSyncCapacityByStampSheetTask>> FGs2ExperienceRestClient::SetLevelSyncCapacityByStampSheet(
+        const Request::FSetLevelSyncCapacityByStampSheetRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FSetLevelSyncCapacityByStampSheetTask>>(
+            Session,
+            Request
+        );
+    }
 }

@@ -19,6 +19,7 @@
 #include "CoreMinimal.h"
 #include "Experience/Model/ExperienceModel.h"
 #include "Gs2ExperienceEzThreshold.h"
+#include "Gs2ExperienceEzLevelSyncSetting.h"
 #include "Gs2ExperienceEzAcquireActionRate.h"
 
 namespace Gs2::UE5::Experience::Model
@@ -31,6 +32,7 @@ namespace Gs2::UE5::Experience::Model
         TOptional<int64> DefaultRankCapValue;
         TOptional<int64> MaxRankCapValue;
         TSharedPtr<Gs2::UE5::Experience::Model::FEzThreshold> RankThresholdValue;
+        TSharedPtr<Gs2::UE5::Experience::Model::FEzLevelSyncSetting> LevelSyncValue;
         TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Experience::Model::FEzAcquireActionRate>>> AcquireActionRatesValue;
 
 	public:
@@ -40,6 +42,7 @@ namespace Gs2::UE5::Experience::Model
         TSharedPtr<FEzExperienceModel> WithDefaultRankCap(const TOptional<int64> DefaultRankCap);
         TSharedPtr<FEzExperienceModel> WithMaxRankCap(const TOptional<int64> MaxRankCap);
         TSharedPtr<FEzExperienceModel> WithRankThreshold(const TSharedPtr<Gs2::UE5::Experience::Model::FEzThreshold> RankThreshold);
+        TSharedPtr<FEzExperienceModel> WithLevelSync(const TSharedPtr<Gs2::UE5::Experience::Model::FEzLevelSyncSetting> LevelSync);
         TSharedPtr<FEzExperienceModel> WithAcquireActionRates(const TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Experience::Model::FEzAcquireActionRate>>> AcquireActionRates);
 
         TOptional<FString> GetName() const;
@@ -56,6 +59,8 @@ namespace Gs2::UE5::Experience::Model
         FString GetMaxRankCapString() const;
 
         TSharedPtr<Gs2::UE5::Experience::Model::FEzThreshold> GetRankThreshold() const;
+
+        TSharedPtr<Gs2::UE5::Experience::Model::FEzLevelSyncSetting> GetLevelSync() const;
 
         TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Experience::Model::FEzAcquireActionRate>>> GetAcquireActionRates() const;
 

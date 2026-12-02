@@ -33,6 +33,7 @@ namespace Gs2::Experience::Request
         TOptional<FString> PropertyIdValue;
         TOptional<int64> RankValueValue;
         TOptional<bool> MultiplyValueSpecifyingQuantityValue;
+        TOptional<bool> UseEffectiveRankValue;
         TOptional<FString> TimeOffsetTokenValue;
         TOptional<FString> DuplicationAvoiderValue;
         
@@ -52,6 +53,7 @@ namespace Gs2::Experience::Request
         TSharedPtr<FVerifyRankByUserIdRequest> WithPropertyId(const TOptional<FString> PropertyId);
         TSharedPtr<FVerifyRankByUserIdRequest> WithRankValue(const TOptional<int64> RankValue);
         TSharedPtr<FVerifyRankByUserIdRequest> WithMultiplyValueSpecifyingQuantity(const TOptional<bool> MultiplyValueSpecifyingQuantity);
+        TSharedPtr<FVerifyRankByUserIdRequest> WithUseEffectiveRank(const TOptional<bool> UseEffectiveRank);
         TSharedPtr<FVerifyRankByUserIdRequest> WithTimeOffsetToken(const TOptional<FString> TimeOffsetToken);
         TSharedPtr<FVerifyRankByUserIdRequest> WithDuplicationAvoider(const TOptional<FString> DuplicationAvoider);
 
@@ -65,6 +67,8 @@ namespace Gs2::Experience::Request
         FString GetRankValueString() const;
         TOptional<bool> GetMultiplyValueSpecifyingQuantity() const;
         FString GetMultiplyValueSpecifyingQuantityString() const;
+        TOptional<bool> GetUseEffectiveRank() const;
+        FString GetUseEffectiveRankString() const;
         TOptional<FString> GetTimeOffsetToken() const;
         TOptional<FString> GetDuplicationAvoider() const;
 

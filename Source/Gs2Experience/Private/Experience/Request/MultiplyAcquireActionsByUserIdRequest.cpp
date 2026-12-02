@@ -26,6 +26,7 @@ namespace Gs2::Experience::Request
         RateNameValue(TOptional<FString>()),
         AcquireActionsValue(nullptr),
         BaseRateValue(TOptional<float>()),
+        UseEffectiveRankValue(TOptional<bool>()),
         TimeOffsetTokenValue(TOptional<FString>())
     {
     }
@@ -40,6 +41,7 @@ namespace Gs2::Experience::Request
         RateNameValue(From.RateNameValue),
         AcquireActionsValue(From.AcquireActionsValue),
         BaseRateValue(From.BaseRateValue),
+        UseEffectiveRankValue(From.UseEffectiveRankValue),
         TimeOffsetTokenValue(From.TimeOffsetTokenValue)
     {
     }
@@ -105,6 +107,14 @@ namespace Gs2::Experience::Request
     )
     {
         this->BaseRateValue = BaseRate;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FMultiplyAcquireActionsByUserIdRequest> FMultiplyAcquireActionsByUserIdRequest::WithUseEffectiveRank(
+        const TOptional<bool> UseEffectiveRank
+    )
+    {
+        this->UseEffectiveRankValue = UseEffectiveRank;
         return SharedThis(this);
     }
 
@@ -175,6 +185,20 @@ namespace Gs2::Experience::Request
             return FString("null");
         }
         return FString::Printf(TEXT("%f"), BaseRateValue.GetValue());
+    }
+
+    TOptional<bool> FMultiplyAcquireActionsByUserIdRequest::GetUseEffectiveRank() const
+    {
+        return UseEffectiveRankValue;
+    }
+
+    FString FMultiplyAcquireActionsByUserIdRequest::GetUseEffectiveRankString() const
+    {
+        if (!UseEffectiveRankValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString(UseEffectiveRankValue.GetValue() ? "true" : "false");
     }
 
     TOptional<FString> FMultiplyAcquireActionsByUserIdRequest::GetTimeOffsetToken() const
@@ -261,6 +285,15 @@ namespace Gs2::Experience::Request
                   }
                   return TOptional<float>();
               }() : TOptional<float>())
+            ->WithUseEffectiveRank(Data->HasField(ANSI_TO_TCHAR("useEffectiveRank")) ? [Data]() -> TOptional<bool>
+              {
+                  bool v;
+                    if (Data->TryGetBoolField(ANSI_TO_TCHAR("useEffectiveRank"), v))
+                  {
+                        return TOptional(v);
+                  }
+                  return TOptional<bool>();
+              }() : TOptional<bool>())
             ->WithTimeOffsetToken(Data->HasField(ANSI_TO_TCHAR("timeOffsetToken")) ? [Data]() -> TOptional<FString>
               {
                   FString v("");
@@ -312,6 +345,10 @@ namespace Gs2::Experience::Request
         if (BaseRateValue.IsSet())
         {
             JsonRootObject->SetNumberField(TEXT("baseRate"), BaseRateValue.GetValue());
+        }
+        if (UseEffectiveRankValue.IsSet())
+        {
+            JsonRootObject->SetBoolField(TEXT("useEffectiveRank"), UseEffectiveRankValue.GetValue());
         }
         if (TimeOffsetTokenValue.IsSet())
         {

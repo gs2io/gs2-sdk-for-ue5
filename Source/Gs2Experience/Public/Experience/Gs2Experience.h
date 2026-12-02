@@ -23,8 +23,10 @@
 #include "Model/ThresholdMaster.h"
 #include "Model/Threshold.h"
 #include "Model/AcquireActionRate.h"
+#include "Model/LevelSyncSetting.h"
 #include "Model/CurrentExperienceMaster.h"
 #include "Model/Status.h"
+#include "Model/LevelSync.h"
 #include "Model/VerifyActionResult.h"
 #include "Model/ConsumeActionResult.h"
 #include "Model/AcquireActionResult.h"
@@ -395,6 +397,78 @@
 #include "Result/VerifyRankCapByStampTaskResult.h"
 #include "Task/Rest/VerifyRankCapByStampTaskTask.h"
 #include "Task/WebSocket/VerifyRankCapByStampTaskTask.h"
+
+// GetLevelSync
+#include "Request/GetLevelSyncRequest.h"
+#include "Result/GetLevelSyncResult.h"
+#include "Task/Rest/GetLevelSyncTask.h"
+#include "Task/WebSocket/GetLevelSyncTask.h"
+
+// GetLevelSyncByUserId
+#include "Request/GetLevelSyncByUserIdRequest.h"
+#include "Result/GetLevelSyncByUserIdResult.h"
+#include "Task/Rest/GetLevelSyncByUserIdTask.h"
+#include "Task/WebSocket/GetLevelSyncByUserIdTask.h"
+
+// SetLevelSync
+#include "Request/SetLevelSyncRequest.h"
+#include "Result/SetLevelSyncResult.h"
+#include "Task/Rest/SetLevelSyncTask.h"
+#include "Task/WebSocket/SetLevelSyncTask.h"
+
+// SetLevelSyncByUserId
+#include "Request/SetLevelSyncByUserIdRequest.h"
+#include "Result/SetLevelSyncByUserIdResult.h"
+#include "Task/Rest/SetLevelSyncByUserIdTask.h"
+#include "Task/WebSocket/SetLevelSyncByUserIdTask.h"
+
+// SetLevelSyncCapacityByUserId
+#include "Request/SetLevelSyncCapacityByUserIdRequest.h"
+#include "Result/SetLevelSyncCapacityByUserIdResult.h"
+#include "Task/Rest/SetLevelSyncCapacityByUserIdTask.h"
+#include "Task/WebSocket/SetLevelSyncCapacityByUserIdTask.h"
+
+// AddLevelSyncCapacityByUserId
+#include "Request/AddLevelSyncCapacityByUserIdRequest.h"
+#include "Result/AddLevelSyncCapacityByUserIdResult.h"
+#include "Task/Rest/AddLevelSyncCapacityByUserIdTask.h"
+#include "Task/WebSocket/AddLevelSyncCapacityByUserIdTask.h"
+
+// SubLevelSyncCapacity
+#include "Request/SubLevelSyncCapacityRequest.h"
+#include "Result/SubLevelSyncCapacityResult.h"
+#include "Task/Rest/SubLevelSyncCapacityTask.h"
+#include "Task/WebSocket/SubLevelSyncCapacityTask.h"
+
+// SubLevelSyncCapacityByUserId
+#include "Request/SubLevelSyncCapacityByUserIdRequest.h"
+#include "Result/SubLevelSyncCapacityByUserIdResult.h"
+#include "Task/Rest/SubLevelSyncCapacityByUserIdTask.h"
+#include "Task/WebSocket/SubLevelSyncCapacityByUserIdTask.h"
+
+// DeleteLevelSyncByUserId
+#include "Request/DeleteLevelSyncByUserIdRequest.h"
+#include "Result/DeleteLevelSyncByUserIdResult.h"
+#include "Task/Rest/DeleteLevelSyncByUserIdTask.h"
+#include "Task/WebSocket/DeleteLevelSyncByUserIdTask.h"
+
+// AddLevelSyncCapacityByStampSheet
+#include "Request/AddLevelSyncCapacityByStampSheetRequest.h"
+#include "Result/AddLevelSyncCapacityByStampSheetResult.h"
+#include "Task/Rest/AddLevelSyncCapacityByStampSheetTask.h"
+#include "Task/WebSocket/AddLevelSyncCapacityByStampSheetTask.h"
+
+// SubLevelSyncCapacityByStampTask
+#include "Request/SubLevelSyncCapacityByStampTaskRequest.h"
+#include "Result/SubLevelSyncCapacityByStampTaskResult.h"
+#include "Task/Rest/SubLevelSyncCapacityByStampTaskTask.h"
+#include "Task/WebSocket/SubLevelSyncCapacityByStampTaskTask.h"
+
+// SetLevelSyncCapacityByStampSheet
+#include "Request/SetLevelSyncCapacityByStampSheetRequest.h"
+#include "Result/SetLevelSyncCapacityByStampSheetResult.h"
+#include "Task/Rest/SetLevelSyncCapacityByStampSheetTask.h"
+#include "Task/WebSocket/SetLevelSyncCapacityByStampSheetTask.h"
 
 // Client
 #include "Gs2ExperienceRestClient.h"

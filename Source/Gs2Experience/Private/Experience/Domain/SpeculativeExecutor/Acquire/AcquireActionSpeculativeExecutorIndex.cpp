@@ -28,6 +28,8 @@
 #include "Experience/Domain/SpeculativeExecutor/Acquire/AddRankCapByUserIdSpeculativeExecutor.h"
 #include "Experience/Domain/SpeculativeExecutor/Acquire/SetRankCapByUserIdSpeculativeExecutor.h"
 #include "Experience/Domain/SpeculativeExecutor/Acquire/MultiplyAcquireActionsByUserIdSpeculativeExecutor.h"
+#include "Experience/Domain/SpeculativeExecutor/Acquire/AddLevelSyncCapacityByUserIdSpeculativeExecutor.h"
+#include "Experience/Domain/SpeculativeExecutor/Acquire/SetLevelSyncCapacityByUserIdSpeculativeExecutor.h"
 
 #include "Core/Domain/Gs2.h"
 #include "Core/Domain/SpeculativeExecutor/PreparedSpeculativeCommit.h"
@@ -167,6 +169,50 @@ namespace Gs2::Experience::Domain::SpeculativeExecutor
             auto Request = Request::FMultiplyAcquireActionsByUserIdRequest::FromJson(RequestModelJson);
             Request = FMultiplyAcquireActionsByUserIdSpeculativeExecutor::Rate(Request, Rate);
             auto Future = FMultiplyAcquireActionsByUserIdSpeculativeExecutor::Execute(
+                Domain,
+                Service,
+                AccessToken,
+                Request
+            );
+            Future->StartSynchronousTask();
+            if (Future->GetTask().IsError())
+            {
+                return Future->GetTask().Error();
+            }
+            *Result = Future->GetTask().Result();
+        }
+        if (FAddLevelSyncCapacityByUserIdSpeculativeExecutor::Action() == NewAcquireAction->GetAction()) {
+            TSharedPtr<FJsonObject> RequestModelJson;
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(NewAcquireAction->GetRequest().IsSet() ? *NewAcquireAction->GetRequest() : "{}");
+                !FJsonSerializer::Deserialize(JsonReader, RequestModelJson))
+            {
+                return nullptr;
+            }
+            auto Request = Request::FAddLevelSyncCapacityByUserIdRequest::FromJson(RequestModelJson);
+            Request = FAddLevelSyncCapacityByUserIdSpeculativeExecutor::Rate(Request, Rate);
+            auto Future = FAddLevelSyncCapacityByUserIdSpeculativeExecutor::Execute(
+                Domain,
+                Service,
+                AccessToken,
+                Request
+            );
+            Future->StartSynchronousTask();
+            if (Future->GetTask().IsError())
+            {
+                return Future->GetTask().Error();
+            }
+            *Result = Future->GetTask().Result();
+        }
+        if (FSetLevelSyncCapacityByUserIdSpeculativeExecutor::Action() == NewAcquireAction->GetAction()) {
+            TSharedPtr<FJsonObject> RequestModelJson;
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(NewAcquireAction->GetRequest().IsSet() ? *NewAcquireAction->GetRequest() : "{}");
+                !FJsonSerializer::Deserialize(JsonReader, RequestModelJson))
+            {
+                return nullptr;
+            }
+            auto Request = Request::FSetLevelSyncCapacityByUserIdRequest::FromJson(RequestModelJson);
+            Request = FSetLevelSyncCapacityByUserIdSpeculativeExecutor::Rate(Request, Rate);
+            auto Future = FSetLevelSyncCapacityByUserIdSpeculativeExecutor::Execute(
                 Domain,
                 Service,
                 AccessToken,

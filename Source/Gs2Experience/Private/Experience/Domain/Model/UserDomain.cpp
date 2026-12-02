@@ -32,7 +32,11 @@
 #include "Experience/Domain/Model/UserAccessToken.h"
 #include "Experience/Domain/Model/Status.h"
 #include "Experience/Domain/Model/StatusAccessToken.h"
+#include "Experience/Domain/Model/LevelSync.h"
+#include "Experience/Domain/Model/LevelSyncAccessToken.h"
 #include "Experience/Model/Cache/Status.h"
+#include "Experience/Model/Cache/LevelSync.h"
+#include "Experience/Model/Cache/ExperienceModel.h"
 
 #include "Core/Domain/Gs2.h"
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"
@@ -221,6 +225,19 @@ namespace Gs2::Experience::Domain::Model
             UserId,
             ExperienceName == TEXT("") ? TOptional<FString>() : TOptional<FString>(ExperienceName),
             PropertyId == TEXT("") ? TOptional<FString>() : TOptional<FString>(PropertyId)
+        );
+    }
+
+    TSharedPtr<Gs2::Experience::Domain::Model::FLevelSyncDomain> FUserDomain::LevelSync(
+        const FString ExperienceName
+    )
+    {
+        return MakeShared<Gs2::Experience::Domain::Model::FLevelSyncDomain>(
+            Gs2,
+            Service,
+            NamespaceName,
+            UserId,
+            ExperienceName == TEXT("") ? TOptional<FString>() : TOptional<FString>(ExperienceName)
         );
     }
 

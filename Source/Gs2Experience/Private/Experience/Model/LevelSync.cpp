@@ -1,0 +1,649 @@
+/*
+ * Copyright 2016 Game Server Services, Inc. or its affiliates. All Rights
+ * Reserved.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License").
+ * You may not use this file except in compliance with the License.
+ * A copy of the License is located at
+ *
+ *  http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * or in the "license" file accompanying this file. This file is distributed
+ * on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+ * express or implied. See the License for the specific language governing
+ * permissions and limitations under the License.
+ */
+
+#include "Experience/Model/LevelSync.h"
+
+namespace Gs2::Experience::Model
+{
+    FLevelSync::FLevelSync():
+        LevelSyncIdValue(TOptional<FString>()),
+        ExperienceNameValue(TOptional<FString>()),
+        UserIdValue(TOptional<FString>()),
+        PropertyIdsValue(nullptr),
+        CapacityValue(TOptional<int32>()),
+        SyncRankValueValue(TOptional<int64>()),
+        CreatedAtValue(TOptional<int64>()),
+        UpdatedAtValue(TOptional<int64>()),
+        RevisionValue(TOptional<int64>())
+    {
+    }
+
+    FLevelSync::FLevelSync(
+        const FLevelSync& From
+    ):
+        LevelSyncIdValue(From.LevelSyncIdValue),
+        ExperienceNameValue(From.ExperienceNameValue),
+        UserIdValue(From.UserIdValue),
+        PropertyIdsValue(From.PropertyIdsValue),
+        CapacityValue(From.CapacityValue),
+        SyncRankValueValue(From.SyncRankValueValue),
+        CreatedAtValue(From.CreatedAtValue),
+        UpdatedAtValue(From.UpdatedAtValue),
+        RevisionValue(From.RevisionValue)
+    {
+    }
+
+    TSharedPtr<FLevelSync> FLevelSync::WithLevelSyncId(
+        const TOptional<FString> LevelSyncId
+    )
+    {
+        this->LevelSyncIdValue = LevelSyncId;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FLevelSync> FLevelSync::WithExperienceName(
+        const TOptional<FString> ExperienceName
+    )
+    {
+        this->ExperienceNameValue = ExperienceName;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FLevelSync> FLevelSync::WithUserId(
+        const TOptional<FString> UserId
+    )
+    {
+        this->UserIdValue = UserId;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FLevelSync> FLevelSync::WithPropertyIds(
+        const TSharedPtr<TArray<FString>> PropertyIds
+    )
+    {
+        this->PropertyIdsValue = PropertyIds;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FLevelSync> FLevelSync::WithCapacity(
+        const TOptional<int32> Capacity
+    )
+    {
+        this->CapacityValue = Capacity;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FLevelSync> FLevelSync::WithSyncRankValue(
+        const TOptional<int64> SyncRankValue
+    )
+    {
+        this->SyncRankValueValue = SyncRankValue;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FLevelSync> FLevelSync::WithCreatedAt(
+        const TOptional<int64> CreatedAt
+    )
+    {
+        this->CreatedAtValue = CreatedAt;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FLevelSync> FLevelSync::WithUpdatedAt(
+        const TOptional<int64> UpdatedAt
+    )
+    {
+        this->UpdatedAtValue = UpdatedAt;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FLevelSync> FLevelSync::WithRevision(
+        const TOptional<int64> Revision
+    )
+    {
+        this->RevisionValue = Revision;
+        return SharedThis(this);
+    }
+    TOptional<FString> FLevelSync::GetLevelSyncId() const
+    {
+        return LevelSyncIdValue;
+    }
+    TOptional<FString> FLevelSync::GetExperienceName() const
+    {
+        return ExperienceNameValue;
+    }
+    TOptional<FString> FLevelSync::GetUserId() const
+    {
+        return UserIdValue;
+    }
+    TSharedPtr<TArray<FString>> FLevelSync::GetPropertyIds() const
+    {
+        return PropertyIdsValue;
+    }
+    TOptional<int32> FLevelSync::GetCapacity() const
+    {
+        return CapacityValue;
+    }
+
+    FString FLevelSync::GetCapacityString() const
+    {
+        if (!CapacityValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString::Printf(TEXT("%d"), CapacityValue.GetValue());
+    }
+    TOptional<int64> FLevelSync::GetSyncRankValue() const
+    {
+        return SyncRankValueValue;
+    }
+
+    FString FLevelSync::GetSyncRankValueString() const
+    {
+        if (!SyncRankValueValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString::Printf(TEXT("%lld"), SyncRankValueValue.GetValue());
+    }
+    TOptional<int64> FLevelSync::GetCreatedAt() const
+    {
+        return CreatedAtValue;
+    }
+
+    FString FLevelSync::GetCreatedAtString() const
+    {
+        if (!CreatedAtValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString::Printf(TEXT("%lld"), CreatedAtValue.GetValue());
+    }
+    TOptional<int64> FLevelSync::GetUpdatedAt() const
+    {
+        return UpdatedAtValue;
+    }
+
+    FString FLevelSync::GetUpdatedAtString() const
+    {
+        if (!UpdatedAtValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString::Printf(TEXT("%lld"), UpdatedAtValue.GetValue());
+    }
+    TOptional<int64> FLevelSync::GetRevision() const
+    {
+        return RevisionValue;
+    }
+
+    FString FLevelSync::GetRevisionString() const
+    {
+        if (!RevisionValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString::Printf(TEXT("%lld"), RevisionValue.GetValue());
+    }
+
+    TOptional<FString> FLevelSync::GetRegionFromGrn(const FString Grn)
+    {
+        const auto Pattern = FRegexPattern(TEXT("grn:gs2:(?<region>.+):(?<ownerId>.+):experience:(?<namespaceName>.+):user:(?<userId>.+):levelSync:(?<experienceName>.+)"));
+        FRegexMatcher Matcher(Pattern, Grn);
+        while (Matcher.FindNext())
+        {
+            return Matcher.GetCaptureGroup(1);
+        }
+        return TOptional<FString>();
+    }
+
+    TOptional<FString> FLevelSync::GetOwnerIdFromGrn(const FString Grn)
+    {
+        const auto Pattern = FRegexPattern(TEXT("grn:gs2:(?<region>.+):(?<ownerId>.+):experience:(?<namespaceName>.+):user:(?<userId>.+):levelSync:(?<experienceName>.+)"));
+        FRegexMatcher Matcher(Pattern, Grn);
+        while (Matcher.FindNext())
+        {
+            return Matcher.GetCaptureGroup(2);
+        }
+        return TOptional<FString>();
+    }
+
+    TOptional<FString> FLevelSync::GetNamespaceNameFromGrn(const FString Grn)
+    {
+        const auto Pattern = FRegexPattern(TEXT("grn:gs2:(?<region>.+):(?<ownerId>.+):experience:(?<namespaceName>.+):user:(?<userId>.+):levelSync:(?<experienceName>.+)"));
+        FRegexMatcher Matcher(Pattern, Grn);
+        while (Matcher.FindNext())
+        {
+            return Matcher.GetCaptureGroup(3);
+        }
+        return TOptional<FString>();
+    }
+
+    TOptional<FString> FLevelSync::GetUserIdFromGrn(const FString Grn)
+    {
+        const auto Pattern = FRegexPattern(TEXT("grn:gs2:(?<region>.+):(?<ownerId>.+):experience:(?<namespaceName>.+):user:(?<userId>.+):levelSync:(?<experienceName>.+)"));
+        FRegexMatcher Matcher(Pattern, Grn);
+        while (Matcher.FindNext())
+        {
+            return Matcher.GetCaptureGroup(4);
+        }
+        return TOptional<FString>();
+    }
+
+    TOptional<FString> FLevelSync::GetExperienceNameFromGrn(const FString Grn)
+    {
+        const auto Pattern = FRegexPattern(TEXT("grn:gs2:(?<region>.+):(?<ownerId>.+):experience:(?<namespaceName>.+):user:(?<userId>.+):levelSync:(?<experienceName>.+)"));
+        FRegexMatcher Matcher(Pattern, Grn);
+        while (Matcher.FindNext())
+        {
+            return Matcher.GetCaptureGroup(5);
+        }
+        return TOptional<FString>();
+    }
+
+    TSharedPtr<FLevelSync> FLevelSync::FromJson(const TSharedPtr<FJsonObject> Data)
+    {
+        if (Data == nullptr) {
+            return nullptr;
+        }
+        return MakeShared<FLevelSync>()
+            ->WithLevelSyncId(Data->HasField(ANSI_TO_TCHAR("levelSyncId")) ? [Data]() -> TOptional<FString>
+                {
+                    FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("levelSyncId"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<FString>();
+                }() : TOptional<FString>())
+            ->WithExperienceName(Data->HasField(ANSI_TO_TCHAR("experienceName")) ? [Data]() -> TOptional<FString>
+                {
+                    FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("experienceName"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<FString>();
+                }() : TOptional<FString>())
+            ->WithUserId(Data->HasField(ANSI_TO_TCHAR("userId")) ? [Data]() -> TOptional<FString>
+                {
+                    FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("userId"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<FString>();
+                }() : TOptional<FString>())
+            ->WithPropertyIds(Data->HasField(ANSI_TO_TCHAR("propertyIds")) ? [Data]() -> TSharedPtr<TArray<FString>>
+                {
+                    if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("propertyIds")))
+                    {
+                        return nullptr;
+                    }
+                    auto v = MakeShared<TArray<FString>>();
+                    for (auto JsonObjectValue : Data->GetArrayField(ANSI_TO_TCHAR("propertyIds")))
+                    {
+                        v->Add(JsonObjectValue->AsString());
+                    }
+                    return v;
+                 }() : nullptr)
+            ->WithCapacity(Data->HasField(ANSI_TO_TCHAR("capacity")) ? [Data]() -> TOptional<int32>
+                {
+                    int32 v;
+                    if (Data->TryGetNumberField(ANSI_TO_TCHAR("capacity"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<int32>();
+                }() : TOptional<int32>())
+            ->WithSyncRankValue(Data->HasField(ANSI_TO_TCHAR("syncRankValue")) ? [Data]() -> TOptional<int64>
+                {
+                    int64 v;
+                    if (Data->TryGetNumberField(ANSI_TO_TCHAR("syncRankValue"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<int64>();
+                }() : TOptional<int64>())
+            ->WithCreatedAt(Data->HasField(ANSI_TO_TCHAR("createdAt")) ? [Data]() -> TOptional<int64>
+                {
+                    int64 v;
+                    if (Data->TryGetNumberField(ANSI_TO_TCHAR("createdAt"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<int64>();
+                }() : TOptional<int64>())
+            ->WithUpdatedAt(Data->HasField(ANSI_TO_TCHAR("updatedAt")) ? [Data]() -> TOptional<int64>
+                {
+                    int64 v;
+                    if (Data->TryGetNumberField(ANSI_TO_TCHAR("updatedAt"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<int64>();
+                }() : TOptional<int64>())
+            ->WithRevision(Data->HasField(ANSI_TO_TCHAR("revision")) ? [Data]() -> TOptional<int64>
+                {
+                    int64 v;
+                    if (Data->TryGetNumberField(ANSI_TO_TCHAR("revision"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<int64>();
+                }() : TOptional<int64>());
+    }
+
+    TSharedPtr<FJsonObject> FLevelSync::ToJson() const
+    {
+        const TSharedPtr<FJsonObject> JsonRootObject = MakeShared<FJsonObject>();
+        if (LevelSyncIdValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("levelSyncId"), LevelSyncIdValue.GetValue());
+        }
+        if (ExperienceNameValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("experienceName"), ExperienceNameValue.GetValue());
+        }
+        if (UserIdValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("userId"), UserIdValue.GetValue());
+        }
+        if (PropertyIdsValue != nullptr && PropertyIdsValue.IsValid())
+        {
+            TArray<TSharedPtr<FJsonValue>> v;
+            for (auto JsonObjectValue : *PropertyIdsValue)
+            {
+                v.Add(MakeShared<FJsonValueString>(JsonObjectValue));
+            }
+            JsonRootObject->SetArrayField(TEXT("propertyIds"), v);
+        }
+        if (CapacityValue.IsSet())
+        {
+            JsonRootObject->SetNumberField(TEXT("capacity"), CapacityValue.GetValue());
+        }
+        if (SyncRankValueValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("syncRankValue"), FString::Printf(TEXT("%lld"), SyncRankValueValue.GetValue()));
+        }
+        if (CreatedAtValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("createdAt"), FString::Printf(TEXT("%lld"), CreatedAtValue.GetValue()));
+        }
+        if (UpdatedAtValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("updatedAt"), FString::Printf(TEXT("%lld"), UpdatedAtValue.GetValue()));
+        }
+        if (RevisionValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("revision"), FString::Printf(TEXT("%lld"), RevisionValue.GetValue()));
+        }
+        return JsonRootObject;
+    }
+
+    FString FLevelSync::TypeName = "LevelSync";
+}
+#include "Experience/Model/Cache/LevelSync.h"
+
+namespace Gs2::Experience::Model::Cache
+{
+    FString FLevelSyncCache::CreateCacheParentKey(
+        TOptional<FString> CacheOwnerArgumentNamespaceName,
+        TOptional<FString> CacheOwnerArgumentUserId,
+        TOptional<int32> CacheOwnerArgumentTimeOffset
+    )
+    {
+        return FString("experience:")
+            + CacheOwnerArgumentNamespaceName.Get(FString()) + FString(":")
+            + CacheOwnerArgumentUserId.Get(FString()) + FString(":")
+            + FString::FromInt(CacheOwnerArgumentTimeOffset.Get(0)) + FString(":LevelSync");
+    }
+
+    FString FLevelSyncCache::CreateCacheKey(
+        TOptional<FString> CacheOwnerArgumentExperienceName
+    )
+    {
+        return
+            FString()
+            + CacheOwnerArgumentExperienceName.Get(FString())
+            ;
+    }
+
+    bool FLevelSyncCache::TryGet(
+        const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
+        TOptional<FString> CacheOwnerArgumentNamespaceName,
+        TOptional<FString> CacheOwnerArgumentUserId,
+        TOptional<FString> CacheOwnerArgumentExperienceName,
+        TOptional<int32> CacheOwnerArgumentTimeOffset,
+        Gs2::Experience::Model::FLevelSyncPtr* CacheOwnerArgumentOutItem
+    )
+    {
+        const auto CacheSnapshot = CacheOwnerArgumentCache;
+        if (!CacheSnapshot.IsValid())
+        {
+            if (CacheOwnerArgumentOutItem) *CacheOwnerArgumentOutItem = nullptr;
+            return false;
+        }
+        if (CacheOwnerArgumentOutItem) *CacheOwnerArgumentOutItem = nullptr;
+        if (!CacheOwnerArgumentUserId.IsSet()) return false;
+        Gs2::Experience::Model::FLevelSyncPtr CacheOwnerValue;
+        const bool CacheOwnerFound = CacheSnapshot->TryGet<Gs2::Experience::Model::FLevelSync>(
+            CreateCacheParentKey(
+                CacheOwnerArgumentNamespaceName,
+                CacheOwnerArgumentUserId,
+                CacheOwnerArgumentTimeOffset
+            ),
+            CreateCacheKey(
+                CacheOwnerArgumentExperienceName
+            ),
+            &CacheOwnerValue
+        );
+        if (CacheOwnerArgumentOutItem) *CacheOwnerArgumentOutItem = CacheOwnerFound ? CacheOwnerValue : nullptr;
+        return CacheOwnerFound;
+    }
+
+    void FLevelSyncCache::Put(
+        const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
+        TOptional<FString> CacheOwnerArgumentNamespaceName,
+        TOptional<FString> CacheOwnerArgumentUserId,
+        TOptional<FString> CacheOwnerArgumentExperienceName,
+        TOptional<int32> CacheOwnerArgumentTimeOffset,
+        const Gs2::Experience::Model::FLevelSyncPtr& CacheOwnerArgumentItem
+    )
+    {
+        const auto CacheSnapshot = CacheOwnerArgumentCache;
+        if (!CacheSnapshot.IsValid()) return;
+        if (!CacheOwnerArgumentUserId.IsSet()) return;
+        const auto CacheOwnerParentKey = CreateCacheParentKey(
+            CacheOwnerArgumentNamespaceName,
+            CacheOwnerArgumentUserId,
+            CacheOwnerArgumentTimeOffset
+        );
+        const auto CacheOwnerKey = CreateCacheKey(
+            CacheOwnerArgumentExperienceName
+        );
+        auto CacheOwnerValue = CacheOwnerArgumentItem;
+        Gs2::Experience::Model::FLevelSyncPtr CacheOwnerExisting;
+        bool CacheOwnerFound = CacheSnapshot->TryGet<Gs2::Experience::Model::FLevelSync>(CacheOwnerParentKey, CacheOwnerKey, &CacheOwnerExisting);
+        if (CacheOwnerFound && CacheOwnerExisting.IsValid() && CacheOwnerValue.IsValid() &&
+            CacheOwnerExisting->GetCreatedAt().IsSet() && CacheOwnerValue->GetCreatedAt().IsSet() &&
+            CacheOwnerExisting->GetRevision().IsSet() && CacheOwnerValue->GetRevision().IsSet() &&
+            CacheOwnerExisting->GetCreatedAt() != CacheOwnerValue->GetCreatedAt())
+        {
+            if (*CacheOwnerExisting->GetCreatedAt() > *CacheOwnerValue->GetCreatedAt()) return;
+            // A recreated model starts a separate revision sequence.
+            CacheOwnerFound = false;
+        }
+        if (CacheOwnerFound)
+        {
+            const int64 CacheOwnerOldRevision = CacheOwnerExisting.IsValid() ? CacheOwnerExisting->GetRevision().Get(-1) : -1;
+            const int64 CacheOwnerNewRevision = CacheOwnerValue.IsValid() ? CacheOwnerValue->GetRevision().Get(-1) : -1;
+            if (CacheOwnerOldRevision > CacheOwnerNewRevision && CacheOwnerNewRevision > 1) return;
+            if (CacheOwnerOldRevision == CacheOwnerNewRevision) return;
+        }
+        CacheSnapshot->Put(Gs2::Experience::Model::FLevelSync::TypeName, CacheOwnerParentKey, CacheOwnerKey, CacheOwnerValue,
+            FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+        );
+    }
+
+    FString FLevelSyncCache::PutUserData(
+        const Gs2::Core::Domain::FCacheDatabasePtr& Cache,
+        TOptional<FString> NamespaceName,
+        TOptional<FString> UserId,
+        TOptional<int32> TimeOffset,
+        const Gs2::Experience::Model::FLevelSyncPtr& Item
+    )
+    {
+        if (!Item.IsValid()) return FString();
+        Put(
+            Cache,
+            NamespaceName,
+            UserId,
+            Item->GetExperienceName(),
+            TimeOffset,
+            Item
+        );
+        return CreateCacheParentKey(
+            NamespaceName,
+            UserId,
+            TimeOffset
+        );
+    }
+
+    void FLevelSyncCache::Delete(
+        const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
+        TOptional<FString> CacheOwnerArgumentNamespaceName,
+        TOptional<FString> CacheOwnerArgumentUserId,
+        TOptional<FString> CacheOwnerArgumentExperienceName,
+        TOptional<int32> CacheOwnerArgumentTimeOffset
+    )
+    {
+        const auto CacheSnapshot = CacheOwnerArgumentCache;
+        if (!CacheSnapshot.IsValid()) return;
+        if (!CacheOwnerArgumentUserId.IsSet()) return;
+        CacheSnapshot->Delete(Gs2::Experience::Model::FLevelSync::TypeName, CreateCacheParentKey(
+            CacheOwnerArgumentNamespaceName,
+            CacheOwnerArgumentUserId,
+            CacheOwnerArgumentTimeOffset
+        ), CreateCacheKey(
+            CacheOwnerArgumentExperienceName
+        ));
+    }
+
+    Gs2::Core::Model::FGs2ErrorPtr FLevelSyncCache::Fetch(
+        const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
+        TOptional<FString> CacheOwnerArgumentNamespaceName,
+        TOptional<FString> CacheOwnerArgumentUserId,
+        TOptional<FString> CacheOwnerArgumentExperienceName,
+        TOptional<int32> CacheOwnerArgumentTimeOffset,
+        const TFunction<Gs2::Core::Model::FGs2ErrorPtr(Gs2::Experience::Model::FLevelSyncPtr*)>& CacheOwnerArgumentFetchImpl,
+        Gs2::Experience::Model::FLevelSyncPtr* CacheOwnerArgumentOutItem
+    )
+    {
+        const auto CacheSnapshot = CacheOwnerArgumentCache;
+        const auto FetchImplSnapshot = CacheOwnerArgumentFetchImpl;
+        if (CacheOwnerArgumentOutItem) *CacheOwnerArgumentOutItem = nullptr;
+        if (!FetchImplSnapshot)
+        {
+            if (CacheOwnerArgumentOutItem) *CacheOwnerArgumentOutItem = nullptr;
+            const auto Details = MakeShared<TArray<TSharedPtr<Gs2::Core::Model::FGs2ErrorDetail>>>();
+            Details->Add(MakeShared<Gs2::Core::Model::FGs2ErrorDetail>(TEXT("fetchImpl"), TEXT("fetchImpl is required."), TEXT("required")));
+            return MakeShared<Gs2::Core::Model::FBadRequestError>(Details);
+        }
+        Gs2::Experience::Model::FLevelSyncPtr CacheOwnerFetchedItem;
+        const auto CacheOwnerError = FetchImplSnapshot(&CacheOwnerFetchedItem);
+        if ((!CacheOwnerError || CacheOwnerError->IsChildOf(Gs2::Core::Model::FNotFoundError::Class)) && !CacheOwnerArgumentUserId.IsSet())
+        {
+            if (CacheOwnerArgumentOutItem) *CacheOwnerArgumentOutItem = nullptr;
+            const auto Details = MakeShared<TArray<TSharedPtr<Gs2::Core::Model::FGs2ErrorDetail>>>();
+            Details->Add(MakeShared<Gs2::Core::Model::FGs2ErrorDetail>(TEXT("userId"), TEXT("userId is required."), TEXT("required")));
+            return MakeShared<Gs2::Core::Model::FBadRequestError>(Details);
+        }
+        if (!CacheOwnerError)
+        {
+            Put(
+                CacheSnapshot,
+                CacheOwnerArgumentNamespaceName,
+                CacheOwnerArgumentUserId,
+                CacheOwnerArgumentExperienceName,
+                CacheOwnerArgumentTimeOffset,
+                CacheOwnerFetchedItem
+            );
+            if (CacheOwnerArgumentOutItem) *CacheOwnerArgumentOutItem = CacheOwnerFetchedItem;
+            return nullptr;
+        }
+        if (!CacheOwnerError->IsChildOf(Gs2::Core::Model::FNotFoundError::Class))
+        {
+            if (CacheOwnerArgumentOutItem) *CacheOwnerArgumentOutItem = nullptr;
+            return CacheOwnerError;
+        }
+        Put(
+            CacheSnapshot,
+            CacheOwnerArgumentNamespaceName,
+            CacheOwnerArgumentUserId,
+            CacheOwnerArgumentExperienceName,
+            CacheOwnerArgumentTimeOffset,
+            nullptr
+        );
+        if (CacheOwnerArgumentOutItem) *CacheOwnerArgumentOutItem = nullptr;
+        const auto CacheOwnerDetails = CacheOwnerError->GetErrors();
+        if (CacheOwnerDetails.IsValid() && CacheOwnerDetails->Num() > 0 && (*CacheOwnerDetails)[0].IsValid() && (*CacheOwnerDetails)[0]->GetComponent() == TEXT("levelSync"))
+        {
+            return nullptr;
+        }
+        if (CacheOwnerArgumentOutItem) *CacheOwnerArgumentOutItem = nullptr;
+        return CacheOwnerError;
+    }
+
+    Gs2::Core::Domain::CallbackID FLevelSyncCache::ListSubscribe(
+        const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
+        TOptional<FString> CacheOwnerArgumentNamespaceName,
+        TOptional<FString> CacheOwnerArgumentUserId,
+        TOptional<int32> CacheOwnerArgumentTimeOffset,
+        TFunction<void(TArray<Gs2::Experience::Model::FLevelSyncPtr>)> CacheOwnerArgumentCallback
+    )
+    {
+        const auto CacheSnapshot = CacheOwnerArgumentCache;
+        if (!CacheSnapshot.IsValid()) return 0;
+        return CacheSnapshot->ListSubscribeTyped(Gs2::Experience::Model::FLevelSync::TypeName, CreateCacheParentKey(
+            CacheOwnerArgumentNamespaceName,
+            CacheOwnerArgumentUserId,
+            CacheOwnerArgumentTimeOffset
+        ), [CacheOwnerArgumentCallback](const TArray<FGs2ObjectPtr>& CacheOwnerValues)
+        {
+            TArray<Gs2::Experience::Model::FLevelSyncPtr> CacheOwnerTypedValues;
+            for (const auto& CacheOwnerValue : CacheOwnerValues) if (CacheOwnerValue) CacheOwnerTypedValues.Add(StaticCastSharedPtr<Gs2::Experience::Model::FLevelSync>(CacheOwnerValue));
+            if (CacheOwnerArgumentCallback) CacheOwnerArgumentCallback(CacheOwnerTypedValues);
+        });
+    }
+
+    void FLevelSyncCache::ListUnsubscribe(
+        const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
+        TOptional<FString> CacheOwnerArgumentNamespaceName,
+        TOptional<FString> CacheOwnerArgumentUserId,
+        TOptional<int32> CacheOwnerArgumentTimeOffset,
+        Gs2::Core::Domain::CallbackID CacheOwnerArgumentCallbackID
+    )
+    {
+        const auto CacheSnapshot = CacheOwnerArgumentCache;
+        if (!CacheSnapshot.IsValid()) return;
+        CacheSnapshot->ListUnsubscribe(Gs2::Experience::Model::FLevelSync::TypeName, CreateCacheParentKey(
+            CacheOwnerArgumentNamespaceName,
+            CacheOwnerArgumentUserId,
+            CacheOwnerArgumentTimeOffset
+        ), CacheOwnerArgumentCallbackID);
+    }
+}

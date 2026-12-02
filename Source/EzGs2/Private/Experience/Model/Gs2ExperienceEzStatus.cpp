@@ -59,6 +59,14 @@ namespace Gs2::UE5::Experience::Model
         return SharedThis(this);
     }
 
+    TSharedPtr<FEzStatus> FEzStatus::WithEffectiveRankValue(
+        const TOptional<int64> EffectiveRankValue
+    )
+    {
+        this->EffectiveRankValueValue = EffectiveRankValue;
+        return SharedThis(this);
+    }
+
     TSharedPtr<FEzStatus> FEzStatus::WithNextRankUpExperienceValue(
         const TOptional<int64> NextRankUpExperienceValue
     )
@@ -113,6 +121,19 @@ namespace Gs2::UE5::Experience::Model
         }
         return FString::Printf(TEXT("%lld"), RankCapValueValue.GetValue());
     }
+    TOptional<int64> FEzStatus::GetEffectiveRankValue() const
+    {
+        return EffectiveRankValueValue;
+    }
+
+    FString FEzStatus::GetEffectiveRankValueString() const
+    {
+        if (!EffectiveRankValueValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString::Printf(TEXT("%lld"), EffectiveRankValueValue.GetValue());
+    }
     TOptional<int64> FEzStatus::GetNextRankUpExperienceValue() const
     {
         return NextRankUpExperienceValueValue;
@@ -135,6 +156,7 @@ namespace Gs2::UE5::Experience::Model
             ->WithExperienceValue(ExperienceValueValue)
             ->WithRankValue(RankValueValue)
             ->WithRankCapValue(RankCapValueValue)
+            ->WithEffectiveRankValue(EffectiveRankValueValue)
             ->WithNextRankUpExperienceValue(NextRankUpExperienceValueValue);
     }
 
@@ -150,6 +172,7 @@ namespace Gs2::UE5::Experience::Model
             ->WithExperienceValue(Model->GetExperienceValue())
             ->WithRankValue(Model->GetRankValue())
             ->WithRankCapValue(Model->GetRankCapValue())
+            ->WithEffectiveRankValue(Model->GetEffectiveRankValue())
             ->WithNextRankUpExperienceValue(Model->GetNextRankUpExperienceValue());
     }
 }
