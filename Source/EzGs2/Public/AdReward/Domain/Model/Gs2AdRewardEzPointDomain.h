@@ -19,6 +19,7 @@
 #include "CoreMinimal.h"
 #include "AdReward/Domain/Model/Point.h"
 #include "AdReward/Model/Gs2AdRewardEzPoint.h"
+#include "AdReward/Model/Gs2AdRewardEzAcquireAction.h"
 #include "Gs2AdRewardEzPointDomain.h"
 #include "Core/EzTransactionDomain.h"
 #include "Util/Net/GameSession.h"
@@ -34,6 +35,7 @@ namespace Gs2::UE5::AdReward::Domain::Model
         Gs2::UE5::Util::FGs2ConnectionPtr ConnectionValue;
 
         public:
+        TSharedPtr<TArray<TSharedPtr<Gs2::UE5::AdReward::Model::FEzAcquireAction>>> RevertAcquireActions() const;
         TOptional<FString> NamespaceName() const;
         TOptional<FString> UserId() const;
 

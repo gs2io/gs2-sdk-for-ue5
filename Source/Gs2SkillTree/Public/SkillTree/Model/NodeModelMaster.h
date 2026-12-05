@@ -31,7 +31,6 @@ namespace Gs2::SkillTree::Model
         TOptional<FString> MetadataValue;
         TSharedPtr<TArray<TSharedPtr<FVerifyAction>>> ReleaseVerifyActionsValue;
         TSharedPtr<TArray<TSharedPtr<FConsumeAction>>> ReleaseConsumeActionsValue;
-        TOptional<float> RestrainReturnRateValue;
         TSharedPtr<TArray<FString>> PremiseNodeNamesValue;
         TOptional<int64> CreatedAtValue;
         TOptional<int64> UpdatedAtValue;
@@ -50,7 +49,6 @@ namespace Gs2::SkillTree::Model
         TSharedPtr<FNodeModelMaster> WithMetadata(const TOptional<FString> Metadata);
         TSharedPtr<FNodeModelMaster> WithReleaseVerifyActions(const TSharedPtr<TArray<TSharedPtr<FVerifyAction>>> ReleaseVerifyActions);
         TSharedPtr<FNodeModelMaster> WithReleaseConsumeActions(const TSharedPtr<TArray<TSharedPtr<FConsumeAction>>> ReleaseConsumeActions);
-        TSharedPtr<FNodeModelMaster> WithRestrainReturnRate(const TOptional<float> RestrainReturnRate);
         TSharedPtr<FNodeModelMaster> WithPremiseNodeNames(const TSharedPtr<TArray<FString>> PremiseNodeNames);
         TSharedPtr<FNodeModelMaster> WithCreatedAt(const TOptional<int64> CreatedAt);
         TSharedPtr<FNodeModelMaster> WithUpdatedAt(const TOptional<int64> UpdatedAt);
@@ -62,8 +60,6 @@ namespace Gs2::SkillTree::Model
         TOptional<FString> GetMetadata() const;
         TSharedPtr<TArray<TSharedPtr<FVerifyAction>>> GetReleaseVerifyActions() const;
         TSharedPtr<TArray<TSharedPtr<FConsumeAction>>> GetReleaseConsumeActions() const;
-        TOptional<float> GetRestrainReturnRate() const;
-        FString GetRestrainReturnRateString() const;
         TSharedPtr<TArray<FString>> GetPremiseNodeNames() const;
         TOptional<int64> GetCreatedAt() const;
         FString GetCreatedAtString() const;

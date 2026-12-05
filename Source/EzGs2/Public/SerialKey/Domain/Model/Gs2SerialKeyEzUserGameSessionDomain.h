@@ -20,6 +20,7 @@
 #include "SerialKey/Domain/Model/UserAccessToken.h"
 #include "SerialKey/Model/Gs2SerialKeyEzCampaignModel.h"
 #include "SerialKey/Model/Gs2SerialKeyEzSerialKey.h"
+#include "SerialKey/Model/Gs2SerialKeyEzAcquireAction.h"
 #include "Gs2SerialKeyEzSerialKeyGameSessionDomain.h"
 #include "Gs2SerialKeyEzUserGameSessionDomain.h"
 #include "Core/EzTransactionGameSessionDomain.h"

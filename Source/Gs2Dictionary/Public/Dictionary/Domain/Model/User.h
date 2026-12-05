@@ -61,7 +61,12 @@ namespace Gs2::Dictionary::Domain::Model
         const Gs2::Dictionary::FGs2DictionaryRestClientPtr Client;
 
         public:
+        TSharedPtr<TArray<TSharedPtr<Gs2::Dictionary::Model::FAcquireAction>>> RevertAcquireActions;
         TOptional<FString> NextPageToken;
+        TSharedPtr<TArray<TSharedPtr<Gs2::Dictionary::Model::FAcquireAction>>> GetRevertAcquireActions() const
+        {
+            return RevertAcquireActions;
+        }
         TOptional<FString> GetNextPageToken() const
         {
             return NextPageToken;

@@ -31,6 +31,7 @@ namespace Gs2::Inventory::Request
         TOptional<FString> InventoryNameValue;
         TOptional<FString> UserIdValue;
         TSharedPtr<TArray<TSharedPtr<Model::FConsumeCount>>> ConsumeCountsValue;
+        TOptional<bool> IgnoreBuffValue;
         TOptional<FString> TimeOffsetTokenValue;
         TOptional<FString> DuplicationAvoiderValue;
         
@@ -47,6 +48,7 @@ namespace Gs2::Inventory::Request
         TSharedPtr<FConsumeSimpleItemsByUserIdRequest> WithInventoryName(const TOptional<FString> InventoryName);
         TSharedPtr<FConsumeSimpleItemsByUserIdRequest> WithUserId(const TOptional<FString> UserId);
         TSharedPtr<FConsumeSimpleItemsByUserIdRequest> WithConsumeCounts(const TSharedPtr<TArray<TSharedPtr<Model::FConsumeCount>>> ConsumeCounts);
+        TSharedPtr<FConsumeSimpleItemsByUserIdRequest> WithIgnoreBuff(const TOptional<bool> IgnoreBuff);
         TSharedPtr<FConsumeSimpleItemsByUserIdRequest> WithTimeOffsetToken(const TOptional<FString> TimeOffsetToken);
         TSharedPtr<FConsumeSimpleItemsByUserIdRequest> WithDuplicationAvoider(const TOptional<FString> DuplicationAvoider);
 
@@ -54,6 +56,8 @@ namespace Gs2::Inventory::Request
         TOptional<FString> GetNamespaceName() const;
         TOptional<FString> GetInventoryName() const;
         TOptional<FString> GetUserId() const;TSharedPtr<TArray<TSharedPtr<Model::FConsumeCount>>> GetConsumeCounts() const;
+        TOptional<bool> GetIgnoreBuff() const;
+        FString GetIgnoreBuffString() const;
         TOptional<FString> GetTimeOffsetToken() const;
         TOptional<FString> GetDuplicationAvoider() const;
 

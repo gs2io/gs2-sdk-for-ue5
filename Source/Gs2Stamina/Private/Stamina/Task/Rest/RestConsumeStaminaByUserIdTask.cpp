@@ -99,6 +99,10 @@ namespace Gs2::Stamina::Task::Rest
             {
                 JsonRootObject->SetNumberField(TEXT("consumeValue"), this->Request->GetConsumeValue().GetValue());
             }
+            if (this->Request->GetIgnoreBuff().IsSet())
+            {
+                JsonRootObject->SetBoolField(TEXT("ignoreBuff"), this->Request->GetIgnoreBuff().GetValue());
+            }
             if (this->Request->GetContextStack().IsSet())
             {
                 JsonRootObject->SetStringField(TEXT("contextStack"), this->Request->GetContextStack().GetValue());

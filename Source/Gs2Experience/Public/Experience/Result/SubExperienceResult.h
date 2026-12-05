@@ -18,12 +18,14 @@
 
 #include "CoreMinimal.h"
 #include "../Model/Status.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Experience::Result
 {
     class GS2EXPERIENCE_API FSubExperienceResult final : public TSharedFromThis<FSubExperienceResult>
     {
         TSharedPtr<Model::FStatus> ItemValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Experience::Result
         ~FSubExperienceResult() = default;
 
         TSharedPtr<FSubExperienceResult> WithItem(const TSharedPtr<Model::FStatus> Item);
+        TSharedPtr<FSubExperienceResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<Model::FStatus> GetItem() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FSubExperienceResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

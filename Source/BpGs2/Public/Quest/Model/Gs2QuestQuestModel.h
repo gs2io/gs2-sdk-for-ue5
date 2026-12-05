@@ -56,6 +56,8 @@ struct FGs2QuestQuestModelValue
     UPROPERTY(Category = Gs2, BlueprintReadOnly)
     TArray<FGs2QuestConsumeAction> ConsumeActions = TArray<FGs2QuestConsumeAction>();
     UPROPERTY(Category = Gs2, BlueprintReadOnly)
+    FString FailedAcquireActionsMode = "";
+    UPROPERTY(Category = Gs2, BlueprintReadOnly)
     TArray<FGs2QuestAcquireAction> FailedAcquireActions = TArray<FGs2QuestAcquireAction>();
     UPROPERTY(Category = Gs2, BlueprintReadOnly)
     TArray<FString> PremiseQuestNames = TArray<FString>();
@@ -110,6 +112,7 @@ inline FGs2QuestQuestModelValue EzQuestModelToFGs2QuestQuestModelValue(
         }
         return r;
     }() : TArray<FGs2QuestConsumeAction>();
+    Value.FailedAcquireActionsMode = Model->GetFailedAcquireActionsMode() ? *Model->GetFailedAcquireActionsMode() : "";
     Value.FailedAcquireActions = Model->GetFailedAcquireActions() ? [&]
     {
         TArray<FGs2QuestAcquireAction> r;
@@ -168,6 +171,7 @@ inline Gs2::UE5::Quest::Model::FEzQuestModelPtr FGs2QuestQuestModelValueToEzQues
             }
             return r;
         }())
+        ->WithFailedAcquireActionsMode(Model.FailedAcquireActionsMode)
         ->WithFailedAcquireActions([&]{
             auto r = MakeShared<TArray<Gs2::UE5::Quest::Model::FEzAcquireActionPtr>>();
             for (auto v : Model.FailedAcquireActions) {

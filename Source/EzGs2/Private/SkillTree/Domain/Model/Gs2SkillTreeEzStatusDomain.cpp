@@ -19,6 +19,21 @@
 namespace Gs2::UE5::SkillTree::Domain::Model
 {
 
+    TSharedPtr<TArray<TSharedPtr<Gs2::UE5::SkillTree::Model::FEzAcquireAction>>> FEzStatusDomain::RevertAcquireActions() const
+    {
+        return [&]{
+            auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::SkillTree::Model::FEzAcquireAction>>>();
+            for (auto Value : *Domain->RevertAcquireActions) {
+                Result->Add(
+                    Gs2::UE5::SkillTree::Model::FEzAcquireAction::FromModel(
+                        Value
+                    )
+                );
+            }
+            return Result;
+        }();
+    }
+
     TOptional<FString> FEzStatusDomain::NamespaceName() const
     {
         return Domain->NamespaceName;

@@ -19,6 +19,7 @@
 #include "CoreMinimal.h"
 #include "../Model/Mold.h"
 #include "../Model/MoldModel.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Formation::Result
 {
@@ -26,6 +27,7 @@ namespace Gs2::Formation::Result
     {
         TSharedPtr<Model::FMold> ItemValue;
         TSharedPtr<Model::FMoldModel> MoldModelValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -37,9 +39,11 @@ namespace Gs2::Formation::Result
 
         TSharedPtr<FSubMoldCapacityByUserIdResult> WithItem(const TSharedPtr<Model::FMold> Item);
         TSharedPtr<FSubMoldCapacityByUserIdResult> WithMoldModel(const TSharedPtr<Model::FMoldModel> MoldModel);
+        TSharedPtr<FSubMoldCapacityByUserIdResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<Model::FMold> GetItem() const;
         TSharedPtr<Model::FMoldModel> GetMoldModel() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FSubMoldCapacityByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

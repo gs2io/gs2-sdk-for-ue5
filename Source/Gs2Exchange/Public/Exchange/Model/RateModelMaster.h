@@ -35,6 +35,8 @@ namespace Gs2::Exchange::Model
         TOptional<FString> TimingTypeValue;
         TOptional<int32> LockTimeValue;
         TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> AcquireActionsValue;
+        TOptional<FString> CancelModeValue;
+        TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> CancelAcquireActionsValue;
         TOptional<int64> CreatedAtValue;
         TOptional<int64> UpdatedAtValue;
         TOptional<int64> RevisionValue;
@@ -55,6 +57,8 @@ namespace Gs2::Exchange::Model
         TSharedPtr<FRateModelMaster> WithTimingType(const TOptional<FString> TimingType);
         TSharedPtr<FRateModelMaster> WithLockTime(const TOptional<int32> LockTime);
         TSharedPtr<FRateModelMaster> WithAcquireActions(const TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> AcquireActions);
+        TSharedPtr<FRateModelMaster> WithCancelMode(const TOptional<FString> CancelMode);
+        TSharedPtr<FRateModelMaster> WithCancelAcquireActions(const TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> CancelAcquireActions);
         TSharedPtr<FRateModelMaster> WithCreatedAt(const TOptional<int64> CreatedAt);
         TSharedPtr<FRateModelMaster> WithUpdatedAt(const TOptional<int64> UpdatedAt);
         TSharedPtr<FRateModelMaster> WithRevision(const TOptional<int64> Revision);
@@ -69,6 +73,8 @@ namespace Gs2::Exchange::Model
         TOptional<int32> GetLockTime() const;
         FString GetLockTimeString() const;
         TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> GetAcquireActions() const;
+        TOptional<FString> GetCancelMode() const;
+        TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> GetCancelAcquireActions() const;
         TOptional<int64> GetCreatedAt() const;
         FString GetCreatedAtString() const;
         TOptional<int64> GetUpdatedAt() const;

@@ -207,6 +207,12 @@
 #include "Task/Rest/BatchReadMessagesByUserIdTask.h"
 #include "Task/WebSocket/BatchReadMessagesByUserIdTask.h"
 
+// RestoreMessageByUserId
+#include "Request/RestoreMessageByUserIdRequest.h"
+#include "Result/RestoreMessageByUserIdResult.h"
+#include "Task/Rest/RestoreMessageByUserIdTask.h"
+#include "Task/WebSocket/RestoreMessageByUserIdTask.h"
+
 // DeleteMessage
 #include "Request/DeleteMessageRequest.h"
 #include "Result/DeleteMessageResult.h"
@@ -224,6 +230,18 @@
 #include "Result/SendByStampSheetResult.h"
 #include "Task/Rest/SendByStampSheetTask.h"
 #include "Task/WebSocket/SendByStampSheetTask.h"
+
+// CloseByStampSheet
+#include "Request/CloseByStampSheetRequest.h"
+#include "Result/CloseByStampSheetResult.h"
+#include "Task/Rest/CloseByStampSheetTask.h"
+#include "Task/WebSocket/CloseByStampSheetTask.h"
+
+// RestoreByStampSheet
+#include "Request/RestoreByStampSheetRequest.h"
+#include "Result/RestoreByStampSheetResult.h"
+#include "Task/Rest/RestoreByStampSheetTask.h"
+#include "Task/WebSocket/RestoreByStampSheetTask.h"
 
 // OpenByStampTask
 #include "Request/OpenByStampTaskRequest.h"

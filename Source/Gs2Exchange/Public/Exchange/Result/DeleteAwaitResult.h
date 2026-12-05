@@ -18,12 +18,14 @@
 
 #include "CoreMinimal.h"
 #include "../Model/Await.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Exchange::Result
 {
     class GS2EXCHANGE_API FDeleteAwaitResult final : public TSharedFromThis<FDeleteAwaitResult>
     {
         TSharedPtr<Model::FAwait> ItemValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Exchange::Result
         ~FDeleteAwaitResult() = default;
 
         TSharedPtr<FDeleteAwaitResult> WithItem(const TSharedPtr<Model::FAwait> Item);
+        TSharedPtr<FDeleteAwaitResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<Model::FAwait> GetItem() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FDeleteAwaitResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

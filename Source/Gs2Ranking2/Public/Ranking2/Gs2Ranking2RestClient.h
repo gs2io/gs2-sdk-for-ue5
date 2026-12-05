@@ -100,6 +100,8 @@
 #include "Task/Rest/DeleteGlobalRankingReceivedRewardByUserIdTask.h"
 #include "Request/CreateGlobalRankingReceivedRewardByStampTaskRequest.h"
 #include "Task/Rest/CreateGlobalRankingReceivedRewardByStampTaskTask.h"
+#include "Request/DeleteGlobalRankingReceivedRewardByStampSheetRequest.h"
+#include "Task/Rest/DeleteGlobalRankingReceivedRewardByStampSheetTask.h"
 #include "Request/DescribeGlobalRankingsRequest.h"
 #include "Task/Rest/DescribeGlobalRankingsTask.h"
 #include "Request/DescribeGlobalRankingsByUserIdRequest.h"
@@ -162,6 +164,8 @@
 #include "Task/Rest/DeleteClusterRankingReceivedRewardByUserIdTask.h"
 #include "Request/CreateClusterRankingReceivedRewardByStampTaskRequest.h"
 #include "Task/Rest/CreateClusterRankingReceivedRewardByStampTaskTask.h"
+#include "Request/DeleteClusterRankingReceivedRewardByStampSheetRequest.h"
+#include "Task/Rest/DeleteClusterRankingReceivedRewardByStampSheetTask.h"
 #include "Request/DescribeClusterRankingsRequest.h"
 #include "Task/Rest/DescribeClusterRankingsTask.h"
 #include "Request/DescribeClusterRankingsByUserIdRequest.h"
@@ -414,6 +418,10 @@ namespace Gs2::Ranking2
             const Request::FCreateGlobalRankingReceivedRewardByStampTaskRequestPtr Request
         ) const;
 
+        TSharedPtr<FAsyncTask<Task::Rest::FDeleteGlobalRankingReceivedRewardByStampSheetTask>> DeleteGlobalRankingReceivedRewardByStampSheet(
+            const Request::FDeleteGlobalRankingReceivedRewardByStampSheetRequestPtr Request
+        ) const;
+
         TSharedPtr<FAsyncTask<Task::Rest::FDescribeGlobalRankingsTask>> DescribeGlobalRankings(
             const Request::FDescribeGlobalRankingsRequestPtr Request
         ) const;
@@ -536,6 +544,10 @@ namespace Gs2::Ranking2
 
         TSharedPtr<FAsyncTask<Task::Rest::FCreateClusterRankingReceivedRewardByStampTaskTask>> CreateClusterRankingReceivedRewardByStampTask(
             const Request::FCreateClusterRankingReceivedRewardByStampTaskRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FDeleteClusterRankingReceivedRewardByStampSheetTask>> DeleteClusterRankingReceivedRewardByStampSheet(
+            const Request::FDeleteClusterRankingReceivedRewardByStampSheetRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::Rest::FDescribeClusterRankingsTask>> DescribeClusterRankings(

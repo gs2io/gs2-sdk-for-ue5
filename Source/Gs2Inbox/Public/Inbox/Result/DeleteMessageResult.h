@@ -18,12 +18,14 @@
 
 #include "CoreMinimal.h"
 #include "../Model/Message.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Inbox::Result
 {
     class GS2INBOX_API FDeleteMessageResult final : public TSharedFromThis<FDeleteMessageResult>
     {
         TSharedPtr<Model::FMessage> ItemValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Inbox::Result
         ~FDeleteMessageResult() = default;
 
         TSharedPtr<FDeleteMessageResult> WithItem(const TSharedPtr<Model::FMessage> Item);
+        TSharedPtr<FDeleteMessageResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<Model::FMessage> GetItem() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FDeleteMessageResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

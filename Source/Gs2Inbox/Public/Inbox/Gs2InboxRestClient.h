@@ -74,12 +74,18 @@
 #include "Task/Rest/BatchReadMessagesTask.h"
 #include "Request/BatchReadMessagesByUserIdRequest.h"
 #include "Task/Rest/BatchReadMessagesByUserIdTask.h"
+#include "Request/RestoreMessageByUserIdRequest.h"
+#include "Task/Rest/RestoreMessageByUserIdTask.h"
 #include "Request/DeleteMessageRequest.h"
 #include "Task/Rest/DeleteMessageTask.h"
 #include "Request/DeleteMessageByUserIdRequest.h"
 #include "Task/Rest/DeleteMessageByUserIdTask.h"
 #include "Request/SendByStampSheetRequest.h"
 #include "Task/Rest/SendByStampSheetTask.h"
+#include "Request/CloseByStampSheetRequest.h"
+#include "Task/Rest/CloseByStampSheetTask.h"
+#include "Request/RestoreByStampSheetRequest.h"
+#include "Task/Rest/RestoreByStampSheetTask.h"
 #include "Request/OpenByStampTaskRequest.h"
 #include "Task/Rest/OpenByStampTaskTask.h"
 #include "Request/DeleteMessageByStampTaskRequest.h"
@@ -238,6 +244,10 @@ namespace Gs2::Inbox
             const Request::FBatchReadMessagesByUserIdRequestPtr Request
         ) const;
 
+        TSharedPtr<FAsyncTask<Task::Rest::FRestoreMessageByUserIdTask>> RestoreMessageByUserId(
+            const Request::FRestoreMessageByUserIdRequestPtr Request
+        ) const;
+
         TSharedPtr<FAsyncTask<Task::Rest::FDeleteMessageTask>> DeleteMessage(
             const Request::FDeleteMessageRequestPtr Request
         ) const;
@@ -248,6 +258,14 @@ namespace Gs2::Inbox
 
         TSharedPtr<FAsyncTask<Task::Rest::FSendByStampSheetTask>> SendByStampSheet(
             const Request::FSendByStampSheetRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FCloseByStampSheetTask>> CloseByStampSheet(
+            const Request::FCloseByStampSheetRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FRestoreByStampSheetTask>> RestoreByStampSheet(
+            const Request::FRestoreByStampSheetRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::Rest::FOpenByStampTaskTask>> OpenByStampTask(

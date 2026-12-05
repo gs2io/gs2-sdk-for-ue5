@@ -72,6 +72,11 @@ namespace Gs2::Showcase::Domain::Model
         const Gs2::Showcase::FGs2ShowcaseRestClientPtr Client;
 
         public:
+        TSharedPtr<TArray<TSharedPtr<Gs2::Showcase::Model::FAcquireAction>>> RevertAcquireActions;
+        TSharedPtr<TArray<TSharedPtr<Gs2::Showcase::Model::FAcquireAction>>> GetRevertAcquireActions() const
+        {
+            return RevertAcquireActions;
+        }
         TOptional<FString> NamespaceName;
         Gs2::Auth::Model::FAccessTokenPtr AccessToken;
         TOptional<FString> UserId() const { return AccessToken->GetUserId(); }

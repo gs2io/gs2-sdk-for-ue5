@@ -21,6 +21,7 @@
 #include "Schedule/Model/Gs2ScheduleEzTrigger.h"
 #include "Schedule/Model/Gs2ScheduleEzEvent.h"
 #include "Schedule/Model/Gs2ScheduleEzRepeatSchedule.h"
+#include "Schedule/Model/Gs2ScheduleEzAcquireAction.h"
 #include "Gs2ScheduleEzTriggerGameSessionDomain.h"
 #include "Schedule/Domain/Iterator/Gs2ScheduleEzDescribeTriggersIterator.h"
 #include "Core/EzTransactionGameSessionDomain.h"
@@ -38,6 +39,7 @@ namespace Gs2::UE5::Schedule::Domain::Model
         Gs2::UE5::Util::FGs2ConnectionPtr ConnectionValue;
 
         public:
+        TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Schedule::Model::FEzAcquireAction>>> RevertAcquireActions() const;
         TOptional<FString> NamespaceName() const;
         TOptional<FString> UserId() const;
         TOptional<FString> TriggerName() const;

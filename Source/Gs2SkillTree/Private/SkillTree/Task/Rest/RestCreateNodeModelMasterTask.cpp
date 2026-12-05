@@ -114,10 +114,6 @@ namespace Gs2::SkillTree::Task::Rest
                 }
                 JsonRootObject->SetArrayField(TEXT("releaseConsumeActions"), v);
             }
-            if (this->Request->GetRestrainReturnRate().IsSet())
-            {
-                JsonRootObject->SetNumberField(TEXT("restrainReturnRate"), this->Request->GetRestrainReturnRate().GetValue());
-            }
             if (this->Request->GetPremiseNodeNames() != nullptr && this->Request->GetPremiseNodeNames().IsValid())
             {
                 TArray<TSharedPtr<FJsonValue>> v;

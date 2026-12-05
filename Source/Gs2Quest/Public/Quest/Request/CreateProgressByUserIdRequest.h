@@ -19,6 +19,7 @@
 #include "CoreMinimal.h"
 #include "Dom/JsonObject.h"
 #include "../Model/Config.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Quest::Request
 {
@@ -32,6 +33,7 @@ namespace Gs2::Quest::Request
         TOptional<FString> QuestModelIdValue;
         TOptional<bool> ForceValue;
         TSharedPtr<TArray<TSharedPtr<Model::FConfig>>> ConfigValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         TOptional<FString> TimeOffsetTokenValue;
         TOptional<FString> DuplicationAvoiderValue;
         
@@ -49,6 +51,7 @@ namespace Gs2::Quest::Request
         TSharedPtr<FCreateProgressByUserIdRequest> WithQuestModelId(const TOptional<FString> QuestModelId);
         TSharedPtr<FCreateProgressByUserIdRequest> WithForce(const TOptional<bool> Force);
         TSharedPtr<FCreateProgressByUserIdRequest> WithConfig(const TSharedPtr<TArray<TSharedPtr<Model::FConfig>>> Config);
+        TSharedPtr<FCreateProgressByUserIdRequest> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
         TSharedPtr<FCreateProgressByUserIdRequest> WithTimeOffsetToken(const TOptional<FString> TimeOffsetToken);
         TSharedPtr<FCreateProgressByUserIdRequest> WithDuplicationAvoider(const TOptional<FString> DuplicationAvoider);
 
@@ -57,7 +60,7 @@ namespace Gs2::Quest::Request
         TOptional<FString> GetUserId() const;
         TOptional<FString> GetQuestModelId() const;
         TOptional<bool> GetForce() const;
-        FString GetForceString() const;TSharedPtr<TArray<TSharedPtr<Model::FConfig>>> GetConfig() const;
+        FString GetForceString() const;TSharedPtr<TArray<TSharedPtr<Model::FConfig>>> GetConfig() const;TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
         TOptional<FString> GetTimeOffsetToken() const;
         TOptional<FString> GetDuplicationAvoider() const;
 

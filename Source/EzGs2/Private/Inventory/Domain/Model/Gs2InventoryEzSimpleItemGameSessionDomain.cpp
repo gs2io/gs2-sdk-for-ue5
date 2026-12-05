@@ -29,6 +29,21 @@ namespace Gs2::UE5::Inventory::Domain::Model
         return Domain->Signature;
     }
 
+    TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Inventory::Model::FEzAcquireAction>>> FEzSimpleItemGameSessionDomain::RevertAcquireActions() const
+    {
+        return [&]{
+            auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Inventory::Model::FEzAcquireAction>>>();
+            for (auto Value : *Domain->RevertAcquireActions) {
+                Result->Add(
+                    Gs2::UE5::Inventory::Model::FEzAcquireAction::FromModel(
+                        Value
+                    )
+                );
+            }
+            return Result;
+        }();
+    }
+
     TOptional<FString> FEzSimpleItemGameSessionDomain::NamespaceName() const
     {
         return Domain->NamespaceName;

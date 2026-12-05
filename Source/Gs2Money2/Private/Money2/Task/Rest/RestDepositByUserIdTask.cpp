@@ -103,6 +103,10 @@ namespace Gs2::Money2::Task::Rest
                 }
                 JsonRootObject->SetArrayField(TEXT("depositTransactions"), v);
             }
+            if (this->Request->GetIgnoreBuff().IsSet())
+            {
+                JsonRootObject->SetBoolField(TEXT("ignoreBuff"), this->Request->GetIgnoreBuff().GetValue());
+            }
             if (this->Request->GetContextStack().IsSet())
             {
                 JsonRootObject->SetStringField(TEXT("contextStack"), this->Request->GetContextStack().GetValue());

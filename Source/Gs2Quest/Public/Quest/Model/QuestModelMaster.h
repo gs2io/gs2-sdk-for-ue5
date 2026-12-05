@@ -37,6 +37,7 @@ namespace Gs2::Quest::Model
         TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> FirstCompleteAcquireActionsValue;
         TSharedPtr<TArray<TSharedPtr<FVerifyAction>>> VerifyActionsValue;
         TSharedPtr<TArray<TSharedPtr<FConsumeAction>>> ConsumeActionsValue;
+        TOptional<FString> FailedAcquireActionsModeValue;
         TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> FailedAcquireActionsValue;
         TSharedPtr<TArray<FString>> PremiseQuestNamesValue;
         TOptional<int64> CreatedAtValue;
@@ -60,6 +61,7 @@ namespace Gs2::Quest::Model
         TSharedPtr<FQuestModelMaster> WithFirstCompleteAcquireActions(const TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> FirstCompleteAcquireActions);
         TSharedPtr<FQuestModelMaster> WithVerifyActions(const TSharedPtr<TArray<TSharedPtr<FVerifyAction>>> VerifyActions);
         TSharedPtr<FQuestModelMaster> WithConsumeActions(const TSharedPtr<TArray<TSharedPtr<FConsumeAction>>> ConsumeActions);
+        TSharedPtr<FQuestModelMaster> WithFailedAcquireActionsMode(const TOptional<FString> FailedAcquireActionsMode);
         TSharedPtr<FQuestModelMaster> WithFailedAcquireActions(const TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> FailedAcquireActions);
         TSharedPtr<FQuestModelMaster> WithPremiseQuestNames(const TSharedPtr<TArray<FString>> PremiseQuestNames);
         TSharedPtr<FQuestModelMaster> WithCreatedAt(const TOptional<int64> CreatedAt);
@@ -76,6 +78,7 @@ namespace Gs2::Quest::Model
         TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> GetFirstCompleteAcquireActions() const;
         TSharedPtr<TArray<TSharedPtr<FVerifyAction>>> GetVerifyActions() const;
         TSharedPtr<TArray<TSharedPtr<FConsumeAction>>> GetConsumeActions() const;
+        TOptional<FString> GetFailedAcquireActionsMode() const;
         TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> GetFailedAcquireActions() const;
         TSharedPtr<TArray<FString>> GetPremiseQuestNames() const;
         TOptional<int64> GetCreatedAt() const;

@@ -54,6 +54,7 @@ namespace Gs2::UE5::Ranking2::Domain::Model
         Gs2::UE5::Util::FGs2ConnectionPtr ConnectionValue;
 
         public:
+        TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Ranking2::Model::FEzAcquireAction>>> RevertAcquireActions() const;
         TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Ranking2::Model::FEzAcquireAction>>> AcquireActions() const;
         TOptional<FString> NamespaceName() const;
         TOptional<FString> RankingName() const;

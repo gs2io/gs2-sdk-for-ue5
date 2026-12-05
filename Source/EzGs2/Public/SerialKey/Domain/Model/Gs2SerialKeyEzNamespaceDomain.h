@@ -20,6 +20,7 @@
 #include "SerialKey/Domain/Model/Namespace.h"
 #include "SerialKey/Model/Gs2SerialKeyEzCampaignModel.h"
 #include "SerialKey/Model/Gs2SerialKeyEzSerialKey.h"
+#include "SerialKey/Model/Gs2SerialKeyEzAcquireAction.h"
 #include "Gs2SerialKeyEzCampaignModelDomain.h"
 #include "Gs2SerialKeyEzUserDomain.h"
 #include "Gs2SerialKeyEzUserDomain.h"

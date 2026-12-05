@@ -31,6 +31,7 @@ namespace Gs2::Inventory::Request
         TOptional<FString> UserIdValue;
         TOptional<FString> ItemNameValue;
         TOptional<FString> ConsumeCountValue;
+        TOptional<bool> IgnoreBuffValue;
         TOptional<FString> TimeOffsetTokenValue;
         TOptional<FString> DuplicationAvoiderValue;
         
@@ -48,6 +49,7 @@ namespace Gs2::Inventory::Request
         TSharedPtr<FConsumeBigItemByUserIdRequest> WithUserId(const TOptional<FString> UserId);
         TSharedPtr<FConsumeBigItemByUserIdRequest> WithItemName(const TOptional<FString> ItemName);
         TSharedPtr<FConsumeBigItemByUserIdRequest> WithConsumeCount(const TOptional<FString> ConsumeCount);
+        TSharedPtr<FConsumeBigItemByUserIdRequest> WithIgnoreBuff(const TOptional<bool> IgnoreBuff);
         TSharedPtr<FConsumeBigItemByUserIdRequest> WithTimeOffsetToken(const TOptional<FString> TimeOffsetToken);
         TSharedPtr<FConsumeBigItemByUserIdRequest> WithDuplicationAvoider(const TOptional<FString> DuplicationAvoider);
 
@@ -57,6 +59,8 @@ namespace Gs2::Inventory::Request
         TOptional<FString> GetUserId() const;
         TOptional<FString> GetItemName() const;
         TOptional<FString> GetConsumeCount() const;
+        TOptional<bool> GetIgnoreBuff() const;
+        FString GetIgnoreBuffString() const;
         TOptional<FString> GetTimeOffsetToken() const;
         TOptional<FString> GetDuplicationAvoider() const;
 

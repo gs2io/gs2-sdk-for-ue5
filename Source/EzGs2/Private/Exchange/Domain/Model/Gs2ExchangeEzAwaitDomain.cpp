@@ -19,6 +19,21 @@
 namespace Gs2::UE5::Exchange::Domain::Model
 {
 
+    TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Exchange::Model::FEzAcquireAction>>> FEzAwaitDomain::RevertAcquireActions() const
+    {
+        return [&]{
+            auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Exchange::Model::FEzAcquireAction>>>();
+            for (auto Value : *Domain->RevertAcquireActions) {
+                Result->Add(
+                    Gs2::UE5::Exchange::Model::FEzAcquireAction::FromModel(
+                        Value
+                    )
+                );
+            }
+            return Result;
+        }();
+    }
+
     TOptional<FString> FEzAwaitDomain::NamespaceName() const
     {
         return Domain->NamespaceName;

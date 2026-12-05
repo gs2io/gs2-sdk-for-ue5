@@ -56,6 +56,11 @@ namespace Gs2::Money::Domain::Model
         const Gs2::Money::FGs2MoneyRestClientPtr Client;
 
         public:
+        TSharedPtr<TArray<TSharedPtr<Gs2::Money::Model::FAcquireAction>>> RevertAcquireActions;
+        TSharedPtr<TArray<TSharedPtr<Gs2::Money::Model::FAcquireAction>>> GetRevertAcquireActions() const
+        {
+            return RevertAcquireActions;
+        }
         TOptional<FString> NamespaceName;
         Gs2::Auth::Model::FAccessTokenPtr AccessToken;
         TOptional<FString> UserId() const { return AccessToken->GetUserId(); }

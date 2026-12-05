@@ -30,6 +30,7 @@
 #include "Inventory/Model/Gs2InventoryEzBigItem.h"
 #include "Inventory/Model/Gs2InventoryEzConsumeCount.h"
 #include "Inventory/Model/Gs2InventoryEzAcquireCount.h"
+#include "Inventory/Model/Gs2InventoryEzAcquireAction.h"
 #include "Gs2InventoryEzInventoryDomain.h"
 #include "Gs2InventoryEzUserDomain.h"
 #include "Gs2InventoryEzUserDomain.h"

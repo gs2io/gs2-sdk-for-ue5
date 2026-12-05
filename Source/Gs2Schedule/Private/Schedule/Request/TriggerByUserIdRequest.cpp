@@ -25,6 +25,8 @@ namespace Gs2::Schedule::Request
         TriggerStrategyValue(TOptional<FString>()),
         TtlValue(TOptional<int32>()),
         EventIdValue(TOptional<FString>()),
+        TriggeredAtValue(TOptional<int64>()),
+        ExpiresAtValue(TOptional<int64>()),
         TimeOffsetTokenValue(TOptional<FString>())
     {
     }
@@ -38,6 +40,8 @@ namespace Gs2::Schedule::Request
         TriggerStrategyValue(From.TriggerStrategyValue),
         TtlValue(From.TtlValue),
         EventIdValue(From.EventIdValue),
+        TriggeredAtValue(From.TriggeredAtValue),
+        ExpiresAtValue(From.ExpiresAtValue),
         TimeOffsetTokenValue(From.TimeOffsetTokenValue)
     {
     }
@@ -95,6 +99,22 @@ namespace Gs2::Schedule::Request
     )
     {
         this->EventIdValue = EventId;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FTriggerByUserIdRequest> FTriggerByUserIdRequest::WithTriggeredAt(
+        const TOptional<int64> TriggeredAt
+    )
+    {
+        this->TriggeredAtValue = TriggeredAt;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FTriggerByUserIdRequest> FTriggerByUserIdRequest::WithExpiresAt(
+        const TOptional<int64> ExpiresAt
+    )
+    {
+        this->ExpiresAtValue = ExpiresAt;
         return SharedThis(this);
     }
 
@@ -156,6 +176,34 @@ namespace Gs2::Schedule::Request
     TOptional<FString> FTriggerByUserIdRequest::GetEventId() const
     {
         return EventIdValue;
+    }
+
+    TOptional<int64> FTriggerByUserIdRequest::GetTriggeredAt() const
+    {
+        return TriggeredAtValue;
+    }
+
+    FString FTriggerByUserIdRequest::GetTriggeredAtString() const
+    {
+        if (!TriggeredAtValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString::Printf(TEXT("%lld"), TriggeredAtValue.GetValue());
+    }
+
+    TOptional<int64> FTriggerByUserIdRequest::GetExpiresAt() const
+    {
+        return ExpiresAtValue;
+    }
+
+    FString FTriggerByUserIdRequest::GetExpiresAtString() const
+    {
+        if (!ExpiresAtValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString::Printf(TEXT("%lld"), ExpiresAtValue.GetValue());
     }
 
     TOptional<FString> FTriggerByUserIdRequest::GetTimeOffsetToken() const
@@ -229,6 +277,24 @@ namespace Gs2::Schedule::Request
                   }
                   return TOptional<FString>();
               }() : TOptional<FString>())
+            ->WithTriggeredAt(Data->HasField(ANSI_TO_TCHAR("triggeredAt")) ? [Data]() -> TOptional<int64>
+              {
+                  int64 v;
+                    if (Data->TryGetNumberField(ANSI_TO_TCHAR("triggeredAt"), v))
+                  {
+                        return TOptional(v);
+                  }
+                  return TOptional<int64>();
+              }() : TOptional<int64>())
+            ->WithExpiresAt(Data->HasField(ANSI_TO_TCHAR("expiresAt")) ? [Data]() -> TOptional<int64>
+              {
+                  int64 v;
+                    if (Data->TryGetNumberField(ANSI_TO_TCHAR("expiresAt"), v))
+                  {
+                        return TOptional(v);
+                  }
+                  return TOptional<int64>();
+              }() : TOptional<int64>())
             ->WithTimeOffsetToken(Data->HasField(ANSI_TO_TCHAR("timeOffsetToken")) ? [Data]() -> TOptional<FString>
               {
                   FString v("");
@@ -271,6 +337,14 @@ namespace Gs2::Schedule::Request
         if (EventIdValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("eventId"), EventIdValue.GetValue());
+        }
+        if (TriggeredAtValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("triggeredAt"), FString::Printf(TEXT("%lld"), TriggeredAtValue.GetValue()));
+        }
+        if (ExpiresAtValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("expiresAt"), FString::Printf(TEXT("%lld"), ExpiresAtValue.GetValue()));
         }
         if (TimeOffsetTokenValue.IsSet())
         {

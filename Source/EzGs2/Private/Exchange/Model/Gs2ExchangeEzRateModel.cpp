@@ -74,6 +74,14 @@ namespace Gs2::UE5::Exchange::Model
         this->AcquireActionsValue = AcquireActions;
         return SharedThis(this);
     }
+
+    TSharedPtr<FEzRateModel> FEzRateModel::WithCancelMode(
+        const TOptional<FString> CancelMode
+    )
+    {
+        this->CancelModeValue = CancelMode;
+        return SharedThis(this);
+    }
     TOptional<FString> FEzRateModel::GetName() const
     {
         return NameValue;
@@ -110,6 +118,10 @@ namespace Gs2::UE5::Exchange::Model
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Exchange::Model::FEzAcquireAction>>> FEzRateModel::GetAcquireActions() const
     {
         return AcquireActionsValue;
+    }
+    TOptional<FString> FEzRateModel::GetCancelMode() const
+    {
+        return CancelModeValue;
     }
 
     Gs2::Exchange::Model::FRateModelPtr FEzRateModel::ToModel() const
@@ -160,7 +172,8 @@ namespace Gs2::UE5::Exchange::Model
                     }
                     return v;
                 }()
-            );
+            )
+            ->WithCancelMode(CancelModeValue);
     }
 
     TSharedPtr<FEzRateModel> FEzRateModel::FromModel(const Gs2::Exchange::Model::FRateModelPtr Model)
@@ -215,6 +228,7 @@ namespace Gs2::UE5::Exchange::Model
                     }
                     return v;
                 }()
-            );
+            )
+            ->WithCancelMode(Model->GetCancelMode());
     }
 }

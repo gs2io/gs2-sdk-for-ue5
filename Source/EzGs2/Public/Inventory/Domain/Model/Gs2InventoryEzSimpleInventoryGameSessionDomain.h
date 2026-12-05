@@ -30,6 +30,7 @@
 #include "Inventory/Model/Gs2InventoryEzBigItem.h"
 #include "Inventory/Model/Gs2InventoryEzConsumeCount.h"
 #include "Inventory/Model/Gs2InventoryEzAcquireCount.h"
+#include "Inventory/Model/Gs2InventoryEzAcquireAction.h"
 #include "Gs2InventoryEzSimpleItemGameSessionDomain.h"
 #include "Inventory/Domain/Iterator/Gs2InventoryEzDescribeSimpleItemsIterator.h"
 #include "Gs2InventoryEzSimpleInventoryGameSessionDomain.h"
@@ -48,6 +49,7 @@ namespace Gs2::UE5::Inventory::Domain::Model
         Gs2::UE5::Util::FGs2ConnectionPtr ConnectionValue;
 
         public:
+        TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Inventory::Model::FEzAcquireAction>>> RevertAcquireActions() const;
         TOptional<FString> NextPageToken() const;
         TOptional<FString> NamespaceName() const;
         TOptional<FString> UserId() const;

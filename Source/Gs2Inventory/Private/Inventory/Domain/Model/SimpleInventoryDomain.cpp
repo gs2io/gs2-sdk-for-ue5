@@ -237,6 +237,10 @@ namespace Gs2::Inventory::Domain::Model
             );
         }
         }
+        if (ResultModel != nullptr)
+        {
+            Self->RevertAcquireActions = Domain->RevertAcquireActions = ResultModel->GetRevertAcquireActions();
+        }
         *Result = Domain;
         return nullptr;
     }

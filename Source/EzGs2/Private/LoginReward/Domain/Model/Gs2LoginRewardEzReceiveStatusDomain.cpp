@@ -19,6 +19,21 @@
 namespace Gs2::UE5::LoginReward::Domain::Model
 {
 
+    TSharedPtr<TArray<TSharedPtr<Gs2::UE5::LoginReward::Model::FEzAcquireAction>>> FEzReceiveStatusDomain::RevertAcquireActions() const
+    {
+        return [&]{
+            auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::LoginReward::Model::FEzAcquireAction>>>();
+            for (auto Value : *Domain->RevertAcquireActions) {
+                Result->Add(
+                    Gs2::UE5::LoginReward::Model::FEzAcquireAction::FromModel(
+                        Value
+                    )
+                );
+            }
+            return Result;
+        }();
+    }
+
     TOptional<FString> FEzReceiveStatusDomain::NamespaceName() const
     {
         return Domain->NamespaceName;

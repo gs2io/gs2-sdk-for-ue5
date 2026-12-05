@@ -19,14 +19,16 @@
 namespace Gs2::Dictionary::Result
 {
     FDeleteEntriesByUserIdResult::FDeleteEntriesByUserIdResult():
-        ItemsValue(nullptr)
+        ItemsValue(nullptr),
+        RevertAcquireActionsValue(nullptr)
     {
     }
 
     FDeleteEntriesByUserIdResult::FDeleteEntriesByUserIdResult(
         const FDeleteEntriesByUserIdResult& From
     ):
-        ItemsValue(From.ItemsValue)
+        ItemsValue(From.ItemsValue),
+        RevertAcquireActionsValue(From.RevertAcquireActionsValue)
     {
     }
 
@@ -38,6 +40,14 @@ namespace Gs2::Dictionary::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FDeleteEntriesByUserIdResult> FDeleteEntriesByUserIdResult::WithRevertAcquireActions(
+        const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions
+    )
+    {
+        this->RevertAcquireActionsValue = RevertAcquireActions;
+        return SharedThis(this);
+    }
+
     TSharedPtr<TArray<TSharedPtr<Model::FEntry>>> FDeleteEntriesByUserIdResult::GetItems() const
     {
         if (!ItemsValue.IsValid())
@@ -45,6 +55,15 @@ namespace Gs2::Dictionary::Result
             return nullptr;
         }
         return ItemsValue;
+    }
+
+    TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> FDeleteEntriesByUserIdResult::GetRevertAcquireActions() const
+    {
+        if (!RevertAcquireActionsValue.IsValid())
+        {
+            return nullptr;
+        }
+        return RevertAcquireActionsValue;
     }
 
     TSharedPtr<FDeleteEntriesByUserIdResult> FDeleteEntriesByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -65,6 +84,19 @@ namespace Gs2::Dictionary::Result
                         v->Add(Model::FEntry::FromJson(JsonObjectValue->AsObject()));
                     }
                     return v;
+                 }() : nullptr)
+            ->WithRevertAcquireActions(Data->HasField(ANSI_TO_TCHAR("revertAcquireActions")) ? [Data]() -> TSharedPtr<TArray<Model::FAcquireActionPtr>>
+                 {
+                    if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("revertAcquireActions")))
+                    {
+                        return nullptr;
+                    }
+                    auto v = MakeShared<TArray<Model::FAcquireActionPtr>>();
+                    for (auto JsonObjectValue : Data->GetArrayField(ANSI_TO_TCHAR("revertAcquireActions")))
+                    {
+                        v->Add(Model::FAcquireAction::FromJson(JsonObjectValue->AsObject()));
+                    }
+                    return v;
                  }() : nullptr);
     }
 
@@ -79,6 +111,15 @@ namespace Gs2::Dictionary::Result
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("items"), v);
+        }
+        if (RevertAcquireActionsValue != nullptr && RevertAcquireActionsValue.IsValid())
+        {
+            TArray<TSharedPtr<FJsonValue>> v;
+            for (auto JsonObjectValue : *RevertAcquireActionsValue)
+            {
+                v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+            }
+            JsonRootObject->SetArrayField(TEXT("revertAcquireActions"), v);
         }
         return JsonRootObject;
     }

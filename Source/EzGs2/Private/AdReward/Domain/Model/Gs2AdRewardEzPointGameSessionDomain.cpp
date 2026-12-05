@@ -19,6 +19,21 @@
 namespace Gs2::UE5::AdReward::Domain::Model
 {
 
+    TSharedPtr<TArray<TSharedPtr<Gs2::UE5::AdReward::Model::FEzAcquireAction>>> FEzPointGameSessionDomain::RevertAcquireActions() const
+    {
+        return [&]{
+            auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::AdReward::Model::FEzAcquireAction>>>();
+            for (auto Value : *Domain->RevertAcquireActions) {
+                Result->Add(
+                    Gs2::UE5::AdReward::Model::FEzAcquireAction::FromModel(
+                        Value
+                    )
+                );
+            }
+            return Result;
+        }();
+    }
+
     TOptional<FString> FEzPointGameSessionDomain::NamespaceName() const
     {
         return Domain->NamespaceName;

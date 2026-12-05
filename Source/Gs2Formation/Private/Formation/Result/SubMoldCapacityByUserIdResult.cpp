@@ -20,7 +20,8 @@ namespace Gs2::Formation::Result
 {
     FSubMoldCapacityByUserIdResult::FSubMoldCapacityByUserIdResult():
         ItemValue(nullptr),
-        MoldModelValue(nullptr)
+        MoldModelValue(nullptr),
+        RevertAcquireActionsValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Formation::Result
         const FSubMoldCapacityByUserIdResult& From
     ):
         ItemValue(From.ItemValue),
-        MoldModelValue(From.MoldModelValue)
+        MoldModelValue(From.MoldModelValue),
+        RevertAcquireActionsValue(From.RevertAcquireActionsValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Formation::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FSubMoldCapacityByUserIdResult> FSubMoldCapacityByUserIdResult::WithRevertAcquireActions(
+        const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions
+    )
+    {
+        this->RevertAcquireActionsValue = RevertAcquireActions;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FMold> FSubMoldCapacityByUserIdResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -64,6 +74,15 @@ namespace Gs2::Formation::Result
             return nullptr;
         }
         return MoldModelValue;
+    }
+
+    TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> FSubMoldCapacityByUserIdResult::GetRevertAcquireActions() const
+    {
+        if (!RevertAcquireActionsValue.IsValid())
+        {
+            return nullptr;
+        }
+        return RevertAcquireActionsValue;
     }
 
     TSharedPtr<FSubMoldCapacityByUserIdResult> FSubMoldCapacityByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -87,6 +106,19 @@ namespace Gs2::Formation::Result
                         return nullptr;
                     }
                     return Model::FMoldModel::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("moldModel")));
+                 }() : nullptr)
+            ->WithRevertAcquireActions(Data->HasField(ANSI_TO_TCHAR("revertAcquireActions")) ? [Data]() -> TSharedPtr<TArray<Model::FAcquireActionPtr>>
+                 {
+                    if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("revertAcquireActions")))
+                    {
+                        return nullptr;
+                    }
+                    auto v = MakeShared<TArray<Model::FAcquireActionPtr>>();
+                    for (auto JsonObjectValue : Data->GetArrayField(ANSI_TO_TCHAR("revertAcquireActions")))
+                    {
+                        v->Add(Model::FAcquireAction::FromJson(JsonObjectValue->AsObject()));
+                    }
+                    return v;
                  }() : nullptr);
     }
 
@@ -100,6 +132,15 @@ namespace Gs2::Formation::Result
         if (MoldModelValue != nullptr && MoldModelValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("moldModel"), MoldModelValue->ToJson());
+        }
+        if (RevertAcquireActionsValue != nullptr && RevertAcquireActionsValue.IsValid())
+        {
+            TArray<TSharedPtr<FJsonValue>> v;
+            for (auto JsonObjectValue : *RevertAcquireActionsValue)
+            {
+                v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+            }
+            JsonRootObject->SetArrayField(TEXT("revertAcquireActions"), v);
         }
         return JsonRootObject;
     }

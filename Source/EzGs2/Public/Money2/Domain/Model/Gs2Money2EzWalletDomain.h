@@ -28,6 +28,7 @@
 #include "Money2/Model/Gs2Money2EzGooglePlayContent.h"
 #include "Money2/Model/Gs2Money2EzAppleAppStoreSubscriptionContent.h"
 #include "Money2/Model/Gs2Money2EzGooglePlaySubscriptionContent.h"
+#include "Money2/Model/Gs2Money2EzAcquireAction.h"
 #include "Gs2Money2EzWalletDomain.h"
 #include "Core/EzTransactionDomain.h"
 #include "Util/Net/GameSession.h"
@@ -44,6 +45,7 @@ namespace Gs2::UE5::Money2::Domain::Model
 
         public:
         TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Money2::Model::FEzDepositTransaction>>> WithdrawTransactions() const;
+        TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Money2::Model::FEzAcquireAction>>> RevertAcquireActions() const;
         TOptional<FString> NamespaceName() const;
         TOptional<FString> UserId() const;
         TOptional<int32> Slot() const;

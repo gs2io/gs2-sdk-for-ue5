@@ -18,6 +18,7 @@
 
 #include "CoreMinimal.h"
 #include "SkillTree/Domain/Model/Gs2SkillTreeEzStatusGameSessionDomain.h"
+#include "SkillTree/Model/Gs2SkillTreeAcquireAction.h"
 #include "Core/BpGs2Constant.h"
 #include "Gs2SkillTreeStatus.generated.h"
 
@@ -42,6 +43,8 @@ struct FGs2SkillTreeStatusValue
     FString PropertyId = "";
     UPROPERTY(Category = Gs2, BlueprintReadOnly)
     TArray<FString> ReleasedNodeNames = TArray<FString>();
+    UPROPERTY(Category = Gs2, BlueprintReadOnly)
+    TArray<FGs2SkillTreeAcquireAction> RevertAcquireActions = TArray<FGs2SkillTreeAcquireAction>();
 };
 
 inline FGs2SkillTreeStatusValue EzStatusToFGs2SkillTreeStatusValue(
@@ -65,6 +68,15 @@ inline FGs2SkillTreeStatusValue EzStatusToFGs2SkillTreeStatusValue(
         }
         return r;
     }() : TArray<FString>();
+    Value.RevertAcquireActions = Model->GetRevertAcquireActions() ? [&]
+    {
+        TArray<FGs2SkillTreeAcquireAction> r;
+        for (auto v : *Model->GetRevertAcquireActions())
+        {
+            r.Add(EzAcquireActionToFGs2SkillTreeAcquireAction(v));
+        }
+        return r;
+    }() : TArray<FGs2SkillTreeAcquireAction>();
     return Value;
 }
 
@@ -80,6 +92,13 @@ inline Gs2::UE5::SkillTree::Model::FEzStatusPtr FGs2SkillTreeStatusValueToEzStat
             auto r = MakeShared<TArray<FString>>();
             for (auto v : Model.ReleasedNodeNames) {
                 r->Add(v);
+            }
+            return r;
+        }())
+        ->WithRevertAcquireActions([&]{
+            auto r = MakeShared<TArray<Gs2::UE5::SkillTree::Model::FEzAcquireActionPtr>>();
+            for (auto v : Model.RevertAcquireActions) {
+                r->Add(FGs2SkillTreeAcquireActionToEzAcquireAction(v));
             }
             return r;
         }());

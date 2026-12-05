@@ -600,6 +600,44 @@ namespace Gs2::SkillTree::Domain
                     }
 
         }
+        if (Method == "RestoreStatusByUserId") {
+            TSharedPtr<FJsonObject> RequestModelJson;
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(Request);
+                !FJsonSerializer::Deserialize(JsonReader, RequestModelJson))
+            {
+                return;
+            }
+            TSharedPtr<FJsonObject> ResultModelJson;
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(Result);
+                !FJsonSerializer::Deserialize(JsonReader, ResultModelJson))
+            {
+                return;
+            }
+            const auto RequestModel = Gs2::SkillTree::Request::FRestoreStatusByUserIdRequest::FromJson(RequestModelJson);
+            const auto ResultModel = Gs2::SkillTree::Result::FRestoreStatusByUserIdResult::FromJson(ResultModelJson);
+
+                    if (ResultModel.IsValid() && ResultModel->GetItem() != nullptr)
+                    {
+
+                if (!ResultModel.IsValid() || !ResultModel->GetItem().IsValid())
+                    {
+                      return;
+                      }if (!ResultModel.IsValid() || !((ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>())).IsSet())
+                    {
+                      return;
+                      }
+                Gs2::SkillTree::Model::Cache::FStatusCache::Put(
+                    Gs2->Cache,
+
+                    RequestModel->GetNamespaceName(),
+                    (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
+                    ResultModel->GetItem()->GetPropertyId(),
+                    TimeOffset,
+                    ResultModel->GetItem()
+                );
+                    }
+
+        }
     }
 
     TOptional<FString> FGs2SkillTreeDomain::PutUserData(
@@ -648,7 +686,7 @@ namespace Gs2::SkillTree::Domain
         const FString Result,
         const TOptional<int32> TimeOffset
     ) {
-        if (Method == "MarkRestrainByUserId") {
+        if (Method == "MarkResetByUserId") {
             TSharedPtr<FJsonObject> RequestModelJson;
             if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(Request);
                 !FJsonSerializer::Deserialize(JsonReader, RequestModelJson))
@@ -661,8 +699,8 @@ namespace Gs2::SkillTree::Domain
             {
                 return;
             }
-            const auto RequestModel = Gs2::SkillTree::Request::FMarkRestrainByUserIdRequest::FromJson(RequestModelJson);
-            const auto ResultModel = Gs2::SkillTree::Result::FMarkRestrainByUserIdResult::FromJson(ResultModelJson);
+            const auto RequestModel = Gs2::SkillTree::Request::FMarkResetByUserIdRequest::FromJson(RequestModelJson);
+            const auto ResultModel = Gs2::SkillTree::Result::FMarkResetByUserIdResult::FromJson(ResultModelJson);
 
                     if (ResultModel.IsValid() && ResultModel->GetItem() != nullptr)
                     {
@@ -759,6 +797,52 @@ namespace Gs2::SkillTree::Domain
             }
             const auto RequestModel = Gs2::SkillTree::Request::FMarkReleaseByUserIdRequest::FromJson(RequestModelJson);
             const auto ResultModel = Gs2::SkillTree::Result::FMarkReleaseByUserIdResult::FromJson(ResultModelJson);
+
+                    if (ResultModel.IsValid() && ResultModel->GetItem() != nullptr)
+                    {
+
+                if (!ResultModel.IsValid() || !ResultModel->GetItem().IsValid())
+                    {
+                      return;
+                      }if (!ResultModel.IsValid() || !((ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>())).IsSet())
+                    {
+                      return;
+                      }
+                Gs2::SkillTree::Model::Cache::FStatusCache::Put(
+                    Gs2->Cache,
+
+                    RequestModel->GetNamespaceName(),
+                    (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
+                    ResultModel->GetItem()->GetPropertyId(),
+                    TimeOffset,
+                    ResultModel->GetItem()
+                );
+                    }
+
+        }
+        if (Method == "restore_status_by_user_id") {
+            TSharedPtr<FJsonObject> RequestModelJson;
+            if (!Job->GetArgs().IsSet())
+            {
+                return;
+            }
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(*Job->GetArgs());
+                !FJsonSerializer::Deserialize(JsonReader, RequestModelJson))
+            {
+                return;
+            }
+            TSharedPtr<FJsonObject> ResultModelJson;
+            if (!Result->GetResult().IsSet())
+            {
+                return;
+            }
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(*Result->GetResult());
+                !FJsonSerializer::Deserialize(JsonReader, ResultModelJson))
+            {
+                return;
+            }
+            const auto RequestModel = Gs2::SkillTree::Request::FRestoreStatusByUserIdRequest::FromJson(RequestModelJson);
+            const auto ResultModel = Gs2::SkillTree::Result::FRestoreStatusByUserIdResult::FromJson(ResultModelJson);
 
                     if (ResultModel.IsValid() && ResultModel->GetItem() != nullptr)
                     {

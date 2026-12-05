@@ -18,12 +18,14 @@
 
 #include "CoreMinimal.h"
 #include "../Model/RandomDisplayItem.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Showcase::Result
 {
     class GS2SHOWCASE_API FIncrementPurchaseCountByUserIdResult final : public TSharedFromThis<FIncrementPurchaseCountByUserIdResult>
     {
         TSharedPtr<Model::FRandomDisplayItem> ItemValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Showcase::Result
         ~FIncrementPurchaseCountByUserIdResult() = default;
 
         TSharedPtr<FIncrementPurchaseCountByUserIdResult> WithItem(const TSharedPtr<Model::FRandomDisplayItem> Item);
+        TSharedPtr<FIncrementPurchaseCountByUserIdResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<Model::FRandomDisplayItem> GetItem() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FIncrementPurchaseCountByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

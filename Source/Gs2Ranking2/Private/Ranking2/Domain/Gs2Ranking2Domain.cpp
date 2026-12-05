@@ -598,6 +598,75 @@ namespace Gs2::Ranking2::Domain
         const FString Result,
         const TOptional<int32> TimeOffset
     ) {
+        if (Method == "DeleteGlobalRankingReceivedRewardByUserId") {
+            TSharedPtr<FJsonObject> RequestModelJson;
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(Request);
+                !FJsonSerializer::Deserialize(JsonReader, RequestModelJson))
+            {
+                return;
+            }
+            TSharedPtr<FJsonObject> ResultModelJson;
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(Result);
+                !FJsonSerializer::Deserialize(JsonReader, ResultModelJson))
+            {
+                return;
+            }
+            const auto RequestModel = Gs2::Ranking2::Request::FDeleteGlobalRankingReceivedRewardByUserIdRequest::FromJson(RequestModelJson);
+            const auto ResultModel = Gs2::Ranking2::Result::FDeleteGlobalRankingReceivedRewardByUserIdResult::FromJson(ResultModelJson);
+
+                      if (!ResultModel.IsValid() || !ResultModel->GetItem().IsValid())
+                          {
+                            return;
+                            }if (!ResultModel.IsValid() || !((ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>())).IsSet())
+                          {
+                            return;
+                            }
+                      Gs2::Ranking2::Model::Cache::FGlobalRankingReceivedRewardCache::Delete(
+                    Gs2->Cache,
+
+                    RequestModel->GetNamespaceName(),
+                    ResultModel->GetItem()->GetRankingName(),
+                    RequestModel->GetSeason().Get(int64{}),
+                    (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
+                    TimeOffset
+                );
+
+        }
+        if (Method == "DeleteClusterRankingReceivedRewardByUserId") {
+            TSharedPtr<FJsonObject> RequestModelJson;
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(Request);
+                !FJsonSerializer::Deserialize(JsonReader, RequestModelJson))
+            {
+                return;
+            }
+            TSharedPtr<FJsonObject> ResultModelJson;
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(Result);
+                !FJsonSerializer::Deserialize(JsonReader, ResultModelJson))
+            {
+                return;
+            }
+            const auto RequestModel = Gs2::Ranking2::Request::FDeleteClusterRankingReceivedRewardByUserIdRequest::FromJson(RequestModelJson);
+            const auto ResultModel = Gs2::Ranking2::Result::FDeleteClusterRankingReceivedRewardByUserIdResult::FromJson(ResultModelJson);
+
+                      if (!ResultModel.IsValid() || !ResultModel->GetItem().IsValid())
+                          {
+                            return;
+                            }if (!ResultModel.IsValid() || !((ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>())).IsSet())
+                          {
+                            return;
+                            }
+                      Gs2::Ranking2::Model::Cache::FClusterRankingReceivedRewardCache::Delete(
+                    Gs2->Cache,
+
+                    RequestModel->GetNamespaceName(),
+                    ResultModel->GetItem()->GetRankingName(),
+                    ResultModel->GetItem()->GetClusterName(),
+                    RequestModel->GetSeason().Get(int64{}),
+                    (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
+                    TimeOffset
+                );
+
+        }
     }
 
     TOptional<FString> FGs2Ranking2Domain::PutUserData(
@@ -959,6 +1028,91 @@ namespace Gs2::Ranking2::Domain
         const Gs2::JobQueue::Model::FJobResultBodyPtr Result,
         const TOptional<int32> TimeOffset
     ) {
+        if (Method == "delete_global_ranking_received_reward_by_user_id") {
+            TSharedPtr<FJsonObject> RequestModelJson;
+            if (!Job->GetArgs().IsSet())
+            {
+                return;
+            }
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(*Job->GetArgs());
+                !FJsonSerializer::Deserialize(JsonReader, RequestModelJson))
+            {
+                return;
+            }
+            TSharedPtr<FJsonObject> ResultModelJson;
+            if (!Result->GetResult().IsSet())
+            {
+                return;
+            }
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(*Result->GetResult());
+                !FJsonSerializer::Deserialize(JsonReader, ResultModelJson))
+            {
+                return;
+            }
+            const auto RequestModel = Gs2::Ranking2::Request::FDeleteGlobalRankingReceivedRewardByUserIdRequest::FromJson(RequestModelJson);
+            const auto ResultModel = Gs2::Ranking2::Result::FDeleteGlobalRankingReceivedRewardByUserIdResult::FromJson(ResultModelJson);
+
+                      if (!ResultModel.IsValid() || !ResultModel->GetItem().IsValid())
+                          {
+                            return;
+                            }if (!ResultModel.IsValid() || !((ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>())).IsSet())
+                          {
+                            return;
+                            }
+                      Gs2::Ranking2::Model::Cache::FGlobalRankingReceivedRewardCache::Delete(
+                    Gs2->Cache,
+
+                    RequestModel->GetNamespaceName(),
+                    ResultModel->GetItem()->GetRankingName(),
+                    RequestModel->GetSeason().Get(int64{}),
+                    (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
+                    TimeOffset
+                );
+
+        }
+        if (Method == "delete_cluster_ranking_received_reward_by_user_id") {
+            TSharedPtr<FJsonObject> RequestModelJson;
+            if (!Job->GetArgs().IsSet())
+            {
+                return;
+            }
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(*Job->GetArgs());
+                !FJsonSerializer::Deserialize(JsonReader, RequestModelJson))
+            {
+                return;
+            }
+            TSharedPtr<FJsonObject> ResultModelJson;
+            if (!Result->GetResult().IsSet())
+            {
+                return;
+            }
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(*Result->GetResult());
+                !FJsonSerializer::Deserialize(JsonReader, ResultModelJson))
+            {
+                return;
+            }
+            const auto RequestModel = Gs2::Ranking2::Request::FDeleteClusterRankingReceivedRewardByUserIdRequest::FromJson(RequestModelJson);
+            const auto ResultModel = Gs2::Ranking2::Result::FDeleteClusterRankingReceivedRewardByUserIdResult::FromJson(ResultModelJson);
+
+                      if (!ResultModel.IsValid() || !ResultModel->GetItem().IsValid())
+                          {
+                            return;
+                            }if (!ResultModel.IsValid() || !((ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>())).IsSet())
+                          {
+                            return;
+                            }
+                      Gs2::Ranking2::Model::Cache::FClusterRankingReceivedRewardCache::Delete(
+                    Gs2->Cache,
+
+                    RequestModel->GetNamespaceName(),
+                    ResultModel->GetItem()->GetRankingName(),
+                    ResultModel->GetItem()->GetClusterName(),
+                    RequestModel->GetSeason().Get(int64{}),
+                    (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
+                    TimeOffset
+                );
+
+        }
     }
 
     void FGs2Ranking2Domain::HandleNotification(

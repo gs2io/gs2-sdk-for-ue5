@@ -24,6 +24,21 @@ namespace Gs2::UE5::SerialKey::Domain::Model
         return Domain->Url;
     }
 
+    TSharedPtr<TArray<TSharedPtr<Gs2::UE5::SerialKey::Model::FEzAcquireAction>>> FEzSerialKeyGameSessionDomain::RevertAcquireActions() const
+    {
+        return [&]{
+            auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::SerialKey::Model::FEzAcquireAction>>>();
+            for (auto Value : *Domain->RevertAcquireActions) {
+                Result->Add(
+                    Gs2::UE5::SerialKey::Model::FEzAcquireAction::FromModel(
+                        Value
+                    )
+                );
+            }
+            return Result;
+        }();
+    }
+
     TOptional<FString> FEzSerialKeyGameSessionDomain::NamespaceName() const
     {
         return Domain->NamespaceName;

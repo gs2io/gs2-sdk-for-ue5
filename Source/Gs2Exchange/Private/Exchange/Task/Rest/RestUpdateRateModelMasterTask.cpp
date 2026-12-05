@@ -114,6 +114,19 @@ namespace Gs2::Exchange::Task::Rest
                 }
                 JsonRootObject->SetArrayField(TEXT("acquireActions"), v);
             }
+            if (this->Request->GetCancelMode().IsSet())
+            {
+                JsonRootObject->SetStringField(TEXT("cancelMode"), this->Request->GetCancelMode().GetValue());
+            }
+            if (this->Request->GetCancelAcquireActions() != nullptr && this->Request->GetCancelAcquireActions().IsValid())
+            {
+                TArray<TSharedPtr<FJsonValue>> v;
+                for (auto JsonObjectValue : *this->Request->GetCancelAcquireActions())
+                {
+                    v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+                }
+                JsonRootObject->SetArrayField(TEXT("cancelAcquireActions"), v);
+            }
             if (this->Request->GetVerifyActions() != nullptr && this->Request->GetVerifyActions().IsValid())
             {
                 TArray<TSharedPtr<FJsonValue>> v;

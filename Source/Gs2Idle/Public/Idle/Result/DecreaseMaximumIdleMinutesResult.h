@@ -18,12 +18,14 @@
 
 #include "CoreMinimal.h"
 #include "../Model/Status.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Idle::Result
 {
     class GS2IDLE_API FDecreaseMaximumIdleMinutesResult final : public TSharedFromThis<FDecreaseMaximumIdleMinutesResult>
     {
         TSharedPtr<Model::FStatus> ItemValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Idle::Result
         ~FDecreaseMaximumIdleMinutesResult() = default;
 
         TSharedPtr<FDecreaseMaximumIdleMinutesResult> WithItem(const TSharedPtr<Model::FStatus> Item);
+        TSharedPtr<FDecreaseMaximumIdleMinutesResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<Model::FStatus> GetItem() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FDecreaseMaximumIdleMinutesResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -32,6 +32,7 @@ namespace Gs2::Experience::Request
         TOptional<FString> PropertyIdValue;
         TOptional<int64> ExperienceValueValue;
         TOptional<bool> TruncateExperienceWhenRankUpValue;
+        TOptional<bool> IgnoreBuffValue;
         TOptional<FString> TimeOffsetTokenValue;
         TOptional<FString> DuplicationAvoiderValue;
         
@@ -50,6 +51,7 @@ namespace Gs2::Experience::Request
         TSharedPtr<FAddExperienceByUserIdRequest> WithPropertyId(const TOptional<FString> PropertyId);
         TSharedPtr<FAddExperienceByUserIdRequest> WithExperienceValue(const TOptional<int64> ExperienceValue);
         TSharedPtr<FAddExperienceByUserIdRequest> WithTruncateExperienceWhenRankUp(const TOptional<bool> TruncateExperienceWhenRankUp);
+        TSharedPtr<FAddExperienceByUserIdRequest> WithIgnoreBuff(const TOptional<bool> IgnoreBuff);
         TSharedPtr<FAddExperienceByUserIdRequest> WithTimeOffsetToken(const TOptional<FString> TimeOffsetToken);
         TSharedPtr<FAddExperienceByUserIdRequest> WithDuplicationAvoider(const TOptional<FString> DuplicationAvoider);
 
@@ -62,6 +64,8 @@ namespace Gs2::Experience::Request
         FString GetExperienceValueString() const;
         TOptional<bool> GetTruncateExperienceWhenRankUp() const;
         FString GetTruncateExperienceWhenRankUpString() const;
+        TOptional<bool> GetIgnoreBuff() const;
+        FString GetIgnoreBuffString() const;
         TOptional<FString> GetTimeOffsetToken() const;
         TOptional<FString> GetDuplicationAvoider() const;
 

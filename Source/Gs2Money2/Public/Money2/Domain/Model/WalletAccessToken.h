@@ -78,9 +78,14 @@ namespace Gs2::Money2::Domain::Model
 
         public:
         TSharedPtr<TArray<TSharedPtr<Gs2::Money2::Model::FDepositTransaction>>> WithdrawTransactions;
+        TSharedPtr<TArray<TSharedPtr<Gs2::Money2::Model::FAcquireAction>>> RevertAcquireActions;
         TSharedPtr<TArray<TSharedPtr<Gs2::Money2::Model::FDepositTransaction>>> GetWithdrawTransactions() const
         {
             return WithdrawTransactions;
+        }
+        TSharedPtr<TArray<TSharedPtr<Gs2::Money2::Model::FAcquireAction>>> GetRevertAcquireActions() const
+        {
+            return RevertAcquireActions;
         }
         TOptional<FString> NamespaceName;
         Gs2::Auth::Model::FAccessTokenPtr AccessToken;

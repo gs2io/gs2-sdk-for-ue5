@@ -27,6 +27,7 @@
 #include "Model/TransactionSettingV2.h"
 #include "Model/JobEntry.h"
 #include "Model/JobResultBody.h"
+#include "Model/AcquireAction.h"
 
 // DescribeNamespaces
 #include "Request/DescribeNamespacesRequest.h"
@@ -142,6 +143,12 @@
 #include "Task/Rest/RunByUserIdTask.h"
 #include "Task/WebSocket/RunByUserIdTask.h"
 
+// RestoreJobByUserId
+#include "Request/RestoreJobByUserIdRequest.h"
+#include "Result/RestoreJobByUserIdResult.h"
+#include "Task/Rest/RestoreJobByUserIdTask.h"
+#include "Task/WebSocket/RestoreJobByUserIdTask.h"
+
 // DeleteJob
 #include "Request/DeleteJobRequest.h"
 #include "Result/DeleteJobResult.h"
@@ -159,6 +166,12 @@
 #include "Result/PushByStampSheetResult.h"
 #include "Task/Rest/PushByStampSheetTask.h"
 #include "Task/WebSocket/PushByStampSheetTask.h"
+
+// RestoreJobByStampSheet
+#include "Request/RestoreJobByStampSheetRequest.h"
+#include "Result/RestoreJobByStampSheetResult.h"
+#include "Task/Rest/RestoreJobByStampSheetTask.h"
+#include "Task/WebSocket/RestoreJobByStampSheetTask.h"
 
 // DeleteByStampTask
 #include "Request/DeleteByStampTaskRequest.h"

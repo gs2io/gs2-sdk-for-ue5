@@ -58,9 +58,14 @@ namespace Gs2::Grade::Domain::Model
 
         public:
         TOptional<FString> ExperienceNamespaceName;
+        TSharedPtr<TArray<TSharedPtr<Gs2::Grade::Model::FAcquireAction>>> RevertAcquireActions;
         TOptional<FString> GetExperienceNamespaceName() const
         {
             return ExperienceNamespaceName;
+        }
+        TSharedPtr<TArray<TSharedPtr<Gs2::Grade::Model::FAcquireAction>>> GetRevertAcquireActions() const
+        {
+            return RevertAcquireActions;
         }
         TOptional<FString> NamespaceName;
         TOptional<FString> UserId;

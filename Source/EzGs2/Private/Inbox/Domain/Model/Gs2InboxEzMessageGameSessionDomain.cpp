@@ -19,6 +19,21 @@
 namespace Gs2::UE5::Inbox::Domain::Model
 {
 
+    TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Inbox::Model::FEzAcquireAction>>> FEzMessageGameSessionDomain::RevertAcquireActions() const
+    {
+        return [&]{
+            auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Inbox::Model::FEzAcquireAction>>>();
+            for (auto Value : *Domain->RevertAcquireActions) {
+                Result->Add(
+                    Gs2::UE5::Inbox::Model::FEzAcquireAction::FromModel(
+                        Value
+                    )
+                );
+            }
+            return Result;
+        }();
+    }
+
     TOptional<FString> FEzMessageGameSessionDomain::NamespaceName() const
     {
         return Domain->NamespaceName;

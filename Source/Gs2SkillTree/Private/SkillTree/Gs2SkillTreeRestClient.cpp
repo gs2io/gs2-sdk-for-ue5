@@ -235,42 +235,6 @@ namespace Gs2::SkillTree
         );
     }
 
-    TSharedPtr<FAsyncTask<Task::Rest::FMarkRestrainTask>> FGs2SkillTreeRestClient::MarkRestrain(
-        const Request::FMarkRestrainRequestPtr Request) const
-    {
-        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FMarkRestrainTask>>(
-            Session,
-            Request
-        );
-    }
-
-    TSharedPtr<FAsyncTask<Task::Rest::FMarkRestrainByUserIdTask>> FGs2SkillTreeRestClient::MarkRestrainByUserId(
-        const Request::FMarkRestrainByUserIdRequestPtr Request) const
-    {
-        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FMarkRestrainByUserIdTask>>(
-            Session,
-            Request
-        );
-    }
-
-    TSharedPtr<FAsyncTask<Task::Rest::FRestrainTask>> FGs2SkillTreeRestClient::Restrain(
-        const Request::FRestrainRequestPtr Request) const
-    {
-        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FRestrainTask>>(
-            Session,
-            Request
-        );
-    }
-
-    TSharedPtr<FAsyncTask<Task::Rest::FRestrainByUserIdTask>> FGs2SkillTreeRestClient::RestrainByUserId(
-        const Request::FRestrainByUserIdRequestPtr Request) const
-    {
-        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FRestrainByUserIdTask>>(
-            Session,
-            Request
-        );
-    }
-
     TSharedPtr<FAsyncTask<Task::Rest::FDescribeStatusesTask>> FGs2SkillTreeRestClient::DescribeStatuses(
         const Request::FDescribeStatusesRequestPtr Request) const
     {
@@ -343,6 +307,24 @@ namespace Gs2::SkillTree
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::Rest::FMarkResetByUserIdTask>> FGs2SkillTreeRestClient::MarkResetByUserId(
+        const Request::FMarkResetByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FMarkResetByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FRestoreStatusByUserIdTask>> FGs2SkillTreeRestClient::RestoreStatusByUserId(
+        const Request::FRestoreStatusByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FRestoreStatusByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::Rest::FMarkReleaseByStampSheetTask>> FGs2SkillTreeRestClient::MarkReleaseByStampSheet(
         const Request::FMarkReleaseByStampSheetRequestPtr Request) const
     {
@@ -352,10 +334,19 @@ namespace Gs2::SkillTree
         );
     }
 
-    TSharedPtr<FAsyncTask<Task::Rest::FMarkRestrainByStampTaskTask>> FGs2SkillTreeRestClient::MarkRestrainByStampTask(
-        const Request::FMarkRestrainByStampTaskRequestPtr Request) const
+    TSharedPtr<FAsyncTask<Task::Rest::FMarkResetByStampTaskTask>> FGs2SkillTreeRestClient::MarkResetByStampTask(
+        const Request::FMarkResetByStampTaskRequestPtr Request) const
     {
-        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FMarkRestrainByStampTaskTask>>(
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FMarkResetByStampTaskTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FRestoreStatusByStampSheetTask>> FGs2SkillTreeRestClient::RestoreStatusByStampSheet(
+        const Request::FRestoreStatusByStampSheetRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FRestoreStatusByStampSheetTask>>(
             Session,
             Request
         );

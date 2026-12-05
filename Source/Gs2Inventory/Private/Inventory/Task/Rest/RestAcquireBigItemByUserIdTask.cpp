@@ -104,6 +104,10 @@ namespace Gs2::Inventory::Task::Rest
             {
                 JsonRootObject->SetStringField(TEXT("acquireCount"), this->Request->GetAcquireCount().GetValue());
             }
+            if (this->Request->GetIgnoreBuff().IsSet())
+            {
+                JsonRootObject->SetBoolField(TEXT("ignoreBuff"), this->Request->GetIgnoreBuff().GetValue());
+            }
             if (this->Request->GetContextStack().IsSet())
             {
                 JsonRootObject->SetStringField(TEXT("contextStack"), this->Request->GetContextStack().GetValue());

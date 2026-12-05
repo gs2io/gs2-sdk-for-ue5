@@ -46,6 +46,7 @@ namespace Gs2::UE5::Exchange::Domain::Model
         Gs2::UE5::Util::FGs2ConnectionPtr ConnectionValue;
 
         public:
+        TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Exchange::Model::FEzAcquireAction>>> RevertAcquireActions() const;
         TOptional<FString> NamespaceName() const;
         TOptional<FString> UserId() const;
         TOptional<FString> AwaitName() const;
@@ -74,6 +75,29 @@ namespace Gs2::UE5::Exchange::Domain::Model
         friend FAcquireTask;
 
         TSharedPtr<FAsyncTask<FAcquireTask>> Acquire(
+        );
+
+        class EZGS2_API FCancelAwaitTask :
+            public Gs2::Core::Util::TGs2Future<Gs2::UE5::Core::Domain::FEzTransactionGameSessionDomain>,
+            public TSharedFromThis<FCancelAwaitTask>
+        {
+            TSharedPtr<FEzAwaitGameSessionDomain> Self;
+            TOptional<TArray<TSharedPtr<Gs2::UE5::Exchange::Model::FEzConfig>>> Config;
+
+        public:
+            explicit FCancelAwaitTask(
+                TSharedPtr<FEzAwaitGameSessionDomain> Self,
+                TOptional<TArray<TSharedPtr<Gs2::UE5::Exchange::Model::FEzConfig>>> Config = TOptional<TArray<TSharedPtr<Gs2::UE5::Exchange::Model::FEzConfig>>>()
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::UE5::Core::Domain::FEzTransactionGameSessionDomain>> Result
+            ) override;
+        };
+        friend FCancelAwaitTask;
+
+        TSharedPtr<FAsyncTask<FCancelAwaitTask>> CancelAwait(
+            TOptional<TArray<TSharedPtr<Gs2::UE5::Exchange::Model::FEzConfig>>> Config = TOptional<TArray<TSharedPtr<Gs2::UE5::Exchange::Model::FEzConfig>>>()
         );
 
         class EZGS2_API FDeleteAwaitTask :

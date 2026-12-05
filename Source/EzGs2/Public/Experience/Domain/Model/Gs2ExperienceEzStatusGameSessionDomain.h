@@ -48,6 +48,7 @@ namespace Gs2::UE5::Experience::Domain::Model
         public:
         TOptional<FString> Body() const;
         TOptional<FString> Signature() const;
+        TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Experience::Model::FEzAcquireAction>>> RevertAcquireActions() const;
         TOptional<FString> NamespaceName() const;
         TOptional<FString> UserId() const;
         TOptional<FString> ExperienceName() const;

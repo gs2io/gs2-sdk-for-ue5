@@ -30,6 +30,7 @@ namespace Gs2::Stamina::Request
         TOptional<FString> StaminaNameValue;
         TOptional<FString> UserIdValue;
         TOptional<int32> ConsumeValueValue;
+        TOptional<bool> IgnoreBuffValue;
         TOptional<FString> TimeOffsetTokenValue;
         TOptional<FString> DuplicationAvoiderValue;
         
@@ -46,6 +47,7 @@ namespace Gs2::Stamina::Request
         TSharedPtr<FConsumeStaminaByUserIdRequest> WithStaminaName(const TOptional<FString> StaminaName);
         TSharedPtr<FConsumeStaminaByUserIdRequest> WithUserId(const TOptional<FString> UserId);
         TSharedPtr<FConsumeStaminaByUserIdRequest> WithConsumeValue(const TOptional<int32> ConsumeValue);
+        TSharedPtr<FConsumeStaminaByUserIdRequest> WithIgnoreBuff(const TOptional<bool> IgnoreBuff);
         TSharedPtr<FConsumeStaminaByUserIdRequest> WithTimeOffsetToken(const TOptional<FString> TimeOffsetToken);
         TSharedPtr<FConsumeStaminaByUserIdRequest> WithDuplicationAvoider(const TOptional<FString> DuplicationAvoider);
 
@@ -55,6 +57,8 @@ namespace Gs2::Stamina::Request
         TOptional<FString> GetUserId() const;
         TOptional<int32> GetConsumeValue() const;
         FString GetConsumeValueString() const;
+        TOptional<bool> GetIgnoreBuff() const;
+        FString GetIgnoreBuffString() const;
         TOptional<FString> GetTimeOffsetToken() const;
         TOptional<FString> GetDuplicationAvoider() const;
 

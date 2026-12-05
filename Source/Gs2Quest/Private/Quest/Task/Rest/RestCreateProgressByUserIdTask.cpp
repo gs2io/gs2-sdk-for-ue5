@@ -106,6 +106,15 @@ namespace Gs2::Quest::Task::Rest
                 }
                 JsonRootObject->SetArrayField(TEXT("config"), v);
             }
+            if (this->Request->GetRevertAcquireActions() != nullptr && this->Request->GetRevertAcquireActions().IsValid())
+            {
+                TArray<TSharedPtr<FJsonValue>> v;
+                for (auto JsonObjectValue : *this->Request->GetRevertAcquireActions())
+                {
+                    v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+                }
+                JsonRootObject->SetArrayField(TEXT("revertAcquireActions"), v);
+            }
             if (this->Request->GetContextStack().IsSet())
             {
                 JsonRootObject->SetStringField(TEXT("contextStack"), this->Request->GetContextStack().GetValue());

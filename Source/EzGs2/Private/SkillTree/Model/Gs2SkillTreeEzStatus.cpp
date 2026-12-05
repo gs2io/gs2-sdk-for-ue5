@@ -50,6 +50,14 @@ namespace Gs2::UE5::SkillTree::Model
         this->ReleasedNodeNamesValue = ReleasedNodeNames;
         return SharedThis(this);
     }
+
+    TSharedPtr<FEzStatus> FEzStatus::WithRevertAcquireActions(
+        const TSharedPtr<TArray<TSharedPtr<Gs2::UE5::SkillTree::Model::FEzAcquireAction>>> RevertAcquireActions
+    )
+    {
+        this->RevertAcquireActionsValue = RevertAcquireActions;
+        return SharedThis(this);
+    }
     TOptional<FString> FEzStatus::GetStatusId() const
     {
         return StatusIdValue;
@@ -66,6 +74,10 @@ namespace Gs2::UE5::SkillTree::Model
     {
         return ReleasedNodeNamesValue;
     }
+    TSharedPtr<TArray<TSharedPtr<Gs2::UE5::SkillTree::Model::FEzAcquireAction>>> FEzStatus::GetRevertAcquireActions() const
+    {
+        return RevertAcquireActionsValue;
+    }
 
     Gs2::SkillTree::Model::FStatusPtr FEzStatus::ToModel() const
     {
@@ -73,7 +85,21 @@ namespace Gs2::UE5::SkillTree::Model
             ->WithStatusId(StatusIdValue)
             ->WithUserId(UserIdValue)
             ->WithPropertyId(PropertyIdValue)
-            ->WithReleasedNodeNames(ReleasedNodeNamesValue);
+            ->WithReleasedNodeNames(ReleasedNodeNamesValue)
+            ->WithRevertAcquireActions([&]
+                {
+                    auto v = MakeShared<TArray<TSharedPtr<Gs2::SkillTree::Model::FAcquireAction>>>();
+                    if (RevertAcquireActionsValue == nullptr)
+                    {
+                        return v;
+                    }
+                    for (auto v2 : *RevertAcquireActionsValue)
+                    {
+                        v->Add(v2->ToModel());
+                    }
+                    return v;
+                }()
+            );
     }
 
     TSharedPtr<FEzStatus> FEzStatus::FromModel(const Gs2::SkillTree::Model::FStatusPtr Model)
@@ -86,6 +112,20 @@ namespace Gs2::UE5::SkillTree::Model
             ->WithStatusId(Model->GetStatusId())
             ->WithUserId(Model->GetUserId())
             ->WithPropertyId(Model->GetPropertyId())
-            ->WithReleasedNodeNames(Model->GetReleasedNodeNames());
+            ->WithReleasedNodeNames(Model->GetReleasedNodeNames())
+            ->WithRevertAcquireActions([&]
+                {
+                    auto v = MakeShared<TArray<TSharedPtr<FEzAcquireAction>>>();
+                    if (Model->GetRevertAcquireActions() == nullptr)
+                    {
+                        return v;
+                    }
+                    for (auto v2 : *Model->GetRevertAcquireActions())
+                    {
+                        v->Add(FEzAcquireAction::FromModel(v2));
+                    }
+                    return v;
+                }()
+            );
     }
 }

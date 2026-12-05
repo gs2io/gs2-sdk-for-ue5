@@ -18,12 +18,14 @@
 
 #include "CoreMinimal.h"
 #include "../Model/Trigger.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Schedule::Result
 {
     class GS2SCHEDULE_API FDeleteTriggerResult final : public TSharedFromThis<FDeleteTriggerResult>
     {
         TSharedPtr<Model::FTrigger> ItemValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Schedule::Result
         ~FDeleteTriggerResult() = default;
 
         TSharedPtr<FDeleteTriggerResult> WithItem(const TSharedPtr<Model::FTrigger> Item);
+        TSharedPtr<FDeleteTriggerResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<Model::FTrigger> GetItem() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FDeleteTriggerResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

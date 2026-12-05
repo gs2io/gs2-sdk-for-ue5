@@ -19,6 +19,7 @@
 #include "CoreMinimal.h"
 #include "Dom/JsonObject.h"
 #include "../Model/Config.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Exchange::Request
 {
@@ -32,6 +33,7 @@ namespace Gs2::Exchange::Request
         TOptional<FString> RateNameValue;
         TOptional<int32> CountValue;
         TSharedPtr<TArray<TSharedPtr<Model::FConfig>>> ConfigValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         TOptional<FString> TimeOffsetTokenValue;
         TOptional<FString> DuplicationAvoiderValue;
         
@@ -49,6 +51,7 @@ namespace Gs2::Exchange::Request
         TSharedPtr<FCreateAwaitByUserIdRequest> WithRateName(const TOptional<FString> RateName);
         TSharedPtr<FCreateAwaitByUserIdRequest> WithCount(const TOptional<int32> Count);
         TSharedPtr<FCreateAwaitByUserIdRequest> WithConfig(const TSharedPtr<TArray<TSharedPtr<Model::FConfig>>> Config);
+        TSharedPtr<FCreateAwaitByUserIdRequest> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
         TSharedPtr<FCreateAwaitByUserIdRequest> WithTimeOffsetToken(const TOptional<FString> TimeOffsetToken);
         TSharedPtr<FCreateAwaitByUserIdRequest> WithDuplicationAvoider(const TOptional<FString> DuplicationAvoider);
 
@@ -57,7 +60,7 @@ namespace Gs2::Exchange::Request
         TOptional<FString> GetUserId() const;
         TOptional<FString> GetRateName() const;
         TOptional<int32> GetCount() const;
-        FString GetCountString() const;TSharedPtr<TArray<TSharedPtr<Model::FConfig>>> GetConfig() const;
+        FString GetCountString() const;TSharedPtr<TArray<TSharedPtr<Model::FConfig>>> GetConfig() const;TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
         TOptional<FString> GetTimeOffsetToken() const;
         TOptional<FString> GetDuplicationAvoider() const;
 

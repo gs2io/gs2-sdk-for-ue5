@@ -22,6 +22,7 @@
 #include "Dictionary/Model/Gs2DictionaryEzEntry.h"
 #include "Dictionary/Model/Gs2DictionaryEzLike.h"
 #include "Dictionary/Model/Gs2DictionaryEzConfig.h"
+#include "Dictionary/Model/Gs2DictionaryEzAcquireAction.h"
 #include "Gs2DictionaryEzEntryModelDomain.h"
 #include "Dictionary/Domain/Iterator/Gs2DictionaryEzDescribeEntryModelsIterator.h"
 #include "Core/EzTransactionDomain.h"

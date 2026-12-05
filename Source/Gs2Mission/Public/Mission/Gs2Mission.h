@@ -100,6 +100,12 @@
 #include "Task/Rest/RevertReceiveByUserIdTask.h"
 #include "Task/WebSocket/RevertReceiveByUserIdTask.h"
 
+// BatchRevertReceiveByUserId
+#include "Request/BatchRevertReceiveByUserIdRequest.h"
+#include "Result/BatchRevertReceiveByUserIdResult.h"
+#include "Task/Rest/BatchRevertReceiveByUserIdTask.h"
+#include "Task/WebSocket/BatchRevertReceiveByUserIdTask.h"
+
 // GetComplete
 #include "Request/GetCompleteRequest.h"
 #include "Result/GetCompleteResult.h"
@@ -159,6 +165,12 @@
 #include "Result/RevertReceiveByStampSheetResult.h"
 #include "Task/Rest/RevertReceiveByStampSheetTask.h"
 #include "Task/WebSocket/RevertReceiveByStampSheetTask.h"
+
+// BatchRevertReceiveByStampSheet
+#include "Request/BatchRevertReceiveByStampSheetRequest.h"
+#include "Result/BatchRevertReceiveByStampSheetResult.h"
+#include "Task/Rest/BatchRevertReceiveByStampSheetTask.h"
+#include "Task/WebSocket/BatchRevertReceiveByStampSheetTask.h"
 
 // VerifyCompleteByStampTask
 #include "Request/VerifyCompleteByStampTaskRequest.h"

@@ -60,9 +60,14 @@ namespace Gs2::SerialKey::Domain::Model
 
         public:
         TOptional<FString> Url;
+        TSharedPtr<TArray<TSharedPtr<Gs2::SerialKey::Model::FAcquireAction>>> RevertAcquireActions;
         TOptional<FString> GetUrl() const
         {
             return Url;
+        }
+        TSharedPtr<TArray<TSharedPtr<Gs2::SerialKey::Model::FAcquireAction>>> GetRevertAcquireActions() const
+        {
+            return RevertAcquireActions;
         }
         TOptional<FString> NamespaceName;
         Gs2::Auth::Model::FAccessTokenPtr AccessToken;

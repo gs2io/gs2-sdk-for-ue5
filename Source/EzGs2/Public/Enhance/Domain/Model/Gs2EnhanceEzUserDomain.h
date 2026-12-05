@@ -33,6 +33,7 @@
 #include "Enhance/Model/Gs2EnhanceEzConsumeActionResult.h"
 #include "Enhance/Model/Gs2EnhanceEzAcquireActionResult.h"
 #include "Enhance/Model/Gs2EnhanceEzTransactionResult.h"
+#include "Enhance/Model/Gs2EnhanceEzAcquireAction.h"
 #include "Gs2EnhanceEzProgressDomain.h"
 #include "Gs2EnhanceEzUserDomain.h"
 #include "Gs2EnhanceEzUserDomain.h"

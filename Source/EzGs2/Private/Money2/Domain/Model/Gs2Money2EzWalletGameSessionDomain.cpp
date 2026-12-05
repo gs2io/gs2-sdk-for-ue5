@@ -34,6 +34,21 @@ namespace Gs2::UE5::Money2::Domain::Model
         }();
     }
 
+    TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Money2::Model::FEzAcquireAction>>> FEzWalletGameSessionDomain::RevertAcquireActions() const
+    {
+        return [&]{
+            auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Money2::Model::FEzAcquireAction>>>();
+            for (auto Value : *Domain->RevertAcquireActions) {
+                Result->Add(
+                    Gs2::UE5::Money2::Model::FEzAcquireAction::FromModel(
+                        Value
+                    )
+                );
+            }
+            return Result;
+        }();
+    }
+
     TOptional<FString> FEzWalletGameSessionDomain::NamespaceName() const
     {
         return Domain->NamespaceName;

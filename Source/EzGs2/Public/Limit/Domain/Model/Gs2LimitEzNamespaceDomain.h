@@ -20,6 +20,7 @@
 #include "Limit/Domain/Model/Namespace.h"
 #include "Limit/Model/Gs2LimitEzCounter.h"
 #include "Limit/Model/Gs2LimitEzLimitModel.h"
+#include "Limit/Model/Gs2LimitEzAcquireAction.h"
 #include "Gs2LimitEzLimitModelDomain.h"
 #include "Limit/Domain/Iterator/Gs2LimitEzDescribeLimitModelsIterator.h"
 #include "Gs2LimitEzUserDomain.h"

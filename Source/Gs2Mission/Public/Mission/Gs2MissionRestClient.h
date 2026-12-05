@@ -36,6 +36,8 @@
 #include "Task/Rest/BatchReceiveByUserIdTask.h"
 #include "Request/RevertReceiveByUserIdRequest.h"
 #include "Task/Rest/RevertReceiveByUserIdTask.h"
+#include "Request/BatchRevertReceiveByUserIdRequest.h"
+#include "Task/Rest/BatchRevertReceiveByUserIdTask.h"
 #include "Request/GetCompleteRequest.h"
 #include "Task/Rest/GetCompleteTask.h"
 #include "Request/GetCompleteByUserIdRequest.h"
@@ -56,6 +58,8 @@
 #include "Task/Rest/BatchReceiveByStampTaskTask.h"
 #include "Request/RevertReceiveByStampSheetRequest.h"
 #include "Task/Rest/RevertReceiveByStampSheetTask.h"
+#include "Request/BatchRevertReceiveByStampSheetRequest.h"
+#include "Task/Rest/BatchRevertReceiveByStampSheetTask.h"
 #include "Request/VerifyCompleteByStampTaskRequest.h"
 #include "Task/Rest/VerifyCompleteByStampTaskTask.h"
 #include "Request/DescribeCounterModelMastersRequest.h"
@@ -224,6 +228,10 @@ namespace Gs2::Mission
             const Request::FRevertReceiveByUserIdRequestPtr Request
         ) const;
 
+        TSharedPtr<FAsyncTask<Task::Rest::FBatchRevertReceiveByUserIdTask>> BatchRevertReceiveByUserId(
+            const Request::FBatchRevertReceiveByUserIdRequestPtr Request
+        ) const;
+
         TSharedPtr<FAsyncTask<Task::Rest::FGetCompleteTask>> GetComplete(
             const Request::FGetCompleteRequestPtr Request
         ) const;
@@ -262,6 +270,10 @@ namespace Gs2::Mission
 
         TSharedPtr<FAsyncTask<Task::Rest::FRevertReceiveByStampSheetTask>> RevertReceiveByStampSheet(
             const Request::FRevertReceiveByStampSheetRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FBatchRevertReceiveByStampSheetTask>> BatchRevertReceiveByStampSheet(
+            const Request::FBatchRevertReceiveByStampSheetRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::Rest::FVerifyCompleteByStampTaskTask>> VerifyCompleteByStampTask(

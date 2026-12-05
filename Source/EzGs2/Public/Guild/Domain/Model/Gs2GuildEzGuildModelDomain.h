@@ -31,6 +31,7 @@
 #include "Guild/Model/Gs2GuildEzConsumeActionResult.h"
 #include "Guild/Model/Gs2GuildEzAcquireActionResult.h"
 #include "Guild/Model/Gs2GuildEzTransactionResult.h"
+#include "Guild/Model/Gs2GuildEzAcquireAction.h"
 #include "Gs2GuildEzGuildModelDomain.h"
 #include "Guild/Domain/Iterator/Gs2GuildEzDescribeGuildModelsIterator.h"
 #include "Core/EzTransactionDomain.h"

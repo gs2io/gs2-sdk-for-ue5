@@ -31,6 +31,7 @@ namespace Gs2::Money::Request
         TOptional<int32> SlotValue;
         TOptional<float> PriceValue;
         TOptional<int32> CountValue;
+        TOptional<bool> IgnoreBuffValue;
         TOptional<FString> TimeOffsetTokenValue;
         TOptional<FString> DuplicationAvoiderValue;
         
@@ -48,6 +49,7 @@ namespace Gs2::Money::Request
         TSharedPtr<FDepositByUserIdRequest> WithSlot(const TOptional<int32> Slot);
         TSharedPtr<FDepositByUserIdRequest> WithPrice(const TOptional<float> Price);
         TSharedPtr<FDepositByUserIdRequest> WithCount(const TOptional<int32> Count);
+        TSharedPtr<FDepositByUserIdRequest> WithIgnoreBuff(const TOptional<bool> IgnoreBuff);
         TSharedPtr<FDepositByUserIdRequest> WithTimeOffsetToken(const TOptional<FString> TimeOffsetToken);
         TSharedPtr<FDepositByUserIdRequest> WithDuplicationAvoider(const TOptional<FString> DuplicationAvoider);
 
@@ -60,6 +62,8 @@ namespace Gs2::Money::Request
         FString GetPriceString() const;
         TOptional<int32> GetCount() const;
         FString GetCountString() const;
+        TOptional<bool> GetIgnoreBuff() const;
+        FString GetIgnoreBuffString() const;
         TOptional<FString> GetTimeOffsetToken() const;
         TOptional<FString> GetDuplicationAvoider() const;
 

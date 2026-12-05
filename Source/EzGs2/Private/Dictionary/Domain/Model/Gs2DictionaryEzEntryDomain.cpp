@@ -29,6 +29,21 @@ namespace Gs2::UE5::Dictionary::Domain::Model
         return Domain->Signature;
     }
 
+    TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Dictionary::Model::FEzAcquireAction>>> FEzEntryDomain::RevertAcquireActions() const
+    {
+        return [&]{
+            auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Dictionary::Model::FEzAcquireAction>>>();
+            for (auto Value : *Domain->RevertAcquireActions) {
+                Result->Add(
+                    Gs2::UE5::Dictionary::Model::FEzAcquireAction::FromModel(
+                        Value
+                    )
+                );
+            }
+            return Result;
+        }();
+    }
+
     TOptional<FString> FEzEntryDomain::NamespaceName() const
     {
         return Domain->NamespaceName;

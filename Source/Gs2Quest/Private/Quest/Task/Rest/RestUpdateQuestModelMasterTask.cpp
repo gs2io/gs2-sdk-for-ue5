@@ -142,6 +142,10 @@ namespace Gs2::Quest::Task::Rest
                 }
                 JsonRootObject->SetArrayField(TEXT("consumeActions"), v);
             }
+            if (this->Request->GetFailedAcquireActionsMode().IsSet())
+            {
+                JsonRootObject->SetStringField(TEXT("failedAcquireActionsMode"), this->Request->GetFailedAcquireActionsMode().GetValue());
+            }
             if (this->Request->GetFailedAcquireActions() != nullptr && this->Request->GetFailedAcquireActions().IsValid())
             {
                 TArray<TSharedPtr<FJsonValue>> v;

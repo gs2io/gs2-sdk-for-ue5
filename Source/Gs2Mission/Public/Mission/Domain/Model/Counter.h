@@ -70,9 +70,14 @@ namespace Gs2::Mission::Domain::Model
 
         public:
         TSharedPtr<TArray<TSharedPtr<Gs2::Mission::Model::FComplete>>> ChangedCompletes;
+        TSharedPtr<TArray<TSharedPtr<Gs2::Mission::Model::FAcquireAction>>> RevertAcquireActions;
         TSharedPtr<TArray<TSharedPtr<Gs2::Mission::Model::FComplete>>> GetChangedCompletes() const
         {
             return ChangedCompletes;
+        }
+        TSharedPtr<TArray<TSharedPtr<Gs2::Mission::Model::FAcquireAction>>> GetRevertAcquireActions() const
+        {
+            return RevertAcquireActions;
         }
         TOptional<FString> NamespaceName;
         TOptional<FString> UserId;

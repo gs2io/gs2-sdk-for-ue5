@@ -43,6 +43,7 @@ namespace Gs2::UE5::Grade::Domain::Model
 
         public:
         TOptional<FString> ExperienceNamespaceName() const;
+        TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Grade::Model::FEzAcquireAction>>> RevertAcquireActions() const;
         TOptional<FString> NamespaceName() const;
         TOptional<FString> UserId() const;
         TOptional<FString> GradeName() const;

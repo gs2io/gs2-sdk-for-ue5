@@ -59,6 +59,11 @@ namespace Gs2::LoginReward::Domain::Model
         const Gs2::LoginReward::FGs2LoginRewardRestClientPtr Client;
 
         public:
+        TSharedPtr<TArray<TSharedPtr<Gs2::LoginReward::Model::FAcquireAction>>> RevertAcquireActions;
+        TSharedPtr<TArray<TSharedPtr<Gs2::LoginReward::Model::FAcquireAction>>> GetRevertAcquireActions() const
+        {
+            return RevertAcquireActions;
+        }
         TOptional<FString> NamespaceName;
         TOptional<FString> UserId;
         TOptional<FString> BonusModelName;

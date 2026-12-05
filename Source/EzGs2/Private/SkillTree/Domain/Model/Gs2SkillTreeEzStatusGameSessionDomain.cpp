@@ -19,6 +19,21 @@
 namespace Gs2::UE5::SkillTree::Domain::Model
 {
 
+    TSharedPtr<TArray<TSharedPtr<Gs2::UE5::SkillTree::Model::FEzAcquireAction>>> FEzStatusGameSessionDomain::RevertAcquireActions() const
+    {
+        return [&]{
+            auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::SkillTree::Model::FEzAcquireAction>>>();
+            for (auto Value : *Domain->RevertAcquireActions) {
+                Result->Add(
+                    Gs2::UE5::SkillTree::Model::FEzAcquireAction::FromModel(
+                        Value
+                    )
+                );
+            }
+            return Result;
+        }();
+    }
+
     TOptional<FString> FEzStatusGameSessionDomain::NamespaceName() const
     {
         return Domain->NamespaceName;
@@ -100,65 +115,6 @@ namespace Gs2::UE5::SkillTree::Domain::Model
     )
     {
         return Gs2::Core::Util::New<FAsyncTask<FReleaseTask>>(
-            this->AsShared(),
-            NodeModelNames
-        );
-    }
-
-    FEzStatusGameSessionDomain::FRestrainTask::FRestrainTask(
-        TSharedPtr<FEzStatusGameSessionDomain> Self,
-        TArray<FString> NodeModelNames
-    ): Self(Self), NodeModelNames(NodeModelNames)
-    {
-
-    }
-
-    Gs2::Core::Model::FGs2ErrorPtr FEzStatusGameSessionDomain::FRestrainTask::Action(
-        TSharedPtr<TSharedPtr<Gs2::UE5::Core::Domain::FEzTransactionGameSessionDomain>> Result
-    )
-    {
-        const auto Future = Self->ConnectionValue->Run(
-            [&]() -> Gs2::Core::Model::FGs2ErrorPtr {
-                const auto Task = Self->Domain->Restrain(
-                    MakeShared<Gs2::SkillTree::Request::FRestrainRequest>()
-                        ->WithNodeModelNames([&]{
-                            auto Arr = MakeShared<TArray<FString>>();
-                            for (auto Value : NodeModelNames) {
-                                Arr->Add(Value);
-                            }
-                            return Arr;
-                        }())
-                );
-                Task->StartSynchronousTask();
-                if (Task->GetTask().IsError())
-                {
-                    Task->EnsureCompletion();
-                    return Task->GetTask().Error();
-                }
-                *Result = MakeShared<Gs2::UE5::Core::Domain::FEzTransactionGameSessionDomain>(
-                    Task->GetTask().Result(),
-                    Self->ConnectionValue
-                );
-                Task->EnsureCompletion();
-                return nullptr;
-            },
-            nullptr
-        );
-        Future->StartSynchronousTask();
-        if (Future->GetTask().IsError())
-        {
-            Future->EnsureCompletion();
-            return Future->GetTask().Error();
-        }
-        Future->EnsureCompletion();
-        return nullptr;
-    }
-
-    TSharedPtr<FAsyncTask<FEzStatusGameSessionDomain::FRestrainTask>> FEzStatusGameSessionDomain::Restrain(
-        TArray<FString> NodeModelNames
-    )
-    {
-        return Gs2::Core::Util::New<FAsyncTask<FRestrainTask>>(
             this->AsShared(),
             NodeModelNames
         );

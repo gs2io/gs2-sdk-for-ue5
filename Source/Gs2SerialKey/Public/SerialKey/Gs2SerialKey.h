@@ -20,6 +20,7 @@
 #include "Model/Namespace.h"
 #include "Model/IssueJob.h"
 #include "Model/SerialKey.h"
+#include "Model/AcquireAction.h"
 #include "Model/CampaignModel.h"
 #include "Model/CampaignModelMaster.h"
 #include "Model/CurrentCampaignMaster.h"

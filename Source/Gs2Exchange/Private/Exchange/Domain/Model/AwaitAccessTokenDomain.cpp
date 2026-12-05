@@ -37,6 +37,7 @@
 #include "Exchange/Domain/Model/User.h"
 #include "Exchange/Domain/Model/UserAccessToken.h"
 #include "Exchange/Domain/SpeculativeExecutor/Transaction/AcquireByUserIdSpeculativeExecutor.h"
+#include "Exchange/Domain/SpeculativeExecutor/Transaction/CancelAwaitByUserIdSpeculativeExecutor.h"
 #include "Exchange/Domain/SpeculativeExecutor/Transaction/AcquireForceByUserIdSpeculativeExecutor.h"
 #include "Exchange/Model/Cache/Await.h"
 
@@ -230,6 +231,89 @@ namespace Gs2::Exchange::Domain::Model
         bool SpeculativeExecute
     ) {
         return Gs2::Core::Util::New<FAsyncTask<FAcquireTask>>(this->AsShared(), Request, SpeculativeExecute);
+    }
+
+    FAwaitAccessTokenDomain::FCancelTask::FCancelTask(
+        const TSharedPtr<FAwaitAccessTokenDomain>& Self,
+        const Request::FCancelAwaitRequestPtr Request,
+        bool SpeculativeExecute
+    ): Self(Self), Request(Request), SpeculativeExecute(SpeculativeExecute)
+    {
+
+    }
+
+    FAwaitAccessTokenDomain::FCancelTask::FCancelTask(
+        const FCancelTask& From
+    ): TGs2Future(From), Self(From.Self), Request(From.Request), SpeculativeExecute(From.SpeculativeExecute)
+    {
+    }
+
+    Gs2::Core::Model::FGs2ErrorPtr FAwaitAccessTokenDomain::FCancelTask::Action(
+        TSharedPtr<TSharedPtr<Gs2::Core::Domain::FTransactionAccessTokenDomain>> Result
+    )
+    {
+        Request
+            ->WithContextStack((!Request->GetContextStack().IsSet() || Request->GetContextStack()->IsEmpty()) ? Self->Gs2->DefaultContextStack : Request->GetContextStack())
+            ->WithNamespaceName(Self->NamespaceName)
+            ->WithAccessToken(Self->AccessToken->GetToken())
+            ->WithAwaitName(Self->AwaitName);
+        const auto CacheOwnerSnapshotUserId = Self->AccessToken.IsValid() ? Self->UserId() : TOptional<FString>();
+        const auto CacheOwnerSnapshotTimeOffset = Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>();
+        const auto Future = Self->Client->CancelAwait(
+            Request
+        );
+        Future->StartSynchronousTask();
+        if (Future->GetTask().IsError())
+        {
+            return Future->GetTask().Error();
+        }
+        const auto ResultModel = Future->GetTask().Result();
+        Future->EnsureCompletion();
+
+            if (ResultModel.IsValid() && ResultModel->GetItem() != nullptr)
+            {
+
+        if (!((CacheOwnerSnapshotUserId)).IsSet())
+            {
+              const auto Details = MakeShared<TArray<TSharedPtr<Gs2::Core::Model::FGs2ErrorDetail>>>();
+                Details->Add(MakeShared<Gs2::Core::Model::FGs2ErrorDetail>(TEXT("userId"), TEXT("userId is invalid."), TEXT("invalid_response")));
+                return MakeShared<Gs2::Core::Model::FUnknownError>(Details);
+              }
+        Gs2::Exchange::Model::Cache::FAwaitCache::Put(
+            Self->Gs2->Cache,
+
+            Request->GetNamespaceName(),
+            (CacheOwnerSnapshotUserId),
+            Request->GetAwaitName(),
+            CacheOwnerSnapshotTimeOffset,
+            ResultModel->GetItem()
+        );
+            }
+        const auto Transaction = Gs2::Core::Domain::Internal::FTransactionDomainFactory::ToTransaction(
+            Self->Gs2,
+            Self->AccessToken,
+            ResultModel->GetAutoRunStampSheet().IsSet() ? *ResultModel->GetAutoRunStampSheet() : false,
+            ResultModel->GetTransactionId().IsSet() ? *ResultModel->GetTransactionId() : FString(),
+            ResultModel->GetStampSheet().IsSet() ? *ResultModel->GetStampSheet() : FString(),
+            ResultModel->GetStampSheetEncryptionKeyId().IsSet() ? *ResultModel->GetStampSheetEncryptionKeyId() : FString(),
+            ResultModel->GetAtomicCommit().IsSet() ? *ResultModel->GetAtomicCommit() : false,
+            ResultModel->GetTransactionResult()
+        );
+        const auto Future3 = Transaction->Wait(true);
+        Future3->StartSynchronousTask();
+        if (Future3->GetTask().IsError())
+        {
+            return Future3->GetTask().Error();
+        }
+        *Result = Transaction;
+        return nullptr;
+    }
+
+    TSharedPtr<FAsyncTask<FAwaitAccessTokenDomain::FCancelTask>> FAwaitAccessTokenDomain::Cancel(
+        Request::FCancelAwaitRequestPtr Request,
+        bool SpeculativeExecute
+    ) {
+        return Gs2::Core::Util::New<FAsyncTask<FCancelTask>>(this->AsShared(), Request, SpeculativeExecute);
     }
 
     FAwaitAccessTokenDomain::FDeleteTask::FDeleteTask(

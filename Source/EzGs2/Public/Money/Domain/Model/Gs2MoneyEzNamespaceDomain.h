@@ -19,6 +19,7 @@
 #include "CoreMinimal.h"
 #include "Money/Domain/Model/Namespace.h"
 #include "Money/Model/Gs2MoneyEzWallet.h"
+#include "Money/Model/Gs2MoneyEzAcquireAction.h"
 #include "Gs2MoneyEzUserDomain.h"
 #include "Gs2MoneyEzUserDomain.h"
 #include "Gs2MoneyEzUserGameSessionDomain.h"

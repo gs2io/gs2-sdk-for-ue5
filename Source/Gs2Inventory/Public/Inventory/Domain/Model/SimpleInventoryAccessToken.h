@@ -98,7 +98,12 @@ namespace Gs2::Inventory::Domain::Model
         const Gs2::Inventory::FGs2InventoryRestClientPtr Client;
 
         public:
+        TSharedPtr<TArray<TSharedPtr<Gs2::Inventory::Model::FAcquireAction>>> RevertAcquireActions;
         TOptional<FString> NextPageToken;
+        TSharedPtr<TArray<TSharedPtr<Gs2::Inventory::Model::FAcquireAction>>> GetRevertAcquireActions() const
+        {
+            return RevertAcquireActions;
+        }
         TOptional<FString> GetNextPageToken() const
         {
             return NextPageToken;

@@ -19,6 +19,7 @@
 #include "CoreMinimal.h"
 #include "Core/Gs2Object.h"
 #include "Config.h"
+#include "AcquireAction.h"
 
 namespace Gs2::Exchange::Model
 {
@@ -31,6 +32,7 @@ namespace Gs2::Exchange::Model
         TOptional<int32> CountValue;
         TOptional<int32> SkipSecondsValue;
         TSharedPtr<TArray<TSharedPtr<FConfig>>> ConfigValue;
+        TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> RevertAcquireActionsValue;
         TOptional<int64> AcquirableAtValue;
         TOptional<int64> ExchangedAtValue;
         TOptional<int64> CreatedAtValue;
@@ -50,6 +52,7 @@ namespace Gs2::Exchange::Model
         TSharedPtr<FAwait> WithCount(const TOptional<int32> Count);
         TSharedPtr<FAwait> WithSkipSeconds(const TOptional<int32> SkipSeconds);
         TSharedPtr<FAwait> WithConfig(const TSharedPtr<TArray<TSharedPtr<FConfig>>> Config);
+        TSharedPtr<FAwait> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> RevertAcquireActions);
         TSharedPtr<FAwait> WithAcquirableAt(const TOptional<int64> AcquirableAt);
         TSharedPtr<FAwait> WithExchangedAt(const TOptional<int64> ExchangedAt);
         TSharedPtr<FAwait> WithCreatedAt(const TOptional<int64> CreatedAt);
@@ -64,6 +67,7 @@ namespace Gs2::Exchange::Model
         TOptional<int32> GetSkipSeconds() const;
         FString GetSkipSecondsString() const;
         TSharedPtr<TArray<TSharedPtr<FConfig>>> GetConfig() const;
+        TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> GetRevertAcquireActions() const;
         TOptional<int64> GetAcquirableAt() const;
         FString GetAcquirableAtString() const;
         TOptional<int64> GetExchangedAt() const;

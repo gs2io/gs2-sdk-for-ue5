@@ -116,6 +116,34 @@ namespace Gs2::Exchange::Domain::Model
             Request::FCreateAwaitByUserIdRequestPtr Request
         );
 
+
+
+        class GS2EXCHANGE_API FRestoreAwaitTask final :
+            public Gs2::Core::Util::TGs2Future<Gs2::Exchange::Domain::Model::FAwaitDomain>,
+            public TSharedFromThis<FRestoreAwaitTask>
+        {
+            const TSharedPtr<FUserDomain> Self;
+            const Request::FRestoreAwaitByUserIdRequestPtr Request;
+        public:
+            explicit FRestoreAwaitTask(
+                const TSharedPtr<FUserDomain>& Self,
+                const Request::FRestoreAwaitByUserIdRequestPtr Request
+            );
+
+            FRestoreAwaitTask(
+                const FRestoreAwaitTask& From
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::Exchange::Domain::Model::FAwaitDomain>> Result
+            ) override;
+        };
+        friend FRestoreAwaitTask;
+
+        TSharedPtr<FAsyncTask<FRestoreAwaitTask>> RestoreAwait(
+            Request::FRestoreAwaitByUserIdRequestPtr Request
+        );
+
         TSharedPtr<Gs2::Exchange::Domain::Model::FExchangeDomain> Exchange(
         );
 

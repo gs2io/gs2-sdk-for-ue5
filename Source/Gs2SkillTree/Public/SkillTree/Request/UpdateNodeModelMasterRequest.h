@@ -34,7 +34,6 @@ namespace Gs2::SkillTree::Request
         TOptional<FString> MetadataValue;
         TSharedPtr<TArray<TSharedPtr<Model::FVerifyAction>>> ReleaseVerifyActionsValue;
         TSharedPtr<TArray<TSharedPtr<Model::FConsumeAction>>> ReleaseConsumeActionsValue;
-        TOptional<float> RestrainReturnRateValue;
         TSharedPtr<TArray<FString>> PremiseNodeNamesValue;
         
     public:
@@ -52,7 +51,6 @@ namespace Gs2::SkillTree::Request
         TSharedPtr<FUpdateNodeModelMasterRequest> WithMetadata(const TOptional<FString> Metadata);
         TSharedPtr<FUpdateNodeModelMasterRequest> WithReleaseVerifyActions(const TSharedPtr<TArray<TSharedPtr<Model::FVerifyAction>>> ReleaseVerifyActions);
         TSharedPtr<FUpdateNodeModelMasterRequest> WithReleaseConsumeActions(const TSharedPtr<TArray<TSharedPtr<Model::FConsumeAction>>> ReleaseConsumeActions);
-        TSharedPtr<FUpdateNodeModelMasterRequest> WithRestrainReturnRate(const TOptional<float> RestrainReturnRate);
         TSharedPtr<FUpdateNodeModelMasterRequest> WithPremiseNodeNames(
             const TSharedPtr<TArray<FString>> PremiseNodeNames);
 
@@ -61,8 +59,6 @@ namespace Gs2::SkillTree::Request
         TOptional<FString> GetNodeModelName() const;
         TOptional<FString> GetDescription() const;
         TOptional<FString> GetMetadata() const;TSharedPtr<TArray<TSharedPtr<Model::FVerifyAction>>> GetReleaseVerifyActions() const;TSharedPtr<TArray<TSharedPtr<Model::FConsumeAction>>> GetReleaseConsumeActions() const;
-        TOptional<float> GetRestrainReturnRate() const;
-        FString GetRestrainReturnRateString() const;
         TSharedPtr<TArray<FString>> GetPremiseNodeNames() const;
 
         static TSharedPtr<FUpdateNodeModelMasterRequest> FromJson(const TSharedPtr<FJsonObject> Data);

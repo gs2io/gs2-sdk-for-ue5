@@ -20,7 +20,8 @@ namespace Gs2::Money2::Result
 {
     FWithdrawByUserIdResult::FWithdrawByUserIdResult():
         ItemValue(nullptr),
-        WithdrawTransactionsValue(nullptr)
+        WithdrawTransactionsValue(nullptr),
+        RevertAcquireActionsValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Money2::Result
         const FWithdrawByUserIdResult& From
     ):
         ItemValue(From.ItemValue),
-        WithdrawTransactionsValue(From.WithdrawTransactionsValue)
+        WithdrawTransactionsValue(From.WithdrawTransactionsValue),
+        RevertAcquireActionsValue(From.RevertAcquireActionsValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Money2::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FWithdrawByUserIdResult> FWithdrawByUserIdResult::WithRevertAcquireActions(
+        const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions
+    )
+    {
+        this->RevertAcquireActionsValue = RevertAcquireActions;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FWallet> FWithdrawByUserIdResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -64,6 +74,15 @@ namespace Gs2::Money2::Result
             return nullptr;
         }
         return WithdrawTransactionsValue;
+    }
+
+    TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> FWithdrawByUserIdResult::GetRevertAcquireActions() const
+    {
+        if (!RevertAcquireActionsValue.IsValid())
+        {
+            return nullptr;
+        }
+        return RevertAcquireActionsValue;
     }
 
     TSharedPtr<FWithdrawByUserIdResult> FWithdrawByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -92,6 +111,19 @@ namespace Gs2::Money2::Result
                         v->Add(Model::FDepositTransaction::FromJson(JsonObjectValue->AsObject()));
                     }
                     return v;
+                 }() : nullptr)
+            ->WithRevertAcquireActions(Data->HasField(ANSI_TO_TCHAR("revertAcquireActions")) ? [Data]() -> TSharedPtr<TArray<Model::FAcquireActionPtr>>
+                 {
+                    if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("revertAcquireActions")))
+                    {
+                        return nullptr;
+                    }
+                    auto v = MakeShared<TArray<Model::FAcquireActionPtr>>();
+                    for (auto JsonObjectValue : Data->GetArrayField(ANSI_TO_TCHAR("revertAcquireActions")))
+                    {
+                        v->Add(Model::FAcquireAction::FromJson(JsonObjectValue->AsObject()));
+                    }
+                    return v;
                  }() : nullptr);
     }
 
@@ -110,6 +142,15 @@ namespace Gs2::Money2::Result
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("withdrawTransactions"), v);
+        }
+        if (RevertAcquireActionsValue != nullptr && RevertAcquireActionsValue.IsValid())
+        {
+            TArray<TSharedPtr<FJsonValue>> v;
+            for (auto JsonObjectValue : *RevertAcquireActionsValue)
+            {
+                v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+            }
+            JsonRootObject->SetArrayField(TEXT("revertAcquireActions"), v);
         }
         return JsonRootObject;
     }

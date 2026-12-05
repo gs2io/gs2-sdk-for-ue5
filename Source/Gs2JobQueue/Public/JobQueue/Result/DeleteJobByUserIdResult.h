@@ -18,12 +18,14 @@
 
 #include "CoreMinimal.h"
 #include "../Model/Job.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::JobQueue::Result
 {
     class GS2JOBQUEUE_API FDeleteJobByUserIdResult final : public TSharedFromThis<FDeleteJobByUserIdResult>
     {
         TSharedPtr<Model::FJob> ItemValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::JobQueue::Result
         ~FDeleteJobByUserIdResult() = default;
 
         TSharedPtr<FDeleteJobByUserIdResult> WithItem(const TSharedPtr<Model::FJob> Item);
+        TSharedPtr<FDeleteJobByUserIdResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<Model::FJob> GetItem() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FDeleteJobByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -29,6 +29,21 @@ namespace Gs2::UE5::JobQueue::Domain::Model
         return Domain->IsLastJob;
     }
 
+    TSharedPtr<TArray<TSharedPtr<Gs2::UE5::JobQueue::Model::FEzAcquireAction>>> FEzJobDomain::RevertAcquireActions() const
+    {
+        return [&]{
+            auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::JobQueue::Model::FEzAcquireAction>>>();
+            for (auto Value : *Domain->RevertAcquireActions) {
+                Result->Add(
+                    Gs2::UE5::JobQueue::Model::FEzAcquireAction::FromModel(
+                        Value
+                    )
+                );
+            }
+            return Result;
+        }();
+    }
+
     TOptional<bool> FEzJobDomain::NeedRetry() const
     {
         return Domain->NeedRetry;

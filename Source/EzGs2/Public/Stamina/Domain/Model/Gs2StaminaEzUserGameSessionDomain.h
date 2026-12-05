@@ -23,6 +23,7 @@
 #include "Stamina/Model/Gs2StaminaEzRecoverIntervalTable.h"
 #include "Stamina/Model/Gs2StaminaEzRecoverValueTable.h"
 #include "Stamina/Model/Gs2StaminaEzStamina.h"
+#include "Stamina/Model/Gs2StaminaEzAcquireAction.h"
 #include "Gs2StaminaEzStaminaGameSessionDomain.h"
 #include "Stamina/Domain/Iterator/Gs2StaminaEzDescribeStaminasIterator.h"
 #include "Gs2StaminaEzUserGameSessionDomain.h"

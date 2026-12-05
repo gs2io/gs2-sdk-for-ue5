@@ -29,6 +29,7 @@ namespace Gs2::Quest::Request
         FirstCompleteAcquireActionsValue(nullptr),
         VerifyActionsValue(nullptr),
         ConsumeActionsValue(nullptr),
+        FailedAcquireActionsModeValue(TOptional<FString>()),
         FailedAcquireActionsValue(nullptr),
         PremiseQuestNamesValue(nullptr)
     {
@@ -47,6 +48,7 @@ namespace Gs2::Quest::Request
         FirstCompleteAcquireActionsValue(From.FirstCompleteAcquireActionsValue),
         VerifyActionsValue(From.VerifyActionsValue),
         ConsumeActionsValue(From.ConsumeActionsValue),
+        FailedAcquireActionsModeValue(From.FailedAcquireActionsModeValue),
         FailedAcquireActionsValue(From.FailedAcquireActionsValue),
         PremiseQuestNamesValue(From.PremiseQuestNamesValue)
     {
@@ -140,6 +142,14 @@ namespace Gs2::Quest::Request
         return SharedThis(this);
     }
 
+    TSharedPtr<FUpdateQuestModelMasterRequest> FUpdateQuestModelMasterRequest::WithFailedAcquireActionsMode(
+        const TOptional<FString> FailedAcquireActionsMode
+    )
+    {
+        this->FailedAcquireActionsModeValue = FailedAcquireActionsMode;
+        return SharedThis(this);
+    }
+
     TSharedPtr<FUpdateQuestModelMasterRequest> FUpdateQuestModelMasterRequest::WithFailedAcquireActions(
         const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> FailedAcquireActions
     )
@@ -225,6 +235,11 @@ namespace Gs2::Quest::Request
             return nullptr;
         }
         return ConsumeActionsValue;
+    }
+
+    TOptional<FString> FUpdateQuestModelMasterRequest::GetFailedAcquireActionsMode() const
+    {
+        return FailedAcquireActionsModeValue;
     }
 
     TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> FUpdateQuestModelMasterRequest::GetFailedAcquireActions() const
@@ -358,6 +373,15 @@ namespace Gs2::Quest::Request
                       }
                   return v;
               }() : nullptr)
+            ->WithFailedAcquireActionsMode(Data->HasField(ANSI_TO_TCHAR("failedAcquireActionsMode")) ? [Data]() -> TOptional<FString>
+              {
+                  FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("failedAcquireActionsMode"), v))
+                  {
+                        return TOptional(v);
+                  }
+                  return TOptional<FString>();
+              }() : TOptional<FString>())
           ->WithFailedAcquireActions(Data->HasField(ANSI_TO_TCHAR("failedAcquireActions")) ? [Data]() -> TSharedPtr<TArray<Model::FAcquireActionPtr>>
               {
                   if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("failedAcquireActions")))
@@ -452,6 +476,10 @@ namespace Gs2::Quest::Request
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("consumeActions"), v);
+        }
+        if (FailedAcquireActionsModeValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("failedAcquireActionsMode"), FailedAcquireActionsModeValue.GetValue());
         }
         if (FailedAcquireActionsValue != nullptr && FailedAcquireActionsValue.IsValid())
         {

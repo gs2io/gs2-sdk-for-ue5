@@ -24,6 +24,21 @@ namespace Gs2::UE5::Grade::Domain::Model
         return Domain->ExperienceNamespaceName;
     }
 
+    TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Grade::Model::FEzAcquireAction>>> FEzStatusGameSessionDomain::RevertAcquireActions() const
+    {
+        return [&]{
+            auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Grade::Model::FEzAcquireAction>>>();
+            for (auto Value : *Domain->RevertAcquireActions) {
+                Result->Add(
+                    Gs2::UE5::Grade::Model::FEzAcquireAction::FromModel(
+                        Value
+                    )
+                );
+            }
+            return Result;
+        }();
+    }
+
     TOptional<FString> FEzStatusGameSessionDomain::NamespaceName() const
     {
         return Domain->NamespaceName;

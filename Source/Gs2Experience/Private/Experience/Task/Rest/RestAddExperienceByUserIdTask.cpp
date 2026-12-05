@@ -107,6 +107,10 @@ namespace Gs2::Experience::Task::Rest
             {
                 JsonRootObject->SetBoolField(TEXT("truncateExperienceWhenRankUp"), this->Request->GetTruncateExperienceWhenRankUp().GetValue());
             }
+            if (this->Request->GetIgnoreBuff().IsSet())
+            {
+                JsonRootObject->SetBoolField(TEXT("ignoreBuff"), this->Request->GetIgnoreBuff().GetValue());
+            }
             if (this->Request->GetContextStack().IsSet())
             {
                 JsonRootObject->SetStringField(TEXT("contextStack"), this->Request->GetContextStack().GetValue());

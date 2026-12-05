@@ -22,6 +22,7 @@
 #include "JobQueue/Model/Gs2JobQueueEzJobResult.h"
 #include "JobQueue/Model/Gs2JobQueueEzJobEntry.h"
 #include "JobQueue/Model/Gs2JobQueueEzJobResultBody.h"
+#include "JobQueue/Model/Gs2JobQueueEzAcquireAction.h"
 #include "Gs2JobQueueEzJobResultGameSessionDomain.h"
 #include "Gs2JobQueueEzJobGameSessionDomain.h"
 #include "Core/EzTransactionGameSessionDomain.h"
@@ -41,6 +42,7 @@ namespace Gs2::UE5::JobQueue::Domain::Model
         public:
         TOptional<bool> AutoRun() const;
         TOptional<bool> IsLastJob() const;
+        TSharedPtr<TArray<TSharedPtr<Gs2::UE5::JobQueue::Model::FEzAcquireAction>>> RevertAcquireActions() const;
         TOptional<bool> NeedRetry() const;
         TOptional<FString> NamespaceName() const;
         TOptional<FString> UserId() const;

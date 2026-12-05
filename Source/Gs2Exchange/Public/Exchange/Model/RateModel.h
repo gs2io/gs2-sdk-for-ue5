@@ -34,6 +34,8 @@ namespace Gs2::Exchange::Model
         TOptional<FString> TimingTypeValue;
         TOptional<int32> LockTimeValue;
         TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> AcquireActionsValue;
+        TOptional<FString> CancelModeValue;
+        TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> CancelAcquireActionsValue;
 
     public:
         FRateModel();
@@ -50,6 +52,8 @@ namespace Gs2::Exchange::Model
         TSharedPtr<FRateModel> WithTimingType(const TOptional<FString> TimingType);
         TSharedPtr<FRateModel> WithLockTime(const TOptional<int32> LockTime);
         TSharedPtr<FRateModel> WithAcquireActions(const TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> AcquireActions);
+        TSharedPtr<FRateModel> WithCancelMode(const TOptional<FString> CancelMode);
+        TSharedPtr<FRateModel> WithCancelAcquireActions(const TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> CancelAcquireActions);
 
         TOptional<FString> GetRateModelId() const;
         TOptional<FString> GetName() const;
@@ -60,6 +64,8 @@ namespace Gs2::Exchange::Model
         TOptional<int32> GetLockTime() const;
         FString GetLockTimeString() const;
         TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> GetAcquireActions() const;
+        TOptional<FString> GetCancelMode() const;
+        TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> GetCancelAcquireActions() const;
 
         static TOptional<FString> GetRegionFromGrn(const FString Grn);
         static TOptional<FString> GetOwnerIdFromGrn(const FString Grn);

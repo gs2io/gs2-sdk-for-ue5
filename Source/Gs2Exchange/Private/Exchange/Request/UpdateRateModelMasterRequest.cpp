@@ -26,6 +26,8 @@ namespace Gs2::Exchange::Request
         TimingTypeValue(TOptional<FString>()),
         LockTimeValue(TOptional<int32>()),
         AcquireActionsValue(nullptr),
+        CancelModeValue(TOptional<FString>()),
+        CancelAcquireActionsValue(nullptr),
         VerifyActionsValue(nullptr),
         ConsumeActionsValue(nullptr)
     {
@@ -41,6 +43,8 @@ namespace Gs2::Exchange::Request
         TimingTypeValue(From.TimingTypeValue),
         LockTimeValue(From.LockTimeValue),
         AcquireActionsValue(From.AcquireActionsValue),
+        CancelModeValue(From.CancelModeValue),
+        CancelAcquireActionsValue(From.CancelAcquireActionsValue),
         VerifyActionsValue(From.VerifyActionsValue),
         ConsumeActionsValue(From.ConsumeActionsValue)
     {
@@ -107,6 +111,22 @@ namespace Gs2::Exchange::Request
     )
     {
         this->AcquireActionsValue = AcquireActions;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FUpdateRateModelMasterRequest> FUpdateRateModelMasterRequest::WithCancelMode(
+        const TOptional<FString> CancelMode
+    )
+    {
+        this->CancelModeValue = CancelMode;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FUpdateRateModelMasterRequest> FUpdateRateModelMasterRequest::WithCancelAcquireActions(
+        const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> CancelAcquireActions
+    )
+    {
+        this->CancelAcquireActionsValue = CancelAcquireActions;
         return SharedThis(this);
     }
 
@@ -177,6 +197,20 @@ namespace Gs2::Exchange::Request
             return nullptr;
         }
         return AcquireActionsValue;
+    }
+
+    TOptional<FString> FUpdateRateModelMasterRequest::GetCancelMode() const
+    {
+        return CancelModeValue;
+    }
+
+    TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> FUpdateRateModelMasterRequest::GetCancelAcquireActions() const
+    {
+        if (!CancelAcquireActionsValue.IsValid())
+        {
+            return nullptr;
+        }
+        return CancelAcquireActionsValue;
     }
 
     TSharedPtr<TArray<TSharedPtr<Model::FVerifyAction>>> FUpdateRateModelMasterRequest::GetVerifyActions() const
@@ -271,6 +305,28 @@ namespace Gs2::Exchange::Request
                       }
                   return v;
               }() : nullptr)
+            ->WithCancelMode(Data->HasField(ANSI_TO_TCHAR("cancelMode")) ? [Data]() -> TOptional<FString>
+              {
+                  FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("cancelMode"), v))
+                  {
+                        return TOptional(v);
+                  }
+                  return TOptional<FString>();
+              }() : TOptional<FString>())
+          ->WithCancelAcquireActions(Data->HasField(ANSI_TO_TCHAR("cancelAcquireActions")) ? [Data]() -> TSharedPtr<TArray<Model::FAcquireActionPtr>>
+              {
+                  if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("cancelAcquireActions")))
+                  {
+                      return nullptr;
+                  }
+                  auto v = MakeShared<TArray<Model::FAcquireActionPtr>>();
+                  for (auto JsonObjectValue : Data->GetArrayField(ANSI_TO_TCHAR("cancelAcquireActions")))
+                      {
+                      v->Add(Model::FAcquireAction::FromJson(JsonObjectValue->AsObject()));
+                      }
+                  return v;
+              }() : nullptr)
           ->WithVerifyActions(Data->HasField(ANSI_TO_TCHAR("verifyActions")) ? [Data]() -> TSharedPtr<TArray<Model::FVerifyActionPtr>>
               {
                   if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("verifyActions")))
@@ -338,6 +394,19 @@ namespace Gs2::Exchange::Request
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("acquireActions"), v);
+        }
+        if (CancelModeValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("cancelMode"), CancelModeValue.GetValue());
+        }
+        if (CancelAcquireActionsValue != nullptr && CancelAcquireActionsValue.IsValid())
+        {
+            TArray<TSharedPtr<FJsonValue>> v;
+            for (auto JsonObjectValue : *CancelAcquireActionsValue)
+            {
+                v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+            }
+            JsonRootObject->SetArrayField(TEXT("cancelAcquireActions"), v);
         }
         if (VerifyActionsValue != nullptr && VerifyActionsValue.IsValid())
         {

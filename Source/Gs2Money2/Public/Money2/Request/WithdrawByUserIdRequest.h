@@ -31,6 +31,7 @@ namespace Gs2::Money2::Request
         TOptional<int32> SlotValue;
         TOptional<int32> WithdrawCountValue;
         TOptional<bool> PaidOnlyValue;
+        TOptional<bool> IgnoreBuffValue;
         TOptional<FString> TimeOffsetTokenValue;
         TOptional<FString> DuplicationAvoiderValue;
         
@@ -48,6 +49,7 @@ namespace Gs2::Money2::Request
         TSharedPtr<FWithdrawByUserIdRequest> WithSlot(const TOptional<int32> Slot);
         TSharedPtr<FWithdrawByUserIdRequest> WithWithdrawCount(const TOptional<int32> WithdrawCount);
         TSharedPtr<FWithdrawByUserIdRequest> WithPaidOnly(const TOptional<bool> PaidOnly);
+        TSharedPtr<FWithdrawByUserIdRequest> WithIgnoreBuff(const TOptional<bool> IgnoreBuff);
         TSharedPtr<FWithdrawByUserIdRequest> WithTimeOffsetToken(const TOptional<FString> TimeOffsetToken);
         TSharedPtr<FWithdrawByUserIdRequest> WithDuplicationAvoider(const TOptional<FString> DuplicationAvoider);
 
@@ -60,6 +62,8 @@ namespace Gs2::Money2::Request
         FString GetWithdrawCountString() const;
         TOptional<bool> GetPaidOnly() const;
         FString GetPaidOnlyString() const;
+        TOptional<bool> GetIgnoreBuff() const;
+        FString GetIgnoreBuffString() const;
         TOptional<FString> GetTimeOffsetToken() const;
         TOptional<FString> GetDuplicationAvoider() const;
 

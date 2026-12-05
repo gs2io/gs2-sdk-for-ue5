@@ -63,6 +63,7 @@ namespace Gs2::Enhance::Domain::Model
         public:
         TOptional<int64> AcquireExperience;
         TOptional<float> BonusRate;
+        TSharedPtr<TArray<TSharedPtr<Gs2::Enhance::Model::FAcquireAction>>> RevertAcquireActions;
         TOptional<int64> GetAcquireExperience() const
         {
             return AcquireExperience;
@@ -70,6 +71,10 @@ namespace Gs2::Enhance::Domain::Model
         TOptional<float> GetBonusRate() const
         {
             return BonusRate;
+        }
+        TSharedPtr<TArray<TSharedPtr<Gs2::Enhance::Model::FAcquireAction>>> GetRevertAcquireActions() const
+        {
+            return RevertAcquireActions;
         }
         TOptional<FString> NamespaceName;
         TOptional<FString> UserId;
@@ -201,6 +206,34 @@ namespace Gs2::Enhance::Domain::Model
 
         TSharedPtr<FAsyncTask<FEndTask>> End(
             Request::FEndByUserIdRequestPtr Request
+        );
+
+
+
+        class GS2ENHANCE_API FRestoreTask final :
+            public Gs2::Core::Util::TGs2Future<Gs2::Enhance::Domain::Model::FProgressDomain>,
+            public TSharedFromThis<FRestoreTask>
+        {
+            const TSharedPtr<FProgressDomain> Self;
+            const Request::FRestoreProgressByUserIdRequestPtr Request;
+        public:
+            explicit FRestoreTask(
+                const TSharedPtr<FProgressDomain>& Self,
+                const Request::FRestoreProgressByUserIdRequestPtr Request
+            );
+
+            FRestoreTask(
+                const FRestoreTask& From
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::Enhance::Domain::Model::FProgressDomain>> Result
+            ) override;
+        };
+        friend FRestoreTask;
+
+        TSharedPtr<FAsyncTask<FRestoreTask>> Restore(
+            Request::FRestoreProgressByUserIdRequestPtr Request
         );
 
 

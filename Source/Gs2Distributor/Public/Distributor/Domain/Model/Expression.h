@@ -62,9 +62,14 @@ namespace Gs2::Distributor::Domain::Model
 
         public:
         TOptional<bool> ExpressionResult;
+        TSharedPtr<TArray<TSharedPtr<Gs2::Distributor::Model::FAcquireAction>>> RevertAcquireActions;
         TOptional<bool> GetExpressionResult() const
         {
             return ExpressionResult;
+        }
+        TSharedPtr<TArray<TSharedPtr<Gs2::Distributor::Model::FAcquireAction>>> GetRevertAcquireActions() const
+        {
+            return RevertAcquireActions;
         }
         TOptional<FString> NamespaceName;
     private:

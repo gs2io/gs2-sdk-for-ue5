@@ -18,6 +18,7 @@
 
 #include "CoreMinimal.h"
 #include "../Model/TransactionResult.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Distributor::Result
 {
@@ -25,6 +26,7 @@ namespace Gs2::Distributor::Result
     {
         TSharedPtr<Model::FTransactionResult> ItemValue;
         TOptional<bool> ExpressionResultValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -36,10 +38,12 @@ namespace Gs2::Distributor::Result
 
         TSharedPtr<FIfExpressionByUserIdResult> WithItem(const TSharedPtr<Model::FTransactionResult> Item);
         TSharedPtr<FIfExpressionByUserIdResult> WithExpressionResult(const TOptional<bool> ExpressionResult);
+        TSharedPtr<FIfExpressionByUserIdResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<Model::FTransactionResult> GetItem() const;
         TOptional<bool> GetExpressionResult() const;
         FString GetExpressionResultString() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FIfExpressionByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

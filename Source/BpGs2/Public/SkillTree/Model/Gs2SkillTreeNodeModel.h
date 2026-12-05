@@ -20,7 +20,6 @@
 #include "SkillTree/Domain/Model/Gs2SkillTreeEzNodeModelDomain.h"
 #include "SkillTree/Model/Gs2SkillTreeVerifyAction.h"
 #include "SkillTree/Model/Gs2SkillTreeConsumeAction.h"
-#include "SkillTree/Model/Gs2SkillTreeAcquireAction.h"
 #include "Core/BpGs2Constant.h"
 #include "Gs2SkillTreeNodeModel.generated.h"
 
@@ -45,10 +44,6 @@ struct FGs2SkillTreeNodeModelValue
     TArray<FGs2SkillTreeVerifyAction> ReleaseVerifyActions = TArray<FGs2SkillTreeVerifyAction>();
     UPROPERTY(Category = Gs2, BlueprintReadOnly)
     TArray<FGs2SkillTreeConsumeAction> ReleaseConsumeActions = TArray<FGs2SkillTreeConsumeAction>();
-    UPROPERTY(Category = Gs2, BlueprintReadOnly)
-    TArray<FGs2SkillTreeAcquireAction> ReturnAcquireActions = TArray<FGs2SkillTreeAcquireAction>();
-    UPROPERTY(Category = Gs2, BlueprintReadOnly)
-    float RestrainReturnRate = 0;
     UPROPERTY(Category = Gs2, BlueprintReadOnly)
     TArray<FString> PremiseNodeNames = TArray<FString>();
 };
@@ -82,16 +77,6 @@ inline FGs2SkillTreeNodeModelValue EzNodeModelToFGs2SkillTreeNodeModelValue(
         }
         return r;
     }() : TArray<FGs2SkillTreeConsumeAction>();
-    Value.ReturnAcquireActions = Model->GetReturnAcquireActions() ? [&]
-    {
-        TArray<FGs2SkillTreeAcquireAction> r;
-        for (auto v : *Model->GetReturnAcquireActions())
-        {
-            r.Add(EzAcquireActionToFGs2SkillTreeAcquireAction(v));
-        }
-        return r;
-    }() : TArray<FGs2SkillTreeAcquireAction>();
-    Value.RestrainReturnRate = Model->GetRestrainReturnRate() ? *Model->GetRestrainReturnRate() : 0;
     Value.PremiseNodeNames = Model->GetPremiseNodeNames() ? [&]
     {
         TArray<FString> r;
@@ -125,14 +110,6 @@ inline Gs2::UE5::SkillTree::Model::FEzNodeModelPtr FGs2SkillTreeNodeModelValueTo
             }
             return r;
         }())
-        ->WithReturnAcquireActions([&]{
-            auto r = MakeShared<TArray<Gs2::UE5::SkillTree::Model::FEzAcquireActionPtr>>();
-            for (auto v : Model.ReturnAcquireActions) {
-                r->Add(FGs2SkillTreeAcquireActionToEzAcquireAction(v));
-            }
-            return r;
-        }())
-        ->WithRestrainReturnRate(Model.RestrainReturnRate)
         ->WithPremiseNodeNames([&]{
             auto r = MakeShared<TArray<FString>>();
             for (auto v : Model.PremiseNodeNames) {

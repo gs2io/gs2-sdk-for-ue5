@@ -223,6 +223,85 @@ namespace Gs2::Exchange::Domain::Model
         return Gs2::Core::Util::New<FAsyncTask<FAcquireTask>>(this->AsShared(), Request);
     }
 
+    FAwaitDomain::FCancelTask::FCancelTask(
+        const TSharedPtr<FAwaitDomain>& Self,
+        const Request::FCancelAwaitByUserIdRequestPtr Request
+    ): Self(Self), Request(Request)
+    {
+
+    }
+
+    FAwaitDomain::FCancelTask::FCancelTask(
+        const FCancelTask& From
+    ): TGs2Future(From), Self(From.Self), Request(From.Request)
+    {
+    }
+
+    Gs2::Core::Model::FGs2ErrorPtr FAwaitDomain::FCancelTask::Action(
+        TSharedPtr<TSharedPtr<Gs2::Core::Domain::FTransactionDomain>> Result
+    )
+    {
+        Request
+            ->WithContextStack((!Request->GetContextStack().IsSet() || Request->GetContextStack()->IsEmpty()) ? Self->Gs2->DefaultContextStack : Request->GetContextStack())
+            ->WithNamespaceName(Self->NamespaceName)
+            ->WithUserId(Self->UserId)
+            ->WithAwaitName(Self->AwaitName);
+        const auto Future = Self->Client->CancelAwaitByUserId(
+            Request
+        );
+        Future->StartSynchronousTask();
+        if (Future->GetTask().IsError())
+        {
+            return Future->GetTask().Error();
+        }
+        const auto ResultModel = Future->GetTask().Result();
+        Future->EnsureCompletion();
+
+            if (ResultModel.IsValid() && ResultModel->GetItem() != nullptr)
+            {
+
+        if (!ResultModel.IsValid() || !((ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>())).IsSet())
+            {
+              const auto Details = MakeShared<TArray<TSharedPtr<Gs2::Core::Model::FGs2ErrorDetail>>>();
+                Details->Add(MakeShared<Gs2::Core::Model::FGs2ErrorDetail>(TEXT("userId"), TEXT("userId is invalid."), TEXT("invalid_response")));
+                return MakeShared<Gs2::Core::Model::FUnknownError>(Details);
+              }
+        Gs2::Exchange::Model::Cache::FAwaitCache::Put(
+            Self->Gs2->Cache,
+
+            Request->GetNamespaceName(),
+            (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
+            Request->GetAwaitName(),
+            TOptional<int32>(),
+            ResultModel->GetItem()
+        );
+            }
+        const auto Transaction = Gs2::Core::Domain::Internal::FTransactionDomainFactory::ToTransaction(
+            Self->Gs2,
+            *Self->UserId,
+            ResultModel->GetAutoRunStampSheet().IsSet() ? *ResultModel->GetAutoRunStampSheet() : false,
+            ResultModel->GetTransactionId().IsSet() ? *ResultModel->GetTransactionId() : FString(),
+            ResultModel->GetStampSheet().IsSet() ? *ResultModel->GetStampSheet() : FString(),
+            ResultModel->GetStampSheetEncryptionKeyId().IsSet() ? *ResultModel->GetStampSheetEncryptionKeyId() : FString(),
+            ResultModel->GetAtomicCommit().IsSet() ? *ResultModel->GetAtomicCommit() : false,
+            ResultModel->GetTransactionResult()
+        );
+        const auto Future3 = Transaction->Wait(true);
+        Future3->StartSynchronousTask();
+        if (Future3->GetTask().IsError())
+        {
+            return Future3->GetTask().Error();
+        }
+        *Result = Transaction;
+        return nullptr;
+    }
+
+    TSharedPtr<FAsyncTask<FAwaitDomain::FCancelTask>> FAwaitDomain::Cancel(
+        Request::FCancelAwaitByUserIdRequestPtr Request
+    ) {
+        return Gs2::Core::Util::New<FAsyncTask<FCancelTask>>(this->AsShared(), Request);
+    }
+
     FAwaitDomain::FAcquireForceTask::FAcquireForceTask(
         const TSharedPtr<FAwaitDomain>& Self,
         const Request::FAcquireForceByUserIdRequestPtr Request

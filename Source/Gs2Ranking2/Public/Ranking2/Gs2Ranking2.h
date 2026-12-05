@@ -293,6 +293,12 @@
 #include "Task/Rest/CreateGlobalRankingReceivedRewardByStampTaskTask.h"
 #include "Task/WebSocket/CreateGlobalRankingReceivedRewardByStampTaskTask.h"
 
+// DeleteGlobalRankingReceivedRewardByStampSheet
+#include "Request/DeleteGlobalRankingReceivedRewardByStampSheetRequest.h"
+#include "Result/DeleteGlobalRankingReceivedRewardByStampSheetResult.h"
+#include "Task/Rest/DeleteGlobalRankingReceivedRewardByStampSheetTask.h"
+#include "Task/WebSocket/DeleteGlobalRankingReceivedRewardByStampSheetTask.h"
+
 // DescribeGlobalRankings
 #include "Request/DescribeGlobalRankingsRequest.h"
 #include "Result/DescribeGlobalRankingsResult.h"
@@ -478,6 +484,12 @@
 #include "Result/CreateClusterRankingReceivedRewardByStampTaskResult.h"
 #include "Task/Rest/CreateClusterRankingReceivedRewardByStampTaskTask.h"
 #include "Task/WebSocket/CreateClusterRankingReceivedRewardByStampTaskTask.h"
+
+// DeleteClusterRankingReceivedRewardByStampSheet
+#include "Request/DeleteClusterRankingReceivedRewardByStampSheetRequest.h"
+#include "Result/DeleteClusterRankingReceivedRewardByStampSheetResult.h"
+#include "Task/Rest/DeleteClusterRankingReceivedRewardByStampSheetTask.h"
+#include "Task/WebSocket/DeleteClusterRankingReceivedRewardByStampSheetTask.h"
 
 // DescribeClusterRankings
 #include "Request/DescribeClusterRankingsRequest.h"

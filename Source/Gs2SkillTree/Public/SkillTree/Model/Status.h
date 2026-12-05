@@ -18,6 +18,7 @@
 
 #include "CoreMinimal.h"
 #include "Core/Gs2Object.h"
+#include "AcquireAction.h"
 
 namespace Gs2::SkillTree::Model
 {
@@ -27,6 +28,7 @@ namespace Gs2::SkillTree::Model
         TOptional<FString> UserIdValue;
         TOptional<FString> PropertyIdValue;
         TSharedPtr<TArray<FString>> ReleasedNodeNamesValue;
+        TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> RevertAcquireActionsValue;
         TOptional<int64> CreatedAtValue;
         TOptional<int64> UpdatedAtValue;
         TOptional<int64> RevisionValue;
@@ -42,6 +44,7 @@ namespace Gs2::SkillTree::Model
         TSharedPtr<FStatus> WithUserId(const TOptional<FString> UserId);
         TSharedPtr<FStatus> WithPropertyId(const TOptional<FString> PropertyId);
         TSharedPtr<FStatus> WithReleasedNodeNames(const TSharedPtr<TArray<FString>> ReleasedNodeNames);
+        TSharedPtr<FStatus> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> RevertAcquireActions);
         TSharedPtr<FStatus> WithCreatedAt(const TOptional<int64> CreatedAt);
         TSharedPtr<FStatus> WithUpdatedAt(const TOptional<int64> UpdatedAt);
         TSharedPtr<FStatus> WithRevision(const TOptional<int64> Revision);
@@ -50,6 +53,7 @@ namespace Gs2::SkillTree::Model
         TOptional<FString> GetUserId() const;
         TOptional<FString> GetPropertyId() const;
         TSharedPtr<TArray<FString>> GetReleasedNodeNames() const;
+        TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> GetRevertAcquireActions() const;
         TOptional<int64> GetCreatedAt() const;
         FString GetCreatedAtString() const;
         TOptional<int64> GetUpdatedAt() const;

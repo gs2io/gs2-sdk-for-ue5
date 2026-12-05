@@ -21,7 +21,8 @@ namespace Gs2::Inventory::Result
     FConsumeItemSetResult::FConsumeItemSetResult():
         ItemsValue(nullptr),
         ItemModelValue(nullptr),
-        InventoryValue(nullptr)
+        InventoryValue(nullptr),
+        RevertAcquireActionsValue(nullptr)
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::Inventory::Result
     ):
         ItemsValue(From.ItemsValue),
         ItemModelValue(From.ItemModelValue),
-        InventoryValue(From.InventoryValue)
+        InventoryValue(From.InventoryValue),
+        RevertAcquireActionsValue(From.RevertAcquireActionsValue)
     {
     }
 
@@ -55,6 +57,14 @@ namespace Gs2::Inventory::Result
     )
     {
         this->InventoryValue = Inventory;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FConsumeItemSetResult> FConsumeItemSetResult::WithRevertAcquireActions(
+        const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions
+    )
+    {
+        this->RevertAcquireActionsValue = RevertAcquireActions;
         return SharedThis(this);
     }
 
@@ -83,6 +93,15 @@ namespace Gs2::Inventory::Result
             return nullptr;
         }
         return InventoryValue;
+    }
+
+    TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> FConsumeItemSetResult::GetRevertAcquireActions() const
+    {
+        if (!RevertAcquireActionsValue.IsValid())
+        {
+            return nullptr;
+        }
+        return RevertAcquireActionsValue;
     }
 
     TSharedPtr<FConsumeItemSetResult> FConsumeItemSetResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -119,6 +138,19 @@ namespace Gs2::Inventory::Result
                         return nullptr;
                     }
                     return Model::FInventory::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("inventory")));
+                 }() : nullptr)
+            ->WithRevertAcquireActions(Data->HasField(ANSI_TO_TCHAR("revertAcquireActions")) ? [Data]() -> TSharedPtr<TArray<Model::FAcquireActionPtr>>
+                 {
+                    if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("revertAcquireActions")))
+                    {
+                        return nullptr;
+                    }
+                    auto v = MakeShared<TArray<Model::FAcquireActionPtr>>();
+                    for (auto JsonObjectValue : Data->GetArrayField(ANSI_TO_TCHAR("revertAcquireActions")))
+                    {
+                        v->Add(Model::FAcquireAction::FromJson(JsonObjectValue->AsObject()));
+                    }
+                    return v;
                  }() : nullptr);
     }
 
@@ -141,6 +173,15 @@ namespace Gs2::Inventory::Result
         if (InventoryValue != nullptr && InventoryValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("inventory"), InventoryValue->ToJson());
+        }
+        if (RevertAcquireActionsValue != nullptr && RevertAcquireActionsValue.IsValid())
+        {
+            TArray<TSharedPtr<FJsonValue>> v;
+            for (auto JsonObjectValue : *RevertAcquireActionsValue)
+            {
+                v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+            }
+            JsonRootObject->SetArrayField(TEXT("revertAcquireActions"), v);
         }
         return JsonRootObject;
     }

@@ -36,6 +36,8 @@
 #include "Task/WebSocket/BatchReceiveByUserIdTask.h"
 #include "Request/RevertReceiveByUserIdRequest.h"
 #include "Task/WebSocket/RevertReceiveByUserIdTask.h"
+#include "Request/BatchRevertReceiveByUserIdRequest.h"
+#include "Task/WebSocket/BatchRevertReceiveByUserIdTask.h"
 #include "Request/GetCompleteRequest.h"
 #include "Task/WebSocket/GetCompleteTask.h"
 #include "Request/GetCompleteByUserIdRequest.h"
@@ -56,6 +58,8 @@
 #include "Task/WebSocket/BatchReceiveByStampTaskTask.h"
 #include "Request/RevertReceiveByStampSheetRequest.h"
 #include "Task/WebSocket/RevertReceiveByStampSheetTask.h"
+#include "Request/BatchRevertReceiveByStampSheetRequest.h"
+#include "Task/WebSocket/BatchRevertReceiveByStampSheetTask.h"
 #include "Request/VerifyCompleteByStampTaskRequest.h"
 #include "Task/WebSocket/VerifyCompleteByStampTaskTask.h"
 #include "Request/DescribeCounterModelMastersRequest.h"
@@ -224,6 +228,10 @@ namespace Gs2::Mission
             const Request::FRevertReceiveByUserIdRequestPtr Request
         ) const;
 
+        TSharedPtr<FAsyncTask<Task::WebSocket::FBatchRevertReceiveByUserIdTask>> BatchRevertReceiveByUserId(
+            const Request::FBatchRevertReceiveByUserIdRequestPtr Request
+        ) const;
+
         TSharedPtr<FAsyncTask<Task::WebSocket::FGetCompleteTask>> GetComplete(
             const Request::FGetCompleteRequestPtr Request
         ) const;
@@ -262,6 +270,10 @@ namespace Gs2::Mission
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FRevertReceiveByStampSheetTask>> RevertReceiveByStampSheet(
             const Request::FRevertReceiveByStampSheetRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FBatchRevertReceiveByStampSheetTask>> BatchRevertReceiveByStampSheet(
+            const Request::FBatchRevertReceiveByStampSheetRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FVerifyCompleteByStampTaskTask>> VerifyCompleteByStampTask(

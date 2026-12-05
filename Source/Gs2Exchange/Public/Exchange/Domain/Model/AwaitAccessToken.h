@@ -64,6 +64,11 @@ namespace Gs2::Exchange::Domain::Model
         const Gs2::Exchange::FGs2ExchangeRestClientPtr Client;
 
         public:
+        TSharedPtr<TArray<TSharedPtr<Gs2::Exchange::Model::FAcquireAction>>> RevertAcquireActions;
+        TSharedPtr<TArray<TSharedPtr<Gs2::Exchange::Model::FAcquireAction>>> GetRevertAcquireActions() const
+        {
+            return RevertAcquireActions;
+        }
         TOptional<FString> NamespaceName;
         Gs2::Auth::Model::FAccessTokenPtr AccessToken;
         TOptional<FString> UserId() const { return AccessToken->GetUserId(); }
@@ -143,6 +148,37 @@ namespace Gs2::Exchange::Domain::Model
 
         TSharedPtr<FAsyncTask<FAcquireTask>> Acquire(
             Request::FAcquireRequestPtr Request,
+            bool SpeculativeExecute = true
+        );
+
+
+
+        class GS2EXCHANGE_API FCancelTask final :
+            public Gs2::Core::Util::TGs2Future<Gs2::Core::Domain::FTransactionAccessTokenDomain>,
+            public TSharedFromThis<FCancelTask>
+        {
+            const TSharedPtr<FAwaitAccessTokenDomain> Self;
+            const Request::FCancelAwaitRequestPtr Request;
+            bool SpeculativeExecute;
+        public:
+            explicit FCancelTask(
+                const TSharedPtr<FAwaitAccessTokenDomain>& Self,
+                const Request::FCancelAwaitRequestPtr Request,
+                bool SpeculativeExecute
+            );
+
+            FCancelTask(
+                const FCancelTask& From
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::Core::Domain::FTransactionAccessTokenDomain>> Result
+            ) override;
+        };
+        friend FCancelTask;
+
+        TSharedPtr<FAsyncTask<FCancelTask>> Cancel(
+            Request::FCancelAwaitRequestPtr Request,
             bool SpeculativeExecute = true
         );
 

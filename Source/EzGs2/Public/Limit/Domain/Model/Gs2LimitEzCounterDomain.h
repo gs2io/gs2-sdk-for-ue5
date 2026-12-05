@@ -20,6 +20,7 @@
 #include "Limit/Domain/Model/Counter.h"
 #include "Limit/Model/Gs2LimitEzCounter.h"
 #include "Limit/Model/Gs2LimitEzLimitModel.h"
+#include "Limit/Model/Gs2LimitEzAcquireAction.h"
 #include "Gs2LimitEzCounterDomain.h"
 #include "Core/EzTransactionDomain.h"
 #include "Util/Net/GameSession.h"
@@ -35,6 +36,7 @@ namespace Gs2::UE5::Limit::Domain::Model
         Gs2::UE5::Util::FGs2ConnectionPtr ConnectionValue;
 
         public:
+        TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Limit::Model::FEzAcquireAction>>> RevertAcquireActions() const;
         TOptional<FString> NamespaceName() const;
         TOptional<FString> UserId() const;
         TOptional<FString> LimitName() const;

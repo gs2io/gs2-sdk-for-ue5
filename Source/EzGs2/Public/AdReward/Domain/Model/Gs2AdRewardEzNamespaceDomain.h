@@ -19,6 +19,7 @@
 #include "CoreMinimal.h"
 #include "AdReward/Domain/Model/Namespace.h"
 #include "AdReward/Model/Gs2AdRewardEzPoint.h"
+#include "AdReward/Model/Gs2AdRewardEzAcquireAction.h"
 #include "Gs2AdRewardEzUserDomain.h"
 #include "Gs2AdRewardEzUserDomain.h"
 #include "Gs2AdRewardEzUserGameSessionDomain.h"

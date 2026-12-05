@@ -36,6 +36,8 @@ namespace Gs2::Exchange::Request
         TOptional<FString> TimingTypeValue;
         TOptional<int32> LockTimeValue;
         TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> AcquireActionsValue;
+        TOptional<FString> CancelModeValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> CancelAcquireActionsValue;
         TSharedPtr<TArray<TSharedPtr<Model::FVerifyAction>>> VerifyActionsValue;
         TSharedPtr<TArray<TSharedPtr<Model::FConsumeAction>>> ConsumeActionsValue;
         
@@ -55,6 +57,8 @@ namespace Gs2::Exchange::Request
         TSharedPtr<FCreateRateModelMasterRequest> WithTimingType(const TOptional<FString> TimingType);
         TSharedPtr<FCreateRateModelMasterRequest> WithLockTime(const TOptional<int32> LockTime);
         TSharedPtr<FCreateRateModelMasterRequest> WithAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> AcquireActions);
+        TSharedPtr<FCreateRateModelMasterRequest> WithCancelMode(const TOptional<FString> CancelMode);
+        TSharedPtr<FCreateRateModelMasterRequest> WithCancelAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> CancelAcquireActions);
         TSharedPtr<FCreateRateModelMasterRequest> WithVerifyActions(const TSharedPtr<TArray<TSharedPtr<Model::FVerifyAction>>> VerifyActions);
         TSharedPtr<FCreateRateModelMasterRequest> WithConsumeActions(const TSharedPtr<TArray<TSharedPtr<Model::FConsumeAction>>> ConsumeActions);
 
@@ -65,7 +69,8 @@ namespace Gs2::Exchange::Request
         TOptional<FString> GetMetadata() const;
         TOptional<FString> GetTimingType() const;
         TOptional<int32> GetLockTime() const;
-        FString GetLockTimeString() const;TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetAcquireActions() const;TSharedPtr<TArray<TSharedPtr<Model::FVerifyAction>>> GetVerifyActions() const;TSharedPtr<TArray<TSharedPtr<Model::FConsumeAction>>> GetConsumeActions() const;
+        FString GetLockTimeString() const;TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetAcquireActions() const;
+        TOptional<FString> GetCancelMode() const;TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetCancelAcquireActions() const;TSharedPtr<TArray<TSharedPtr<Model::FVerifyAction>>> GetVerifyActions() const;TSharedPtr<TArray<TSharedPtr<Model::FConsumeAction>>> GetConsumeActions() const;
 
         static TSharedPtr<FCreateRateModelMasterRequest> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

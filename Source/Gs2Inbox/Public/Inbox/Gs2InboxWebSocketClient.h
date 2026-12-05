@@ -74,12 +74,18 @@
 #include "Task/WebSocket/BatchReadMessagesTask.h"
 #include "Request/BatchReadMessagesByUserIdRequest.h"
 #include "Task/WebSocket/BatchReadMessagesByUserIdTask.h"
+#include "Request/RestoreMessageByUserIdRequest.h"
+#include "Task/WebSocket/RestoreMessageByUserIdTask.h"
 #include "Request/DeleteMessageRequest.h"
 #include "Task/WebSocket/DeleteMessageTask.h"
 #include "Request/DeleteMessageByUserIdRequest.h"
 #include "Task/WebSocket/DeleteMessageByUserIdTask.h"
 #include "Request/SendByStampSheetRequest.h"
 #include "Task/WebSocket/SendByStampSheetTask.h"
+#include "Request/CloseByStampSheetRequest.h"
+#include "Task/WebSocket/CloseByStampSheetTask.h"
+#include "Request/RestoreByStampSheetRequest.h"
+#include "Task/WebSocket/RestoreByStampSheetTask.h"
 #include "Request/OpenByStampTaskRequest.h"
 #include "Task/WebSocket/OpenByStampTaskTask.h"
 #include "Request/DeleteMessageByStampTaskRequest.h"
@@ -238,6 +244,10 @@ namespace Gs2::Inbox
             const Request::FBatchReadMessagesByUserIdRequestPtr Request
         ) const;
 
+        TSharedPtr<FAsyncTask<Task::WebSocket::FRestoreMessageByUserIdTask>> RestoreMessageByUserId(
+            const Request::FRestoreMessageByUserIdRequestPtr Request
+        ) const;
+
         TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteMessageTask>> DeleteMessage(
             const Request::FDeleteMessageRequestPtr Request
         ) const;
@@ -248,6 +258,14 @@ namespace Gs2::Inbox
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FSendByStampSheetTask>> SendByStampSheet(
             const Request::FSendByStampSheetRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FCloseByStampSheetTask>> CloseByStampSheet(
+            const Request::FCloseByStampSheetRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FRestoreByStampSheetTask>> RestoreByStampSheet(
+            const Request::FRestoreByStampSheetRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FOpenByStampTaskTask>> OpenByStampTask(

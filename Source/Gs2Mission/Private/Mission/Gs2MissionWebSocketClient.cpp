@@ -100,6 +100,15 @@ namespace Gs2::Mission
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::WebSocket::FBatchRevertReceiveByUserIdTask>> FGs2MissionWebSocketClient::BatchRevertReceiveByUserId(
+        const Request::FBatchRevertReceiveByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FBatchRevertReceiveByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::WebSocket::FGetCompleteTask>> FGs2MissionWebSocketClient::GetComplete(
         const Request::FGetCompleteRequestPtr Request) const
     {
@@ -185,6 +194,15 @@ namespace Gs2::Mission
         const Request::FRevertReceiveByStampSheetRequestPtr Request) const
     {
         return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FRevertReceiveByStampSheetTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FBatchRevertReceiveByStampSheetTask>> FGs2MissionWebSocketClient::BatchRevertReceiveByStampSheet(
+        const Request::FBatchRevertReceiveByStampSheetRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FBatchRevertReceiveByStampSheetTask>>(
             Session,
             Request
         );

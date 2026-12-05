@@ -18,12 +18,14 @@
 
 #include "CoreMinimal.h"
 #include "../Model/GlobalRankingReceivedReward.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Ranking2::Result
 {
     class GS2RANKING2_API FCreateGlobalRankingReceivedRewardResult final : public TSharedFromThis<FCreateGlobalRankingReceivedRewardResult>
     {
         TSharedPtr<Model::FGlobalRankingReceivedReward> ItemValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Ranking2::Result
         ~FCreateGlobalRankingReceivedRewardResult() = default;
 
         TSharedPtr<FCreateGlobalRankingReceivedRewardResult> WithItem(const TSharedPtr<Model::FGlobalRankingReceivedReward> Item);
+        TSharedPtr<FCreateGlobalRankingReceivedRewardResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<Model::FGlobalRankingReceivedReward> GetItem() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FCreateGlobalRankingReceivedRewardResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

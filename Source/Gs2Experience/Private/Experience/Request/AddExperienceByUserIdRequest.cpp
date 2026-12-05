@@ -25,6 +25,7 @@ namespace Gs2::Experience::Request
         PropertyIdValue(TOptional<FString>()),
         ExperienceValueValue(TOptional<int64>()),
         TruncateExperienceWhenRankUpValue(TOptional<bool>()),
+        IgnoreBuffValue(TOptional<bool>()),
         TimeOffsetTokenValue(TOptional<FString>())
     {
     }
@@ -38,6 +39,7 @@ namespace Gs2::Experience::Request
         PropertyIdValue(From.PropertyIdValue),
         ExperienceValueValue(From.ExperienceValueValue),
         TruncateExperienceWhenRankUpValue(From.TruncateExperienceWhenRankUpValue),
+        IgnoreBuffValue(From.IgnoreBuffValue),
         TimeOffsetTokenValue(From.TimeOffsetTokenValue)
     {
     }
@@ -95,6 +97,14 @@ namespace Gs2::Experience::Request
     )
     {
         this->TruncateExperienceWhenRankUpValue = TruncateExperienceWhenRankUp;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FAddExperienceByUserIdRequest> FAddExperienceByUserIdRequest::WithIgnoreBuff(
+        const TOptional<bool> IgnoreBuff
+    )
+    {
+        this->IgnoreBuffValue = IgnoreBuff;
         return SharedThis(this);
     }
 
@@ -165,6 +175,20 @@ namespace Gs2::Experience::Request
             return FString("null");
         }
         return FString(TruncateExperienceWhenRankUpValue.GetValue() ? "true" : "false");
+    }
+
+    TOptional<bool> FAddExperienceByUserIdRequest::GetIgnoreBuff() const
+    {
+        return IgnoreBuffValue;
+    }
+
+    FString FAddExperienceByUserIdRequest::GetIgnoreBuffString() const
+    {
+        if (!IgnoreBuffValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString(IgnoreBuffValue.GetValue() ? "true" : "false");
     }
 
     TOptional<FString> FAddExperienceByUserIdRequest::GetTimeOffsetToken() const
@@ -238,6 +262,15 @@ namespace Gs2::Experience::Request
                   }
                   return TOptional<bool>();
               }() : TOptional<bool>())
+            ->WithIgnoreBuff(Data->HasField(ANSI_TO_TCHAR("ignoreBuff")) ? [Data]() -> TOptional<bool>
+              {
+                  bool v;
+                    if (Data->TryGetBoolField(ANSI_TO_TCHAR("ignoreBuff"), v))
+                  {
+                        return TOptional(v);
+                  }
+                  return TOptional<bool>();
+              }() : TOptional<bool>())
             ->WithTimeOffsetToken(Data->HasField(ANSI_TO_TCHAR("timeOffsetToken")) ? [Data]() -> TOptional<FString>
               {
                   FString v("");
@@ -280,6 +313,10 @@ namespace Gs2::Experience::Request
         if (TruncateExperienceWhenRankUpValue.IsSet())
         {
             JsonRootObject->SetBoolField(TEXT("truncateExperienceWhenRankUp"), TruncateExperienceWhenRankUpValue.GetValue());
+        }
+        if (IgnoreBuffValue.IsSet())
+        {
+            JsonRootObject->SetBoolField(TEXT("ignoreBuff"), IgnoreBuffValue.GetValue());
         }
         if (TimeOffsetTokenValue.IsSet())
         {

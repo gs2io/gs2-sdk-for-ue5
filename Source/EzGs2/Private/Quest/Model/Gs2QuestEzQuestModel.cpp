@@ -83,6 +83,14 @@ namespace Gs2::UE5::Quest::Model
         return SharedThis(this);
     }
 
+    TSharedPtr<FEzQuestModel> FEzQuestModel::WithFailedAcquireActionsMode(
+        const TOptional<FString> FailedAcquireActionsMode
+    )
+    {
+        this->FailedAcquireActionsModeValue = FailedAcquireActionsMode;
+        return SharedThis(this);
+    }
+
     TSharedPtr<FEzQuestModel> FEzQuestModel::WithFailedAcquireActions(
         const TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Quest::Model::FEzAcquireAction>>> FailedAcquireActions
     )
@@ -129,6 +137,10 @@ namespace Gs2::UE5::Quest::Model
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Quest::Model::FEzConsumeAction>>> FEzQuestModel::GetConsumeActions() const
     {
         return ConsumeActionsValue;
+    }
+    TOptional<FString> FEzQuestModel::GetFailedAcquireActionsMode() const
+    {
+        return FailedAcquireActionsModeValue;
     }
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Quest::Model::FEzAcquireAction>>> FEzQuestModel::GetFailedAcquireActions() const
     {
@@ -202,6 +214,7 @@ namespace Gs2::UE5::Quest::Model
                     return v;
                 }()
             )
+            ->WithFailedAcquireActionsMode(FailedAcquireActionsModeValue)
             ->WithFailedAcquireActions([&]
                 {
                     auto v = MakeShared<TArray<TSharedPtr<Gs2::Quest::Model::FAcquireAction>>>();
@@ -286,6 +299,7 @@ namespace Gs2::UE5::Quest::Model
                     return v;
                 }()
             )
+            ->WithFailedAcquireActionsMode(Model->GetFailedAcquireActionsMode())
             ->WithFailedAcquireActions([&]
                 {
                     auto v = MakeShared<TArray<TSharedPtr<FEzAcquireAction>>>();

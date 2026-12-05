@@ -22,6 +22,7 @@
 #include "JobQueue/Model/Gs2JobQueueEzJobResult.h"
 #include "JobQueue/Model/Gs2JobQueueEzJobEntry.h"
 #include "JobQueue/Model/Gs2JobQueueEzJobResultBody.h"
+#include "JobQueue/Model/Gs2JobQueueEzAcquireAction.h"
 #include "Gs2JobQueueEzJobGameSessionDomain.h"
 #include "Gs2JobQueueEzUserGameSessionDomain.h"
 #include "Core/EzTransactionGameSessionDomain.h"

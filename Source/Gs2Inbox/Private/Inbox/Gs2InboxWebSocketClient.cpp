@@ -271,6 +271,15 @@ namespace Gs2::Inbox
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::WebSocket::FRestoreMessageByUserIdTask>> FGs2InboxWebSocketClient::RestoreMessageByUserId(
+        const Request::FRestoreMessageByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FRestoreMessageByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteMessageTask>> FGs2InboxWebSocketClient::DeleteMessage(
         const Request::FDeleteMessageRequestPtr Request) const
     {
@@ -293,6 +302,24 @@ namespace Gs2::Inbox
         const Request::FSendByStampSheetRequestPtr Request) const
     {
         return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FSendByStampSheetTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FCloseByStampSheetTask>> FGs2InboxWebSocketClient::CloseByStampSheet(
+        const Request::FCloseByStampSheetRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FCloseByStampSheetTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FRestoreByStampSheetTask>> FGs2InboxWebSocketClient::RestoreByStampSheet(
+        const Request::FRestoreByStampSheetRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FRestoreByStampSheetTask>>(
             Session,
             Request
         );

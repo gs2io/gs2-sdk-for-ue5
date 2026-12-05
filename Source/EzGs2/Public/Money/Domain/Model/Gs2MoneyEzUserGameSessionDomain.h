@@ -19,6 +19,7 @@
 #include "CoreMinimal.h"
 #include "Money/Domain/Model/UserAccessToken.h"
 #include "Money/Model/Gs2MoneyEzWallet.h"
+#include "Money/Model/Gs2MoneyEzAcquireAction.h"
 #include "Gs2MoneyEzWalletGameSessionDomain.h"
 #include "Gs2MoneyEzUserGameSessionDomain.h"
 #include "Core/EzTransactionGameSessionDomain.h"
@@ -37,6 +38,7 @@ namespace Gs2::UE5::Money::Domain::Model
 
         public:
         TOptional<float> Price() const;
+        TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Money::Model::FEzAcquireAction>>> RevertAcquireActions() const;
         TOptional<FString> NextPageToken() const;
         TOptional<FString> NamespaceName() const;
         TOptional<FString> UserId() const;

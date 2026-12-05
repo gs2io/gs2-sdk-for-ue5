@@ -271,6 +271,15 @@ namespace Gs2::Inbox
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::Rest::FRestoreMessageByUserIdTask>> FGs2InboxRestClient::RestoreMessageByUserId(
+        const Request::FRestoreMessageByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FRestoreMessageByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::Rest::FDeleteMessageTask>> FGs2InboxRestClient::DeleteMessage(
         const Request::FDeleteMessageRequestPtr Request) const
     {
@@ -293,6 +302,24 @@ namespace Gs2::Inbox
         const Request::FSendByStampSheetRequestPtr Request) const
     {
         return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FSendByStampSheetTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FCloseByStampSheetTask>> FGs2InboxRestClient::CloseByStampSheet(
+        const Request::FCloseByStampSheetRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FCloseByStampSheetTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FRestoreByStampSheetTask>> FGs2InboxRestClient::RestoreByStampSheet(
+        const Request::FRestoreByStampSheetRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FRestoreByStampSheetTask>>(
             Session,
             Request
         );

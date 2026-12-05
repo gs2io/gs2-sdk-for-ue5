@@ -33,6 +33,7 @@
 #include "Model/ScriptSetting.h"
 #include "Model/TransactionSetting.h"
 #include "Model/TransactionSettingV2.h"
+#include "Model/AcquireAction.h"
 
 // DescribeNamespaces
 #include "Request/DescribeNamespacesRequest.h"

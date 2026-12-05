@@ -18,12 +18,14 @@
 
 #include "CoreMinimal.h"
 #include "../Model/Receipt.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Money::Result
 {
     class GS2MONEY_API FRecordReceiptResult final : public TSharedFromThis<FRecordReceiptResult>
     {
         TSharedPtr<Model::FReceipt> ItemValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Money::Result
         ~FRecordReceiptResult() = default;
 
         TSharedPtr<FRecordReceiptResult> WithItem(const TSharedPtr<Model::FReceipt> Item);
+        TSharedPtr<FRecordReceiptResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<Model::FReceipt> GetItem() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FRecordReceiptResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

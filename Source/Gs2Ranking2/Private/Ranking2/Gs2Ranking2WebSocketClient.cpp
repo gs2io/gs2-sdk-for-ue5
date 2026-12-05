@@ -388,6 +388,15 @@ namespace Gs2::Ranking2
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteGlobalRankingReceivedRewardByStampSheetTask>> FGs2Ranking2WebSocketClient::DeleteGlobalRankingReceivedRewardByStampSheet(
+        const Request::FDeleteGlobalRankingReceivedRewardByStampSheetRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FDeleteGlobalRankingReceivedRewardByStampSheetTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeGlobalRankingsTask>> FGs2Ranking2WebSocketClient::DescribeGlobalRankings(
         const Request::FDescribeGlobalRankingsRequestPtr Request) const
     {
@@ -662,6 +671,15 @@ namespace Gs2::Ranking2
         const Request::FCreateClusterRankingReceivedRewardByStampTaskRequestPtr Request) const
     {
         return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FCreateClusterRankingReceivedRewardByStampTaskTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteClusterRankingReceivedRewardByStampSheetTask>> FGs2Ranking2WebSocketClient::DeleteClusterRankingReceivedRewardByStampSheet(
+        const Request::FDeleteClusterRankingReceivedRewardByStampSheetRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FDeleteClusterRankingReceivedRewardByStampSheetTask>>(
             Session,
             Request
         );

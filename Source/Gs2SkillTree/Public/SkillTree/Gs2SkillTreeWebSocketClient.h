@@ -66,14 +66,6 @@
 #include "Task/WebSocket/ReleaseTask.h"
 #include "Request/ReleaseByUserIdRequest.h"
 #include "Task/WebSocket/ReleaseByUserIdTask.h"
-#include "Request/MarkRestrainRequest.h"
-#include "Task/WebSocket/MarkRestrainTask.h"
-#include "Request/MarkRestrainByUserIdRequest.h"
-#include "Task/WebSocket/MarkRestrainByUserIdTask.h"
-#include "Request/RestrainRequest.h"
-#include "Task/WebSocket/RestrainTask.h"
-#include "Request/RestrainByUserIdRequest.h"
-#include "Task/WebSocket/RestrainByUserIdTask.h"
 #include "Request/DescribeStatusesRequest.h"
 #include "Task/WebSocket/DescribeStatusesTask.h"
 #include "Request/DescribeStatusesByUserIdRequest.h"
@@ -90,10 +82,16 @@
 #include "Task/WebSocket/ResetTask.h"
 #include "Request/ResetByUserIdRequest.h"
 #include "Task/WebSocket/ResetByUserIdTask.h"
+#include "Request/MarkResetByUserIdRequest.h"
+#include "Task/WebSocket/MarkResetByUserIdTask.h"
+#include "Request/RestoreStatusByUserIdRequest.h"
+#include "Task/WebSocket/RestoreStatusByUserIdTask.h"
 #include "Request/MarkReleaseByStampSheetRequest.h"
 #include "Task/WebSocket/MarkReleaseByStampSheetTask.h"
-#include "Request/MarkRestrainByStampTaskRequest.h"
-#include "Task/WebSocket/MarkRestrainByStampTaskTask.h"
+#include "Request/MarkResetByStampTaskRequest.h"
+#include "Task/WebSocket/MarkResetByStampTaskTask.h"
+#include "Request/RestoreStatusByStampSheetRequest.h"
+#include "Task/WebSocket/RestoreStatusByStampSheetTask.h"
 #include "Request/VerifyStatusByStampTaskRequest.h"
 #include "Task/WebSocket/VerifyStatusByStampTaskTask.h"
 #include "Request/ExportMasterRequest.h"
@@ -214,22 +212,6 @@ namespace Gs2::SkillTree
             const Request::FReleaseByUserIdRequestPtr Request
         ) const;
 
-        TSharedPtr<FAsyncTask<Task::WebSocket::FMarkRestrainTask>> MarkRestrain(
-            const Request::FMarkRestrainRequestPtr Request
-        ) const;
-
-        TSharedPtr<FAsyncTask<Task::WebSocket::FMarkRestrainByUserIdTask>> MarkRestrainByUserId(
-            const Request::FMarkRestrainByUserIdRequestPtr Request
-        ) const;
-
-        TSharedPtr<FAsyncTask<Task::WebSocket::FRestrainTask>> Restrain(
-            const Request::FRestrainRequestPtr Request
-        ) const;
-
-        TSharedPtr<FAsyncTask<Task::WebSocket::FRestrainByUserIdTask>> RestrainByUserId(
-            const Request::FRestrainByUserIdRequestPtr Request
-        ) const;
-
         TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeStatusesTask>> DescribeStatuses(
             const Request::FDescribeStatusesRequestPtr Request
         ) const;
@@ -262,12 +244,24 @@ namespace Gs2::SkillTree
             const Request::FResetByUserIdRequestPtr Request
         ) const;
 
+        TSharedPtr<FAsyncTask<Task::WebSocket::FMarkResetByUserIdTask>> MarkResetByUserId(
+            const Request::FMarkResetByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FRestoreStatusByUserIdTask>> RestoreStatusByUserId(
+            const Request::FRestoreStatusByUserIdRequestPtr Request
+        ) const;
+
         TSharedPtr<FAsyncTask<Task::WebSocket::FMarkReleaseByStampSheetTask>> MarkReleaseByStampSheet(
             const Request::FMarkReleaseByStampSheetRequestPtr Request
         ) const;
 
-        TSharedPtr<FAsyncTask<Task::WebSocket::FMarkRestrainByStampTaskTask>> MarkRestrainByStampTask(
-            const Request::FMarkRestrainByStampTaskRequestPtr Request
+        TSharedPtr<FAsyncTask<Task::WebSocket::FMarkResetByStampTaskTask>> MarkResetByStampTask(
+            const Request::FMarkResetByStampTaskRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FRestoreStatusByStampSheetTask>> RestoreStatusByStampSheet(
+            const Request::FRestoreStatusByStampSheetRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FVerifyStatusByStampTaskTask>> VerifyStatusByStampTask(

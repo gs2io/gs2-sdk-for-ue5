@@ -32,6 +32,8 @@ namespace Gs2::Schedule::Request
         TOptional<FString> TriggerStrategyValue;
         TOptional<int32> TtlValue;
         TOptional<FString> EventIdValue;
+        TOptional<int64> TriggeredAtValue;
+        TOptional<int64> ExpiresAtValue;
         TOptional<FString> TimeOffsetTokenValue;
         TOptional<FString> DuplicationAvoiderValue;
         
@@ -50,6 +52,8 @@ namespace Gs2::Schedule::Request
         TSharedPtr<FTriggerByUserIdRequest> WithTriggerStrategy(const TOptional<FString> TriggerStrategy);
         TSharedPtr<FTriggerByUserIdRequest> WithTtl(const TOptional<int32> Ttl);
         TSharedPtr<FTriggerByUserIdRequest> WithEventId(const TOptional<FString> EventId);
+        TSharedPtr<FTriggerByUserIdRequest> WithTriggeredAt(const TOptional<int64> TriggeredAt);
+        TSharedPtr<FTriggerByUserIdRequest> WithExpiresAt(const TOptional<int64> ExpiresAt);
         TSharedPtr<FTriggerByUserIdRequest> WithTimeOffsetToken(const TOptional<FString> TimeOffsetToken);
         TSharedPtr<FTriggerByUserIdRequest> WithDuplicationAvoider(const TOptional<FString> DuplicationAvoider);
 
@@ -61,6 +65,10 @@ namespace Gs2::Schedule::Request
         TOptional<int32> GetTtl() const;
         FString GetTtlString() const;
         TOptional<FString> GetEventId() const;
+        TOptional<int64> GetTriggeredAt() const;
+        FString GetTriggeredAtString() const;
+        TOptional<int64> GetExpiresAt() const;
+        FString GetExpiresAtString() const;
         TOptional<FString> GetTimeOffsetToken() const;
         TOptional<FString> GetDuplicationAvoider() const;
 

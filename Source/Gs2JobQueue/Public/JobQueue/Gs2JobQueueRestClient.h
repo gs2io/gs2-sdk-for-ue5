@@ -56,12 +56,16 @@
 #include "Task/Rest/RunTask.h"
 #include "Request/RunByUserIdRequest.h"
 #include "Task/Rest/RunByUserIdTask.h"
+#include "Request/RestoreJobByUserIdRequest.h"
+#include "Task/Rest/RestoreJobByUserIdTask.h"
 #include "Request/DeleteJobRequest.h"
 #include "Task/Rest/DeleteJobTask.h"
 #include "Request/DeleteJobByUserIdRequest.h"
 #include "Task/Rest/DeleteJobByUserIdTask.h"
 #include "Request/PushByStampSheetRequest.h"
 #include "Task/Rest/PushByStampSheetTask.h"
+#include "Request/RestoreJobByStampSheetRequest.h"
+#include "Task/Rest/RestoreJobByStampSheetTask.h"
 #include "Request/DeleteByStampTaskRequest.h"
 #include "Task/Rest/DeleteByStampTaskTask.h"
 #include "Request/GetJobResultRequest.h"
@@ -156,6 +160,10 @@ namespace Gs2::JobQueue
             const Request::FRunByUserIdRequestPtr Request
         ) const;
 
+        TSharedPtr<FAsyncTask<Task::Rest::FRestoreJobByUserIdTask>> RestoreJobByUserId(
+            const Request::FRestoreJobByUserIdRequestPtr Request
+        ) const;
+
         TSharedPtr<FAsyncTask<Task::Rest::FDeleteJobTask>> DeleteJob(
             const Request::FDeleteJobRequestPtr Request
         ) const;
@@ -166,6 +174,10 @@ namespace Gs2::JobQueue
 
         TSharedPtr<FAsyncTask<Task::Rest::FPushByStampSheetTask>> PushByStampSheet(
             const Request::FPushByStampSheetRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FRestoreJobByStampSheetTask>> RestoreJobByStampSheet(
+            const Request::FRestoreJobByStampSheetRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::Rest::FDeleteByStampTaskTask>> DeleteByStampTask(

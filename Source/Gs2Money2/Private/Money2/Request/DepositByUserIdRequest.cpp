@@ -23,6 +23,7 @@ namespace Gs2::Money2::Request
         UserIdValue(TOptional<FString>()),
         SlotValue(TOptional<int32>()),
         DepositTransactionsValue(nullptr),
+        IgnoreBuffValue(TOptional<bool>()),
         TimeOffsetTokenValue(TOptional<FString>())
     {
     }
@@ -34,6 +35,7 @@ namespace Gs2::Money2::Request
         UserIdValue(From.UserIdValue),
         SlotValue(From.SlotValue),
         DepositTransactionsValue(From.DepositTransactionsValue),
+        IgnoreBuffValue(From.IgnoreBuffValue),
         TimeOffsetTokenValue(From.TimeOffsetTokenValue)
     {
     }
@@ -75,6 +77,14 @@ namespace Gs2::Money2::Request
     )
     {
         this->DepositTransactionsValue = DepositTransactions;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FDepositByUserIdRequest> FDepositByUserIdRequest::WithIgnoreBuff(
+        const TOptional<bool> IgnoreBuff
+    )
+    {
+        this->IgnoreBuffValue = IgnoreBuff;
         return SharedThis(this);
     }
 
@@ -130,6 +140,20 @@ namespace Gs2::Money2::Request
             return nullptr;
         }
         return DepositTransactionsValue;
+    }
+
+    TOptional<bool> FDepositByUserIdRequest::GetIgnoreBuff() const
+    {
+        return IgnoreBuffValue;
+    }
+
+    FString FDepositByUserIdRequest::GetIgnoreBuffString() const
+    {
+        if (!IgnoreBuffValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString(IgnoreBuffValue.GetValue() ? "true" : "false");
     }
 
     TOptional<FString> FDepositByUserIdRequest::GetTimeOffsetToken() const
@@ -189,6 +213,15 @@ namespace Gs2::Money2::Request
                       }
                   return v;
               }() : nullptr)
+            ->WithIgnoreBuff(Data->HasField(ANSI_TO_TCHAR("ignoreBuff")) ? [Data]() -> TOptional<bool>
+              {
+                  bool v;
+                    if (Data->TryGetBoolField(ANSI_TO_TCHAR("ignoreBuff"), v))
+                  {
+                        return TOptional(v);
+                  }
+                  return TOptional<bool>();
+              }() : TOptional<bool>())
             ->WithTimeOffsetToken(Data->HasField(ANSI_TO_TCHAR("timeOffsetToken")) ? [Data]() -> TOptional<FString>
               {
                   FString v("");
@@ -228,6 +261,10 @@ namespace Gs2::Money2::Request
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("depositTransactions"), v);
+        }
+        if (IgnoreBuffValue.IsSet())
+        {
+            JsonRootObject->SetBoolField(TEXT("ignoreBuff"), IgnoreBuffValue.GetValue());
         }
         if (TimeOffsetTokenValue.IsSet())
         {

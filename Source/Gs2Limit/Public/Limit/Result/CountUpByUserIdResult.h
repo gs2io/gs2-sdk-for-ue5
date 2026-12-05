@@ -18,12 +18,14 @@
 
 #include "CoreMinimal.h"
 #include "../Model/Counter.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Limit::Result
 {
     class GS2LIMIT_API FCountUpByUserIdResult final : public TSharedFromThis<FCountUpByUserIdResult>
     {
         TSharedPtr<Model::FCounter> ItemValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Limit::Result
         ~FCountUpByUserIdResult() = default;
 
         TSharedPtr<FCountUpByUserIdResult> WithItem(const TSharedPtr<Model::FCounter> Item);
+        TSharedPtr<FCountUpByUserIdResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<Model::FCounter> GetItem() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FCountUpByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

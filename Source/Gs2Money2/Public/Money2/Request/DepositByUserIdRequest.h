@@ -31,6 +31,7 @@ namespace Gs2::Money2::Request
         TOptional<FString> UserIdValue;
         TOptional<int32> SlotValue;
         TSharedPtr<TArray<TSharedPtr<Model::FDepositTransaction>>> DepositTransactionsValue;
+        TOptional<bool> IgnoreBuffValue;
         TOptional<FString> TimeOffsetTokenValue;
         TOptional<FString> DuplicationAvoiderValue;
         
@@ -47,6 +48,7 @@ namespace Gs2::Money2::Request
         TSharedPtr<FDepositByUserIdRequest> WithUserId(const TOptional<FString> UserId);
         TSharedPtr<FDepositByUserIdRequest> WithSlot(const TOptional<int32> Slot);
         TSharedPtr<FDepositByUserIdRequest> WithDepositTransactions(const TSharedPtr<TArray<TSharedPtr<Model::FDepositTransaction>>> DepositTransactions);
+        TSharedPtr<FDepositByUserIdRequest> WithIgnoreBuff(const TOptional<bool> IgnoreBuff);
         TSharedPtr<FDepositByUserIdRequest> WithTimeOffsetToken(const TOptional<FString> TimeOffsetToken);
         TSharedPtr<FDepositByUserIdRequest> WithDuplicationAvoider(const TOptional<FString> DuplicationAvoider);
 
@@ -55,6 +57,8 @@ namespace Gs2::Money2::Request
         TOptional<FString> GetUserId() const;
         TOptional<int32> GetSlot() const;
         FString GetSlotString() const;TSharedPtr<TArray<TSharedPtr<Model::FDepositTransaction>>> GetDepositTransactions() const;
+        TOptional<bool> GetIgnoreBuff() const;
+        FString GetIgnoreBuffString() const;
         TOptional<FString> GetTimeOffsetToken() const;
         TOptional<FString> GetDuplicationAvoider() const;
 

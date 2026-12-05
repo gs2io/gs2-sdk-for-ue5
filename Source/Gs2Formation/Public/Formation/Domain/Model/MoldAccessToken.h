@@ -73,7 +73,12 @@ namespace Gs2::Formation::Domain::Model
         const Gs2::Formation::FGs2FormationRestClientPtr Client;
 
         public:
+        TSharedPtr<TArray<TSharedPtr<Gs2::Formation::Model::FAcquireAction>>> RevertAcquireActions;
         TOptional<FString> NextPageToken;
+        TSharedPtr<TArray<TSharedPtr<Gs2::Formation::Model::FAcquireAction>>> GetRevertAcquireActions() const
+        {
+            return RevertAcquireActions;
+        }
         TOptional<FString> GetNextPageToken() const
         {
             return NextPageToken;

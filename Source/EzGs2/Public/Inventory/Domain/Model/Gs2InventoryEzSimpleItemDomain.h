@@ -30,6 +30,7 @@
 #include "Inventory/Model/Gs2InventoryEzBigItem.h"
 #include "Inventory/Model/Gs2InventoryEzConsumeCount.h"
 #include "Inventory/Model/Gs2InventoryEzAcquireCount.h"
+#include "Inventory/Model/Gs2InventoryEzAcquireAction.h"
 #include "Gs2InventoryEzSimpleItemDomain.h"
 #include "Core/EzTransactionDomain.h"
 #include "Util/Net/GameSession.h"
@@ -47,6 +48,7 @@ namespace Gs2::UE5::Inventory::Domain::Model
         public:
         TOptional<FString> Body() const;
         TOptional<FString> Signature() const;
+        TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Inventory::Model::FEzAcquireAction>>> RevertAcquireActions() const;
         TOptional<FString> NamespaceName() const;
         TOptional<FString> UserId() const;
         TOptional<FString> InventoryName() const;

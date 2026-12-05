@@ -100,6 +100,15 @@ namespace Gs2::Mission
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::Rest::FBatchRevertReceiveByUserIdTask>> FGs2MissionRestClient::BatchRevertReceiveByUserId(
+        const Request::FBatchRevertReceiveByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FBatchRevertReceiveByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::Rest::FGetCompleteTask>> FGs2MissionRestClient::GetComplete(
         const Request::FGetCompleteRequestPtr Request) const
     {
@@ -185,6 +194,15 @@ namespace Gs2::Mission
         const Request::FRevertReceiveByStampSheetRequestPtr Request) const
     {
         return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FRevertReceiveByStampSheetTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FBatchRevertReceiveByStampSheetTask>> FGs2MissionRestClient::BatchRevertReceiveByStampSheet(
+        const Request::FBatchRevertReceiveByStampSheetRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FBatchRevertReceiveByStampSheetTask>>(
             Session,
             Request
         );

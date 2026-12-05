@@ -110,16 +110,24 @@
 #include "Task/Rest/AcquireTask.h"
 #include "Request/AcquireByUserIdRequest.h"
 #include "Task/Rest/AcquireByUserIdTask.h"
+#include "Request/CancelAwaitRequest.h"
+#include "Task/Rest/CancelAwaitTask.h"
+#include "Request/CancelAwaitByUserIdRequest.h"
+#include "Task/Rest/CancelAwaitByUserIdTask.h"
 #include "Request/AcquireForceByUserIdRequest.h"
 #include "Task/Rest/AcquireForceByUserIdTask.h"
 #include "Request/SkipByUserIdRequest.h"
 #include "Task/Rest/SkipByUserIdTask.h"
+#include "Request/RestoreAwaitByUserIdRequest.h"
+#include "Task/Rest/RestoreAwaitByUserIdTask.h"
 #include "Request/DeleteAwaitRequest.h"
 #include "Task/Rest/DeleteAwaitTask.h"
 #include "Request/DeleteAwaitByUserIdRequest.h"
 #include "Task/Rest/DeleteAwaitByUserIdTask.h"
 #include "Request/CreateAwaitByStampSheetRequest.h"
 #include "Task/Rest/CreateAwaitByStampSheetTask.h"
+#include "Request/RestoreAwaitByStampSheetRequest.h"
+#include "Task/Rest/RestoreAwaitByStampSheetTask.h"
 #include "Request/AcquireForceByStampSheetRequest.h"
 #include "Task/Rest/AcquireForceByStampSheetTask.h"
 #include "Request/SkipByStampSheetRequest.h"
@@ -322,12 +330,24 @@ namespace Gs2::Exchange
             const Request::FAcquireByUserIdRequestPtr Request
         ) const;
 
+        TSharedPtr<FAsyncTask<Task::Rest::FCancelAwaitTask>> CancelAwait(
+            const Request::FCancelAwaitRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FCancelAwaitByUserIdTask>> CancelAwaitByUserId(
+            const Request::FCancelAwaitByUserIdRequestPtr Request
+        ) const;
+
         TSharedPtr<FAsyncTask<Task::Rest::FAcquireForceByUserIdTask>> AcquireForceByUserId(
             const Request::FAcquireForceByUserIdRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::Rest::FSkipByUserIdTask>> SkipByUserId(
             const Request::FSkipByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FRestoreAwaitByUserIdTask>> RestoreAwaitByUserId(
+            const Request::FRestoreAwaitByUserIdRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::Rest::FDeleteAwaitTask>> DeleteAwait(
@@ -340,6 +360,10 @@ namespace Gs2::Exchange
 
         TSharedPtr<FAsyncTask<Task::Rest::FCreateAwaitByStampSheetTask>> CreateAwaitByStampSheet(
             const Request::FCreateAwaitByStampSheetRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FRestoreAwaitByStampSheetTask>> RestoreAwaitByStampSheet(
+            const Request::FRestoreAwaitByStampSheetRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::Rest::FAcquireForceByStampSheetTask>> AcquireForceByStampSheet(

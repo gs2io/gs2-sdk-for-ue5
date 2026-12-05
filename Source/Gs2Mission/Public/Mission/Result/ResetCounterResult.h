@@ -18,12 +18,14 @@
 
 #include "CoreMinimal.h"
 #include "../Model/Counter.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Mission::Result
 {
     class GS2MISSION_API FResetCounterResult final : public TSharedFromThis<FResetCounterResult>
     {
         TSharedPtr<Model::FCounter> ItemValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Mission::Result
         ~FResetCounterResult() = default;
 
         TSharedPtr<FResetCounterResult> WithItem(const TSharedPtr<Model::FCounter> Item);
+        TSharedPtr<FResetCounterResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<Model::FCounter> GetItem() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FResetCounterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

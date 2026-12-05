@@ -145,6 +145,34 @@ namespace Gs2::Quest::Domain::Model
             Request::FStartByUserIdRequestPtr Request
         );
 
+
+
+        class GS2QUEST_API FRestoreProgressTask final :
+            public Gs2::Core::Util::TGs2Future<Gs2::Quest::Domain::Model::FProgressDomain>,
+            public TSharedFromThis<FRestoreProgressTask>
+        {
+            const TSharedPtr<FUserDomain> Self;
+            const Request::FRestoreProgressByUserIdRequestPtr Request;
+        public:
+            explicit FRestoreProgressTask(
+                const TSharedPtr<FUserDomain>& Self,
+                const Request::FRestoreProgressByUserIdRequestPtr Request
+            );
+
+            FRestoreProgressTask(
+                const FRestoreProgressTask& From
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::Quest::Domain::Model::FProgressDomain>> Result
+            ) override;
+        };
+        friend FRestoreProgressTask;
+
+        TSharedPtr<FAsyncTask<FRestoreProgressTask>> RestoreProgress(
+            Request::FRestoreProgressByUserIdRequestPtr Request
+        );
+
         Gs2::Quest::Domain::Iterator::FDescribeCompletedQuestListsByUserIdIteratorPtr CompletedQuestLists(
             const TOptional<FString> TimeOffsetToken = TOptional<FString>()
         ) const;

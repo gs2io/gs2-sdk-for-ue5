@@ -19,6 +19,7 @@
 #include "CoreMinimal.h"
 #include "../Model/LevelSync.h"
 #include "../Model/ExperienceModel.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Experience::Result
 {
@@ -26,6 +27,7 @@ namespace Gs2::Experience::Result
     {
         TSharedPtr<Model::FLevelSync> ItemValue;
         TSharedPtr<Model::FExperienceModel> ExperienceModelValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -37,9 +39,11 @@ namespace Gs2::Experience::Result
 
         TSharedPtr<FSubLevelSyncCapacityByUserIdResult> WithItem(const TSharedPtr<Model::FLevelSync> Item);
         TSharedPtr<FSubLevelSyncCapacityByUserIdResult> WithExperienceModel(const TSharedPtr<Model::FExperienceModel> ExperienceModel);
+        TSharedPtr<FSubLevelSyncCapacityByUserIdResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<Model::FLevelSync> GetItem() const;
         TSharedPtr<Model::FExperienceModel> GetExperienceModel() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FSubLevelSyncCapacityByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

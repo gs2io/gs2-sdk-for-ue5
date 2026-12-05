@@ -58,6 +58,11 @@ namespace Gs2::SkillTree::Domain::Model
         const Gs2::SkillTree::FGs2SkillTreeRestClientPtr Client;
 
         public:
+        TSharedPtr<TArray<TSharedPtr<Gs2::SkillTree::Model::FAcquireAction>>> RevertAcquireActions;
+        TSharedPtr<TArray<TSharedPtr<Gs2::SkillTree::Model::FAcquireAction>>> GetRevertAcquireActions() const
+        {
+            return RevertAcquireActions;
+        }
         TOptional<FString> NamespaceName;
         Gs2::Auth::Model::FAccessTokenPtr AccessToken;
         TOptional<FString> UserId() const { return AccessToken->GetUserId(); }
@@ -109,65 +114,6 @@ namespace Gs2::SkillTree::Domain::Model
 
         TSharedPtr<FAsyncTask<FReleaseTask>> Release(
             Request::FReleaseRequestPtr Request,
-            bool SpeculativeExecute = true
-        );
-
-
-
-        class GS2SKILLTREE_API FMarkRestrainTask final :
-            public Gs2::Core::Util::TGs2Future<Gs2::SkillTree::Domain::Model::FStatusAccessTokenDomain>,
-            public TSharedFromThis<FMarkRestrainTask>
-        {
-            const TSharedPtr<FStatusAccessTokenDomain> Self;
-            const Request::FMarkRestrainRequestPtr Request;
-        public:
-            explicit FMarkRestrainTask(
-                const TSharedPtr<FStatusAccessTokenDomain>& Self,
-                const Request::FMarkRestrainRequestPtr Request
-            );
-
-            FMarkRestrainTask(
-                const FMarkRestrainTask& From
-            );
-
-            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
-                TSharedPtr<TSharedPtr<Gs2::SkillTree::Domain::Model::FStatusAccessTokenDomain>> Result
-            ) override;
-        };
-        friend FMarkRestrainTask;
-
-        TSharedPtr<FAsyncTask<FMarkRestrainTask>> MarkRestrain(
-            Request::FMarkRestrainRequestPtr Request
-        );
-
-
-
-        class GS2SKILLTREE_API FRestrainTask final :
-            public Gs2::Core::Util::TGs2Future<Gs2::Core::Domain::FTransactionAccessTokenDomain>,
-            public TSharedFromThis<FRestrainTask>
-        {
-            const TSharedPtr<FStatusAccessTokenDomain> Self;
-            const Request::FRestrainRequestPtr Request;
-            bool SpeculativeExecute;
-        public:
-            explicit FRestrainTask(
-                const TSharedPtr<FStatusAccessTokenDomain>& Self,
-                const Request::FRestrainRequestPtr Request,
-                bool SpeculativeExecute
-            );
-
-            FRestrainTask(
-                const FRestrainTask& From
-            );
-
-            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
-                TSharedPtr<TSharedPtr<Gs2::Core::Domain::FTransactionAccessTokenDomain>> Result
-            ) override;
-        };
-        friend FRestrainTask;
-
-        TSharedPtr<FAsyncTask<FRestrainTask>> Restrain(
-            Request::FRestrainRequestPtr Request,
             bool SpeculativeExecute = true
         );
 

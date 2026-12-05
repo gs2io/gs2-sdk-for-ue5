@@ -19,6 +19,7 @@
 #include "CoreMinimal.h"
 #include "../Model/Status.h"
 #include "Gs2Experience/Public/Experience/Model/Status.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Grade::Result
 {
@@ -27,6 +28,7 @@ namespace Gs2::Grade::Result
         TSharedPtr<Model::FStatus> ItemValue;
         TOptional<FString> ExperienceNamespaceNameValue;
         TSharedPtr<Gs2::Experience::Model::FStatus> ExperienceStatusValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -39,10 +41,12 @@ namespace Gs2::Grade::Result
         TSharedPtr<FSubGradeResult> WithItem(const TSharedPtr<Model::FStatus> Item);
         TSharedPtr<FSubGradeResult> WithExperienceNamespaceName(const TOptional<FString> ExperienceNamespaceName);
         TSharedPtr<FSubGradeResult> WithExperienceStatus(const TSharedPtr<Gs2::Experience::Model::FStatus> ExperienceStatus);
+        TSharedPtr<FSubGradeResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<Model::FStatus> GetItem() const;
         TOptional<FString> GetExperienceNamespaceName() const;
         TSharedPtr<Gs2::Experience::Model::FStatus> GetExperienceStatus() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FSubGradeResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

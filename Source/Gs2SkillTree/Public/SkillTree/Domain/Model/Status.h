@@ -57,6 +57,11 @@ namespace Gs2::SkillTree::Domain::Model
         const Gs2::SkillTree::FGs2SkillTreeRestClientPtr Client;
 
         public:
+        TSharedPtr<TArray<TSharedPtr<Gs2::SkillTree::Model::FAcquireAction>>> RevertAcquireActions;
+        TSharedPtr<TArray<TSharedPtr<Gs2::SkillTree::Model::FAcquireAction>>> GetRevertAcquireActions() const
+        {
+            return RevertAcquireActions;
+        }
         TOptional<FString> NamespaceName;
         TOptional<FString> UserId;
         TOptional<FString> PropertyId;
@@ -133,62 +138,6 @@ namespace Gs2::SkillTree::Domain::Model
 
         TSharedPtr<FAsyncTask<FReleaseTask>> Release(
             Request::FReleaseByUserIdRequestPtr Request
-        );
-
-
-
-        class GS2SKILLTREE_API FMarkRestrainTask final :
-            public Gs2::Core::Util::TGs2Future<Gs2::SkillTree::Domain::Model::FStatusDomain>,
-            public TSharedFromThis<FMarkRestrainTask>
-        {
-            const TSharedPtr<FStatusDomain> Self;
-            const Request::FMarkRestrainByUserIdRequestPtr Request;
-        public:
-            explicit FMarkRestrainTask(
-                const TSharedPtr<FStatusDomain>& Self,
-                const Request::FMarkRestrainByUserIdRequestPtr Request
-            );
-
-            FMarkRestrainTask(
-                const FMarkRestrainTask& From
-            );
-
-            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
-                TSharedPtr<TSharedPtr<Gs2::SkillTree::Domain::Model::FStatusDomain>> Result
-            ) override;
-        };
-        friend FMarkRestrainTask;
-
-        TSharedPtr<FAsyncTask<FMarkRestrainTask>> MarkRestrain(
-            Request::FMarkRestrainByUserIdRequestPtr Request
-        );
-
-
-
-        class GS2SKILLTREE_API FRestrainTask final :
-            public Gs2::Core::Util::TGs2Future<Gs2::Core::Domain::FTransactionDomain>,
-            public TSharedFromThis<FRestrainTask>
-        {
-            const TSharedPtr<FStatusDomain> Self;
-            const Request::FRestrainByUserIdRequestPtr Request;
-        public:
-            explicit FRestrainTask(
-                const TSharedPtr<FStatusDomain>& Self,
-                const Request::FRestrainByUserIdRequestPtr Request
-            );
-
-            FRestrainTask(
-                const FRestrainTask& From
-            );
-
-            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
-                TSharedPtr<TSharedPtr<Gs2::Core::Domain::FTransactionDomain>> Result
-            ) override;
-        };
-        friend FRestrainTask;
-
-        TSharedPtr<FAsyncTask<FRestrainTask>> Restrain(
-            Request::FRestrainByUserIdRequestPtr Request
         );
 
 
@@ -273,6 +222,34 @@ namespace Gs2::SkillTree::Domain::Model
 
         TSharedPtr<FAsyncTask<FResetTask>> Reset(
             Request::FResetByUserIdRequestPtr Request
+        );
+
+
+
+        class GS2SKILLTREE_API FMarkResetTask final :
+            public Gs2::Core::Util::TGs2Future<Gs2::SkillTree::Domain::Model::FStatusDomain>,
+            public TSharedFromThis<FMarkResetTask>
+        {
+            const TSharedPtr<FStatusDomain> Self;
+            const Request::FMarkResetByUserIdRequestPtr Request;
+        public:
+            explicit FMarkResetTask(
+                const TSharedPtr<FStatusDomain>& Self,
+                const Request::FMarkResetByUserIdRequestPtr Request
+            );
+
+            FMarkResetTask(
+                const FMarkResetTask& From
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::SkillTree::Domain::Model::FStatusDomain>> Result
+            ) override;
+        };
+        friend FMarkResetTask;
+
+        TSharedPtr<FAsyncTask<FMarkResetTask>> MarkReset(
+            Request::FMarkResetByUserIdRequestPtr Request
         );
 
         static FString CreateCacheParentKey(

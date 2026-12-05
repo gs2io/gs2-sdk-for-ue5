@@ -352,6 +352,15 @@ namespace Gs2::Quest
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::Rest::FRestoreProgressByUserIdTask>> FGs2QuestRestClient::RestoreProgressByUserId(
+        const Request::FRestoreProgressByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FRestoreProgressByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::Rest::FDeleteProgressTask>> FGs2QuestRestClient::DeleteProgress(
         const Request::FDeleteProgressRequestPtr Request) const
     {
@@ -374,6 +383,15 @@ namespace Gs2::Quest
         const Request::FCreateProgressByStampSheetRequestPtr Request) const
     {
         return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FCreateProgressByStampSheetTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FRestoreProgressByStampSheetTask>> FGs2QuestRestClient::RestoreProgressByStampSheet(
+        const Request::FRestoreProgressByStampSheetRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FRestoreProgressByStampSheetTask>>(
             Session,
             Request
         );

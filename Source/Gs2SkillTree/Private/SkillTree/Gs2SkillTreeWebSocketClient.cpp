@@ -235,42 +235,6 @@ namespace Gs2::SkillTree
         );
     }
 
-    TSharedPtr<FAsyncTask<Task::WebSocket::FMarkRestrainTask>> FGs2SkillTreeWebSocketClient::MarkRestrain(
-        const Request::FMarkRestrainRequestPtr Request) const
-    {
-        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FMarkRestrainTask>>(
-            Session,
-            Request
-        );
-    }
-
-    TSharedPtr<FAsyncTask<Task::WebSocket::FMarkRestrainByUserIdTask>> FGs2SkillTreeWebSocketClient::MarkRestrainByUserId(
-        const Request::FMarkRestrainByUserIdRequestPtr Request) const
-    {
-        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FMarkRestrainByUserIdTask>>(
-            Session,
-            Request
-        );
-    }
-
-    TSharedPtr<FAsyncTask<Task::WebSocket::FRestrainTask>> FGs2SkillTreeWebSocketClient::Restrain(
-        const Request::FRestrainRequestPtr Request) const
-    {
-        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FRestrainTask>>(
-            Session,
-            Request
-        );
-    }
-
-    TSharedPtr<FAsyncTask<Task::WebSocket::FRestrainByUserIdTask>> FGs2SkillTreeWebSocketClient::RestrainByUserId(
-        const Request::FRestrainByUserIdRequestPtr Request) const
-    {
-        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FRestrainByUserIdTask>>(
-            Session,
-            Request
-        );
-    }
-
     TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeStatusesTask>> FGs2SkillTreeWebSocketClient::DescribeStatuses(
         const Request::FDescribeStatusesRequestPtr Request) const
     {
@@ -343,6 +307,24 @@ namespace Gs2::SkillTree
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::WebSocket::FMarkResetByUserIdTask>> FGs2SkillTreeWebSocketClient::MarkResetByUserId(
+        const Request::FMarkResetByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FMarkResetByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FRestoreStatusByUserIdTask>> FGs2SkillTreeWebSocketClient::RestoreStatusByUserId(
+        const Request::FRestoreStatusByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FRestoreStatusByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::WebSocket::FMarkReleaseByStampSheetTask>> FGs2SkillTreeWebSocketClient::MarkReleaseByStampSheet(
         const Request::FMarkReleaseByStampSheetRequestPtr Request) const
     {
@@ -352,10 +334,19 @@ namespace Gs2::SkillTree
         );
     }
 
-    TSharedPtr<FAsyncTask<Task::WebSocket::FMarkRestrainByStampTaskTask>> FGs2SkillTreeWebSocketClient::MarkRestrainByStampTask(
-        const Request::FMarkRestrainByStampTaskRequestPtr Request) const
+    TSharedPtr<FAsyncTask<Task::WebSocket::FMarkResetByStampTaskTask>> FGs2SkillTreeWebSocketClient::MarkResetByStampTask(
+        const Request::FMarkResetByStampTaskRequestPtr Request) const
     {
-        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FMarkRestrainByStampTaskTask>>(
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FMarkResetByStampTaskTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FRestoreStatusByStampSheetTask>> FGs2SkillTreeWebSocketClient::RestoreStatusByStampSheet(
+        const Request::FRestoreStatusByStampSheetRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FRestoreStatusByStampSheetTask>>(
             Session,
             Request
         );

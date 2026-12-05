@@ -20,6 +20,7 @@
 #include "Limit/Domain/Model/UserAccessToken.h"
 #include "Limit/Model/Gs2LimitEzCounter.h"
 #include "Limit/Model/Gs2LimitEzLimitModel.h"
+#include "Limit/Model/Gs2LimitEzAcquireAction.h"
 #include "Gs2LimitEzCounterGameSessionDomain.h"
 #include "Limit/Domain/Iterator/Gs2LimitEzDescribeCountersIterator.h"
 #include "Gs2LimitEzUserGameSessionDomain.h"

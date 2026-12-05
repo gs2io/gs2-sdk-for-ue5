@@ -18,12 +18,14 @@
 
 #include "CoreMinimal.h"
 #include "../Model/BigItem.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Inventory::Result
 {
     class GS2INVENTORY_API FConsumeBigItemByUserIdResult final : public TSharedFromThis<FConsumeBigItemByUserIdResult>
     {
         TSharedPtr<Model::FBigItem> ItemValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Inventory::Result
         ~FConsumeBigItemByUserIdResult() = default;
 
         TSharedPtr<FConsumeBigItemByUserIdResult> WithItem(const TSharedPtr<Model::FBigItem> Item);
+        TSharedPtr<FConsumeBigItemByUserIdResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<Model::FBigItem> GetItem() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FConsumeBigItemByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

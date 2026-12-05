@@ -18,12 +18,14 @@
 
 #include "CoreMinimal.h"
 #include "../Model/Entry.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Dictionary::Result
 {
     class GS2DICTIONARY_API FDeleteEntriesByUserIdResult final : public TSharedFromThis<FDeleteEntriesByUserIdResult>
     {
         TSharedPtr<TArray<TSharedPtr<Model::FEntry>>> ItemsValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Dictionary::Result
         ~FDeleteEntriesByUserIdResult() = default;
 
         TSharedPtr<FDeleteEntriesByUserIdResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FEntry>>> Items);
+        TSharedPtr<FDeleteEntriesByUserIdResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<TArray<TSharedPtr<Model::FEntry>>> GetItems() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FDeleteEntriesByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

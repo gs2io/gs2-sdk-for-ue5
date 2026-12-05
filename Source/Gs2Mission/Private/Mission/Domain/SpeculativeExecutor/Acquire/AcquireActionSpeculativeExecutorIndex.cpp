@@ -24,6 +24,7 @@
 
 #include "Mission/Domain/SpeculativeExecutor/Acquire/AcquireActionSpeculativeExecutorIndex.h"
 #include "Mission/Domain/SpeculativeExecutor/Acquire/RevertReceiveByUserIdSpeculativeExecutor.h"
+#include "Mission/Domain/SpeculativeExecutor/Acquire/BatchRevertReceiveByUserIdSpeculativeExecutor.h"
 #include "Mission/Domain/SpeculativeExecutor/Acquire/IncreaseCounterByUserIdSpeculativeExecutor.h"
 #include "Mission/Domain/SpeculativeExecutor/Acquire/SetCounterByUserIdSpeculativeExecutor.h"
 
@@ -77,6 +78,28 @@ namespace Gs2::Mission::Domain::SpeculativeExecutor
             auto Request = Request::FRevertReceiveByUserIdRequest::FromJson(RequestModelJson);
             Request = FRevertReceiveByUserIdSpeculativeExecutor::Rate(Request, Rate);
             auto Future = FRevertReceiveByUserIdSpeculativeExecutor::Execute(
+                Domain,
+                Service,
+                AccessToken,
+                Request
+            );
+            Future->StartSynchronousTask();
+            if (Future->GetTask().IsError())
+            {
+                return Future->GetTask().Error();
+            }
+            *Result = Future->GetTask().Result();
+        }
+        if (FBatchRevertReceiveByUserIdSpeculativeExecutor::Action() == NewAcquireAction->GetAction()) {
+            TSharedPtr<FJsonObject> RequestModelJson;
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(NewAcquireAction->GetRequest().IsSet() ? *NewAcquireAction->GetRequest() : "{}");
+                !FJsonSerializer::Deserialize(JsonReader, RequestModelJson))
+            {
+                return nullptr;
+            }
+            auto Request = Request::FBatchRevertReceiveByUserIdRequest::FromJson(RequestModelJson);
+            Request = FBatchRevertReceiveByUserIdSpeculativeExecutor::Rate(Request, Rate);
+            auto Future = FBatchRevertReceiveByUserIdSpeculativeExecutor::Execute(
                 Domain,
                 Service,
                 AccessToken,

@@ -33,6 +33,7 @@ namespace Gs2::UE5::Exchange::Model
         TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Exchange::Model::FEzVerifyAction>>> VerifyActionsValue;
         TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Exchange::Model::FEzConsumeAction>>> ConsumeActionsValue;
         TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Exchange::Model::FEzAcquireAction>>> AcquireActionsValue;
+        TOptional<FString> CancelModeValue;
 
 	public:
         TSharedPtr<FEzRateModel> WithName(const TOptional<FString> Name);
@@ -42,6 +43,7 @@ namespace Gs2::UE5::Exchange::Model
         TSharedPtr<FEzRateModel> WithVerifyActions(const TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Exchange::Model::FEzVerifyAction>>> VerifyActions);
         TSharedPtr<FEzRateModel> WithConsumeActions(const TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Exchange::Model::FEzConsumeAction>>> ConsumeActions);
         TSharedPtr<FEzRateModel> WithAcquireActions(const TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Exchange::Model::FEzAcquireAction>>> AcquireActions);
+        TSharedPtr<FEzRateModel> WithCancelMode(const TOptional<FString> CancelMode);
 
         TOptional<FString> GetName() const;
 
@@ -57,6 +59,8 @@ namespace Gs2::UE5::Exchange::Model
         TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Exchange::Model::FEzConsumeAction>>> GetConsumeActions() const;
 
         TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Exchange::Model::FEzAcquireAction>>> GetAcquireActions() const;
+
+        TOptional<FString> GetCancelMode() const;
 
         Gs2::Exchange::Model::FRateModelPtr ToModel() const;
         static TSharedPtr<FEzRateModel> FromModel(Gs2::Exchange::Model::FRateModelPtr Model);

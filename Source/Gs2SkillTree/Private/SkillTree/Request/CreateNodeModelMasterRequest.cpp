@@ -25,7 +25,6 @@ namespace Gs2::SkillTree::Request
         MetadataValue(TOptional<FString>()),
         ReleaseVerifyActionsValue(nullptr),
         ReleaseConsumeActionsValue(nullptr),
-        RestrainReturnRateValue(TOptional<float>()),
         PremiseNodeNamesValue(nullptr)
     {
     }
@@ -39,7 +38,6 @@ namespace Gs2::SkillTree::Request
         MetadataValue(From.MetadataValue),
         ReleaseVerifyActionsValue(From.ReleaseVerifyActionsValue),
         ReleaseConsumeActionsValue(From.ReleaseConsumeActionsValue),
-        RestrainReturnRateValue(From.RestrainReturnRateValue),
         PremiseNodeNamesValue(From.PremiseNodeNamesValue)
     {
     }
@@ -100,14 +98,6 @@ namespace Gs2::SkillTree::Request
         return SharedThis(this);
     }
 
-    TSharedPtr<FCreateNodeModelMasterRequest> FCreateNodeModelMasterRequest::WithRestrainReturnRate(
-        const TOptional<float> RestrainReturnRate
-    )
-    {
-        this->RestrainReturnRateValue = RestrainReturnRate;
-        return SharedThis(this);
-    }
-
     TSharedPtr<FCreateNodeModelMasterRequest> FCreateNodeModelMasterRequest::WithPremiseNodeNames(
         const TSharedPtr<TArray<FString>> PremiseNodeNames
     )
@@ -157,20 +147,6 @@ namespace Gs2::SkillTree::Request
             return nullptr;
         }
         return ReleaseConsumeActionsValue;
-    }
-
-    TOptional<float> FCreateNodeModelMasterRequest::GetRestrainReturnRate() const
-    {
-        return RestrainReturnRateValue;
-    }
-
-    FString FCreateNodeModelMasterRequest::GetRestrainReturnRateString() const
-    {
-        if (!RestrainReturnRateValue.IsSet())
-        {
-            return FString("null");
-        }
-        return FString::Printf(TEXT("%f"), RestrainReturnRateValue.GetValue());
     }
 
     TSharedPtr<TArray<FString>> FCreateNodeModelMasterRequest::GetPremiseNodeNames() const
@@ -251,15 +227,6 @@ namespace Gs2::SkillTree::Request
                       }
                   return v;
               }() : nullptr)
-            ->WithRestrainReturnRate(Data->HasField(ANSI_TO_TCHAR("restrainReturnRate")) ? [Data]() -> TOptional<float>
-              {
-                  float v;
-                    if (Data->TryGetNumberField(ANSI_TO_TCHAR("restrainReturnRate"), v))
-                  {
-                        return TOptional(v);
-                  }
-                  return TOptional<float>();
-              }() : TOptional<float>())
           ->WithPremiseNodeNames(Data->HasField(ANSI_TO_TCHAR("premiseNodeNames")) ? [Data]() -> TSharedPtr<TArray<FString>>
               {
                   if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("premiseNodeNames")))
@@ -315,10 +282,6 @@ namespace Gs2::SkillTree::Request
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("releaseConsumeActions"), v);
-        }
-        if (RestrainReturnRateValue.IsSet())
-        {
-            JsonRootObject->SetNumberField(TEXT("restrainReturnRate"), RestrainReturnRateValue.GetValue());
         }
         if (PremiseNodeNamesValue != nullptr && PremiseNodeNamesValue.IsValid())
         {

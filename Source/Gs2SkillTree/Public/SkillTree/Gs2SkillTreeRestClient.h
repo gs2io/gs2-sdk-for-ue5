@@ -66,14 +66,6 @@
 #include "Task/Rest/ReleaseTask.h"
 #include "Request/ReleaseByUserIdRequest.h"
 #include "Task/Rest/ReleaseByUserIdTask.h"
-#include "Request/MarkRestrainRequest.h"
-#include "Task/Rest/MarkRestrainTask.h"
-#include "Request/MarkRestrainByUserIdRequest.h"
-#include "Task/Rest/MarkRestrainByUserIdTask.h"
-#include "Request/RestrainRequest.h"
-#include "Task/Rest/RestrainTask.h"
-#include "Request/RestrainByUserIdRequest.h"
-#include "Task/Rest/RestrainByUserIdTask.h"
 #include "Request/DescribeStatusesRequest.h"
 #include "Task/Rest/DescribeStatusesTask.h"
 #include "Request/DescribeStatusesByUserIdRequest.h"
@@ -90,10 +82,16 @@
 #include "Task/Rest/ResetTask.h"
 #include "Request/ResetByUserIdRequest.h"
 #include "Task/Rest/ResetByUserIdTask.h"
+#include "Request/MarkResetByUserIdRequest.h"
+#include "Task/Rest/MarkResetByUserIdTask.h"
+#include "Request/RestoreStatusByUserIdRequest.h"
+#include "Task/Rest/RestoreStatusByUserIdTask.h"
 #include "Request/MarkReleaseByStampSheetRequest.h"
 #include "Task/Rest/MarkReleaseByStampSheetTask.h"
-#include "Request/MarkRestrainByStampTaskRequest.h"
-#include "Task/Rest/MarkRestrainByStampTaskTask.h"
+#include "Request/MarkResetByStampTaskRequest.h"
+#include "Task/Rest/MarkResetByStampTaskTask.h"
+#include "Request/RestoreStatusByStampSheetRequest.h"
+#include "Task/Rest/RestoreStatusByStampSheetTask.h"
 #include "Request/VerifyStatusByStampTaskRequest.h"
 #include "Task/Rest/VerifyStatusByStampTaskTask.h"
 #include "Request/ExportMasterRequest.h"
@@ -214,22 +212,6 @@ namespace Gs2::SkillTree
             const Request::FReleaseByUserIdRequestPtr Request
         ) const;
 
-        TSharedPtr<FAsyncTask<Task::Rest::FMarkRestrainTask>> MarkRestrain(
-            const Request::FMarkRestrainRequestPtr Request
-        ) const;
-
-        TSharedPtr<FAsyncTask<Task::Rest::FMarkRestrainByUserIdTask>> MarkRestrainByUserId(
-            const Request::FMarkRestrainByUserIdRequestPtr Request
-        ) const;
-
-        TSharedPtr<FAsyncTask<Task::Rest::FRestrainTask>> Restrain(
-            const Request::FRestrainRequestPtr Request
-        ) const;
-
-        TSharedPtr<FAsyncTask<Task::Rest::FRestrainByUserIdTask>> RestrainByUserId(
-            const Request::FRestrainByUserIdRequestPtr Request
-        ) const;
-
         TSharedPtr<FAsyncTask<Task::Rest::FDescribeStatusesTask>> DescribeStatuses(
             const Request::FDescribeStatusesRequestPtr Request
         ) const;
@@ -262,12 +244,24 @@ namespace Gs2::SkillTree
             const Request::FResetByUserIdRequestPtr Request
         ) const;
 
+        TSharedPtr<FAsyncTask<Task::Rest::FMarkResetByUserIdTask>> MarkResetByUserId(
+            const Request::FMarkResetByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FRestoreStatusByUserIdTask>> RestoreStatusByUserId(
+            const Request::FRestoreStatusByUserIdRequestPtr Request
+        ) const;
+
         TSharedPtr<FAsyncTask<Task::Rest::FMarkReleaseByStampSheetTask>> MarkReleaseByStampSheet(
             const Request::FMarkReleaseByStampSheetRequestPtr Request
         ) const;
 
-        TSharedPtr<FAsyncTask<Task::Rest::FMarkRestrainByStampTaskTask>> MarkRestrainByStampTask(
-            const Request::FMarkRestrainByStampTaskRequestPtr Request
+        TSharedPtr<FAsyncTask<Task::Rest::FMarkResetByStampTaskTask>> MarkResetByStampTask(
+            const Request::FMarkResetByStampTaskRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FRestoreStatusByStampSheetTask>> RestoreStatusByStampSheet(
+            const Request::FRestoreStatusByStampSheetRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::Rest::FVerifyStatusByStampTaskTask>> VerifyStatusByStampTask(

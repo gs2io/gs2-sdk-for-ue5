@@ -18,12 +18,14 @@
 
 #include "CoreMinimal.h"
 #include "../Model/Message.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Inbox::Result
 {
     class GS2INBOX_API FOpenMessageResult final : public TSharedFromThis<FOpenMessageResult>
     {
         TSharedPtr<Model::FMessage> ItemValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Inbox::Result
         ~FOpenMessageResult() = default;
 
         TSharedPtr<FOpenMessageResult> WithItem(const TSharedPtr<Model::FMessage> Item);
+        TSharedPtr<FOpenMessageResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<Model::FMessage> GetItem() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FOpenMessageResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

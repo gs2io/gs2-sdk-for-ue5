@@ -55,6 +55,7 @@
 #include "Model/TransactionSettingV2.h"
 #include "Model/DailyTransactionHistory.h"
 #include "Model/UnusedBalance.h"
+#include "Model/AcquireAction.h"
 
 // DescribeNamespaces
 #include "Request/DescribeNamespacesRequest.h"

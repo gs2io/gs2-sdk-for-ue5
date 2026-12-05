@@ -263,6 +263,12 @@
 #include "Task/Rest/EndByUserIdTask.h"
 #include "Task/WebSocket/EndByUserIdTask.h"
 
+// RestoreProgressByUserId
+#include "Request/RestoreProgressByUserIdRequest.h"
+#include "Result/RestoreProgressByUserIdResult.h"
+#include "Task/Rest/RestoreProgressByUserIdTask.h"
+#include "Task/WebSocket/RestoreProgressByUserIdTask.h"
+
 // DeleteProgress
 #include "Request/DeleteProgressRequest.h"
 #include "Result/DeleteProgressResult.h"
@@ -280,6 +286,12 @@
 #include "Result/CreateProgressByStampSheetResult.h"
 #include "Task/Rest/CreateProgressByStampSheetTask.h"
 #include "Task/WebSocket/CreateProgressByStampSheetTask.h"
+
+// RestoreProgressByStampSheet
+#include "Request/RestoreProgressByStampSheetRequest.h"
+#include "Result/RestoreProgressByStampSheetResult.h"
+#include "Task/Rest/RestoreProgressByStampSheetTask.h"
+#include "Task/WebSocket/RestoreProgressByStampSheetTask.h"
 
 // DeleteProgressByStampTask
 #include "Request/DeleteProgressByStampTaskRequest.h"

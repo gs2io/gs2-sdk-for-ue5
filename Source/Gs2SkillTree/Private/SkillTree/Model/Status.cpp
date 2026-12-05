@@ -23,6 +23,7 @@ namespace Gs2::SkillTree::Model
         UserIdValue(TOptional<FString>()),
         PropertyIdValue(TOptional<FString>()),
         ReleasedNodeNamesValue(nullptr),
+        RevertAcquireActionsValue(nullptr),
         CreatedAtValue(TOptional<int64>()),
         UpdatedAtValue(TOptional<int64>()),
         RevisionValue(TOptional<int64>())
@@ -36,6 +37,7 @@ namespace Gs2::SkillTree::Model
         UserIdValue(From.UserIdValue),
         PropertyIdValue(From.PropertyIdValue),
         ReleasedNodeNamesValue(From.ReleasedNodeNamesValue),
+        RevertAcquireActionsValue(From.RevertAcquireActionsValue),
         CreatedAtValue(From.CreatedAtValue),
         UpdatedAtValue(From.UpdatedAtValue),
         RevisionValue(From.RevisionValue)
@@ -71,6 +73,14 @@ namespace Gs2::SkillTree::Model
     )
     {
         this->ReleasedNodeNamesValue = ReleasedNodeNames;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FStatus> FStatus::WithRevertAcquireActions(
+        const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions
+    )
+    {
+        this->RevertAcquireActionsValue = RevertAcquireActions;
         return SharedThis(this);
     }
 
@@ -112,6 +122,10 @@ namespace Gs2::SkillTree::Model
     TSharedPtr<TArray<FString>> FStatus::GetReleasedNodeNames() const
     {
         return ReleasedNodeNamesValue;
+    }
+    TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> FStatus::GetRevertAcquireActions() const
+    {
+        return RevertAcquireActionsValue;
     }
     TOptional<int64> FStatus::GetCreatedAt() const
     {
@@ -254,6 +268,19 @@ namespace Gs2::SkillTree::Model
                     }
                     return v;
                  }() : nullptr)
+            ->WithRevertAcquireActions(Data->HasField(ANSI_TO_TCHAR("revertAcquireActions")) ? [Data]() -> TSharedPtr<TArray<Model::FAcquireActionPtr>>
+                {
+                    if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("revertAcquireActions")))
+                    {
+                        return nullptr;
+                    }
+                    auto v = MakeShared<TArray<Model::FAcquireActionPtr>>();
+                    for (auto JsonObjectValue : Data->GetArrayField(ANSI_TO_TCHAR("revertAcquireActions")))
+                    {
+                        v->Add(Model::FAcquireAction::FromJson(JsonObjectValue->AsObject()));
+                    }
+                    return v;
+                 }() : nullptr)
             ->WithCreatedAt(Data->HasField(ANSI_TO_TCHAR("createdAt")) ? [Data]() -> TOptional<int64>
                 {
                     int64 v;
@@ -306,6 +333,15 @@ namespace Gs2::SkillTree::Model
                 v.Add(MakeShared<FJsonValueString>(JsonObjectValue));
             }
             JsonRootObject->SetArrayField(TEXT("releasedNodeNames"), v);
+        }
+        if (RevertAcquireActionsValue != nullptr && RevertAcquireActionsValue.IsValid())
+        {
+            TArray<TSharedPtr<FJsonValue>> v;
+            for (auto JsonObjectValue : *RevertAcquireActionsValue)
+            {
+                v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+            }
+            JsonRootObject->SetArrayField(TEXT("revertAcquireActions"), v);
         }
         if (CreatedAtValue.IsSet())
         {

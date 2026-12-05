@@ -316,6 +316,18 @@
 #include "Task/Rest/AcquireByUserIdTask.h"
 #include "Task/WebSocket/AcquireByUserIdTask.h"
 
+// CancelAwait
+#include "Request/CancelAwaitRequest.h"
+#include "Result/CancelAwaitResult.h"
+#include "Task/Rest/CancelAwaitTask.h"
+#include "Task/WebSocket/CancelAwaitTask.h"
+
+// CancelAwaitByUserId
+#include "Request/CancelAwaitByUserIdRequest.h"
+#include "Result/CancelAwaitByUserIdResult.h"
+#include "Task/Rest/CancelAwaitByUserIdTask.h"
+#include "Task/WebSocket/CancelAwaitByUserIdTask.h"
+
 // AcquireForceByUserId
 #include "Request/AcquireForceByUserIdRequest.h"
 #include "Result/AcquireForceByUserIdResult.h"
@@ -327,6 +339,12 @@
 #include "Result/SkipByUserIdResult.h"
 #include "Task/Rest/SkipByUserIdTask.h"
 #include "Task/WebSocket/SkipByUserIdTask.h"
+
+// RestoreAwaitByUserId
+#include "Request/RestoreAwaitByUserIdRequest.h"
+#include "Result/RestoreAwaitByUserIdResult.h"
+#include "Task/Rest/RestoreAwaitByUserIdTask.h"
+#include "Task/WebSocket/RestoreAwaitByUserIdTask.h"
 
 // DeleteAwait
 #include "Request/DeleteAwaitRequest.h"
@@ -345,6 +363,12 @@
 #include "Result/CreateAwaitByStampSheetResult.h"
 #include "Task/Rest/CreateAwaitByStampSheetTask.h"
 #include "Task/WebSocket/CreateAwaitByStampSheetTask.h"
+
+// RestoreAwaitByStampSheet
+#include "Request/RestoreAwaitByStampSheetRequest.h"
+#include "Result/RestoreAwaitByStampSheetResult.h"
+#include "Task/Rest/RestoreAwaitByStampSheetTask.h"
+#include "Task/WebSocket/RestoreAwaitByStampSheetTask.h"
 
 // AcquireForceByStampSheet
 #include "Request/AcquireForceByStampSheetRequest.h"

@@ -19,6 +19,7 @@
 #include "CoreMinimal.h"
 #include "../Model/Stamina.h"
 #include "../Model/StaminaModel.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Stamina::Result
 {
@@ -26,6 +27,7 @@ namespace Gs2::Stamina::Result
     {
         TSharedPtr<Model::FStamina> ItemValue;
         TSharedPtr<Model::FStaminaModel> StaminaModelValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -37,9 +39,11 @@ namespace Gs2::Stamina::Result
 
         TSharedPtr<FDecreaseMaxValueByUserIdResult> WithItem(const TSharedPtr<Model::FStamina> Item);
         TSharedPtr<FDecreaseMaxValueByUserIdResult> WithStaminaModel(const TSharedPtr<Model::FStaminaModel> StaminaModel);
+        TSharedPtr<FDecreaseMaxValueByUserIdResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<Model::FStamina> GetItem() const;
         TSharedPtr<Model::FStaminaModel> GetStaminaModel() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FDecreaseMaxValueByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

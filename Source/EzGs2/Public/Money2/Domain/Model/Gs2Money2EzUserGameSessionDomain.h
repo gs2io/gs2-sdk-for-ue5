@@ -28,6 +28,7 @@
 #include "Money2/Model/Gs2Money2EzGooglePlayContent.h"
 #include "Money2/Model/Gs2Money2EzAppleAppStoreSubscriptionContent.h"
 #include "Money2/Model/Gs2Money2EzGooglePlaySubscriptionContent.h"
+#include "Money2/Model/Gs2Money2EzAcquireAction.h"
 #include "Gs2Money2EzWalletGameSessionDomain.h"
 #include "Money2/Domain/Iterator/Gs2Money2EzDescribeWalletsIterator.h"
 #include "Gs2Money2EzSubscriptionStatusGameSessionDomain.h"

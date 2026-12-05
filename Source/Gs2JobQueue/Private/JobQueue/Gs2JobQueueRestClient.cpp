@@ -190,6 +190,15 @@ namespace Gs2::JobQueue
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::Rest::FRestoreJobByUserIdTask>> FGs2JobQueueRestClient::RestoreJobByUserId(
+        const Request::FRestoreJobByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FRestoreJobByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::Rest::FDeleteJobTask>> FGs2JobQueueRestClient::DeleteJob(
         const Request::FDeleteJobRequestPtr Request) const
     {
@@ -212,6 +221,15 @@ namespace Gs2::JobQueue
         const Request::FPushByStampSheetRequestPtr Request) const
     {
         return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FPushByStampSheetTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FRestoreJobByStampSheetTask>> FGs2JobQueueRestClient::RestoreJobByStampSheet(
+        const Request::FRestoreJobByStampSheetRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FRestoreJobByStampSheetTask>>(
             Session,
             Request
         );

@@ -22,6 +22,7 @@
 #include "Dictionary/Model/Gs2DictionaryEzEntry.h"
 #include "Dictionary/Model/Gs2DictionaryEzLike.h"
 #include "Dictionary/Model/Gs2DictionaryEzConfig.h"
+#include "Dictionary/Model/Gs2DictionaryEzAcquireAction.h"
 #include "Gs2DictionaryEzEntryGameSessionDomain.h"
 #include "Dictionary/Domain/Iterator/Gs2DictionaryEzDescribeEntriesIterator.h"
 #include "Gs2DictionaryEzLikeGameSessionDomain.h"
@@ -42,6 +43,7 @@ namespace Gs2::UE5::Dictionary::Domain::Model
         Gs2::UE5::Util::FGs2ConnectionPtr ConnectionValue;
 
         public:
+        TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Dictionary::Model::FEzAcquireAction>>> RevertAcquireActions() const;
         TOptional<FString> NextPageToken() const;
         TOptional<FString> NamespaceName() const;
         TOptional<FString> UserId() const;

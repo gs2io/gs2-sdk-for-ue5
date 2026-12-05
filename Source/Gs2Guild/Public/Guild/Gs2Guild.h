@@ -40,6 +40,7 @@
 #include "Model/ScriptSetting.h"
 #include "Model/LogSetting.h"
 #include "Model/GitHubCheckoutSetting.h"
+#include "Model/AcquireAction.h"
 
 // DescribeNamespaces
 #include "Request/DescribeNamespacesRequest.h"

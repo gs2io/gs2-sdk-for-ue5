@@ -56,12 +56,16 @@
 #include "Task/WebSocket/RunTask.h"
 #include "Request/RunByUserIdRequest.h"
 #include "Task/WebSocket/RunByUserIdTask.h"
+#include "Request/RestoreJobByUserIdRequest.h"
+#include "Task/WebSocket/RestoreJobByUserIdTask.h"
 #include "Request/DeleteJobRequest.h"
 #include "Task/WebSocket/DeleteJobTask.h"
 #include "Request/DeleteJobByUserIdRequest.h"
 #include "Task/WebSocket/DeleteJobByUserIdTask.h"
 #include "Request/PushByStampSheetRequest.h"
 #include "Task/WebSocket/PushByStampSheetTask.h"
+#include "Request/RestoreJobByStampSheetRequest.h"
+#include "Task/WebSocket/RestoreJobByStampSheetTask.h"
 #include "Request/DeleteByStampTaskRequest.h"
 #include "Task/WebSocket/DeleteByStampTaskTask.h"
 #include "Request/GetJobResultRequest.h"
@@ -156,6 +160,10 @@ namespace Gs2::JobQueue
             const Request::FRunByUserIdRequestPtr Request
         ) const;
 
+        TSharedPtr<FAsyncTask<Task::WebSocket::FRestoreJobByUserIdTask>> RestoreJobByUserId(
+            const Request::FRestoreJobByUserIdRequestPtr Request
+        ) const;
+
         TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteJobTask>> DeleteJob(
             const Request::FDeleteJobRequestPtr Request
         ) const;
@@ -166,6 +174,10 @@ namespace Gs2::JobQueue
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FPushByStampSheetTask>> PushByStampSheet(
             const Request::FPushByStampSheetRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FRestoreJobByStampSheetTask>> RestoreJobByStampSheet(
+            const Request::FRestoreJobByStampSheetRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteByStampTaskTask>> DeleteByStampTask(

@@ -18,6 +18,7 @@
 
 #include "CoreMinimal.h"
 #include "../Model/Wallet.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Money::Result
 {
@@ -25,6 +26,7 @@ namespace Gs2::Money::Result
     {
         TSharedPtr<Model::FWallet> ItemValue;
         TOptional<float> PriceValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -36,10 +38,12 @@ namespace Gs2::Money::Result
 
         TSharedPtr<FWithdrawByUserIdResult> WithItem(const TSharedPtr<Model::FWallet> Item);
         TSharedPtr<FWithdrawByUserIdResult> WithPrice(const TOptional<float> Price);
+        TSharedPtr<FWithdrawByUserIdResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<Model::FWallet> GetItem() const;
         TOptional<float> GetPrice() const;
         FString GetPriceString() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FWithdrawByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

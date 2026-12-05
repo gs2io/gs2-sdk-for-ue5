@@ -51,22 +51,6 @@ namespace Gs2::UE5::SkillTree::Model
         return SharedThis(this);
     }
 
-    TSharedPtr<FEzNodeModel> FEzNodeModel::WithReturnAcquireActions(
-        const TSharedPtr<TArray<TSharedPtr<Gs2::UE5::SkillTree::Model::FEzAcquireAction>>> ReturnAcquireActions
-    )
-    {
-        this->ReturnAcquireActionsValue = ReturnAcquireActions;
-        return SharedThis(this);
-    }
-
-    TSharedPtr<FEzNodeModel> FEzNodeModel::WithRestrainReturnRate(
-        const TOptional<float> RestrainReturnRate
-    )
-    {
-        this->RestrainReturnRateValue = RestrainReturnRate;
-        return SharedThis(this);
-    }
-
     TSharedPtr<FEzNodeModel> FEzNodeModel::WithPremiseNodeNames(
         const TSharedPtr<TArray<FString>> PremiseNodeNames
     )
@@ -89,23 +73,6 @@ namespace Gs2::UE5::SkillTree::Model
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::SkillTree::Model::FEzConsumeAction>>> FEzNodeModel::GetReleaseConsumeActions() const
     {
         return ReleaseConsumeActionsValue;
-    }
-    TSharedPtr<TArray<TSharedPtr<Gs2::UE5::SkillTree::Model::FEzAcquireAction>>> FEzNodeModel::GetReturnAcquireActions() const
-    {
-        return ReturnAcquireActionsValue;
-    }
-    TOptional<float> FEzNodeModel::GetRestrainReturnRate() const
-    {
-        return RestrainReturnRateValue;
-    }
-
-    FString FEzNodeModel::GetRestrainReturnRateString() const
-    {
-        if (!RestrainReturnRateValue.IsSet())
-        {
-            return FString("null");
-        }
-        return FString::Printf(TEXT("%f"), RestrainReturnRateValue.GetValue());
     }
     TSharedPtr<TArray<FString>> FEzNodeModel::GetPremiseNodeNames() const
     {
@@ -145,21 +112,6 @@ namespace Gs2::UE5::SkillTree::Model
                     return v;
                 }()
             )
-            ->WithReturnAcquireActions([&]
-                {
-                    auto v = MakeShared<TArray<TSharedPtr<Gs2::SkillTree::Model::FAcquireAction>>>();
-                    if (ReturnAcquireActionsValue == nullptr)
-                    {
-                        return v;
-                    }
-                    for (auto v2 : *ReturnAcquireActionsValue)
-                    {
-                        v->Add(v2->ToModel());
-                    }
-                    return v;
-                }()
-            )
-            ->WithRestrainReturnRate(RestrainReturnRateValue)
             ->WithPremiseNodeNames(PremiseNodeNamesValue);
     }
 
@@ -200,21 +152,6 @@ namespace Gs2::UE5::SkillTree::Model
                     return v;
                 }()
             )
-            ->WithReturnAcquireActions([&]
-                {
-                    auto v = MakeShared<TArray<TSharedPtr<FEzAcquireAction>>>();
-                    if (Model->GetReturnAcquireActions() == nullptr)
-                    {
-                        return v;
-                    }
-                    for (auto v2 : *Model->GetReturnAcquireActions())
-                    {
-                        v->Add(FEzAcquireAction::FromModel(v2));
-                    }
-                    return v;
-                }()
-            )
-            ->WithRestrainReturnRate(Model->GetRestrainReturnRate())
             ->WithPremiseNodeNames(Model->GetPremiseNodeNames());
     }
 }

@@ -18,12 +18,14 @@
 
 #include "CoreMinimal.h"
 #include "../Model/Point.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::AdReward::Result
 {
     class GS2ADREWARD_API FConsumePointByUserIdResult final : public TSharedFromThis<FConsumePointByUserIdResult>
     {
         TSharedPtr<Model::FPoint> ItemValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::AdReward::Result
         ~FConsumePointByUserIdResult() = default;
 
         TSharedPtr<FConsumePointByUserIdResult> WithItem(const TSharedPtr<Model::FPoint> Item);
+        TSharedPtr<FConsumePointByUserIdResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<Model::FPoint> GetItem() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FConsumePointByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

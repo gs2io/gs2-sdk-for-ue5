@@ -20,6 +20,7 @@
 #include "SerialKey/Domain/Model/SerialKey.h"
 #include "SerialKey/Model/Gs2SerialKeyEzCampaignModel.h"
 #include "SerialKey/Model/Gs2SerialKeyEzSerialKey.h"
+#include "SerialKey/Model/Gs2SerialKeyEzAcquireAction.h"
 #include "Gs2SerialKeyEzSerialKeyDomain.h"
 #include "Core/EzTransactionDomain.h"
 #include "Util/Net/GameSession.h"
@@ -36,6 +37,7 @@ namespace Gs2::UE5::SerialKey::Domain::Model
 
         public:
         TOptional<FString> Url() const;
+        TSharedPtr<TArray<TSharedPtr<Gs2::UE5::SerialKey::Model::FEzAcquireAction>>> RevertAcquireActions() const;
         TOptional<FString> NamespaceName() const;
         TOptional<FString> UserId() const;
         TOptional<FString> SerialKeyCode() const;

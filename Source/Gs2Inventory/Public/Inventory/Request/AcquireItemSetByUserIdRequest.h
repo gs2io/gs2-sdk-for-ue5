@@ -34,6 +34,7 @@ namespace Gs2::Inventory::Request
         TOptional<int64> ExpiresAtValue;
         TOptional<bool> CreateNewItemSetValue;
         TOptional<FString> ItemSetNameValue;
+        TOptional<bool> IgnoreBuffValue;
         TOptional<FString> TimeOffsetTokenValue;
         TOptional<FString> DuplicationAvoiderValue;
         
@@ -54,6 +55,7 @@ namespace Gs2::Inventory::Request
         TSharedPtr<FAcquireItemSetByUserIdRequest> WithExpiresAt(const TOptional<int64> ExpiresAt);
         TSharedPtr<FAcquireItemSetByUserIdRequest> WithCreateNewItemSet(const TOptional<bool> CreateNewItemSet);
         TSharedPtr<FAcquireItemSetByUserIdRequest> WithItemSetName(const TOptional<FString> ItemSetName);
+        TSharedPtr<FAcquireItemSetByUserIdRequest> WithIgnoreBuff(const TOptional<bool> IgnoreBuff);
         TSharedPtr<FAcquireItemSetByUserIdRequest> WithTimeOffsetToken(const TOptional<FString> TimeOffsetToken);
         TSharedPtr<FAcquireItemSetByUserIdRequest> WithDuplicationAvoider(const TOptional<FString> DuplicationAvoider);
 
@@ -69,6 +71,8 @@ namespace Gs2::Inventory::Request
         TOptional<bool> GetCreateNewItemSet() const;
         FString GetCreateNewItemSetString() const;
         TOptional<FString> GetItemSetName() const;
+        TOptional<bool> GetIgnoreBuff() const;
+        FString GetIgnoreBuffString() const;
         TOptional<FString> GetTimeOffsetToken() const;
         TOptional<FString> GetDuplicationAvoider() const;
 

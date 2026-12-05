@@ -433,6 +433,24 @@ namespace Gs2::Exchange
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::Rest::FCancelAwaitTask>> FGs2ExchangeRestClient::CancelAwait(
+        const Request::FCancelAwaitRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FCancelAwaitTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FCancelAwaitByUserIdTask>> FGs2ExchangeRestClient::CancelAwaitByUserId(
+        const Request::FCancelAwaitByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FCancelAwaitByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::Rest::FAcquireForceByUserIdTask>> FGs2ExchangeRestClient::AcquireForceByUserId(
         const Request::FAcquireForceByUserIdRequestPtr Request) const
     {
@@ -446,6 +464,15 @@ namespace Gs2::Exchange
         const Request::FSkipByUserIdRequestPtr Request) const
     {
         return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FSkipByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FRestoreAwaitByUserIdTask>> FGs2ExchangeRestClient::RestoreAwaitByUserId(
+        const Request::FRestoreAwaitByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FRestoreAwaitByUserIdTask>>(
             Session,
             Request
         );
@@ -473,6 +500,15 @@ namespace Gs2::Exchange
         const Request::FCreateAwaitByStampSheetRequestPtr Request) const
     {
         return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FCreateAwaitByStampSheetTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FRestoreAwaitByStampSheetTask>> FGs2ExchangeRestClient::RestoreAwaitByStampSheet(
+        const Request::FRestoreAwaitByStampSheetRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FRestoreAwaitByStampSheetTask>>(
             Session,
             Request
         );

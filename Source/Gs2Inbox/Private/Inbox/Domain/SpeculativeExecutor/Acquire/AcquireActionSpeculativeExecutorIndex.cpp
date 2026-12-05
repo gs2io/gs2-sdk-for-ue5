@@ -24,6 +24,8 @@
 
 #include "Inbox/Domain/SpeculativeExecutor/Acquire/AcquireActionSpeculativeExecutorIndex.h"
 #include "Inbox/Domain/SpeculativeExecutor/Acquire/SendMessageByUserIdSpeculativeExecutor.h"
+#include "Inbox/Domain/SpeculativeExecutor/Acquire/CloseMessageByUserIdSpeculativeExecutor.h"
+#include "Inbox/Domain/SpeculativeExecutor/Acquire/RestoreMessageByUserIdSpeculativeExecutor.h"
 
 #include "Core/Domain/Gs2.h"
 #include "Core/Domain/SpeculativeExecutor/PreparedSpeculativeCommit.h"
@@ -75,6 +77,50 @@ namespace Gs2::Inbox::Domain::SpeculativeExecutor
             auto Request = Request::FSendMessageByUserIdRequest::FromJson(RequestModelJson);
             Request = FSendMessageByUserIdSpeculativeExecutor::Rate(Request, Rate);
             auto Future = FSendMessageByUserIdSpeculativeExecutor::Execute(
+                Domain,
+                Service,
+                AccessToken,
+                Request
+            );
+            Future->StartSynchronousTask();
+            if (Future->GetTask().IsError())
+            {
+                return Future->GetTask().Error();
+            }
+            *Result = Future->GetTask().Result();
+        }
+        if (FCloseMessageByUserIdSpeculativeExecutor::Action() == NewAcquireAction->GetAction()) {
+            TSharedPtr<FJsonObject> RequestModelJson;
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(NewAcquireAction->GetRequest().IsSet() ? *NewAcquireAction->GetRequest() : "{}");
+                !FJsonSerializer::Deserialize(JsonReader, RequestModelJson))
+            {
+                return nullptr;
+            }
+            auto Request = Request::FCloseMessageByUserIdRequest::FromJson(RequestModelJson);
+            Request = FCloseMessageByUserIdSpeculativeExecutor::Rate(Request, Rate);
+            auto Future = FCloseMessageByUserIdSpeculativeExecutor::Execute(
+                Domain,
+                Service,
+                AccessToken,
+                Request
+            );
+            Future->StartSynchronousTask();
+            if (Future->GetTask().IsError())
+            {
+                return Future->GetTask().Error();
+            }
+            *Result = Future->GetTask().Result();
+        }
+        if (FRestoreMessageByUserIdSpeculativeExecutor::Action() == NewAcquireAction->GetAction()) {
+            TSharedPtr<FJsonObject> RequestModelJson;
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(NewAcquireAction->GetRequest().IsSet() ? *NewAcquireAction->GetRequest() : "{}");
+                !FJsonSerializer::Deserialize(JsonReader, RequestModelJson))
+            {
+                return nullptr;
+            }
+            auto Request = Request::FRestoreMessageByUserIdRequest::FromJson(RequestModelJson);
+            Request = FRestoreMessageByUserIdSpeculativeExecutor::Rate(Request, Rate);
+            auto Future = FRestoreMessageByUserIdSpeculativeExecutor::Execute(
                 Domain,
                 Service,
                 AccessToken,

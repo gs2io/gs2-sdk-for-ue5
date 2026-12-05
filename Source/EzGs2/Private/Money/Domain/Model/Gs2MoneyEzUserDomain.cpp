@@ -24,6 +24,21 @@ namespace Gs2::UE5::Money::Domain::Model
         return Domain->Price;
     }
 
+    TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Money::Model::FEzAcquireAction>>> FEzUserDomain::RevertAcquireActions() const
+    {
+        return [&]{
+            auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Money::Model::FEzAcquireAction>>>();
+            for (auto Value : *Domain->RevertAcquireActions) {
+                Result->Add(
+                    Gs2::UE5::Money::Model::FEzAcquireAction::FromModel(
+                        Value
+                    )
+                );
+            }
+            return Result;
+        }();
+    }
+
     TOptional<FString> FEzUserDomain::NextPageToken() const
     {
         return Domain->NextPageToken;

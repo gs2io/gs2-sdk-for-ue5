@@ -102,6 +102,10 @@ namespace Gs2::Money::Task::Rest
             {
                 JsonRootObject->SetNumberField(TEXT("count"), this->Request->GetCount().GetValue());
             }
+            if (this->Request->GetIgnoreBuff().IsSet())
+            {
+                JsonRootObject->SetBoolField(TEXT("ignoreBuff"), this->Request->GetIgnoreBuff().GetValue());
+            }
             if (this->Request->GetContextStack().IsSet())
             {
                 JsonRootObject->SetStringField(TEXT("contextStack"), this->Request->GetContextStack().GetValue());

@@ -44,6 +44,7 @@ namespace Gs2::UE5::SkillTree::Domain::Model
         Gs2::UE5::Util::FGs2ConnectionPtr ConnectionValue;
 
         public:
+        TSharedPtr<TArray<TSharedPtr<Gs2::UE5::SkillTree::Model::FEzAcquireAction>>> RevertAcquireActions() const;
         TOptional<FString> NamespaceName() const;
         TOptional<FString> UserId() const;
         TOptional<FString> PropertyId() const;
@@ -74,29 +75,6 @@ namespace Gs2::UE5::SkillTree::Domain::Model
         friend FReleaseTask;
 
         TSharedPtr<FAsyncTask<FReleaseTask>> Release(
-            TArray<FString> NodeModelNames
-        );
-
-        class EZGS2_API FRestrainTask :
-            public Gs2::Core::Util::TGs2Future<Gs2::UE5::Core::Domain::FEzTransactionGameSessionDomain>,
-            public TSharedFromThis<FRestrainTask>
-        {
-            TSharedPtr<FEzStatusGameSessionDomain> Self;
-            TArray<FString> NodeModelNames;
-
-        public:
-            explicit FRestrainTask(
-                TSharedPtr<FEzStatusGameSessionDomain> Self,
-                TArray<FString> NodeModelNames
-            );
-
-            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
-                TSharedPtr<TSharedPtr<Gs2::UE5::Core::Domain::FEzTransactionGameSessionDomain>> Result
-            ) override;
-        };
-        friend FRestrainTask;
-
-        TSharedPtr<FAsyncTask<FRestrainTask>> Restrain(
             TArray<FString> NodeModelNames
         );
 

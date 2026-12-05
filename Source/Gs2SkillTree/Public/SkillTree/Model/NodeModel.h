@@ -20,7 +20,6 @@
 #include "Core/Gs2Object.h"
 #include "VerifyAction.h"
 #include "ConsumeAction.h"
-#include "AcquireAction.h"
 
 namespace Gs2::SkillTree::Model
 {
@@ -31,8 +30,6 @@ namespace Gs2::SkillTree::Model
         TOptional<FString> MetadataValue;
         TSharedPtr<TArray<TSharedPtr<FVerifyAction>>> ReleaseVerifyActionsValue;
         TSharedPtr<TArray<TSharedPtr<FConsumeAction>>> ReleaseConsumeActionsValue;
-        TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> ReturnAcquireActionsValue;
-        TOptional<float> RestrainReturnRateValue;
         TSharedPtr<TArray<FString>> PremiseNodeNamesValue;
 
     public:
@@ -47,8 +44,6 @@ namespace Gs2::SkillTree::Model
         TSharedPtr<FNodeModel> WithMetadata(const TOptional<FString> Metadata);
         TSharedPtr<FNodeModel> WithReleaseVerifyActions(const TSharedPtr<TArray<TSharedPtr<FVerifyAction>>> ReleaseVerifyActions);
         TSharedPtr<FNodeModel> WithReleaseConsumeActions(const TSharedPtr<TArray<TSharedPtr<FConsumeAction>>> ReleaseConsumeActions);
-        TSharedPtr<FNodeModel> WithReturnAcquireActions(const TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> ReturnAcquireActions);
-        TSharedPtr<FNodeModel> WithRestrainReturnRate(const TOptional<float> RestrainReturnRate);
         TSharedPtr<FNodeModel> WithPremiseNodeNames(const TSharedPtr<TArray<FString>> PremiseNodeNames);
 
         TOptional<FString> GetNodeModelId() const;
@@ -56,9 +51,6 @@ namespace Gs2::SkillTree::Model
         TOptional<FString> GetMetadata() const;
         TSharedPtr<TArray<TSharedPtr<FVerifyAction>>> GetReleaseVerifyActions() const;
         TSharedPtr<TArray<TSharedPtr<FConsumeAction>>> GetReleaseConsumeActions() const;
-        TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> GetReturnAcquireActions() const;
-        TOptional<float> GetRestrainReturnRate() const;
-        FString GetRestrainReturnRateString() const;
         TSharedPtr<TArray<FString>> GetPremiseNodeNames() const;
 
         static TOptional<FString> GetRegionFromGrn(const FString Grn);

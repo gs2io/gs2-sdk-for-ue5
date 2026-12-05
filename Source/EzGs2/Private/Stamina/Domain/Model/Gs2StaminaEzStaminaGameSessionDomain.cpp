@@ -19,6 +19,21 @@
 namespace Gs2::UE5::Stamina::Domain::Model
 {
 
+    TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Stamina::Model::FEzAcquireAction>>> FEzStaminaGameSessionDomain::RevertAcquireActions() const
+    {
+        return [&]{
+            auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Stamina::Model::FEzAcquireAction>>>();
+            for (auto Value : *Domain->RevertAcquireActions) {
+                Result->Add(
+                    Gs2::UE5::Stamina::Model::FEzAcquireAction::FromModel(
+                        Value
+                    )
+                );
+            }
+            return Result;
+        }();
+    }
+
     TOptional<int32> FEzStaminaGameSessionDomain::OverflowValue() const
     {
         return Domain->OverflowValue;

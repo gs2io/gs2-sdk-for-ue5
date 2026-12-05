@@ -33,6 +33,7 @@
 #include "Enhance/Model/Gs2EnhanceEzConsumeActionResult.h"
 #include "Enhance/Model/Gs2EnhanceEzAcquireActionResult.h"
 #include "Enhance/Model/Gs2EnhanceEzTransactionResult.h"
+#include "Enhance/Model/Gs2EnhanceEzAcquireAction.h"
 #include "Gs2EnhanceEzProgressDomain.h"
 #include "Core/EzTransactionDomain.h"
 #include "Util/Net/GameSession.h"
@@ -50,6 +51,7 @@ namespace Gs2::UE5::Enhance::Domain::Model
         public:
         TOptional<int64> AcquireExperience() const;
         TOptional<float> BonusRate() const;
+        TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Enhance::Model::FEzAcquireAction>>> RevertAcquireActions() const;
         TOptional<FString> NamespaceName() const;
         TOptional<FString> UserId() const;
 

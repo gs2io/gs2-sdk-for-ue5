@@ -18,12 +18,14 @@
 
 #include "CoreMinimal.h"
 #include "../Model/Status.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Experience::Result
 {
     class GS2EXPERIENCE_API FSubRankCapByUserIdResult final : public TSharedFromThis<FSubRankCapByUserIdResult>
     {
         TSharedPtr<Model::FStatus> ItemValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Experience::Result
         ~FSubRankCapByUserIdResult() = default;
 
         TSharedPtr<FSubRankCapByUserIdResult> WithItem(const TSharedPtr<Model::FStatus> Item);
+        TSharedPtr<FSubRankCapByUserIdResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<Model::FStatus> GetItem() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FSubRankCapByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

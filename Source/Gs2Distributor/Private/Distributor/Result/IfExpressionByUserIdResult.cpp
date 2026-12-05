@@ -20,7 +20,8 @@ namespace Gs2::Distributor::Result
 {
     FIfExpressionByUserIdResult::FIfExpressionByUserIdResult():
         ItemValue(nullptr),
-        ExpressionResultValue(TOptional<bool>())
+        ExpressionResultValue(TOptional<bool>()),
+        RevertAcquireActionsValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Distributor::Result
         const FIfExpressionByUserIdResult& From
     ):
         ItemValue(From.ItemValue),
-        ExpressionResultValue(From.ExpressionResultValue)
+        ExpressionResultValue(From.ExpressionResultValue),
+        RevertAcquireActionsValue(From.RevertAcquireActionsValue)
     {
     }
 
@@ -45,6 +47,14 @@ namespace Gs2::Distributor::Result
     )
     {
         this->ExpressionResultValue = ExpressionResult;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FIfExpressionByUserIdResult> FIfExpressionByUserIdResult::WithRevertAcquireActions(
+        const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions
+    )
+    {
+        this->RevertAcquireActionsValue = RevertAcquireActions;
         return SharedThis(this);
     }
 
@@ -71,6 +81,15 @@ namespace Gs2::Distributor::Result
         return FString(ExpressionResultValue.GetValue() ? "true" : "false");
     }
 
+    TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> FIfExpressionByUserIdResult::GetRevertAcquireActions() const
+    {
+        if (!RevertAcquireActionsValue.IsValid())
+        {
+            return nullptr;
+        }
+        return RevertAcquireActionsValue;
+    }
+
     TSharedPtr<FIfExpressionByUserIdResult> FIfExpressionByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
     {
         if (Data == nullptr) {
@@ -93,7 +112,20 @@ namespace Gs2::Distributor::Result
                         return TOptional(v);
                     }
                     return TOptional<bool>();
-                }() : TOptional<bool>());
+                }() : TOptional<bool>())
+            ->WithRevertAcquireActions(Data->HasField(ANSI_TO_TCHAR("revertAcquireActions")) ? [Data]() -> TSharedPtr<TArray<Model::FAcquireActionPtr>>
+                 {
+                    if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("revertAcquireActions")))
+                    {
+                        return nullptr;
+                    }
+                    auto v = MakeShared<TArray<Model::FAcquireActionPtr>>();
+                    for (auto JsonObjectValue : Data->GetArrayField(ANSI_TO_TCHAR("revertAcquireActions")))
+                    {
+                        v->Add(Model::FAcquireAction::FromJson(JsonObjectValue->AsObject()));
+                    }
+                    return v;
+                 }() : nullptr);
     }
 
     TSharedPtr<FJsonObject> FIfExpressionByUserIdResult::ToJson() const
@@ -106,6 +138,15 @@ namespace Gs2::Distributor::Result
         if (ExpressionResultValue.IsSet())
         {
             JsonRootObject->SetBoolField(TEXT("expressionResult"), ExpressionResultValue.GetValue());
+        }
+        if (RevertAcquireActionsValue != nullptr && RevertAcquireActionsValue.IsValid())
+        {
+            TArray<TSharedPtr<FJsonValue>> v;
+            for (auto JsonObjectValue : *RevertAcquireActionsValue)
+            {
+                v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+            }
+            JsonRootObject->SetArrayField(TEXT("revertAcquireActions"), v);
         }
         return JsonRootObject;
     }

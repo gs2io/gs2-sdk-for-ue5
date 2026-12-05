@@ -180,30 +180,6 @@
 #include "Task/Rest/ReleaseByUserIdTask.h"
 #include "Task/WebSocket/ReleaseByUserIdTask.h"
 
-// MarkRestrain
-#include "Request/MarkRestrainRequest.h"
-#include "Result/MarkRestrainResult.h"
-#include "Task/Rest/MarkRestrainTask.h"
-#include "Task/WebSocket/MarkRestrainTask.h"
-
-// MarkRestrainByUserId
-#include "Request/MarkRestrainByUserIdRequest.h"
-#include "Result/MarkRestrainByUserIdResult.h"
-#include "Task/Rest/MarkRestrainByUserIdTask.h"
-#include "Task/WebSocket/MarkRestrainByUserIdTask.h"
-
-// Restrain
-#include "Request/RestrainRequest.h"
-#include "Result/RestrainResult.h"
-#include "Task/Rest/RestrainTask.h"
-#include "Task/WebSocket/RestrainTask.h"
-
-// RestrainByUserId
-#include "Request/RestrainByUserIdRequest.h"
-#include "Result/RestrainByUserIdResult.h"
-#include "Task/Rest/RestrainByUserIdTask.h"
-#include "Task/WebSocket/RestrainByUserIdTask.h"
-
 // DescribeStatuses
 #include "Request/DescribeStatusesRequest.h"
 #include "Result/DescribeStatusesResult.h"
@@ -252,17 +228,35 @@
 #include "Task/Rest/ResetByUserIdTask.h"
 #include "Task/WebSocket/ResetByUserIdTask.h"
 
+// MarkResetByUserId
+#include "Request/MarkResetByUserIdRequest.h"
+#include "Result/MarkResetByUserIdResult.h"
+#include "Task/Rest/MarkResetByUserIdTask.h"
+#include "Task/WebSocket/MarkResetByUserIdTask.h"
+
+// RestoreStatusByUserId
+#include "Request/RestoreStatusByUserIdRequest.h"
+#include "Result/RestoreStatusByUserIdResult.h"
+#include "Task/Rest/RestoreStatusByUserIdTask.h"
+#include "Task/WebSocket/RestoreStatusByUserIdTask.h"
+
 // MarkReleaseByStampSheet
 #include "Request/MarkReleaseByStampSheetRequest.h"
 #include "Result/MarkReleaseByStampSheetResult.h"
 #include "Task/Rest/MarkReleaseByStampSheetTask.h"
 #include "Task/WebSocket/MarkReleaseByStampSheetTask.h"
 
-// MarkRestrainByStampTask
-#include "Request/MarkRestrainByStampTaskRequest.h"
-#include "Result/MarkRestrainByStampTaskResult.h"
-#include "Task/Rest/MarkRestrainByStampTaskTask.h"
-#include "Task/WebSocket/MarkRestrainByStampTaskTask.h"
+// MarkResetByStampTask
+#include "Request/MarkResetByStampTaskRequest.h"
+#include "Result/MarkResetByStampTaskResult.h"
+#include "Task/Rest/MarkResetByStampTaskTask.h"
+#include "Task/WebSocket/MarkResetByStampTaskTask.h"
+
+// RestoreStatusByStampSheet
+#include "Request/RestoreStatusByStampSheetRequest.h"
+#include "Result/RestoreStatusByStampSheetResult.h"
+#include "Task/Rest/RestoreStatusByStampSheetTask.h"
+#include "Task/WebSocket/RestoreStatusByStampSheetTask.h"
 
 // VerifyStatusByStampTask
 #include "Request/VerifyStatusByStampTaskRequest.h"

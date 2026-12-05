@@ -20,7 +20,8 @@ namespace Gs2::LoginReward::Result
 {
     FMarkReceivedByUserIdResult::FMarkReceivedByUserIdResult():
         ItemValue(nullptr),
-        BonusModelValue(nullptr)
+        BonusModelValue(nullptr),
+        RevertAcquireActionsValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::LoginReward::Result
         const FMarkReceivedByUserIdResult& From
     ):
         ItemValue(From.ItemValue),
-        BonusModelValue(From.BonusModelValue)
+        BonusModelValue(From.BonusModelValue),
+        RevertAcquireActionsValue(From.RevertAcquireActionsValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::LoginReward::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FMarkReceivedByUserIdResult> FMarkReceivedByUserIdResult::WithRevertAcquireActions(
+        const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions
+    )
+    {
+        this->RevertAcquireActionsValue = RevertAcquireActions;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FReceiveStatus> FMarkReceivedByUserIdResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -64,6 +74,15 @@ namespace Gs2::LoginReward::Result
             return nullptr;
         }
         return BonusModelValue;
+    }
+
+    TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> FMarkReceivedByUserIdResult::GetRevertAcquireActions() const
+    {
+        if (!RevertAcquireActionsValue.IsValid())
+        {
+            return nullptr;
+        }
+        return RevertAcquireActionsValue;
     }
 
     TSharedPtr<FMarkReceivedByUserIdResult> FMarkReceivedByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -87,6 +106,19 @@ namespace Gs2::LoginReward::Result
                         return nullptr;
                     }
                     return Model::FBonusModel::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("bonusModel")));
+                 }() : nullptr)
+            ->WithRevertAcquireActions(Data->HasField(ANSI_TO_TCHAR("revertAcquireActions")) ? [Data]() -> TSharedPtr<TArray<Model::FAcquireActionPtr>>
+                 {
+                    if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("revertAcquireActions")))
+                    {
+                        return nullptr;
+                    }
+                    auto v = MakeShared<TArray<Model::FAcquireActionPtr>>();
+                    for (auto JsonObjectValue : Data->GetArrayField(ANSI_TO_TCHAR("revertAcquireActions")))
+                    {
+                        v->Add(Model::FAcquireAction::FromJson(JsonObjectValue->AsObject()));
+                    }
+                    return v;
                  }() : nullptr);
     }
 
@@ -100,6 +132,15 @@ namespace Gs2::LoginReward::Result
         if (BonusModelValue != nullptr && BonusModelValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("bonusModel"), BonusModelValue->ToJson());
+        }
+        if (RevertAcquireActionsValue != nullptr && RevertAcquireActionsValue.IsValid())
+        {
+            TArray<TSharedPtr<FJsonValue>> v;
+            for (auto JsonObjectValue : *RevertAcquireActionsValue)
+            {
+                v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+            }
+            JsonRootObject->SetArrayField(TEXT("revertAcquireActions"), v);
         }
         return JsonRootObject;
     }

@@ -46,6 +46,7 @@
 #include "Model/AcquireCount.h"
 #include "Model/ConsumeCount.h"
 #include "Model/HeldCount.h"
+#include "Model/AcquireAction.h"
 
 // DescribeNamespaces
 #include "Request/DescribeNamespacesRequest.h"

@@ -56,9 +56,14 @@ namespace Gs2::Money::Domain::Model
 
         public:
         TOptional<float> Price;
+        TSharedPtr<TArray<TSharedPtr<Gs2::Money::Model::FAcquireAction>>> RevertAcquireActions;
         TOptional<float> GetPrice() const
         {
             return Price;
+        }
+        TSharedPtr<TArray<TSharedPtr<Gs2::Money::Model::FAcquireAction>>> GetRevertAcquireActions() const
+        {
+            return RevertAcquireActions;
         }
         TOptional<FString> NamespaceName;
         TOptional<FString> UserId;

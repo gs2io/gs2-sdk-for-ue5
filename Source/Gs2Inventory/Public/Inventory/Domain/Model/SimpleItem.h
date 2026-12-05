@@ -99,6 +99,7 @@ namespace Gs2::Inventory::Domain::Model
         public:
         TOptional<FString> Body;
         TOptional<FString> Signature;
+        TSharedPtr<TArray<TSharedPtr<Gs2::Inventory::Model::FAcquireAction>>> RevertAcquireActions;
         TOptional<FString> GetBody() const
         {
             return Body;
@@ -106,6 +107,10 @@ namespace Gs2::Inventory::Domain::Model
         TOptional<FString> GetSignature() const
         {
             return Signature;
+        }
+        TSharedPtr<TArray<TSharedPtr<Gs2::Inventory::Model::FAcquireAction>>> GetRevertAcquireActions() const
+        {
+            return RevertAcquireActions;
         }
         TOptional<FString> NamespaceName;
         TOptional<FString> UserId;

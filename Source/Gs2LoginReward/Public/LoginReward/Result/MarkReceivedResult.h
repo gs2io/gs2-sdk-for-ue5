@@ -19,6 +19,7 @@
 #include "CoreMinimal.h"
 #include "../Model/ReceiveStatus.h"
 #include "../Model/BonusModel.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::LoginReward::Result
 {
@@ -26,6 +27,7 @@ namespace Gs2::LoginReward::Result
     {
         TSharedPtr<Model::FReceiveStatus> ItemValue;
         TSharedPtr<Model::FBonusModel> BonusModelValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -37,9 +39,11 @@ namespace Gs2::LoginReward::Result
 
         TSharedPtr<FMarkReceivedResult> WithItem(const TSharedPtr<Model::FReceiveStatus> Item);
         TSharedPtr<FMarkReceivedResult> WithBonusModel(const TSharedPtr<Model::FBonusModel> BonusModel);
+        TSharedPtr<FMarkReceivedResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<Model::FReceiveStatus> GetItem() const;
         TSharedPtr<Model::FBonusModel> GetBonusModel() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FMarkReceivedResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -51,6 +51,8 @@ struct FGs2ExchangeRateModelValue
     TArray<FGs2ExchangeConsumeAction> ConsumeActions = TArray<FGs2ExchangeConsumeAction>();
     UPROPERTY(Category = Gs2, BlueprintReadOnly)
     TArray<FGs2ExchangeAcquireAction> AcquireActions = TArray<FGs2ExchangeAcquireAction>();
+    UPROPERTY(Category = Gs2, BlueprintReadOnly)
+    FString CancelMode = "";
 };
 
 inline FGs2ExchangeRateModelValue EzRateModelToFGs2ExchangeRateModelValue(
@@ -93,6 +95,7 @@ inline FGs2ExchangeRateModelValue EzRateModelToFGs2ExchangeRateModelValue(
         }
         return r;
     }() : TArray<FGs2ExchangeAcquireAction>();
+    Value.CancelMode = Model->GetCancelMode() ? *Model->GetCancelMode() : "";
     return Value;
 }
 
@@ -125,7 +128,8 @@ inline Gs2::UE5::Exchange::Model::FEzRateModelPtr FGs2ExchangeRateModelValueToEz
                 r->Add(FGs2ExchangeAcquireActionToEzAcquireAction(v));
             }
             return r;
-        }());
+        }())
+        ->WithCancelMode(Model.CancelMode);
 }
 
 UCLASS()

@@ -24,6 +24,7 @@
 
 #include "JobQueue/Domain/SpeculativeExecutor/Acquire/AcquireActionSpeculativeExecutorIndex.h"
 #include "JobQueue/Domain/SpeculativeExecutor/Acquire/PushByUserIdSpeculativeExecutor.h"
+#include "JobQueue/Domain/SpeculativeExecutor/Acquire/RestoreJobByUserIdSpeculativeExecutor.h"
 
 #include "Core/Domain/Gs2.h"
 #include "Core/Domain/SpeculativeExecutor/PreparedSpeculativeCommit.h"
@@ -75,6 +76,28 @@ namespace Gs2::JobQueue::Domain::SpeculativeExecutor
             auto Request = Request::FPushByUserIdRequest::FromJson(RequestModelJson);
             Request = FPushByUserIdSpeculativeExecutor::Rate(Request, Rate);
             auto Future = FPushByUserIdSpeculativeExecutor::Execute(
+                Domain,
+                Service,
+                AccessToken,
+                Request
+            );
+            Future->StartSynchronousTask();
+            if (Future->GetTask().IsError())
+            {
+                return Future->GetTask().Error();
+            }
+            *Result = Future->GetTask().Result();
+        }
+        if (FRestoreJobByUserIdSpeculativeExecutor::Action() == NewAcquireAction->GetAction()) {
+            TSharedPtr<FJsonObject> RequestModelJson;
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(NewAcquireAction->GetRequest().IsSet() ? *NewAcquireAction->GetRequest() : "{}");
+                !FJsonSerializer::Deserialize(JsonReader, RequestModelJson))
+            {
+                return nullptr;
+            }
+            auto Request = Request::FRestoreJobByUserIdRequest::FromJson(RequestModelJson);
+            Request = FRestoreJobByUserIdSpeculativeExecutor::Rate(Request, Rate);
+            auto Future = FRestoreJobByUserIdSpeculativeExecutor::Execute(
                 Domain,
                 Service,
                 AccessToken,

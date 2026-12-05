@@ -106,6 +106,14 @@ namespace Gs2::Schedule::Task::Rest
             {
                 JsonRootObject->SetStringField(TEXT("eventId"), this->Request->GetEventId().GetValue());
             }
+            if (this->Request->GetTriggeredAt().IsSet())
+            {
+                JsonRootObject->SetStringField(TEXT("triggeredAt"), FString::Printf(TEXT("%lld"), this->Request->GetTriggeredAt().GetValue()));
+            }
+            if (this->Request->GetExpiresAt().IsSet())
+            {
+                JsonRootObject->SetStringField(TEXT("expiresAt"), FString::Printf(TEXT("%lld"), this->Request->GetExpiresAt().GetValue()));
+            }
             if (this->Request->GetContextStack().IsSet())
             {
                 JsonRootObject->SetStringField(TEXT("contextStack"), this->Request->GetContextStack().GetValue());

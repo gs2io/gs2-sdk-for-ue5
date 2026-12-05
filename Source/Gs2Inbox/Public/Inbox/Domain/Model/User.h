@@ -168,6 +168,34 @@ namespace Gs2::Inbox::Domain::Model
             Request::FBatchReadMessagesByUserIdRequestPtr Request
         );
 
+
+
+        class GS2INBOX_API FRestoreMessageTask final :
+            public Gs2::Core::Util::TGs2Future<Gs2::Inbox::Domain::Model::FMessageDomain>,
+            public TSharedFromThis<FRestoreMessageTask>
+        {
+            const TSharedPtr<FUserDomain> Self;
+            const Request::FRestoreMessageByUserIdRequestPtr Request;
+        public:
+            explicit FRestoreMessageTask(
+                const TSharedPtr<FUserDomain>& Self,
+                const Request::FRestoreMessageByUserIdRequestPtr Request
+            );
+
+            FRestoreMessageTask(
+                const FRestoreMessageTask& From
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::Inbox::Domain::Model::FMessageDomain>> Result
+            ) override;
+        };
+        friend FRestoreMessageTask;
+
+        TSharedPtr<FAsyncTask<FRestoreMessageTask>> RestoreMessage(
+            Request::FRestoreMessageByUserIdRequestPtr Request
+        );
+
         Gs2::Inbox::Domain::Iterator::FDescribeMessagesByUserIdIteratorPtr Messages(
             const TOptional<bool> IsRead = TOptional<bool>(),
             const TOptional<FString> TimeOffsetToken = TOptional<FString>()

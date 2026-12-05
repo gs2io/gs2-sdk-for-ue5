@@ -110,16 +110,24 @@
 #include "Task/WebSocket/AcquireTask.h"
 #include "Request/AcquireByUserIdRequest.h"
 #include "Task/WebSocket/AcquireByUserIdTask.h"
+#include "Request/CancelAwaitRequest.h"
+#include "Task/WebSocket/CancelAwaitTask.h"
+#include "Request/CancelAwaitByUserIdRequest.h"
+#include "Task/WebSocket/CancelAwaitByUserIdTask.h"
 #include "Request/AcquireForceByUserIdRequest.h"
 #include "Task/WebSocket/AcquireForceByUserIdTask.h"
 #include "Request/SkipByUserIdRequest.h"
 #include "Task/WebSocket/SkipByUserIdTask.h"
+#include "Request/RestoreAwaitByUserIdRequest.h"
+#include "Task/WebSocket/RestoreAwaitByUserIdTask.h"
 #include "Request/DeleteAwaitRequest.h"
 #include "Task/WebSocket/DeleteAwaitTask.h"
 #include "Request/DeleteAwaitByUserIdRequest.h"
 #include "Task/WebSocket/DeleteAwaitByUserIdTask.h"
 #include "Request/CreateAwaitByStampSheetRequest.h"
 #include "Task/WebSocket/CreateAwaitByStampSheetTask.h"
+#include "Request/RestoreAwaitByStampSheetRequest.h"
+#include "Task/WebSocket/RestoreAwaitByStampSheetTask.h"
 #include "Request/AcquireForceByStampSheetRequest.h"
 #include "Task/WebSocket/AcquireForceByStampSheetTask.h"
 #include "Request/SkipByStampSheetRequest.h"
@@ -322,12 +330,24 @@ namespace Gs2::Exchange
             const Request::FAcquireByUserIdRequestPtr Request
         ) const;
 
+        TSharedPtr<FAsyncTask<Task::WebSocket::FCancelAwaitTask>> CancelAwait(
+            const Request::FCancelAwaitRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FCancelAwaitByUserIdTask>> CancelAwaitByUserId(
+            const Request::FCancelAwaitByUserIdRequestPtr Request
+        ) const;
+
         TSharedPtr<FAsyncTask<Task::WebSocket::FAcquireForceByUserIdTask>> AcquireForceByUserId(
             const Request::FAcquireForceByUserIdRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FSkipByUserIdTask>> SkipByUserId(
             const Request::FSkipByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FRestoreAwaitByUserIdTask>> RestoreAwaitByUserId(
+            const Request::FRestoreAwaitByUserIdRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteAwaitTask>> DeleteAwait(
@@ -340,6 +360,10 @@ namespace Gs2::Exchange
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FCreateAwaitByStampSheetTask>> CreateAwaitByStampSheet(
             const Request::FCreateAwaitByStampSheetRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FRestoreAwaitByStampSheetTask>> RestoreAwaitByStampSheet(
+            const Request::FRestoreAwaitByStampSheetRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FAcquireForceByStampSheetTask>> AcquireForceByStampSheet(

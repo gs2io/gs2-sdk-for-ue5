@@ -18,6 +18,7 @@
 
 #include "CoreMinimal.h"
 #include "Dom/JsonObject.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::SkillTree::Request
 {
@@ -30,6 +31,7 @@ namespace Gs2::SkillTree::Request
         TOptional<FString> UserIdValue;
         TOptional<FString> PropertyIdValue;
         TSharedPtr<TArray<FString>> NodeModelNamesValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         TOptional<FString> TimeOffsetTokenValue;
         TOptional<FString> DuplicationAvoiderValue;
         
@@ -47,6 +49,7 @@ namespace Gs2::SkillTree::Request
         TSharedPtr<FMarkReleaseByUserIdRequest> WithPropertyId(const TOptional<FString> PropertyId);
         TSharedPtr<FMarkReleaseByUserIdRequest> WithNodeModelNames(
             const TSharedPtr<TArray<FString>> NodeModelNames);
+        TSharedPtr<FMarkReleaseByUserIdRequest> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
         TSharedPtr<FMarkReleaseByUserIdRequest> WithTimeOffsetToken(const TOptional<FString> TimeOffsetToken);
         TSharedPtr<FMarkReleaseByUserIdRequest> WithDuplicationAvoider(const TOptional<FString> DuplicationAvoider);
 
@@ -54,7 +57,7 @@ namespace Gs2::SkillTree::Request
         TOptional<FString> GetNamespaceName() const;
         TOptional<FString> GetUserId() const;
         TOptional<FString> GetPropertyId() const;
-        TSharedPtr<TArray<FString>> GetNodeModelNames() const;
+        TSharedPtr<TArray<FString>> GetNodeModelNames() const;TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
         TOptional<FString> GetTimeOffsetToken() const;
         TOptional<FString> GetDuplicationAvoider() const;
 

@@ -19,6 +19,7 @@
 #include "CoreMinimal.h"
 #include "../Model/Counter.h"
 #include "../Model/Complete.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Mission::Result
 {
@@ -26,6 +27,7 @@ namespace Gs2::Mission::Result
     {
         TSharedPtr<Model::FCounter> ItemValue;
         TSharedPtr<TArray<TSharedPtr<Model::FComplete>>> ChangedCompletesValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -37,9 +39,11 @@ namespace Gs2::Mission::Result
 
         TSharedPtr<FDecreaseCounterByUserIdResult> WithItem(const TSharedPtr<Model::FCounter> Item);
         TSharedPtr<FDecreaseCounterByUserIdResult> WithChangedCompletes(const TSharedPtr<TArray<TSharedPtr<Model::FComplete>>> ChangedCompletes);
+        TSharedPtr<FDecreaseCounterByUserIdResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<Model::FCounter> GetItem() const;
         TSharedPtr<TArray<TSharedPtr<Model::FComplete>>> GetChangedCompletes() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FDecreaseCounterByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

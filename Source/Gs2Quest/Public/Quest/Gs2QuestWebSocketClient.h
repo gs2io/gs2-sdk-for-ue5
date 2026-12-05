@@ -92,12 +92,16 @@
 #include "Task/WebSocket/EndTask.h"
 #include "Request/EndByUserIdRequest.h"
 #include "Task/WebSocket/EndByUserIdTask.h"
+#include "Request/RestoreProgressByUserIdRequest.h"
+#include "Task/WebSocket/RestoreProgressByUserIdTask.h"
 #include "Request/DeleteProgressRequest.h"
 #include "Task/WebSocket/DeleteProgressTask.h"
 #include "Request/DeleteProgressByUserIdRequest.h"
 #include "Task/WebSocket/DeleteProgressByUserIdTask.h"
 #include "Request/CreateProgressByStampSheetRequest.h"
 #include "Task/WebSocket/CreateProgressByStampSheetTask.h"
+#include "Request/RestoreProgressByStampSheetRequest.h"
+#include "Task/WebSocket/RestoreProgressByStampSheetTask.h"
 #include "Request/DeleteProgressByStampTaskRequest.h"
 #include "Task/WebSocket/DeleteProgressByStampTaskTask.h"
 #include "Request/DescribeCompletedQuestListsRequest.h"
@@ -284,6 +288,10 @@ namespace Gs2::Quest
             const Request::FEndByUserIdRequestPtr Request
         ) const;
 
+        TSharedPtr<FAsyncTask<Task::WebSocket::FRestoreProgressByUserIdTask>> RestoreProgressByUserId(
+            const Request::FRestoreProgressByUserIdRequestPtr Request
+        ) const;
+
         TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteProgressTask>> DeleteProgress(
             const Request::FDeleteProgressRequestPtr Request
         ) const;
@@ -294,6 +302,10 @@ namespace Gs2::Quest
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FCreateProgressByStampSheetTask>> CreateProgressByStampSheet(
             const Request::FCreateProgressByStampSheetRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FRestoreProgressByStampSheetTask>> RestoreProgressByStampSheet(
+            const Request::FRestoreProgressByStampSheetRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteProgressByStampTaskTask>> DeleteProgressByStampTask(

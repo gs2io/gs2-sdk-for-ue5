@@ -69,6 +69,11 @@ namespace Gs2::Mission::Domain::Model
         const Gs2::Mission::FGs2MissionRestClientPtr Client;
 
         public:
+        TSharedPtr<TArray<TSharedPtr<Gs2::Mission::Model::FAcquireAction>>> RevertAcquireActions;
+        TSharedPtr<TArray<TSharedPtr<Gs2::Mission::Model::FAcquireAction>>> GetRevertAcquireActions() const
+        {
+            return RevertAcquireActions;
+        }
         TOptional<FString> NamespaceName;
         TOptional<FString> UserId;
         TOptional<FString> MissionGroupName;
@@ -229,6 +234,34 @@ namespace Gs2::Mission::Domain::Model
 
         TSharedPtr<FAsyncTask<FRevertReceiveTask>> RevertReceive(
             Request::FRevertReceiveByUserIdRequestPtr Request
+        );
+
+
+
+        class GS2MISSION_API FBatchRevertReceiveTask final :
+            public Gs2::Core::Util::TGs2Future<Gs2::Mission::Domain::Model::FCompleteDomain>,
+            public TSharedFromThis<FBatchRevertReceiveTask>
+        {
+            const TSharedPtr<FCompleteDomain> Self;
+            const Request::FBatchRevertReceiveByUserIdRequestPtr Request;
+        public:
+            explicit FBatchRevertReceiveTask(
+                const TSharedPtr<FCompleteDomain>& Self,
+                const Request::FBatchRevertReceiveByUserIdRequestPtr Request
+            );
+
+            FBatchRevertReceiveTask(
+                const FBatchRevertReceiveTask& From
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::Mission::Domain::Model::FCompleteDomain>> Result
+            ) override;
+        };
+        friend FBatchRevertReceiveTask;
+
+        TSharedPtr<FAsyncTask<FBatchRevertReceiveTask>> BatchRevertReceive(
+            Request::FBatchRevertReceiveByUserIdRequestPtr Request
         );
 
 

@@ -100,6 +100,8 @@
 #include "Task/WebSocket/DeleteGlobalRankingReceivedRewardByUserIdTask.h"
 #include "Request/CreateGlobalRankingReceivedRewardByStampTaskRequest.h"
 #include "Task/WebSocket/CreateGlobalRankingReceivedRewardByStampTaskTask.h"
+#include "Request/DeleteGlobalRankingReceivedRewardByStampSheetRequest.h"
+#include "Task/WebSocket/DeleteGlobalRankingReceivedRewardByStampSheetTask.h"
 #include "Request/DescribeGlobalRankingsRequest.h"
 #include "Task/WebSocket/DescribeGlobalRankingsTask.h"
 #include "Request/DescribeGlobalRankingsByUserIdRequest.h"
@@ -162,6 +164,8 @@
 #include "Task/WebSocket/DeleteClusterRankingReceivedRewardByUserIdTask.h"
 #include "Request/CreateClusterRankingReceivedRewardByStampTaskRequest.h"
 #include "Task/WebSocket/CreateClusterRankingReceivedRewardByStampTaskTask.h"
+#include "Request/DeleteClusterRankingReceivedRewardByStampSheetRequest.h"
+#include "Task/WebSocket/DeleteClusterRankingReceivedRewardByStampSheetTask.h"
 #include "Request/DescribeClusterRankingsRequest.h"
 #include "Task/WebSocket/DescribeClusterRankingsTask.h"
 #include "Request/DescribeClusterRankingsByUserIdRequest.h"
@@ -414,6 +418,10 @@ namespace Gs2::Ranking2
             const Request::FCreateGlobalRankingReceivedRewardByStampTaskRequestPtr Request
         ) const;
 
+        TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteGlobalRankingReceivedRewardByStampSheetTask>> DeleteGlobalRankingReceivedRewardByStampSheet(
+            const Request::FDeleteGlobalRankingReceivedRewardByStampSheetRequestPtr Request
+        ) const;
+
         TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeGlobalRankingsTask>> DescribeGlobalRankings(
             const Request::FDescribeGlobalRankingsRequestPtr Request
         ) const;
@@ -536,6 +544,10 @@ namespace Gs2::Ranking2
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FCreateClusterRankingReceivedRewardByStampTaskTask>> CreateClusterRankingReceivedRewardByStampTask(
             const Request::FCreateClusterRankingReceivedRewardByStampTaskRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteClusterRankingReceivedRewardByStampSheetTask>> DeleteClusterRankingReceivedRewardByStampSheet(
+            const Request::FDeleteClusterRankingReceivedRewardByStampSheetRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeClusterRankingsTask>> DescribeClusterRankings(

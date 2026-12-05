@@ -103,6 +103,10 @@ namespace Gs2::Experience::Task::Rest
             {
                 JsonRootObject->SetStringField(TEXT("experienceValue"), FString::Printf(TEXT("%lld"), this->Request->GetExperienceValue().GetValue()));
             }
+            if (this->Request->GetIgnoreBuff().IsSet())
+            {
+                JsonRootObject->SetBoolField(TEXT("ignoreBuff"), this->Request->GetIgnoreBuff().GetValue());
+            }
             if (this->Request->GetContextStack().IsSet())
             {
                 JsonRootObject->SetStringField(TEXT("contextStack"), this->Request->GetContextStack().GetValue());

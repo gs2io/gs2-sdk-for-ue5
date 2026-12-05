@@ -21,6 +21,7 @@
 #include "Schedule/Model/Gs2ScheduleEzTrigger.h"
 #include "Schedule/Model/Gs2ScheduleEzEvent.h"
 #include "Schedule/Model/Gs2ScheduleEzRepeatSchedule.h"
+#include "Schedule/Model/Gs2ScheduleEzAcquireAction.h"
 #include "Gs2ScheduleEzEventGameSessionDomain.h"
 #include "Schedule/Domain/Iterator/Gs2ScheduleEzDescribeEventsIterator.h"
 #include "Core/EzTransactionGameSessionDomain.h"

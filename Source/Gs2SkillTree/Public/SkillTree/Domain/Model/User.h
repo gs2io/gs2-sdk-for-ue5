@@ -82,6 +82,34 @@ namespace Gs2::SkillTree::Domain::Model
             const FUserDomain& From
         );
 
+
+
+        class GS2SKILLTREE_API FRestoreStatusTask final :
+            public Gs2::Core::Util::TGs2Future<Gs2::SkillTree::Domain::Model::FStatusDomain>,
+            public TSharedFromThis<FRestoreStatusTask>
+        {
+            const TSharedPtr<FUserDomain> Self;
+            const Request::FRestoreStatusByUserIdRequestPtr Request;
+        public:
+            explicit FRestoreStatusTask(
+                const TSharedPtr<FUserDomain>& Self,
+                const Request::FRestoreStatusByUserIdRequestPtr Request
+            );
+
+            FRestoreStatusTask(
+                const FRestoreStatusTask& From
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::SkillTree::Domain::Model::FStatusDomain>> Result
+            ) override;
+        };
+        friend FRestoreStatusTask;
+
+        TSharedPtr<FAsyncTask<FRestoreStatusTask>> RestoreStatus(
+            Request::FRestoreStatusByUserIdRequestPtr Request
+        );
+
         Gs2::SkillTree::Domain::Iterator::FDescribeStatusesByUserIdIteratorPtr Statuses(
             const TOptional<FString> TimeOffsetToken = TOptional<FString>()
         ) const;

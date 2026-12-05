@@ -24,6 +24,7 @@ namespace Gs2::Exchange::Request
         RateNameValue(TOptional<FString>()),
         CountValue(TOptional<int32>()),
         ConfigValue(nullptr),
+        RevertAcquireActionsValue(nullptr),
         TimeOffsetTokenValue(TOptional<FString>())
     {
     }
@@ -36,6 +37,7 @@ namespace Gs2::Exchange::Request
         RateNameValue(From.RateNameValue),
         CountValue(From.CountValue),
         ConfigValue(From.ConfigValue),
+        RevertAcquireActionsValue(From.RevertAcquireActionsValue),
         TimeOffsetTokenValue(From.TimeOffsetTokenValue)
     {
     }
@@ -85,6 +87,14 @@ namespace Gs2::Exchange::Request
     )
     {
         this->ConfigValue = Config;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FCreateAwaitByUserIdRequest> FCreateAwaitByUserIdRequest::WithRevertAcquireActions(
+        const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions
+    )
+    {
+        this->RevertAcquireActionsValue = RevertAcquireActions;
         return SharedThis(this);
     }
 
@@ -145,6 +155,15 @@ namespace Gs2::Exchange::Request
             return nullptr;
         }
         return ConfigValue;
+    }
+
+    TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> FCreateAwaitByUserIdRequest::GetRevertAcquireActions() const
+    {
+        if (!RevertAcquireActionsValue.IsValid())
+        {
+            return nullptr;
+        }
+        return RevertAcquireActionsValue;
     }
 
     TOptional<FString> FCreateAwaitByUserIdRequest::GetTimeOffsetToken() const
@@ -213,6 +232,19 @@ namespace Gs2::Exchange::Request
                       }
                   return v;
               }() : nullptr)
+          ->WithRevertAcquireActions(Data->HasField(ANSI_TO_TCHAR("revertAcquireActions")) ? [Data]() -> TSharedPtr<TArray<Model::FAcquireActionPtr>>
+              {
+                  if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("revertAcquireActions")))
+                  {
+                      return nullptr;
+                  }
+                  auto v = MakeShared<TArray<Model::FAcquireActionPtr>>();
+                  for (auto JsonObjectValue : Data->GetArrayField(ANSI_TO_TCHAR("revertAcquireActions")))
+                      {
+                      v->Add(Model::FAcquireAction::FromJson(JsonObjectValue->AsObject()));
+                      }
+                  return v;
+              }() : nullptr)
             ->WithTimeOffsetToken(Data->HasField(ANSI_TO_TCHAR("timeOffsetToken")) ? [Data]() -> TOptional<FString>
               {
                   FString v("");
@@ -256,6 +288,15 @@ namespace Gs2::Exchange::Request
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("config"), v);
+        }
+        if (RevertAcquireActionsValue != nullptr && RevertAcquireActionsValue.IsValid())
+        {
+            TArray<TSharedPtr<FJsonValue>> v;
+            for (auto JsonObjectValue : *RevertAcquireActionsValue)
+            {
+                v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+            }
+            JsonRootObject->SetArrayField(TEXT("revertAcquireActions"), v);
         }
         if (TimeOffsetTokenValue.IsSet())
         {

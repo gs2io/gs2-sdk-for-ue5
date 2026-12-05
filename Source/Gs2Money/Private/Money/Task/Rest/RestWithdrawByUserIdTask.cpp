@@ -102,6 +102,10 @@ namespace Gs2::Money::Task::Rest
             {
                 JsonRootObject->SetBoolField(TEXT("paidOnly"), this->Request->GetPaidOnly().GetValue());
             }
+            if (this->Request->GetIgnoreBuff().IsSet())
+            {
+                JsonRootObject->SetBoolField(TEXT("ignoreBuff"), this->Request->GetIgnoreBuff().GetValue());
+            }
             if (this->Request->GetContextStack().IsSet())
             {
                 JsonRootObject->SetStringField(TEXT("contextStack"), this->Request->GetContextStack().GetValue());

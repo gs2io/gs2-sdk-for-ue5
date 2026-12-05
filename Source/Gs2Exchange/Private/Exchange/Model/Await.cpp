@@ -26,6 +26,7 @@ namespace Gs2::Exchange::Model
         CountValue(TOptional<int32>()),
         SkipSecondsValue(TOptional<int32>()),
         ConfigValue(nullptr),
+        RevertAcquireActionsValue(nullptr),
         AcquirableAtValue(TOptional<int64>()),
         ExchangedAtValue(TOptional<int64>()),
         CreatedAtValue(TOptional<int64>()),
@@ -43,6 +44,7 @@ namespace Gs2::Exchange::Model
         CountValue(From.CountValue),
         SkipSecondsValue(From.SkipSecondsValue),
         ConfigValue(From.ConfigValue),
+        RevertAcquireActionsValue(From.RevertAcquireActionsValue),
         AcquirableAtValue(From.AcquirableAtValue),
         ExchangedAtValue(From.ExchangedAtValue),
         CreatedAtValue(From.CreatedAtValue),
@@ -103,6 +105,14 @@ namespace Gs2::Exchange::Model
     )
     {
         this->ConfigValue = Config;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FAwait> FAwait::WithRevertAcquireActions(
+        const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions
+    )
+    {
+        this->RevertAcquireActionsValue = RevertAcquireActions;
         return SharedThis(this);
     }
 
@@ -182,6 +192,10 @@ namespace Gs2::Exchange::Model
     TSharedPtr<TArray<TSharedPtr<Model::FConfig>>> FAwait::GetConfig() const
     {
         return ConfigValue;
+    }
+    TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> FAwait::GetRevertAcquireActions() const
+    {
+        return RevertAcquireActionsValue;
     }
     TOptional<int64> FAwait::GetAcquirableAt() const
     {
@@ -364,6 +378,19 @@ namespace Gs2::Exchange::Model
                     }
                     return v;
                  }() : nullptr)
+            ->WithRevertAcquireActions(Data->HasField(ANSI_TO_TCHAR("revertAcquireActions")) ? [Data]() -> TSharedPtr<TArray<Model::FAcquireActionPtr>>
+                {
+                    if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("revertAcquireActions")))
+                    {
+                        return nullptr;
+                    }
+                    auto v = MakeShared<TArray<Model::FAcquireActionPtr>>();
+                    for (auto JsonObjectValue : Data->GetArrayField(ANSI_TO_TCHAR("revertAcquireActions")))
+                    {
+                        v->Add(Model::FAcquireAction::FromJson(JsonObjectValue->AsObject()));
+                    }
+                    return v;
+                 }() : nullptr)
             ->WithAcquirableAt(Data->HasField(ANSI_TO_TCHAR("acquirableAt")) ? [Data]() -> TOptional<int64>
                 {
                     int64 v;
@@ -437,6 +464,15 @@ namespace Gs2::Exchange::Model
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("config"), v);
+        }
+        if (RevertAcquireActionsValue != nullptr && RevertAcquireActionsValue.IsValid())
+        {
+            TArray<TSharedPtr<FJsonValue>> v;
+            for (auto JsonObjectValue : *RevertAcquireActionsValue)
+            {
+                v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+            }
+            JsonRootObject->SetArrayField(TEXT("revertAcquireActions"), v);
         }
         if (AcquirableAtValue.IsSet())
         {

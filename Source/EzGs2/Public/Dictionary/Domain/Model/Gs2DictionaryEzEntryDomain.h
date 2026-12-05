@@ -22,6 +22,7 @@
 #include "Dictionary/Model/Gs2DictionaryEzEntry.h"
 #include "Dictionary/Model/Gs2DictionaryEzLike.h"
 #include "Dictionary/Model/Gs2DictionaryEzConfig.h"
+#include "Dictionary/Model/Gs2DictionaryEzAcquireAction.h"
 #include "Gs2DictionaryEzEntryDomain.h"
 #include "Core/EzTransactionDomain.h"
 #include "Util/Net/GameSession.h"
@@ -39,6 +40,7 @@ namespace Gs2::UE5::Dictionary::Domain::Model
         public:
         TOptional<FString> Body() const;
         TOptional<FString> Signature() const;
+        TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Dictionary::Model::FEzAcquireAction>>> RevertAcquireActions() const;
         TOptional<FString> NamespaceName() const;
         TOptional<FString> UserId() const;
         TOptional<FString> EntryModelName() const;

@@ -19,6 +19,21 @@
 namespace Gs2::UE5::Exchange::Domain::Model
 {
 
+    TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Exchange::Model::FEzAcquireAction>>> FEzAwaitGameSessionDomain::RevertAcquireActions() const
+    {
+        return [&]{
+            auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Exchange::Model::FEzAcquireAction>>>();
+            for (auto Value : *Domain->RevertAcquireActions) {
+                Result->Add(
+                    Gs2::UE5::Exchange::Model::FEzAcquireAction::FromModel(
+                        Value
+                    )
+                );
+            }
+            return Result;
+        }();
+    }
+
     TOptional<FString> FEzAwaitGameSessionDomain::NamespaceName() const
     {
         return Domain->NamespaceName;
@@ -92,6 +107,68 @@ namespace Gs2::UE5::Exchange::Domain::Model
     {
         return Gs2::Core::Util::New<FAsyncTask<FAcquireTask>>(
             this->AsShared()
+        );
+    }
+
+    FEzAwaitGameSessionDomain::FCancelAwaitTask::FCancelAwaitTask(
+        TSharedPtr<FEzAwaitGameSessionDomain> Self,
+        TOptional<TArray<TSharedPtr<Gs2::UE5::Exchange::Model::FEzConfig>>> Config
+    ): Self(Self), Config(Config)
+    {
+
+    }
+
+    Gs2::Core::Model::FGs2ErrorPtr FEzAwaitGameSessionDomain::FCancelAwaitTask::Action(
+        TSharedPtr<TSharedPtr<Gs2::UE5::Core::Domain::FEzTransactionGameSessionDomain>> Result
+    )
+    {
+        const auto Future = Self->ConnectionValue->Run(
+            [&]() -> Gs2::Core::Model::FGs2ErrorPtr {
+                const auto Task = Self->Domain->Cancel(
+                    MakeShared<Gs2::Exchange::Request::FCancelAwaitRequest>()
+                        ->WithConfig([&]{
+                            auto Arr = MakeShared<TArray<TSharedPtr<Gs2::Exchange::Model::FConfig>>>();
+                            if (!Config.IsSet()) {
+                                return Arr;
+                            }
+                            for (auto Value : *Config) {
+                                Arr->Add(Value->ToModel());
+                            }
+                            return Arr;
+                        }())
+                );
+                Task->StartSynchronousTask();
+                if (Task->GetTask().IsError())
+                {
+                    Task->EnsureCompletion();
+                    return Task->GetTask().Error();
+                }
+                *Result = MakeShared<Gs2::UE5::Core::Domain::FEzTransactionGameSessionDomain>(
+                    Task->GetTask().Result(),
+                    Self->ConnectionValue
+                );
+                Task->EnsureCompletion();
+                return nullptr;
+            },
+            nullptr
+        );
+        Future->StartSynchronousTask();
+        if (Future->GetTask().IsError())
+        {
+            Future->EnsureCompletion();
+            return Future->GetTask().Error();
+        }
+        Future->EnsureCompletion();
+        return nullptr;
+    }
+
+    TSharedPtr<FAsyncTask<FEzAwaitGameSessionDomain::FCancelAwaitTask>> FEzAwaitGameSessionDomain::CancelAwait(
+        TOptional<TArray<TSharedPtr<Gs2::UE5::Exchange::Model::FEzConfig>>> Config
+    )
+    {
+        return Gs2::Core::Util::New<FAsyncTask<FCancelAwaitTask>>(
+            this->AsShared(),
+            Config
         );
     }
 

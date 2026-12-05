@@ -21,7 +21,8 @@ namespace Gs2::Grade::Result
     FSubGradeByUserIdResult::FSubGradeByUserIdResult():
         ItemValue(nullptr),
         ExperienceNamespaceNameValue(TOptional<FString>()),
-        ExperienceStatusValue(nullptr)
+        ExperienceStatusValue(nullptr),
+        RevertAcquireActionsValue(nullptr)
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::Grade::Result
     ):
         ItemValue(From.ItemValue),
         ExperienceNamespaceNameValue(From.ExperienceNamespaceNameValue),
-        ExperienceStatusValue(From.ExperienceStatusValue)
+        ExperienceStatusValue(From.ExperienceStatusValue),
+        RevertAcquireActionsValue(From.RevertAcquireActionsValue)
     {
     }
 
@@ -58,6 +60,14 @@ namespace Gs2::Grade::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FSubGradeByUserIdResult> FSubGradeByUserIdResult::WithRevertAcquireActions(
+        const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions
+    )
+    {
+        this->RevertAcquireActionsValue = RevertAcquireActions;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FStatus> FSubGradeByUserIdResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -79,6 +89,15 @@ namespace Gs2::Grade::Result
             return nullptr;
         }
         return ExperienceStatusValue;
+    }
+
+    TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> FSubGradeByUserIdResult::GetRevertAcquireActions() const
+    {
+        if (!RevertAcquireActionsValue.IsValid())
+        {
+            return nullptr;
+        }
+        return RevertAcquireActionsValue;
     }
 
     TSharedPtr<FSubGradeByUserIdResult> FSubGradeByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -111,6 +130,19 @@ namespace Gs2::Grade::Result
                         return nullptr;
                     }
                     return Gs2::Experience::Model::FStatus::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("experienceStatus")));
+                 }() : nullptr)
+            ->WithRevertAcquireActions(Data->HasField(ANSI_TO_TCHAR("revertAcquireActions")) ? [Data]() -> TSharedPtr<TArray<Model::FAcquireActionPtr>>
+                 {
+                    if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("revertAcquireActions")))
+                    {
+                        return nullptr;
+                    }
+                    auto v = MakeShared<TArray<Model::FAcquireActionPtr>>();
+                    for (auto JsonObjectValue : Data->GetArrayField(ANSI_TO_TCHAR("revertAcquireActions")))
+                    {
+                        v->Add(Model::FAcquireAction::FromJson(JsonObjectValue->AsObject()));
+                    }
+                    return v;
                  }() : nullptr);
     }
 
@@ -128,6 +160,15 @@ namespace Gs2::Grade::Result
         if (ExperienceStatusValue != nullptr && ExperienceStatusValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("experienceStatus"), ExperienceStatusValue->ToJson());
+        }
+        if (RevertAcquireActionsValue != nullptr && RevertAcquireActionsValue.IsValid())
+        {
+            TArray<TSharedPtr<FJsonValue>> v;
+            for (auto JsonObjectValue : *RevertAcquireActionsValue)
+            {
+                v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+            }
+            JsonRootObject->SetArrayField(TEXT("revertAcquireActions"), v);
         }
         return JsonRootObject;
     }

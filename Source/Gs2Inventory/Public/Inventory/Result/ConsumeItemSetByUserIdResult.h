@@ -20,6 +20,7 @@
 #include "../Model/ItemSet.h"
 #include "../Model/ItemModel.h"
 #include "../Model/Inventory.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Inventory::Result
 {
@@ -28,6 +29,7 @@ namespace Gs2::Inventory::Result
         TSharedPtr<TArray<TSharedPtr<Model::FItemSet>>> ItemsValue;
         TSharedPtr<Model::FItemModel> ItemModelValue;
         TSharedPtr<Model::FInventory> InventoryValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -40,10 +42,12 @@ namespace Gs2::Inventory::Result
         TSharedPtr<FConsumeItemSetByUserIdResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FItemSet>>> Items);
         TSharedPtr<FConsumeItemSetByUserIdResult> WithItemModel(const TSharedPtr<Model::FItemModel> ItemModel);
         TSharedPtr<FConsumeItemSetByUserIdResult> WithInventory(const TSharedPtr<Model::FInventory> Inventory);
+        TSharedPtr<FConsumeItemSetByUserIdResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<TArray<TSharedPtr<Model::FItemSet>>> GetItems() const;
         TSharedPtr<Model::FItemModel> GetItemModel() const;
         TSharedPtr<Model::FInventory> GetInventory() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FConsumeItemSetByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

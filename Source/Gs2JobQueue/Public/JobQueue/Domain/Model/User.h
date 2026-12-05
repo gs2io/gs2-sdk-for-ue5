@@ -144,6 +144,34 @@ namespace Gs2::JobQueue::Domain::Model
             Request::FRunByUserIdRequestPtr Request
         );
 
+
+
+        class GS2JOBQUEUE_API FRestoreJobTask final :
+            public Gs2::Core::Util::TGs2Future<Gs2::JobQueue::Domain::Model::FJobDomain>,
+            public TSharedFromThis<FRestoreJobTask>
+        {
+            const TSharedPtr<FUserDomain> Self;
+            const Request::FRestoreJobByUserIdRequestPtr Request;
+        public:
+            explicit FRestoreJobTask(
+                const TSharedPtr<FUserDomain>& Self,
+                const Request::FRestoreJobByUserIdRequestPtr Request
+            );
+
+            FRestoreJobTask(
+                const FRestoreJobTask& From
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::JobQueue::Domain::Model::FJobDomain>> Result
+            ) override;
+        };
+        friend FRestoreJobTask;
+
+        TSharedPtr<FAsyncTask<FRestoreJobTask>> RestoreJob(
+            Request::FRestoreJobByUserIdRequestPtr Request
+        );
+
         Gs2::JobQueue::Domain::Iterator::FDescribeJobsByUserIdIteratorPtr Jobs(
             const TOptional<FString> TimeOffsetToken = TOptional<FString>()
         ) const;

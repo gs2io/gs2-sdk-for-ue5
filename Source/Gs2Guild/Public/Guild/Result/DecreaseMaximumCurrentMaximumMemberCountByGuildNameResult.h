@@ -18,12 +18,14 @@
 
 #include "CoreMinimal.h"
 #include "../Model/Guild.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Guild::Result
 {
     class GS2GUILD_API FDecreaseMaximumCurrentMaximumMemberCountByGuildNameResult final : public TSharedFromThis<FDecreaseMaximumCurrentMaximumMemberCountByGuildNameResult>
     {
         TSharedPtr<Model::FGuild> ItemValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Guild::Result
         ~FDecreaseMaximumCurrentMaximumMemberCountByGuildNameResult() = default;
 
         TSharedPtr<FDecreaseMaximumCurrentMaximumMemberCountByGuildNameResult> WithItem(const TSharedPtr<Model::FGuild> Item);
+        TSharedPtr<FDecreaseMaximumCurrentMaximumMemberCountByGuildNameResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<Model::FGuild> GetItem() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FDecreaseMaximumCurrentMaximumMemberCountByGuildNameResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

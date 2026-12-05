@@ -27,6 +27,7 @@
 #include "Model/TransactionSetting.h"
 #include "Model/TransactionSettingV2.h"
 #include "Model/LimitModel.h"
+#include "Model/AcquireAction.h"
 
 // DescribeNamespaces
 #include "Request/DescribeNamespacesRequest.h"

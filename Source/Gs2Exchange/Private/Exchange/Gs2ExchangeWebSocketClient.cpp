@@ -433,6 +433,24 @@ namespace Gs2::Exchange
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::WebSocket::FCancelAwaitTask>> FGs2ExchangeWebSocketClient::CancelAwait(
+        const Request::FCancelAwaitRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FCancelAwaitTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FCancelAwaitByUserIdTask>> FGs2ExchangeWebSocketClient::CancelAwaitByUserId(
+        const Request::FCancelAwaitByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FCancelAwaitByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::WebSocket::FAcquireForceByUserIdTask>> FGs2ExchangeWebSocketClient::AcquireForceByUserId(
         const Request::FAcquireForceByUserIdRequestPtr Request) const
     {
@@ -446,6 +464,15 @@ namespace Gs2::Exchange
         const Request::FSkipByUserIdRequestPtr Request) const
     {
         return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FSkipByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FRestoreAwaitByUserIdTask>> FGs2ExchangeWebSocketClient::RestoreAwaitByUserId(
+        const Request::FRestoreAwaitByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FRestoreAwaitByUserIdTask>>(
             Session,
             Request
         );
@@ -473,6 +500,15 @@ namespace Gs2::Exchange
         const Request::FCreateAwaitByStampSheetRequestPtr Request) const
     {
         return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FCreateAwaitByStampSheetTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FRestoreAwaitByStampSheetTask>> FGs2ExchangeWebSocketClient::RestoreAwaitByStampSheet(
+        const Request::FRestoreAwaitByStampSheetRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FRestoreAwaitByStampSheetTask>>(
             Session,
             Request
         );

@@ -23,6 +23,7 @@
 #include "Stamina/Model/Gs2StaminaEzRecoverIntervalTable.h"
 #include "Stamina/Model/Gs2StaminaEzRecoverValueTable.h"
 #include "Stamina/Model/Gs2StaminaEzStamina.h"
+#include "Stamina/Model/Gs2StaminaEzAcquireAction.h"
 #include "Gs2StaminaEzStaminaDomain.h"
 #include "Core/EzTransactionDomain.h"
 #include "Util/Net/GameSession.h"
@@ -38,6 +39,7 @@ namespace Gs2::UE5::Stamina::Domain::Model
         Gs2::UE5::Util::FGs2ConnectionPtr ConnectionValue;
 
         public:
+        TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Stamina::Model::FEzAcquireAction>>> RevertAcquireActions() const;
         TOptional<int32> OverflowValue() const;
         TOptional<FString> NamespaceName() const;
         TOptional<FString> UserId() const;

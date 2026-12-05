@@ -92,12 +92,16 @@
 #include "Task/Rest/EndTask.h"
 #include "Request/EndByUserIdRequest.h"
 #include "Task/Rest/EndByUserIdTask.h"
+#include "Request/RestoreProgressByUserIdRequest.h"
+#include "Task/Rest/RestoreProgressByUserIdTask.h"
 #include "Request/DeleteProgressRequest.h"
 #include "Task/Rest/DeleteProgressTask.h"
 #include "Request/DeleteProgressByUserIdRequest.h"
 #include "Task/Rest/DeleteProgressByUserIdTask.h"
 #include "Request/CreateProgressByStampSheetRequest.h"
 #include "Task/Rest/CreateProgressByStampSheetTask.h"
+#include "Request/RestoreProgressByStampSheetRequest.h"
+#include "Task/Rest/RestoreProgressByStampSheetTask.h"
 #include "Request/DeleteProgressByStampTaskRequest.h"
 #include "Task/Rest/DeleteProgressByStampTaskTask.h"
 #include "Request/DescribeCompletedQuestListsRequest.h"
@@ -284,6 +288,10 @@ namespace Gs2::Quest
             const Request::FEndByUserIdRequestPtr Request
         ) const;
 
+        TSharedPtr<FAsyncTask<Task::Rest::FRestoreProgressByUserIdTask>> RestoreProgressByUserId(
+            const Request::FRestoreProgressByUserIdRequestPtr Request
+        ) const;
+
         TSharedPtr<FAsyncTask<Task::Rest::FDeleteProgressTask>> DeleteProgress(
             const Request::FDeleteProgressRequestPtr Request
         ) const;
@@ -294,6 +302,10 @@ namespace Gs2::Quest
 
         TSharedPtr<FAsyncTask<Task::Rest::FCreateProgressByStampSheetTask>> CreateProgressByStampSheet(
             const Request::FCreateProgressByStampSheetRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FRestoreProgressByStampSheetTask>> RestoreProgressByStampSheet(
+            const Request::FRestoreProgressByStampSheetRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::Rest::FDeleteProgressByStampTaskTask>> DeleteProgressByStampTask(

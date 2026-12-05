@@ -18,12 +18,14 @@
 
 #include "CoreMinimal.h"
 #include "../Model/Progress.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Quest::Result
 {
     class GS2QUEST_API FDeleteProgressByUserIdResult final : public TSharedFromThis<FDeleteProgressByUserIdResult>
     {
         TSharedPtr<Model::FProgress> ItemValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Quest::Result
         ~FDeleteProgressByUserIdResult() = default;
 
         TSharedPtr<FDeleteProgressByUserIdResult> WithItem(const TSharedPtr<Model::FProgress> Item);
+        TSharedPtr<FDeleteProgressByUserIdResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<Model::FProgress> GetItem() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FDeleteProgressByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -23,7 +23,7 @@
 #endif
 
 #include "SkillTree/Domain/SpeculativeExecutor/Consume/ConsumeActionSpeculativeExecutorIndex.h"
-#include "SkillTree/Domain/SpeculativeExecutor/Consume/MarkRestrainByUserIdSpeculativeExecutor.h"
+#include "SkillTree/Domain/SpeculativeExecutor/Consume/MarkResetByUserIdSpeculativeExecutor.h"
 
 #include "Core/Domain/Gs2.h"
 #include "Core/Domain/SpeculativeExecutor/PreparedSpeculativeCommit.h"
@@ -65,16 +65,16 @@ namespace Gs2::SkillTree::Domain::SpeculativeExecutor
         auto NewConsumeAction = ConsumeAction->WithAction(ConsumeAction->GetAction()->Replace(TEXT("{region}"), ToCStr(Domain->RestSession->RegionName())));
         NewConsumeAction = ConsumeAction->WithAction(NewConsumeAction->GetAction()->Replace(TEXT("{ownerId}"), ToCStr(Domain->RestSession->OwnerId())));
         NewConsumeAction = ConsumeAction->WithAction(NewConsumeAction->GetAction()->Replace(TEXT("{userId}"), ToCStr(AccessToken->GetUserId().IsSet() ? *AccessToken->GetUserId() : "")));
-        if (FMarkRestrainByUserIdSpeculativeExecutor::Action() == NewConsumeAction->GetAction()) {
+        if (FMarkResetByUserIdSpeculativeExecutor::Action() == NewConsumeAction->GetAction()) {
             TSharedPtr<FJsonObject> RequestModelJson;
             if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(NewConsumeAction->GetRequest().IsSet() ? *NewConsumeAction->GetRequest() : "{}");
                 !FJsonSerializer::Deserialize(JsonReader, RequestModelJson))
             {
                 return nullptr;
             }
-            auto Request = Request::FMarkRestrainByUserIdRequest::FromJson(RequestModelJson);
-            Request = FMarkRestrainByUserIdSpeculativeExecutor::Rate(Request, Rate);
-            auto Future = FMarkRestrainByUserIdSpeculativeExecutor::Execute(
+            auto Request = Request::FMarkResetByUserIdRequest::FromJson(RequestModelJson);
+            Request = FMarkResetByUserIdSpeculativeExecutor::Rate(Request, Rate);
+            auto Future = FMarkResetByUserIdSpeculativeExecutor::Execute(
                 Domain,
                 Service,
                 AccessToken,

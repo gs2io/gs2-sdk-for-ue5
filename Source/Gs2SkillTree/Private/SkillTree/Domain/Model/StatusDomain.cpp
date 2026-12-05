@@ -231,160 +231,6 @@ namespace Gs2::SkillTree::Domain::Model
         return Gs2::Core::Util::New<FAsyncTask<FReleaseTask>>(this->AsShared(), Request);
     }
 
-    FStatusDomain::FMarkRestrainTask::FMarkRestrainTask(
-        const TSharedPtr<FStatusDomain>& Self,
-        const Request::FMarkRestrainByUserIdRequestPtr Request
-    ): Self(Self), Request(Request)
-    {
-
-    }
-
-    FStatusDomain::FMarkRestrainTask::FMarkRestrainTask(
-        const FMarkRestrainTask& From
-    ): TGs2Future(From), Self(From.Self), Request(From.Request)
-    {
-    }
-
-    Gs2::Core::Model::FGs2ErrorPtr FStatusDomain::FMarkRestrainTask::Action(
-        TSharedPtr<TSharedPtr<Gs2::SkillTree::Domain::Model::FStatusDomain>> Result
-    )
-    {
-        Request
-            ->WithContextStack((!Request->GetContextStack().IsSet() || Request->GetContextStack()->IsEmpty()) ? Self->Gs2->DefaultContextStack : Request->GetContextStack())
-            ->WithNamespaceName(Self->NamespaceName)
-            ->WithUserId(Self->UserId)
-            ->WithPropertyId(Self->PropertyId);
-        const auto Future = Self->Client->MarkRestrainByUserId(
-            Request
-        );
-        Future->StartSynchronousTask();
-        if (Future->GetTask().IsError())
-        {
-            return Future->GetTask().Error();
-        }
-        const auto ResultModel = Future->GetTask().Result();
-        Future->EnsureCompletion();
-
-            if (ResultModel.IsValid() && ResultModel->GetItem() != nullptr)
-            {
-
-        if (!ResultModel.IsValid() || !ResultModel->GetItem().IsValid())
-            {
-              const auto Details = MakeShared<TArray<TSharedPtr<Gs2::Core::Model::FGs2ErrorDetail>>>();
-                Details->Add(MakeShared<Gs2::Core::Model::FGs2ErrorDetail>(TEXT("result.item"), TEXT("result.item is invalid."), TEXT("invalid_response")));
-                return MakeShared<Gs2::Core::Model::FUnknownError>(Details);
-              }if (!ResultModel.IsValid() || !((ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>())).IsSet())
-            {
-              const auto Details = MakeShared<TArray<TSharedPtr<Gs2::Core::Model::FGs2ErrorDetail>>>();
-                Details->Add(MakeShared<Gs2::Core::Model::FGs2ErrorDetail>(TEXT("userId"), TEXT("userId is invalid."), TEXT("invalid_response")));
-                return MakeShared<Gs2::Core::Model::FUnknownError>(Details);
-              }
-        Gs2::SkillTree::Model::Cache::FStatusCache::Put(
-            Self->Gs2->Cache,
-
-            Request->GetNamespaceName(),
-            (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
-            ResultModel->GetItem()->GetPropertyId(),
-            TOptional<int32>(),
-            ResultModel->GetItem()
-        );
-            }
-        auto Domain = Self;
-
-        *Result = Domain;
-        return nullptr;
-    }
-
-    TSharedPtr<FAsyncTask<FStatusDomain::FMarkRestrainTask>> FStatusDomain::MarkRestrain(
-        Request::FMarkRestrainByUserIdRequestPtr Request
-    ) {
-        return Gs2::Core::Util::New<FAsyncTask<FMarkRestrainTask>>(this->AsShared(), Request);
-    }
-
-    FStatusDomain::FRestrainTask::FRestrainTask(
-        const TSharedPtr<FStatusDomain>& Self,
-        const Request::FRestrainByUserIdRequestPtr Request
-    ): Self(Self), Request(Request)
-    {
-
-    }
-
-    FStatusDomain::FRestrainTask::FRestrainTask(
-        const FRestrainTask& From
-    ): TGs2Future(From), Self(From.Self), Request(From.Request)
-    {
-    }
-
-    Gs2::Core::Model::FGs2ErrorPtr FStatusDomain::FRestrainTask::Action(
-        TSharedPtr<TSharedPtr<Gs2::Core::Domain::FTransactionDomain>> Result
-    )
-    {
-        Request
-            ->WithContextStack((!Request->GetContextStack().IsSet() || Request->GetContextStack()->IsEmpty()) ? Self->Gs2->DefaultContextStack : Request->GetContextStack())
-            ->WithNamespaceName(Self->NamespaceName)
-            ->WithUserId(Self->UserId)
-            ->WithPropertyId(Self->PropertyId);
-        const auto Future = Self->Client->RestrainByUserId(
-            Request
-        );
-        Future->StartSynchronousTask();
-        if (Future->GetTask().IsError())
-        {
-            return Future->GetTask().Error();
-        }
-        const auto ResultModel = Future->GetTask().Result();
-        Future->EnsureCompletion();
-
-            if (ResultModel.IsValid() && ResultModel->GetItem() != nullptr)
-            {
-
-        if (!ResultModel.IsValid() || !ResultModel->GetItem().IsValid())
-            {
-              const auto Details = MakeShared<TArray<TSharedPtr<Gs2::Core::Model::FGs2ErrorDetail>>>();
-                Details->Add(MakeShared<Gs2::Core::Model::FGs2ErrorDetail>(TEXT("result.item"), TEXT("result.item is invalid."), TEXT("invalid_response")));
-                return MakeShared<Gs2::Core::Model::FUnknownError>(Details);
-              }if (!ResultModel.IsValid() || !((ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>())).IsSet())
-            {
-              const auto Details = MakeShared<TArray<TSharedPtr<Gs2::Core::Model::FGs2ErrorDetail>>>();
-                Details->Add(MakeShared<Gs2::Core::Model::FGs2ErrorDetail>(TEXT("userId"), TEXT("userId is invalid."), TEXT("invalid_response")));
-                return MakeShared<Gs2::Core::Model::FUnknownError>(Details);
-              }
-        Gs2::SkillTree::Model::Cache::FStatusCache::Put(
-            Self->Gs2->Cache,
-
-            Request->GetNamespaceName(),
-            (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
-            ResultModel->GetItem()->GetPropertyId(),
-            TOptional<int32>(),
-            ResultModel->GetItem()
-        );
-            }
-        const auto Transaction = Gs2::Core::Domain::Internal::FTransactionDomainFactory::ToTransaction(
-            Self->Gs2,
-            *Self->UserId,
-            ResultModel->GetAutoRunStampSheet().IsSet() ? *ResultModel->GetAutoRunStampSheet() : false,
-            ResultModel->GetTransactionId().IsSet() ? *ResultModel->GetTransactionId() : FString(),
-            ResultModel->GetStampSheet().IsSet() ? *ResultModel->GetStampSheet() : FString(),
-            ResultModel->GetStampSheetEncryptionKeyId().IsSet() ? *ResultModel->GetStampSheetEncryptionKeyId() : FString(),
-            ResultModel->GetAtomicCommit().IsSet() ? *ResultModel->GetAtomicCommit() : false,
-            ResultModel->GetTransactionResult()
-        );
-        const auto Future3 = Transaction->Wait(true);
-        Future3->StartSynchronousTask();
-        if (Future3->GetTask().IsError())
-        {
-            return Future3->GetTask().Error();
-        }
-        *Result = Transaction;
-        return nullptr;
-    }
-
-    TSharedPtr<FAsyncTask<FStatusDomain::FRestrainTask>> FStatusDomain::Restrain(
-        Request::FRestrainByUserIdRequestPtr Request
-    ) {
-        return Gs2::Core::Util::New<FAsyncTask<FRestrainTask>>(this->AsShared(), Request);
-    }
-
     FStatusDomain::FGetTask::FGetTask(
         const TSharedPtr<FStatusDomain>& Self,
         const Request::FGetStatusByUserIdRequestPtr Request
@@ -605,6 +451,76 @@ namespace Gs2::SkillTree::Domain::Model
         Request::FResetByUserIdRequestPtr Request
     ) {
         return Gs2::Core::Util::New<FAsyncTask<FResetTask>>(this->AsShared(), Request);
+    }
+
+    FStatusDomain::FMarkResetTask::FMarkResetTask(
+        const TSharedPtr<FStatusDomain>& Self,
+        const Request::FMarkResetByUserIdRequestPtr Request
+    ): Self(Self), Request(Request)
+    {
+
+    }
+
+    FStatusDomain::FMarkResetTask::FMarkResetTask(
+        const FMarkResetTask& From
+    ): TGs2Future(From), Self(From.Self), Request(From.Request)
+    {
+    }
+
+    Gs2::Core::Model::FGs2ErrorPtr FStatusDomain::FMarkResetTask::Action(
+        TSharedPtr<TSharedPtr<Gs2::SkillTree::Domain::Model::FStatusDomain>> Result
+    )
+    {
+        Request
+            ->WithContextStack((!Request->GetContextStack().IsSet() || Request->GetContextStack()->IsEmpty()) ? Self->Gs2->DefaultContextStack : Request->GetContextStack())
+            ->WithNamespaceName(Self->NamespaceName)
+            ->WithUserId(Self->UserId)
+            ->WithPropertyId(Self->PropertyId);
+        const auto Future = Self->Client->MarkResetByUserId(
+            Request
+        );
+        Future->StartSynchronousTask();
+        if (Future->GetTask().IsError())
+        {
+            return Future->GetTask().Error();
+        }
+        const auto ResultModel = Future->GetTask().Result();
+        Future->EnsureCompletion();
+
+            if (ResultModel.IsValid() && ResultModel->GetItem() != nullptr)
+            {
+
+        if (!ResultModel.IsValid() || !ResultModel->GetItem().IsValid())
+            {
+              const auto Details = MakeShared<TArray<TSharedPtr<Gs2::Core::Model::FGs2ErrorDetail>>>();
+                Details->Add(MakeShared<Gs2::Core::Model::FGs2ErrorDetail>(TEXT("result.item"), TEXT("result.item is invalid."), TEXT("invalid_response")));
+                return MakeShared<Gs2::Core::Model::FUnknownError>(Details);
+              }if (!ResultModel.IsValid() || !((ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>())).IsSet())
+            {
+              const auto Details = MakeShared<TArray<TSharedPtr<Gs2::Core::Model::FGs2ErrorDetail>>>();
+                Details->Add(MakeShared<Gs2::Core::Model::FGs2ErrorDetail>(TEXT("userId"), TEXT("userId is invalid."), TEXT("invalid_response")));
+                return MakeShared<Gs2::Core::Model::FUnknownError>(Details);
+              }
+        Gs2::SkillTree::Model::Cache::FStatusCache::Put(
+            Self->Gs2->Cache,
+
+            Request->GetNamespaceName(),
+            (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
+            ResultModel->GetItem()->GetPropertyId(),
+            TOptional<int32>(),
+            ResultModel->GetItem()
+        );
+            }
+        auto Domain = Self;
+
+        *Result = Domain;
+        return nullptr;
+    }
+
+    TSharedPtr<FAsyncTask<FStatusDomain::FMarkResetTask>> FStatusDomain::MarkReset(
+        Request::FMarkResetByUserIdRequestPtr Request
+    ) {
+        return Gs2::Core::Util::New<FAsyncTask<FMarkResetTask>>(this->AsShared(), Request);
     }
 
     FString FStatusDomain::CreateCacheParentKey(

@@ -18,12 +18,14 @@
 
 #include "CoreMinimal.h"
 #include "../Model/Complete.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::Mission::Result
 {
     class GS2MISSION_API FReceiveByUserIdResult final : public TSharedFromThis<FReceiveByUserIdResult>
     {
         TSharedPtr<Model::FComplete> ItemValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Mission::Result
         ~FReceiveByUserIdResult() = default;
 
         TSharedPtr<FReceiveByUserIdResult> WithItem(const TSharedPtr<Model::FComplete> Item);
+        TSharedPtr<FReceiveByUserIdResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
 
         TSharedPtr<Model::FComplete> GetItem() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
 
         static TSharedPtr<FReceiveByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

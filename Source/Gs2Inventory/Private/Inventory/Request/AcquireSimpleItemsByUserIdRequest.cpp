@@ -23,6 +23,7 @@ namespace Gs2::Inventory::Request
         InventoryNameValue(TOptional<FString>()),
         UserIdValue(TOptional<FString>()),
         AcquireCountsValue(nullptr),
+        IgnoreBuffValue(TOptional<bool>()),
         TimeOffsetTokenValue(TOptional<FString>())
     {
     }
@@ -34,6 +35,7 @@ namespace Gs2::Inventory::Request
         InventoryNameValue(From.InventoryNameValue),
         UserIdValue(From.UserIdValue),
         AcquireCountsValue(From.AcquireCountsValue),
+        IgnoreBuffValue(From.IgnoreBuffValue),
         TimeOffsetTokenValue(From.TimeOffsetTokenValue)
     {
     }
@@ -75,6 +77,14 @@ namespace Gs2::Inventory::Request
     )
     {
         this->AcquireCountsValue = AcquireCounts;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FAcquireSimpleItemsByUserIdRequest> FAcquireSimpleItemsByUserIdRequest::WithIgnoreBuff(
+        const TOptional<bool> IgnoreBuff
+    )
+    {
+        this->IgnoreBuffValue = IgnoreBuff;
         return SharedThis(this);
     }
 
@@ -121,6 +131,20 @@ namespace Gs2::Inventory::Request
             return nullptr;
         }
         return AcquireCountsValue;
+    }
+
+    TOptional<bool> FAcquireSimpleItemsByUserIdRequest::GetIgnoreBuff() const
+    {
+        return IgnoreBuffValue;
+    }
+
+    FString FAcquireSimpleItemsByUserIdRequest::GetIgnoreBuffString() const
+    {
+        if (!IgnoreBuffValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString(IgnoreBuffValue.GetValue() ? "true" : "false");
     }
 
     TOptional<FString> FAcquireSimpleItemsByUserIdRequest::GetTimeOffsetToken() const
@@ -180,6 +204,15 @@ namespace Gs2::Inventory::Request
                       }
                   return v;
               }() : nullptr)
+            ->WithIgnoreBuff(Data->HasField(ANSI_TO_TCHAR("ignoreBuff")) ? [Data]() -> TOptional<bool>
+              {
+                  bool v;
+                    if (Data->TryGetBoolField(ANSI_TO_TCHAR("ignoreBuff"), v))
+                  {
+                        return TOptional(v);
+                  }
+                  return TOptional<bool>();
+              }() : TOptional<bool>())
             ->WithTimeOffsetToken(Data->HasField(ANSI_TO_TCHAR("timeOffsetToken")) ? [Data]() -> TOptional<FString>
               {
                   FString v("");
@@ -219,6 +252,10 @@ namespace Gs2::Inventory::Request
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("acquireCounts"), v);
+        }
+        if (IgnoreBuffValue.IsSet())
+        {
+            JsonRootObject->SetBoolField(TEXT("ignoreBuff"), IgnoreBuffValue.GetValue());
         }
         if (TimeOffsetTokenValue.IsSet())
         {

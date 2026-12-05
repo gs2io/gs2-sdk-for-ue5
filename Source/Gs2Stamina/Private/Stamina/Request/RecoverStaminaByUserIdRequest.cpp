@@ -23,6 +23,7 @@ namespace Gs2::Stamina::Request
         StaminaNameValue(TOptional<FString>()),
         UserIdValue(TOptional<FString>()),
         RecoverValueValue(TOptional<int32>()),
+        IgnoreBuffValue(TOptional<bool>()),
         TimeOffsetTokenValue(TOptional<FString>())
     {
     }
@@ -34,6 +35,7 @@ namespace Gs2::Stamina::Request
         StaminaNameValue(From.StaminaNameValue),
         UserIdValue(From.UserIdValue),
         RecoverValueValue(From.RecoverValueValue),
+        IgnoreBuffValue(From.IgnoreBuffValue),
         TimeOffsetTokenValue(From.TimeOffsetTokenValue)
     {
     }
@@ -75,6 +77,14 @@ namespace Gs2::Stamina::Request
     )
     {
         this->RecoverValueValue = RecoverValue;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FRecoverStaminaByUserIdRequest> FRecoverStaminaByUserIdRequest::WithIgnoreBuff(
+        const TOptional<bool> IgnoreBuff
+    )
+    {
+        this->IgnoreBuffValue = IgnoreBuff;
         return SharedThis(this);
     }
 
@@ -126,6 +136,20 @@ namespace Gs2::Stamina::Request
             return FString("null");
         }
         return FString::Printf(TEXT("%d"), RecoverValueValue.GetValue());
+    }
+
+    TOptional<bool> FRecoverStaminaByUserIdRequest::GetIgnoreBuff() const
+    {
+        return IgnoreBuffValue;
+    }
+
+    FString FRecoverStaminaByUserIdRequest::GetIgnoreBuffString() const
+    {
+        if (!IgnoreBuffValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString(IgnoreBuffValue.GetValue() ? "true" : "false");
     }
 
     TOptional<FString> FRecoverStaminaByUserIdRequest::GetTimeOffsetToken() const
@@ -181,6 +205,15 @@ namespace Gs2::Stamina::Request
                   }
                   return TOptional<int32>();
               }() : TOptional<int32>())
+            ->WithIgnoreBuff(Data->HasField(ANSI_TO_TCHAR("ignoreBuff")) ? [Data]() -> TOptional<bool>
+              {
+                  bool v;
+                    if (Data->TryGetBoolField(ANSI_TO_TCHAR("ignoreBuff"), v))
+                  {
+                        return TOptional(v);
+                  }
+                  return TOptional<bool>();
+              }() : TOptional<bool>())
             ->WithTimeOffsetToken(Data->HasField(ANSI_TO_TCHAR("timeOffsetToken")) ? [Data]() -> TOptional<FString>
               {
                   FString v("");
@@ -215,6 +248,10 @@ namespace Gs2::Stamina::Request
         if (RecoverValueValue.IsSet())
         {
             JsonRootObject->SetNumberField(TEXT("recoverValue"), RecoverValueValue.GetValue());
+        }
+        if (IgnoreBuffValue.IsSet())
+        {
+            JsonRootObject->SetBoolField(TEXT("ignoreBuff"), IgnoreBuffValue.GetValue());
         }
         if (TimeOffsetTokenValue.IsSet())
         {
