@@ -102,6 +102,10 @@
 #include "Task/Rest/DescribeMetricsTask.h"
 #include "Request/DescribeLabelValuesRequest.h"
 #include "Task/Rest/DescribeLabelValuesTask.h"
+#include "Request/QueryResourceFlowRequest.h"
+#include "Task/Rest/QueryResourceFlowTask.h"
+#include "Request/DescribeResourceFlowPivotsRequest.h"
+#include "Task/Rest/DescribeResourceFlowPivotsTask.h"
 
 namespace Gs2::Log
 {
@@ -280,6 +284,14 @@ namespace Gs2::Log
 
         TSharedPtr<FAsyncTask<Task::Rest::FDescribeLabelValuesTask>> DescribeLabelValues(
             const Request::FDescribeLabelValuesRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FQueryResourceFlowTask>> QueryResourceFlow(
+            const Request::FQueryResourceFlowRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FDescribeResourceFlowPivotsTask>> DescribeResourceFlowPivots(
+            const Request::FDescribeResourceFlowPivotsRequestPtr Request
         ) const;
     };
     typedef TSharedPtr<FGs2LogRestClient, ESPMode::ThreadSafe> FGs2LogRestClientPtr;

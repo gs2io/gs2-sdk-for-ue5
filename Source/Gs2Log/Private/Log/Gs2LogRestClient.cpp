@@ -396,4 +396,22 @@ namespace Gs2::Log
             Request
         );
     }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FQueryResourceFlowTask>> FGs2LogRestClient::QueryResourceFlow(
+        const Request::FQueryResourceFlowRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FQueryResourceFlowTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FDescribeResourceFlowPivotsTask>> FGs2LogRestClient::DescribeResourceFlowPivots(
+        const Request::FDescribeResourceFlowPivotsRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FDescribeResourceFlowPivotsTask>>(
+            Session,
+            Request
+        );
+    }
 }

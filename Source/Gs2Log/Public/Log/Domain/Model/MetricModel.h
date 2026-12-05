@@ -77,6 +77,36 @@ namespace Gs2::Log::Domain::Model
         const Gs2::Log::FGs2LogRestClientPtr Client;
 
         public:
+        TSharedPtr<TArray<TSharedPtr<Gs2::Log::Model::FResourceFlowNode>>> Nodes;
+        TSharedPtr<TArray<TSharedPtr<Gs2::Log::Model::FResourceFlowLink>>> Links;
+        TSharedPtr<TArray<TSharedPtr<Gs2::Log::Model::FResourceFlowTrigger>>> Triggers;
+        TOptional<double> Acquired;
+        TOptional<double> Consumed;
+        TOptional<int64> Units;
+        TSharedPtr<TArray<TSharedPtr<Gs2::Log::Model::FResourceFlowNode>>> GetNodes() const
+        {
+            return Nodes;
+        }
+        TSharedPtr<TArray<TSharedPtr<Gs2::Log::Model::FResourceFlowLink>>> GetLinks() const
+        {
+            return Links;
+        }
+        TSharedPtr<TArray<TSharedPtr<Gs2::Log::Model::FResourceFlowTrigger>>> GetTriggers() const
+        {
+            return Triggers;
+        }
+        TOptional<double> GetAcquired() const
+        {
+            return Acquired;
+        }
+        TOptional<double> GetConsumed() const
+        {
+            return Consumed;
+        }
+        TOptional<int64> GetUnits() const
+        {
+            return Units;
+        }
         TOptional<FString> NamespaceName;
         TOptional<FString> Name;
     private:

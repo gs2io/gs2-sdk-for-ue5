@@ -42,6 +42,10 @@
 #include "Model/TimeseriesValue.h"
 #include "Model/Trace.h"
 #include "Model/MetricModel.h"
+#include "Model/ResourceFlowNode.h"
+#include "Model/ResourceFlowLink.h"
+#include "Model/ResourceFlowPivot.h"
+#include "Model/ResourceFlowTrigger.h"
 #include "Model/InGameLogTag.h"
 
 // DescribeNamespaces
@@ -295,6 +299,18 @@
 #include "Result/DescribeLabelValuesResult.h"
 #include "Task/Rest/DescribeLabelValuesTask.h"
 #include "Task/WebSocket/DescribeLabelValuesTask.h"
+
+// QueryResourceFlow
+#include "Request/QueryResourceFlowRequest.h"
+#include "Result/QueryResourceFlowResult.h"
+#include "Task/Rest/QueryResourceFlowTask.h"
+#include "Task/WebSocket/QueryResourceFlowTask.h"
+
+// DescribeResourceFlowPivots
+#include "Request/DescribeResourceFlowPivotsRequest.h"
+#include "Result/DescribeResourceFlowPivotsResult.h"
+#include "Task/Rest/DescribeResourceFlowPivotsTask.h"
+#include "Task/WebSocket/DescribeResourceFlowPivotsTask.h"
 
 // Client
 #include "Gs2LogRestClient.h"

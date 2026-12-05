@@ -102,6 +102,10 @@
 #include "Task/WebSocket/DescribeMetricsTask.h"
 #include "Request/DescribeLabelValuesRequest.h"
 #include "Task/WebSocket/DescribeLabelValuesTask.h"
+#include "Request/QueryResourceFlowRequest.h"
+#include "Task/WebSocket/QueryResourceFlowTask.h"
+#include "Request/DescribeResourceFlowPivotsRequest.h"
+#include "Task/WebSocket/DescribeResourceFlowPivotsTask.h"
 
 namespace Gs2::Log
 {
@@ -280,6 +284,14 @@ namespace Gs2::Log
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeLabelValuesTask>> DescribeLabelValues(
             const Request::FDescribeLabelValuesRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FQueryResourceFlowTask>> QueryResourceFlow(
+            const Request::FQueryResourceFlowRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeResourceFlowPivotsTask>> DescribeResourceFlowPivots(
+            const Request::FDescribeResourceFlowPivotsRequestPtr Request
         ) const;
     };
     typedef TSharedPtr<FGs2LogWebSocketClient, ESPMode::ThreadSafe> FGs2LogWebSocketClientPtr;
