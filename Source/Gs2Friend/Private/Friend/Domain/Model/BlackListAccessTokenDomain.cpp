@@ -12,6 +12,8 @@
  * on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
  * express or implied. See the License for the specific language governing
  * permissions and limitations under the License.
+ *
+ * deny overwrite
  */
 
 #if defined(_MSC_VER)
@@ -89,6 +91,74 @@ namespace Gs2::Friend::Domain::Model
 
     }
 
+    FBlackListAccessTokenDomain::FApplyTask::FApplyTask(
+        const TSharedPtr<FBlackListAccessTokenDomain>& Self,
+        const Request::FApplyBlackListRequestPtr Request
+    ): Self(Self), Request(Request)
+    {
+
+    }
+
+    FBlackListAccessTokenDomain::FApplyTask::FApplyTask(
+        const FApplyTask& From
+    ): TGs2Future(From), Self(From.Self), Request(From.Request)
+    {
+    }
+
+    Gs2::Core::Model::FGs2ErrorPtr FBlackListAccessTokenDomain::FApplyTask::Action(
+        TSharedPtr<TSharedPtr<Gs2::Friend::Domain::Model::FBlackListAccessTokenDomain>> Result
+    )
+    {
+        Request
+            ->WithContextStack((!Request->GetContextStack().IsSet() || Request->GetContextStack()->IsEmpty()) ? Self->Gs2->DefaultContextStack : Request->GetContextStack())
+            ->WithNamespaceName(Self->NamespaceName)
+            ->WithAccessToken(Self->AccessToken->GetToken());
+        const auto CacheOwnerSnapshotUserId = Self->AccessToken.IsValid() ? Self->UserId() : TOptional<FString>();
+        const auto CacheOwnerSnapshotTimeOffset = Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>();
+        const auto Future = Self->Client->ApplyBlackList(
+            Request
+        );
+        Future->StartSynchronousTask();
+        if (Future->GetTask().IsError())
+        {
+            return Future->GetTask().Error();
+        }
+        const auto ResultModel = Future->GetTask().Result();
+        Future->EnsureCompletion();
+
+            if (ResultModel.IsValid() && ResultModel->GetItem() != nullptr)
+            {
+
+        if (!((CacheOwnerSnapshotUserId)).IsSet())
+            {
+              const auto Details = MakeShared<TArray<TSharedPtr<Gs2::Core::Model::FGs2ErrorDetail>>>();
+                Details->Add(MakeShared<Gs2::Core::Model::FGs2ErrorDetail>(TEXT("userId"), TEXT("userId is invalid."), TEXT("invalid_response")));
+                return MakeShared<Gs2::Core::Model::FUnknownError>(Details);
+              }
+        Gs2::Friend::Model::Cache::FBlackListCache::Put(
+            Self->Gs2->Cache,
+
+            Request->GetNamespaceName(),
+            (CacheOwnerSnapshotUserId),
+            CacheOwnerSnapshotTimeOffset,
+            ResultModel->GetItem()
+        );
+            }
+        // 新しいコンテキストスタックと、一緒に返ってきたブラックリストを覚えておく（Ez はこれらを新しい Gs2 に入れて返す）
+        Self->NewContextStack = ResultModel.IsValid() && ResultModel->GetNewContextStack().IsSet() ? *ResultModel->GetNewContextStack() : FString();
+        Self->NewBlackList = ResultModel.IsValid() ? ResultModel->GetItem() : nullptr;
+        auto Domain = Self;
+
+        *Result = Domain;
+        return nullptr;
+    }
+
+    TSharedPtr<FAsyncTask<FBlackListAccessTokenDomain::FApplyTask>> FBlackListAccessTokenDomain::Apply(
+        Request::FApplyBlackListRequestPtr Request
+    ) {
+        return Gs2::Core::Util::New<FAsyncTask<FApplyTask>>(this->AsShared(), Request);
+    }
+
     FBlackListAccessTokenDomain::FRegisterTask::FRegisterTask(
         const TSharedPtr<FBlackListAccessTokenDomain>& Self,
         const Request::FRegisterBlackListRequestPtr Request
@@ -142,6 +212,9 @@ namespace Gs2::Friend::Domain::Model
             ResultModel->GetItem()
         );
             }
+        // 新しいコンテキストスタックと、一緒に返ってきたブラックリストを覚えておく（Ez はこれらを新しい Gs2 に入れて返す）
+        Self->NewContextStack = ResultModel.IsValid() && ResultModel->GetNewContextStack().IsSet() ? *ResultModel->GetNewContextStack() : FString();
+        Self->NewBlackList = ResultModel.IsValid() ? ResultModel->GetItem() : nullptr;
         auto Domain = Self;
 
         *Result = Domain;
@@ -207,6 +280,9 @@ namespace Gs2::Friend::Domain::Model
             ResultModel->GetItem()
         );
             }
+        // 新しいコンテキストスタックと、一緒に返ってきたブラックリストを覚えておく（Ez はこれらを新しい Gs2 に入れて返す）
+        Self->NewContextStack = ResultModel.IsValid() && ResultModel->GetNewContextStack().IsSet() ? *ResultModel->GetNewContextStack() : FString();
+        Self->NewBlackList = ResultModel.IsValid() ? ResultModel->GetItem() : nullptr;
         auto Domain = Self;
 
         *Result = Domain;

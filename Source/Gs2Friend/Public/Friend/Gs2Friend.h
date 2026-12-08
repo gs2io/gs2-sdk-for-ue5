@@ -235,6 +235,18 @@
 #include "Task/Rest/DescribeBlackListByUserIdTask.h"
 #include "Task/WebSocket/DescribeBlackListByUserIdTask.h"
 
+// ApplyBlackList
+#include "Request/ApplyBlackListRequest.h"
+#include "Result/ApplyBlackListResult.h"
+#include "Task/Rest/ApplyBlackListTask.h"
+#include "Task/WebSocket/ApplyBlackListTask.h"
+
+// ApplyBlackListByUserId
+#include "Request/ApplyBlackListByUserIdRequest.h"
+#include "Result/ApplyBlackListByUserIdResult.h"
+#include "Task/Rest/ApplyBlackListByUserIdTask.h"
+#include "Task/WebSocket/ApplyBlackListByUserIdTask.h"
+
 // RegisterBlackList
 #include "Request/RegisterBlackListRequest.h"
 #include "Result/RegisterBlackListResult.h"

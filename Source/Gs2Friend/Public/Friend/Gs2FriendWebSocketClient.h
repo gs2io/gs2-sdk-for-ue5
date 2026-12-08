@@ -84,6 +84,10 @@
 #include "Task/WebSocket/DescribeBlackListTask.h"
 #include "Request/DescribeBlackListByUserIdRequest.h"
 #include "Task/WebSocket/DescribeBlackListByUserIdTask.h"
+#include "Request/ApplyBlackListRequest.h"
+#include "Task/WebSocket/ApplyBlackListTask.h"
+#include "Request/ApplyBlackListByUserIdRequest.h"
+#include "Task/WebSocket/ApplyBlackListByUserIdTask.h"
 #include "Request/RegisterBlackListRequest.h"
 #include "Task/WebSocket/RegisterBlackListTask.h"
 #include "Request/RegisterBlackListByUserIdRequest.h"
@@ -296,6 +300,14 @@ namespace Gs2::Friend
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeBlackListByUserIdTask>> DescribeBlackListByUserId(
             const Request::FDescribeBlackListByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FApplyBlackListTask>> ApplyBlackList(
+            const Request::FApplyBlackListRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FApplyBlackListByUserIdTask>> ApplyBlackListByUserId(
+            const Request::FApplyBlackListByUserIdRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FRegisterBlackListTask>> RegisterBlackList(

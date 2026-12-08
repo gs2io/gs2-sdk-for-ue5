@@ -316,6 +316,24 @@ namespace Gs2::Friend
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::WebSocket::FApplyBlackListTask>> FGs2FriendWebSocketClient::ApplyBlackList(
+        const Request::FApplyBlackListRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FApplyBlackListTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FApplyBlackListByUserIdTask>> FGs2FriendWebSocketClient::ApplyBlackListByUserId(
+        const Request::FApplyBlackListByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FApplyBlackListByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::WebSocket::FRegisterBlackListTask>> FGs2FriendWebSocketClient::RegisterBlackList(
         const Request::FRegisterBlackListRequestPtr Request) const
     {

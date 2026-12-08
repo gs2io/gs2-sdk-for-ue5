@@ -12,9 +12,14 @@
  * on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
  * express or implied. See the License for the specific language governing
  * permissions and limitations under the License.
+ *
+ * deny overwrite
  */
 
 #include "Friend/Domain/Model/Gs2FriendEzBlackListGameSessionDomain.h"
+
+#include "Core/Gs2Domain.h"
+#include "Friend/Model/Cache/BlackList.h"
 
 namespace Gs2::UE5::Friend::Domain::Model
 {
@@ -41,6 +46,72 @@ namespace Gs2::UE5::Friend::Domain::Model
 
     }
 
+    FEzBlackListGameSessionDomain::FApplyBlackListTask::FApplyBlackListTask(
+        TSharedPtr<FEzBlackListGameSessionDomain> Self
+    ): Self(Self)
+    {
+
+    }
+
+    Gs2::Core::Model::FGs2ErrorPtr FEzBlackListGameSessionDomain::FApplyBlackListTask::Action(
+        TSharedPtr<TSharedPtr<Gs2::UE5::Core::Domain::FGs2Domain>> Result
+    )
+    {
+        const auto Future = Self->ConnectionValue->Run(
+            [&]() -> Gs2::Core::Model::FGs2ErrorPtr {
+                const auto Task = Self->Domain->Apply(
+                    MakeShared<Gs2::Friend::Request::FApplyBlackListRequest>()
+                );
+                Task->StartSynchronousTask();
+                if (Task->GetTask().IsError())
+                {
+                    Task->EnsureCompletion();
+                    return Task->GetTask().Error();
+                }
+                // 新しいコンテキストスタックを既定にした、新しいクライアントを返す。使っているクライアントは変えない。
+                // セッションは共有するが、コンテキストスタックで API の応答が変わるのでキャッシュは共有しない
+                auto NewGs2 = MakeShared<Gs2::Core::Domain::FGs2>(
+                    Self->Domain->GetGs2()->RestSession,
+                    Self->Domain->GetGs2()->WebSocketSession,
+                    Self->Domain->GetGs2()->DistributorNamespaceName
+                );
+                NewGs2->DefaultContextStack = Self->Domain->NewContextStack;
+                NewGs2->Initialize();
+                // 新しいコンテキストスタックと一緒に返ってきたブラックリストは、新しい Gs2 にも反映する
+                if (Self->Domain->NewBlackList.IsValid())
+                {
+                    Gs2::Friend::Model::Cache::FBlackListCache::Put(
+                        NewGs2->Cache,
+                        Self->Domain->NamespaceName,
+                        Self->Domain->UserId(),
+                        Self->Domain->AccessToken->GetTimeOffset(),
+                        Self->Domain->NewBlackList
+                    );
+                }
+                *Result = MakeShared<Core::Domain::FGs2Domain>(NewGs2);
+                Task->EnsureCompletion();
+                return nullptr;
+            },
+            nullptr
+        );
+        Future->StartSynchronousTask();
+        if (Future->GetTask().IsError())
+        {
+            Future->EnsureCompletion();
+            return Future->GetTask().Error();
+        }
+        Future->EnsureCompletion();
+        return nullptr;
+    }
+
+    TSharedPtr<FAsyncTask<FEzBlackListGameSessionDomain::FApplyBlackListTask>> FEzBlackListGameSessionDomain::ApplyBlackList(
+    )
+    {
+        return Gs2::Core::Util::New<FAsyncTask<FApplyBlackListTask>>(
+            this->AsShared()
+        );
+    }
+
     FEzBlackListGameSessionDomain::FRegisterBlackListTask::FRegisterBlackListTask(
         TSharedPtr<FEzBlackListGameSessionDomain> Self,
         FString TargetUserId
@@ -50,7 +121,7 @@ namespace Gs2::UE5::Friend::Domain::Model
     }
 
     Gs2::Core::Model::FGs2ErrorPtr FEzBlackListGameSessionDomain::FRegisterBlackListTask::Action(
-        TSharedPtr<TSharedPtr<Gs2::UE5::Friend::Domain::Model::FEzBlackListGameSessionDomain>> Result
+        TSharedPtr<TSharedPtr<Gs2::UE5::Core::Domain::FGs2Domain>> Result
     )
     {
         const auto Future = Self->ConnectionValue->Run(
@@ -65,11 +136,27 @@ namespace Gs2::UE5::Friend::Domain::Model
                     Task->EnsureCompletion();
                     return Task->GetTask().Error();
                 }
-                *Result = MakeShared<Gs2::UE5::Friend::Domain::Model::FEzBlackListGameSessionDomain>(
-                    Task->GetTask().Result(),
-                    Self->GameSession,
-                    Self->ConnectionValue
+                // 新しいコンテキストスタックを既定にした、新しいクライアントを返す。使っているクライアントは変えない。
+                // セッションは共有するが、コンテキストスタックで API の応答が変わるのでキャッシュは共有しない
+                auto NewGs2 = MakeShared<Gs2::Core::Domain::FGs2>(
+                    Self->Domain->GetGs2()->RestSession,
+                    Self->Domain->GetGs2()->WebSocketSession,
+                    Self->Domain->GetGs2()->DistributorNamespaceName
                 );
+                NewGs2->DefaultContextStack = Self->Domain->NewContextStack;
+                NewGs2->Initialize();
+                // 新しいコンテキストスタックと一緒に返ってきたブラックリストは、新しい Gs2 にも反映する
+                if (Self->Domain->NewBlackList.IsValid())
+                {
+                    Gs2::Friend::Model::Cache::FBlackListCache::Put(
+                        NewGs2->Cache,
+                        Self->Domain->NamespaceName,
+                        Self->Domain->UserId(),
+                        Self->Domain->AccessToken->GetTimeOffset(),
+                        Self->Domain->NewBlackList
+                    );
+                }
+                *Result = MakeShared<Core::Domain::FGs2Domain>(NewGs2);
                 Task->EnsureCompletion();
                 return nullptr;
             },
@@ -104,7 +191,7 @@ namespace Gs2::UE5::Friend::Domain::Model
     }
 
     Gs2::Core::Model::FGs2ErrorPtr FEzBlackListGameSessionDomain::FUnregisterBlackListTask::Action(
-        TSharedPtr<TSharedPtr<Gs2::UE5::Friend::Domain::Model::FEzBlackListGameSessionDomain>> Result
+        TSharedPtr<TSharedPtr<Gs2::UE5::Core::Domain::FGs2Domain>> Result
     )
     {
         const auto Future = Self->ConnectionValue->Run(
@@ -119,11 +206,27 @@ namespace Gs2::UE5::Friend::Domain::Model
                     Task->EnsureCompletion();
                     return Task->GetTask().Error();
                 }
-                *Result = MakeShared<Gs2::UE5::Friend::Domain::Model::FEzBlackListGameSessionDomain>(
-                    Task->GetTask().Result(),
-                    Self->GameSession,
-                    Self->ConnectionValue
+                // 新しいコンテキストスタックを既定にした、新しいクライアントを返す。使っているクライアントは変えない。
+                // セッションは共有するが、コンテキストスタックで API の応答が変わるのでキャッシュは共有しない
+                auto NewGs2 = MakeShared<Gs2::Core::Domain::FGs2>(
+                    Self->Domain->GetGs2()->RestSession,
+                    Self->Domain->GetGs2()->WebSocketSession,
+                    Self->Domain->GetGs2()->DistributorNamespaceName
                 );
+                NewGs2->DefaultContextStack = Self->Domain->NewContextStack;
+                NewGs2->Initialize();
+                // 新しいコンテキストスタックと一緒に返ってきたブラックリストは、新しい Gs2 にも反映する
+                if (Self->Domain->NewBlackList.IsValid())
+                {
+                    Gs2::Friend::Model::Cache::FBlackListCache::Put(
+                        NewGs2->Cache,
+                        Self->Domain->NamespaceName,
+                        Self->Domain->UserId(),
+                        Self->Domain->AccessToken->GetTimeOffset(),
+                        Self->Domain->NewBlackList
+                    );
+                }
+                *Result = MakeShared<Core::Domain::FGs2Domain>(NewGs2);
                 Task->EnsureCompletion();
                 return nullptr;
             },

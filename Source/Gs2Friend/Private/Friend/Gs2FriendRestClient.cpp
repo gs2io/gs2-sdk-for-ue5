@@ -316,6 +316,24 @@ namespace Gs2::Friend
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::Rest::FApplyBlackListTask>> FGs2FriendRestClient::ApplyBlackList(
+        const Request::FApplyBlackListRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FApplyBlackListTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FApplyBlackListByUserIdTask>> FGs2FriendRestClient::ApplyBlackListByUserId(
+        const Request::FApplyBlackListByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FApplyBlackListByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::Rest::FRegisterBlackListTask>> FGs2FriendRestClient::RegisterBlackList(
         const Request::FRegisterBlackListRequestPtr Request) const
     {

@@ -12,6 +12,8 @@
  * on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
  * express or implied. See the License for the specific language governing
  * permissions and limitations under the License.
+ *
+ * deny overwrite
  */
 
 #include "Friend/Action/Gs2FriendActionUnregisterBlackList.h"
@@ -53,8 +55,10 @@ void UGs2FriendUnregisterBlackListAsyncFunction::Activate()
     );
     Future->GetTask().OnSuccessDelegate().BindLambda([&](auto Result)
     {
+        // Ez は新しいコンテキストスタックを載せた Gs2Domain を返すが、ブループリントでは扱えないので、
+        // これまでどおりブラックリストを返す
         FGs2FriendOwnBlackList ReturnBlackList;
-        ReturnBlackList.Value = Result;
+        ReturnBlackList.Value = BlackList.Value;
         const FGs2Error ReturnError;
         OnSuccess.Broadcast(ReturnBlackList, ReturnError);
         SetReadyToDestroy();

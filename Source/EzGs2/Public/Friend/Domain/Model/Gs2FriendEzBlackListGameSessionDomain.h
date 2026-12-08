@@ -12,6 +12,8 @@
  * on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
  * express or implied. See the License for the specific language governing
  * permissions and limitations under the License.
+ *
+ * deny overwrite
  */
 
 #pragma once
@@ -29,6 +31,11 @@
 #include "Core/EzTransactionGameSessionDomain.h"
 #include "Util/Net/GameSession.h"
 #include "Util/Net/Gs2Connection.h"
+
+namespace Gs2::UE5::Core::Domain
+{
+    class FGs2Domain;
+}
 
 namespace Gs2::UE5::Friend::Domain::Model
 {
@@ -50,8 +57,28 @@ namespace Gs2::UE5::Friend::Domain::Model
             Gs2::UE5::Util::FGs2ConnectionPtr Connection
         );
 
+        class EZGS2_API FApplyBlackListTask :
+            public Gs2::Core::Util::TGs2Future<Gs2::UE5::Core::Domain::FGs2Domain>,
+            public TSharedFromThis<FApplyBlackListTask>
+        {
+            TSharedPtr<FEzBlackListGameSessionDomain> Self;
+
+        public:
+            explicit FApplyBlackListTask(
+                TSharedPtr<FEzBlackListGameSessionDomain> Self
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::UE5::Core::Domain::FGs2Domain>> Result
+            ) override;
+        };
+        friend FApplyBlackListTask;
+
+        TSharedPtr<FAsyncTask<FApplyBlackListTask>> ApplyBlackList(
+        );
+
         class EZGS2_API FRegisterBlackListTask :
-            public Gs2::Core::Util::TGs2Future<Gs2::UE5::Friend::Domain::Model::FEzBlackListGameSessionDomain>,
+            public Gs2::Core::Util::TGs2Future<Gs2::UE5::Core::Domain::FGs2Domain>,
             public TSharedFromThis<FRegisterBlackListTask>
         {
             TSharedPtr<FEzBlackListGameSessionDomain> Self;
@@ -64,7 +91,7 @@ namespace Gs2::UE5::Friend::Domain::Model
             );
 
             virtual Gs2::Core::Model::FGs2ErrorPtr Action(
-                TSharedPtr<TSharedPtr<Gs2::UE5::Friend::Domain::Model::FEzBlackListGameSessionDomain>> Result
+                TSharedPtr<TSharedPtr<Gs2::UE5::Core::Domain::FGs2Domain>> Result
             ) override;
         };
         friend FRegisterBlackListTask;
@@ -74,7 +101,7 @@ namespace Gs2::UE5::Friend::Domain::Model
         );
 
         class EZGS2_API FUnregisterBlackListTask :
-            public Gs2::Core::Util::TGs2Future<Gs2::UE5::Friend::Domain::Model::FEzBlackListGameSessionDomain>,
+            public Gs2::Core::Util::TGs2Future<Gs2::UE5::Core::Domain::FGs2Domain>,
             public TSharedFromThis<FUnregisterBlackListTask>
         {
             TSharedPtr<FEzBlackListGameSessionDomain> Self;
@@ -87,7 +114,7 @@ namespace Gs2::UE5::Friend::Domain::Model
             );
 
             virtual Gs2::Core::Model::FGs2ErrorPtr Action(
-                TSharedPtr<TSharedPtr<Gs2::UE5::Friend::Domain::Model::FEzBlackListGameSessionDomain>> Result
+                TSharedPtr<TSharedPtr<Gs2::UE5::Core::Domain::FGs2Domain>> Result
             ) override;
         };
         friend FUnregisterBlackListTask;

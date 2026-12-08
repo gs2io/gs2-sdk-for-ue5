@@ -24,6 +24,7 @@ namespace Gs2::Friend::Result
     class GS2FRIEND_API FRegisterBlackListResult final : public TSharedFromThis<FRegisterBlackListResult>
     {
         TSharedPtr<Model::FBlackList> ItemValue;
+        TOptional<FString> NewContextStackValue;
         
     public:
         
@@ -34,8 +35,10 @@ namespace Gs2::Friend::Result
         ~FRegisterBlackListResult() = default;
 
         TSharedPtr<FRegisterBlackListResult> WithItem(const TSharedPtr<Model::FBlackList> Item);
+        TSharedPtr<FRegisterBlackListResult> WithNewContextStack(const TOptional<FString> NewContextStack);
 
         TSharedPtr<Model::FBlackList> GetItem() const;
+        TOptional<FString> GetNewContextStack() const;
 
         static TSharedPtr<FRegisterBlackListResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

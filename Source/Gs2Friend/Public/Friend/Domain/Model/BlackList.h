@@ -12,6 +12,8 @@
  * on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
  * express or implied. See the License for the specific language governing
  * permissions and limitations under the License.
+ *
+ * deny overwrite
  */
 
 // ReSharper disable CppUnusedIncludeDirective
@@ -79,6 +81,9 @@ namespace Gs2::Friend::Domain::Model
         public:
         TOptional<FString> NamespaceName;
         TOptional<FString> UserId;
+        FString NewContextStack;
+        Gs2::Friend::Model::FBlackListPtr NewBlackList;
+        Core::Domain::FGs2Ptr GetGs2() const { return Gs2; }
     private:
 
         FString ParentKey;
@@ -95,6 +100,34 @@ namespace Gs2::Friend::Domain::Model
 
         FBlackListDomain(
             const FBlackListDomain& From
+        );
+
+
+
+        class GS2FRIEND_API FApplyTask final :
+            public Gs2::Core::Util::TGs2Future<Gs2::Friend::Domain::Model::FBlackListDomain>,
+            public TSharedFromThis<FApplyTask>
+        {
+            const TSharedPtr<FBlackListDomain> Self;
+            const Request::FApplyBlackListByUserIdRequestPtr Request;
+        public:
+            explicit FApplyTask(
+                const TSharedPtr<FBlackListDomain>& Self,
+                const Request::FApplyBlackListByUserIdRequestPtr Request
+            );
+
+            FApplyTask(
+                const FApplyTask& From
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::Friend::Domain::Model::FBlackListDomain>> Result
+            ) override;
+        };
+        friend FApplyTask;
+
+        TSharedPtr<FAsyncTask<FApplyTask>> Apply(
+            Request::FApplyBlackListByUserIdRequestPtr Request
         );
 
 

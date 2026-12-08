@@ -84,6 +84,10 @@
 #include "Task/Rest/DescribeBlackListTask.h"
 #include "Request/DescribeBlackListByUserIdRequest.h"
 #include "Task/Rest/DescribeBlackListByUserIdTask.h"
+#include "Request/ApplyBlackListRequest.h"
+#include "Task/Rest/ApplyBlackListTask.h"
+#include "Request/ApplyBlackListByUserIdRequest.h"
+#include "Task/Rest/ApplyBlackListByUserIdTask.h"
 #include "Request/RegisterBlackListRequest.h"
 #include "Task/Rest/RegisterBlackListTask.h"
 #include "Request/RegisterBlackListByUserIdRequest.h"
@@ -296,6 +300,14 @@ namespace Gs2::Friend
 
         TSharedPtr<FAsyncTask<Task::Rest::FDescribeBlackListByUserIdTask>> DescribeBlackListByUserId(
             const Request::FDescribeBlackListByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FApplyBlackListTask>> ApplyBlackList(
+            const Request::FApplyBlackListRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FApplyBlackListByUserIdTask>> ApplyBlackListByUserId(
+            const Request::FApplyBlackListByUserIdRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::Rest::FRegisterBlackListTask>> RegisterBlackList(

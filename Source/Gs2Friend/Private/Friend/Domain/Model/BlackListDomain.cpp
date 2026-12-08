@@ -12,6 +12,8 @@
  * on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
  * express or implied. See the License for the specific language governing
  * permissions and limitations under the License.
+ *
+ * deny overwrite
  */
 
 #if defined(_MSC_VER)
@@ -88,6 +90,72 @@ namespace Gs2::Friend::Domain::Model
 
     }
 
+    FBlackListDomain::FApplyTask::FApplyTask(
+        const TSharedPtr<FBlackListDomain>& Self,
+        const Request::FApplyBlackListByUserIdRequestPtr Request
+    ): Self(Self), Request(Request)
+    {
+
+    }
+
+    FBlackListDomain::FApplyTask::FApplyTask(
+        const FApplyTask& From
+    ): TGs2Future(From), Self(From.Self), Request(From.Request)
+    {
+    }
+
+    Gs2::Core::Model::FGs2ErrorPtr FBlackListDomain::FApplyTask::Action(
+        TSharedPtr<TSharedPtr<Gs2::Friend::Domain::Model::FBlackListDomain>> Result
+    )
+    {
+        Request
+            ->WithContextStack((!Request->GetContextStack().IsSet() || Request->GetContextStack()->IsEmpty()) ? Self->Gs2->DefaultContextStack : Request->GetContextStack())
+            ->WithNamespaceName(Self->NamespaceName)
+            ->WithUserId(Self->UserId);
+        const auto Future = Self->Client->ApplyBlackListByUserId(
+            Request
+        );
+        Future->StartSynchronousTask();
+        if (Future->GetTask().IsError())
+        {
+            return Future->GetTask().Error();
+        }
+        const auto ResultModel = Future->GetTask().Result();
+        Future->EnsureCompletion();
+
+            if (ResultModel.IsValid() && ResultModel->GetItem() != nullptr)
+            {
+
+        if (!ResultModel.IsValid() || !((ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>())).IsSet())
+            {
+              const auto Details = MakeShared<TArray<TSharedPtr<Gs2::Core::Model::FGs2ErrorDetail>>>();
+                Details->Add(MakeShared<Gs2::Core::Model::FGs2ErrorDetail>(TEXT("userId"), TEXT("userId is invalid."), TEXT("invalid_response")));
+                return MakeShared<Gs2::Core::Model::FUnknownError>(Details);
+              }
+        Gs2::Friend::Model::Cache::FBlackListCache::Put(
+            Self->Gs2->Cache,
+
+            Request->GetNamespaceName(),
+            (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
+            TOptional<int32>(),
+            ResultModel->GetItem()
+        );
+            }
+        // 新しいコンテキストスタックと、一緒に返ってきたブラックリストを覚えておく（Ez はこれらを新しい Gs2 に入れて返す）
+        Self->NewContextStack = ResultModel.IsValid() && ResultModel->GetNewContextStack().IsSet() ? *ResultModel->GetNewContextStack() : FString();
+        Self->NewBlackList = ResultModel.IsValid() ? ResultModel->GetItem() : nullptr;
+        auto Domain = Self;
+
+        *Result = Domain;
+        return nullptr;
+    }
+
+    TSharedPtr<FAsyncTask<FBlackListDomain::FApplyTask>> FBlackListDomain::Apply(
+        Request::FApplyBlackListByUserIdRequestPtr Request
+    ) {
+        return Gs2::Core::Util::New<FAsyncTask<FApplyTask>>(this->AsShared(), Request);
+    }
+
     FBlackListDomain::FRegisterTask::FRegisterTask(
         const TSharedPtr<FBlackListDomain>& Self,
         const Request::FRegisterBlackListByUserIdRequestPtr Request
@@ -139,6 +207,9 @@ namespace Gs2::Friend::Domain::Model
             ResultModel->GetItem()
         );
             }
+        // 新しいコンテキストスタックと、一緒に返ってきたブラックリストを覚えておく（Ez はこれらを新しい Gs2 に入れて返す）
+        Self->NewContextStack = ResultModel.IsValid() && ResultModel->GetNewContextStack().IsSet() ? *ResultModel->GetNewContextStack() : FString();
+        Self->NewBlackList = ResultModel.IsValid() ? ResultModel->GetItem() : nullptr;
         auto Domain = Self;
 
         *Result = Domain;
@@ -202,6 +273,9 @@ namespace Gs2::Friend::Domain::Model
             ResultModel->GetItem()
         );
             }
+        // 新しいコンテキストスタックと、一緒に返ってきたブラックリストを覚えておく（Ez はこれらを新しい Gs2 に入れて返す）
+        Self->NewContextStack = ResultModel.IsValid() && ResultModel->GetNewContextStack().IsSet() ? *ResultModel->GetNewContextStack() : FString();
+        Self->NewBlackList = ResultModel.IsValid() ? ResultModel->GetItem() : nullptr;
         auto Domain = Self;
 
         *Result = Domain;

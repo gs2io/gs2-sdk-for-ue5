@@ -19,14 +19,16 @@
 namespace Gs2::Friend::Result
 {
     FUnregisterBlackListByUserIdResult::FUnregisterBlackListByUserIdResult():
-        ItemValue(nullptr)
+        ItemValue(nullptr),
+        NewContextStackValue(TOptional<FString>())
     {
     }
 
     FUnregisterBlackListByUserIdResult::FUnregisterBlackListByUserIdResult(
         const FUnregisterBlackListByUserIdResult& From
     ):
-        ItemValue(From.ItemValue)
+        ItemValue(From.ItemValue),
+        NewContextStackValue(From.NewContextStackValue)
     {
     }
 
@@ -38,6 +40,14 @@ namespace Gs2::Friend::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FUnregisterBlackListByUserIdResult> FUnregisterBlackListByUserIdResult::WithNewContextStack(
+        const TOptional<FString> NewContextStack
+    )
+    {
+        this->NewContextStackValue = NewContextStack;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FBlackList> FUnregisterBlackListByUserIdResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -45,6 +55,11 @@ namespace Gs2::Friend::Result
             return nullptr;
         }
         return ItemValue;
+    }
+
+    TOptional<FString> FUnregisterBlackListByUserIdResult::GetNewContextStack() const
+    {
+        return NewContextStackValue;
     }
 
     TSharedPtr<FUnregisterBlackListByUserIdResult> FUnregisterBlackListByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -60,7 +75,16 @@ namespace Gs2::Friend::Result
                         return nullptr;
                     }
                     return Model::FBlackList::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("item")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithNewContextStack(Data->HasField(ANSI_TO_TCHAR("newContextStack")) ? [Data]() -> TOptional<FString>
+                {
+                    FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("newContextStack"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<FString>();
+                }() : TOptional<FString>());
     }
 
     TSharedPtr<FJsonObject> FUnregisterBlackListByUserIdResult::ToJson() const
@@ -69,6 +93,10 @@ namespace Gs2::Friend::Result
         if (ItemValue != nullptr && ItemValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("item"), ItemValue->ToJson());
+        }
+        if (NewContextStackValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("newContextStack"), NewContextStackValue.GetValue());
         }
         return JsonRootObject;
     }
