@@ -20,6 +20,7 @@
 #include "Chat/Error/NoAccessPrivilegesError.h"
 #include "Chat/Error/PasswordRequiredError.h"
 #include "Chat/Error/PasswordIncorrectError.h"
+#include "Chat/Error/PostBannedError.h"
 
 namespace Gs2::Chat
 {
@@ -45,7 +46,7 @@ namespace Gs2::Chat
                 Resolved = MakeShared<Gs2::Chat::Error::FNoAccessPrivilegesError>(Source);
             }
         }
-        else if (Method == TEXT("DescribeMessages") || Method == TEXT("DescribeMessagesByUserId") || Method == TEXT("DescribeLatestMessages") || Method == TEXT("DescribeLatestMessagesByUserId") || Method == TEXT("Post") || Method == TEXT("PostByUserId") || Method == TEXT("GetMessage") || Method == TEXT("GetMessageByUserId"))
+        else if (Method == TEXT("DescribeMessages") || Method == TEXT("DescribeMessagesByUserId") || Method == TEXT("DescribeLatestMessages") || Method == TEXT("DescribeLatestMessagesByUserId") || Method == TEXT("GetMessage") || Method == TEXT("GetMessageByUserId"))
         {
             if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("room.allowUserIds.notInclude")))
             {
@@ -58,6 +59,25 @@ namespace Gs2::Chat
             else if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("room.password.invalid")))
             {
                 Resolved = MakeShared<Gs2::Chat::Error::FPasswordIncorrectError>(Source);
+            }
+        }
+        else if (Method == TEXT("Post") || Method == TEXT("PostByUserId"))
+        {
+            if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("room.allowUserIds.notInclude")))
+            {
+                Resolved = MakeShared<Gs2::Chat::Error::FNoAccessPrivilegesError>(Source);
+            }
+            else if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("room.password.require")))
+            {
+                Resolved = MakeShared<Gs2::Chat::Error::FPasswordRequiredError>(Source);
+            }
+            else if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("room.password.invalid")))
+            {
+                Resolved = MakeShared<Gs2::Chat::Error::FPasswordIncorrectError>(Source);
+            }
+            else if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("user.postBan.banned")))
+            {
+                Resolved = MakeShared<Gs2::Chat::Error::FPostBannedError>(Source);
             }
         }
         if (!Resolved.IsValid())
