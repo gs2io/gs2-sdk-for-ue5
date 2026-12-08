@@ -69,4 +69,16 @@ namespace Gs2::UE5::Chat::Domain::Model
             ConnectionValue
         );
     }
+
+    Gs2::UE5::Chat::Domain::Model::FEzPostBanDomainPtr FEzUserDomain::PostBan(
+        const FString PostBanName
+    ) const
+    {
+        return MakeShared<Gs2::UE5::Chat::Domain::Model::FEzPostBanDomain>(
+            Domain->PostBan(
+                PostBanName
+            ),
+            ConnectionValue
+        );
+    }
 }

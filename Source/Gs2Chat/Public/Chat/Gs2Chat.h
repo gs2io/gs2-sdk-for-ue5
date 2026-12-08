@@ -21,6 +21,7 @@
 #include "Model/Room.h"
 #include "Model/Message.h"
 #include "Model/Subscribe.h"
+#include "Model/PostBan.h"
 #include "Model/CategoryModel.h"
 #include "Model/CategoryModelMaster.h"
 #include "Model/CurrentModelMaster.h"
@@ -285,6 +286,30 @@
 #include "Result/UnsubscribeByUserIdResult.h"
 #include "Task/Rest/UnsubscribeByUserIdTask.h"
 #include "Task/WebSocket/UnsubscribeByUserIdTask.h"
+
+// DescribePostBans
+#include "Request/DescribePostBansRequest.h"
+#include "Result/DescribePostBansResult.h"
+#include "Task/Rest/DescribePostBansTask.h"
+#include "Task/WebSocket/DescribePostBansTask.h"
+
+// DescribePostBansByUserId
+#include "Request/DescribePostBansByUserIdRequest.h"
+#include "Result/DescribePostBansByUserIdResult.h"
+#include "Task/Rest/DescribePostBansByUserIdTask.h"
+#include "Task/WebSocket/DescribePostBansByUserIdTask.h"
+
+// AddPostBanByUserId
+#include "Request/AddPostBanByUserIdRequest.h"
+#include "Result/AddPostBanByUserIdResult.h"
+#include "Task/Rest/AddPostBanByUserIdTask.h"
+#include "Task/WebSocket/AddPostBanByUserIdTask.h"
+
+// DeletePostBanByUserId
+#include "Request/DeletePostBanByUserIdRequest.h"
+#include "Result/DeletePostBanByUserIdResult.h"
+#include "Task/Rest/DeletePostBanByUserIdTask.h"
+#include "Task/WebSocket/DeletePostBanByUserIdTask.h"
 
 // DescribeCategoryModels
 #include "Request/DescribeCategoryModelsRequest.h"

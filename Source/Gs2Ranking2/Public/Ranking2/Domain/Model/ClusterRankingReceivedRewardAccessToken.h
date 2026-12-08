@@ -108,6 +108,11 @@ namespace Gs2::Ranking2::Domain::Model
         const Gs2::Ranking2::FGs2Ranking2RestClientPtr Client;
 
         public:
+        TSharedPtr<TArray<TSharedPtr<Gs2::Ranking2::Model::FAcquireAction>>> RevertAcquireActions;
+        TSharedPtr<TArray<TSharedPtr<Gs2::Ranking2::Model::FAcquireAction>>> GetRevertAcquireActions() const
+        {
+            return RevertAcquireActions;
+        }
         TSharedPtr<TArray<TSharedPtr<Gs2::Ranking2::Model::FAcquireAction>>> AcquireActions;
         TSharedPtr<TArray<TSharedPtr<Gs2::Ranking2::Model::FAcquireAction>>> GetAcquireActions() const
         {

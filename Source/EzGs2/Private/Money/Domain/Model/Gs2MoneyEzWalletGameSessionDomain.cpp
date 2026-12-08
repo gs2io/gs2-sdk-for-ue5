@@ -26,6 +26,10 @@ namespace Gs2::UE5::Money::Domain::Model
 
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Money::Model::FEzAcquireAction>>> FEzWalletGameSessionDomain::RevertAcquireActions() const
     {
+        if (!Domain->RevertAcquireActions.IsValid())
+        {
+            return nullptr;
+        }
         return [&]{
             auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Money::Model::FEzAcquireAction>>>();
             for (auto Value : *Domain->RevertAcquireActions) {

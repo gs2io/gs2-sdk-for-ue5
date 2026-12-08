@@ -18,9 +18,11 @@
 #include "Chat/Domain/EzGs2Chat.h"
 #include "Chat/Model/Gs2ChatRoom.h"
 #include "Chat/Model/Gs2ChatSubscribe.h"
+#include "Chat/Model/Gs2ChatPostBan.h"
 #include "Core/Model/Gs2AccessToken.h"
 #include "Chat/Model/Gs2ChatRoom.h"
 #include "Chat/Model/Gs2ChatSubscribe.h"
+#include "Chat/Model/Gs2ChatPostBan.h"
 #include "Core/BpGs2Constant.h"
 
 FGs2ChatRoom UGs2ChatUserFunctionLibrary::Room(
@@ -83,6 +85,26 @@ FGs2ChatOwnSubscribe UGs2ChatUserFunctionLibrary::OwnSubscribe(
     }
     Return.Value = User.Value->Subscribe(
         RoomName
+    );
+    return Return;
+}
+
+FGs2ChatOwnPostBan UGs2ChatUserFunctionLibrary::OwnPostBan(
+    FGs2ChatOwnUser User,
+    FString PostBanName
+)
+{
+    FGs2ChatOwnPostBan Return;
+    if (User.Value == nullptr) {
+        UE_LOG(BpGs2Log, Error, TEXT("[UGs2ChatUserFunctionLibrary::OwnPostBan] User parameter specification is missing."))
+        return Return;
+    }
+    if (PostBanName == "") {
+        UE_LOG(BpGs2Log, Error, TEXT("[UGs2ChatUserFunctionLibrary::OwnPostBan] PostBanName parameter specification is missing."))
+        return Return;
+    }
+    Return.Value = User.Value->PostBan(
+        PostBanName
     );
     return Return;
 }

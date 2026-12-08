@@ -102,6 +102,10 @@ namespace Gs2::Chat::Task::Rest
             {
                 JsonRootObject->SetNumberField(TEXT("messageLifeTimeDays"), this->Request->GetMessageLifeTimeDays().GetValue());
             }
+            if (this->Request->GetEnableBackendPostBan().IsSet())
+            {
+                JsonRootObject->SetBoolField(TEXT("enableBackendPostBan"), this->Request->GetEnableBackendPostBan().GetValue());
+            }
             if (this->Request->GetPostMessageScript() != nullptr && this->Request->GetPostMessageScript().IsValid())
             {
                 JsonRootObject->SetObjectField(TEXT("postMessageScript"), this->Request->GetPostMessageScript()->ToJson());

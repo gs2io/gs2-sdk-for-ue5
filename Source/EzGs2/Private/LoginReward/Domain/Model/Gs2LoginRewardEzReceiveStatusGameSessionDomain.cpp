@@ -21,6 +21,10 @@ namespace Gs2::UE5::LoginReward::Domain::Model
 
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::LoginReward::Model::FEzAcquireAction>>> FEzReceiveStatusGameSessionDomain::RevertAcquireActions() const
     {
+        if (!Domain->RevertAcquireActions.IsValid())
+        {
+            return nullptr;
+        }
         return [&]{
             auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::LoginReward::Model::FEzAcquireAction>>>();
             for (auto Value : *Domain->RevertAcquireActions) {

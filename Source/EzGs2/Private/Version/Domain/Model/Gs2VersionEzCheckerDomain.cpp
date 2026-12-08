@@ -26,6 +26,10 @@ namespace Gs2::UE5::Version::Domain::Model
 
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Version::Model::FEzStatus>>> FEzCheckerDomain::Warnings() const
     {
+        if (!Domain->Warnings.IsValid())
+        {
+            return nullptr;
+        }
         return [&]{
             auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Version::Model::FEzStatus>>>();
             for (auto Value : *Domain->Warnings) {
@@ -41,6 +45,10 @@ namespace Gs2::UE5::Version::Domain::Model
 
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Version::Model::FEzStatus>>> FEzCheckerDomain::Errors() const
     {
+        if (!Domain->Errors.IsValid())
+        {
+            return nullptr;
+        }
         return [&]{
             auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Version::Model::FEzStatus>>>();
             for (auto Value : *Domain->Errors) {

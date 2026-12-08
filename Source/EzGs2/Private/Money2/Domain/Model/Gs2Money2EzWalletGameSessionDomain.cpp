@@ -21,6 +21,10 @@ namespace Gs2::UE5::Money2::Domain::Model
 
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Money2::Model::FEzDepositTransaction>>> FEzWalletGameSessionDomain::WithdrawTransactions() const
     {
+        if (!Domain->WithdrawTransactions.IsValid())
+        {
+            return nullptr;
+        }
         return [&]{
             auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Money2::Model::FEzDepositTransaction>>>();
             for (auto Value : *Domain->WithdrawTransactions) {
@@ -36,6 +40,10 @@ namespace Gs2::UE5::Money2::Domain::Model
 
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Money2::Model::FEzAcquireAction>>> FEzWalletGameSessionDomain::RevertAcquireActions() const
     {
+        if (!Domain->RevertAcquireActions.IsValid())
+        {
+            return nullptr;
+        }
         return [&]{
             auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Money2::Model::FEzAcquireAction>>>();
             for (auto Value : *Domain->RevertAcquireActions) {

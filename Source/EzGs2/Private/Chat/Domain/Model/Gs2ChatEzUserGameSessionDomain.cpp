@@ -148,6 +148,31 @@ namespace Gs2::UE5::Chat::Domain::Model
         );
     }
 
+    Gs2::UE5::Chat::Domain::Iterator::FEzDescribePostBansIteratorPtr FEzUserGameSessionDomain::PostBans(
+    ) const
+    {
+        return MakeShared<Gs2::UE5::Chat::Domain::Iterator::FEzDescribePostBansIterator>(
+            Domain,
+            GameSession,
+            ConnectionValue
+        );
+    }
+
+    Gs2::Core::Domain::CallbackID FEzUserGameSessionDomain::SubscribePostBans(TFunction<void()> Callback)
+    {
+        return Domain->SubscribePostBans(
+            Callback
+        );
+    }
+
+    void FEzUserGameSessionDomain::UnsubscribePostBans(
+            Gs2::Core::Domain::CallbackID CallbackId)
+    {
+        Domain->UnsubscribePostBans(
+            CallbackId
+        );
+    }
+
     Gs2::UE5::Chat::Domain::Model::FEzRoomGameSessionDomainPtr FEzUserGameSessionDomain::Room(
         const FString RoomName,
         const TOptional<FString> Password
@@ -170,6 +195,19 @@ namespace Gs2::UE5::Chat::Domain::Model
         return MakeShared<Gs2::UE5::Chat::Domain::Model::FEzSubscribeGameSessionDomain>(
             Domain->Subscribe(
                 RoomName
+            ),
+            GameSession,
+            ConnectionValue
+        );
+    }
+
+    Gs2::UE5::Chat::Domain::Model::FEzPostBanGameSessionDomainPtr FEzUserGameSessionDomain::PostBan(
+        const FString PostBanName
+    ) const
+    {
+        return MakeShared<Gs2::UE5::Chat::Domain::Model::FEzPostBanGameSessionDomain>(
+            Domain->PostBan(
+                PostBanName
             ),
             GameSession,
             ConnectionValue

@@ -70,10 +70,15 @@ namespace Gs2::Mission::Domain::Model
 
         public:
         TSharedPtr<TArray<TSharedPtr<Gs2::Mission::Model::FComplete>>> ChangedCompletes;
+        TSharedPtr<TArray<TSharedPtr<Gs2::Mission::Model::FCompletedMissionTask>>> NewlyCompletedMissionTasks;
         TOptional<FString> NextPageToken;
         TSharedPtr<TArray<TSharedPtr<Gs2::Mission::Model::FComplete>>> GetChangedCompletes() const
         {
             return ChangedCompletes;
+        }
+        TSharedPtr<TArray<TSharedPtr<Gs2::Mission::Model::FCompletedMissionTask>>> GetNewlyCompletedMissionTasks() const
+        {
+            return NewlyCompletedMissionTasks;
         }
         TOptional<FString> GetNextPageToken() const
         {

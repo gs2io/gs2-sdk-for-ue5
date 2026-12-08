@@ -60,6 +60,11 @@ namespace Gs2::Idle::Domain::Model
         const Gs2::Idle::FGs2IdleRestClientPtr Client;
 
         public:
+        TSharedPtr<TArray<TSharedPtr<Gs2::Idle::Model::FAcquireAction>>> RevertAcquireActions;
+        TSharedPtr<TArray<TSharedPtr<Gs2::Idle::Model::FAcquireAction>>> GetRevertAcquireActions() const
+        {
+            return RevertAcquireActions;
+        }
         TOptional<FString> NamespaceName;
         Gs2::Auth::Model::FAccessTokenPtr AccessToken;
         TOptional<FString> UserId() const { return AccessToken->GetUserId(); }

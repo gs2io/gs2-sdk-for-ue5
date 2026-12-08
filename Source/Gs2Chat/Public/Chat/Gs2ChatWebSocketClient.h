@@ -102,6 +102,14 @@
 #include "Task/WebSocket/UnsubscribeTask.h"
 #include "Request/UnsubscribeByUserIdRequest.h"
 #include "Task/WebSocket/UnsubscribeByUserIdTask.h"
+#include "Request/DescribePostBansRequest.h"
+#include "Task/WebSocket/DescribePostBansTask.h"
+#include "Request/DescribePostBansByUserIdRequest.h"
+#include "Task/WebSocket/DescribePostBansByUserIdTask.h"
+#include "Request/AddPostBanByUserIdRequest.h"
+#include "Task/WebSocket/AddPostBanByUserIdTask.h"
+#include "Request/DeletePostBanByUserIdRequest.h"
+#include "Task/WebSocket/DeletePostBanByUserIdTask.h"
 #include "Request/DescribeCategoryModelsRequest.h"
 #include "Task/WebSocket/DescribeCategoryModelsTask.h"
 #include "Request/GetCategoryModelRequest.h"
@@ -304,6 +312,22 @@ namespace Gs2::Chat
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FUnsubscribeByUserIdTask>> UnsubscribeByUserId(
             const Request::FUnsubscribeByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FDescribePostBansTask>> DescribePostBans(
+            const Request::FDescribePostBansRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FDescribePostBansByUserIdTask>> DescribePostBansByUserId(
+            const Request::FDescribePostBansByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FAddPostBanByUserIdTask>> AddPostBanByUserId(
+            const Request::FAddPostBanByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FDeletePostBanByUserIdTask>> DeletePostBanByUserId(
+            const Request::FDeletePostBanByUserIdRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeCategoryModelsTask>> DescribeCategoryModels(

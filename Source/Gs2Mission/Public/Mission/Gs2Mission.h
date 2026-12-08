@@ -31,6 +31,7 @@
 #include "Model/MissionTaskModel.h"
 #include "Model/MissionTaskModelMaster.h"
 #include "Model/ScopedValue.h"
+#include "Model/CompletedMissionTask.h"
 #include "Model/TargetCounterModel.h"
 #include "Model/AcquireAction.h"
 #include "Model/ConsumeAction.h"

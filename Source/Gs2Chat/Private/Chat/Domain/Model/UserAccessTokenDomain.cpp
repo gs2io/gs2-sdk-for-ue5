@@ -31,12 +31,15 @@
 #include "Chat/Domain/Model/MessageAccessToken.h"
 #include "Chat/Domain/Model/Subscribe.h"
 #include "Chat/Domain/Model/SubscribeAccessToken.h"
+#include "Chat/Domain/Model/PostBan.h"
+#include "Chat/Domain/Model/PostBanAccessToken.h"
 #include "Chat/Domain/Model/CategoryModel.h"
 #include "Chat/Domain/Model/CategoryModelMaster.h"
 #include "Chat/Domain/Model/CurrentModelMaster.h"
 #include "Chat/Domain/Model/User.h"
 #include "Chat/Domain/Model/UserAccessToken.h"
 #include "Chat/Model/Cache/Room.h"
+#include "Chat/Model/Cache/PostBan.h"
 #include "Chat/Model/Cache/Message.h"
 #include "Chat/Model/Cache/Subscribe.h"
 
@@ -308,6 +311,151 @@ namespace Gs2::Chat::Domain::Model
             NamespaceName,
             AccessToken,
             RoomName == TEXT("") ? TOptional<FString>() : TOptional<FString>(RoomName)
+        );
+    }
+
+    Gs2::Chat::Domain::Iterator::FDescribePostBansIteratorPtr FUserAccessTokenDomain::PostBans(
+    ) const
+    {
+        return MakeShared<Gs2::Chat::Domain::Iterator::FDescribePostBansIterator>(
+            Gs2,
+            Client,
+            NamespaceName,
+            AccessToken
+        );
+    }
+
+    Gs2::Core::Domain::CallbackID FUserAccessTokenDomain::SubscribePostBans(
+    TFunction<void()> Callback
+    )
+    {
+        return Gs2->Cache->ListSubscribe(
+            Gs2::Chat::Model::FPostBan::TypeName,
+            Gs2::Chat::Model::Cache::FPostBanCache::CreateCacheParentKey(
+                NamespaceName,
+                AccessToken.IsValid() ? AccessToken->GetUserId() : TOptional<FString>(),
+                AccessToken.IsValid() ? AccessToken->GetTimeOffset() : TOptional<int32>()
+            ),
+            Callback,
+            Callback
+        );
+    }
+    void FUserAccessTokenDomain::UnsubscribePostBans(
+        Gs2::Core::Domain::CallbackID CallbackID
+    )
+    {
+        Gs2->Cache->ListUnsubscribe(
+            Gs2::Chat::Model::FPostBan::TypeName,
+            Gs2::Chat::Model::Cache::FPostBanCache::CreateCacheParentKey(
+                NamespaceName,
+                AccessToken.IsValid() ? AccessToken->GetUserId() : TOptional<FString>(),
+                AccessToken.IsValid() ? AccessToken->GetTimeOffset() : TOptional<int32>()
+            ),
+            CallbackID
+        );
+    }
+    class FUserAccessTokenDomain::FCollectPostBansTask : public Gs2::Core::Util::TGs2Future<TArray<Gs2::Chat::Model::FPostBanPtr>>, public TSharedFromThis<FCollectPostBansTask>
+    {
+        const TSharedPtr<FUserAccessTokenDomain> Self;
+        const TFunction<void(TArray<Gs2::Chat::Model::FPostBanPtr>)> OnCollected;
+
+    public:
+        explicit FCollectPostBansTask(const TSharedPtr<FUserAccessTokenDomain>& Self, TFunction<void(TArray<Gs2::Chat::Model::FPostBanPtr>)> OnCollected) : Self(Self), OnCollected(OnCollected) {}
+        FCollectPostBansTask(const FCollectPostBansTask& From) : TGs2Future(From), Self(From.Self), OnCollected(From.OnCollected) {}
+        virtual Gs2::Core::Model::FGs2ErrorPtr Action(TSharedPtr<TSharedPtr<TArray<Gs2::Chat::Model::FPostBanPtr>>> Result) override
+        {
+            TArray<Gs2::Chat::Model::FPostBanPtr> Items;
+            auto Iterator = Self->PostBans()->begin();
+            while (Iterator.HasNext())
+            {
+                if (Iterator.IsError()) return Iterator.Error();
+                if (Iterator.IsCurrentValid()) Items.Add(Iterator.Current());
+                ++Iterator;
+            }
+            if (Iterator.IsError()) return Iterator.Error();
+            *Result = MakeShared<TArray<Gs2::Chat::Model::FPostBanPtr>>(Items);
+            if (OnCollected) OnCollected(Items);
+            return nullptr;
+        }
+    };
+
+    Gs2::Core::Domain::CallbackID FUserAccessTokenDomain::SubscribePostBans(
+        TFunction<void(TArray<Gs2::Chat::Model::FPostBanPtr>)> Callback
+    )
+    {
+        const TWeakPtr<Gs2::Core::Domain::FGs2> WeakGs2 = this->Gs2;
+        const TWeakPtr<Chat::Domain::FGs2ChatDomain> WeakService = this->Service;
+        const auto SourceToken = this->AccessToken;
+        const TOptional<FString> RegisteredUserId = SourceToken.IsValid() ? TOptional<FString>(SourceToken->GetUserId()) : TOptional<FString>();
+        const int32 RegisteredTimeOffset = SourceToken.IsValid() ? SourceToken->GetTimeOffset().Get(0) : 0;
+        const auto QueryNamespaceName = NamespaceName;
+        const auto Parent = Gs2::Chat::Model::Cache::FPostBanCache::CreateCacheParentKey(
+        NamespaceName,
+        AccessToken.IsValid() ? AccessToken->GetUserId() : TOptional<FString>(),
+        AccessToken.IsValid() ? AccessToken->GetTimeOffset() : TOptional<int32>()
+    );
+        return Gs2->Cache->ListSubscribeTyped(
+            Gs2::Chat::Model::FPostBan::TypeName,
+            Parent,
+            [Callback, WeakGs2](const TArray<FGs2ObjectPtr>& Values)
+            {
+                if (!WeakGs2.Pin().IsValid()) return;
+                TArray<Gs2::Chat::Model::FPostBanPtr> TypedValues;
+                for (const auto& Value : Values) if (Value.IsValid()) TypedValues.Add(StaticCastSharedPtr<Gs2::Chat::Model::FPostBan>(Value));
+                Callback(TypedValues);
+            },
+            [WeakGs2, WeakService, Callback, QueryNamespaceName, SourceToken, RegisteredUserId, RegisteredTimeOffset]()
+            {
+                const auto Owner = WeakGs2.Pin();
+                if (!Owner.IsValid() || !SourceToken.IsValid() || !RegisteredUserId.IsSet()) return;
+                const auto TokenSnapshot = MakeShared<Gs2::Auth::Model::FAccessToken>(*SourceToken);
+                if (TokenSnapshot->GetUserId() != RegisteredUserId || TokenSnapshot->GetTimeOffset().Get(0) != RegisteredTimeOffset) return;
+                const auto Domain = MakeShared<FUserAccessTokenDomain>(Owner, WeakService.Pin(), QueryNamespaceName, TokenSnapshot);
+                const auto Task = Gs2::Core::Util::New<FAsyncTask<FCollectPostBansTask>>(Domain, Callback);
+                Task->StartBackgroundTask();
+            }
+        );
+    }
+
+    void FUserAccessTokenDomain::InvalidatePostBans()
+    {
+        Gs2->Cache->ClearListCache(
+            Gs2::Chat::Model::FPostBan::TypeName,
+            Gs2::Chat::Model::Cache::FPostBanCache::CreateCacheParentKey(
+        NamespaceName,
+        AccessToken.IsValid() ? AccessToken->GetUserId() : TOptional<FString>(),
+        AccessToken.IsValid() ? AccessToken->GetTimeOffset() : TOptional<int32>()
+    )
+        );
+    }
+
+    FUserAccessTokenDomain::FSubscribePostBansWithInitialCallTask::FSubscribePostBansWithInitialCallTask(const TSharedPtr<FUserAccessTokenDomain>& Self, TFunction<void(TArray<Gs2::Chat::Model::FPostBanPtr>)> Callback) : Self(Self), Callback(Callback) {}
+    FUserAccessTokenDomain::FSubscribePostBansWithInitialCallTask::FSubscribePostBansWithInitialCallTask(const FSubscribePostBansWithInitialCallTask& From) : TGs2Future(From), Self(From.Self), Callback(From.Callback) {}
+    Gs2::Core::Model::FGs2ErrorPtr FUserAccessTokenDomain::FSubscribePostBansWithInitialCallTask::Action(TSharedPtr<TSharedPtr<Gs2::Core::Domain::CallbackID>> Result)
+    {
+        const auto Task = Gs2::Core::Util::New<FAsyncTask<FCollectPostBansTask>>(Self, TFunction<void(TArray<Gs2::Chat::Model::FPostBanPtr>)>());
+        Task->StartSynchronousTask(); Task->EnsureCompletion();
+        if (Task->GetTask().IsError()) return Task->GetTask().Error();
+        const auto Values = Task->GetTask().Result();
+        const auto CallbackId = Self->SubscribePostBans(Callback);
+        Callback(*Values); *Result = MakeShared<Gs2::Core::Domain::CallbackID>(CallbackId);
+        return nullptr;
+    }
+    TSharedPtr<FAsyncTask<FUserAccessTokenDomain::FSubscribePostBansWithInitialCallTask>> FUserAccessTokenDomain::SubscribePostBansWithInitialCall(TFunction<void(TArray<Gs2::Chat::Model::FPostBanPtr>)> Callback)
+    {
+        return Gs2::Core::Util::New<FAsyncTask<FSubscribePostBansWithInitialCallTask>>(this->AsShared(), Callback);
+    }
+
+    TSharedPtr<Gs2::Chat::Domain::Model::FPostBanAccessTokenDomain> FUserAccessTokenDomain::PostBan(
+        const FString PostBanName
+    )
+    {
+        return MakeShared<Gs2::Chat::Domain::Model::FPostBanAccessTokenDomain>(
+            Gs2,
+            Service,
+            NamespaceName,
+            AccessToken,
+            PostBanName == TEXT("") ? TOptional<FString>() : TOptional<FString>(PostBanName)
         );
     }
 

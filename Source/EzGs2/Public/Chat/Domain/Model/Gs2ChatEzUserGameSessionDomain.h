@@ -21,11 +21,14 @@
 #include "Chat/Model/Gs2ChatEzRoom.h"
 #include "Chat/Model/Gs2ChatEzMessage.h"
 #include "Chat/Model/Gs2ChatEzSubscribe.h"
+#include "Chat/Model/Gs2ChatEzPostBan.h"
 #include "Chat/Model/Gs2ChatEzCategoryModel.h"
 #include "Chat/Model/Gs2ChatEzNotificationType.h"
 #include "Gs2ChatEzRoomGameSessionDomain.h"
 #include "Gs2ChatEzSubscribeGameSessionDomain.h"
 #include "Chat/Domain/Iterator/Gs2ChatEzDescribeSubscribesIterator.h"
+#include "Gs2ChatEzPostBanGameSessionDomain.h"
+#include "Chat/Domain/Iterator/Gs2ChatEzDescribePostBansIterator.h"
 #include "Gs2ChatEzUserGameSessionDomain.h"
 #include "Core/EzTransactionGameSessionDomain.h"
 #include "Util/Net/GameSession.h"
@@ -93,6 +96,14 @@ namespace Gs2::UE5::Chat::Domain::Model
         void UnsubscribeSubscribes(
                 Gs2::Core::Domain::CallbackID CallbackId);
 
+        Gs2::UE5::Chat::Domain::Iterator::FEzDescribePostBansIteratorPtr PostBans(
+        ) const;
+
+        Gs2::Core::Domain::CallbackID SubscribePostBans(TFunction<void()> Callback);
+
+        void UnsubscribePostBans(
+                Gs2::Core::Domain::CallbackID CallbackId);
+
         Gs2::UE5::Chat::Domain::Model::FEzRoomGameSessionDomainPtr Room(
             const FString RoomName,
             const TOptional<FString> Password = TOptional<FString>()
@@ -100,6 +111,10 @@ namespace Gs2::UE5::Chat::Domain::Model
 
         Gs2::UE5::Chat::Domain::Model::FEzSubscribeGameSessionDomainPtr Subscribe(
             const FString RoomName
+        ) const;
+
+        Gs2::UE5::Chat::Domain::Model::FEzPostBanGameSessionDomainPtr PostBan(
+            const FString PostBanName
         ) const;
 
     };

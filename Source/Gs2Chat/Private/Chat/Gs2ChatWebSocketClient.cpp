@@ -397,6 +397,42 @@ namespace Gs2::Chat
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::WebSocket::FDescribePostBansTask>> FGs2ChatWebSocketClient::DescribePostBans(
+        const Request::FDescribePostBansRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FDescribePostBansTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FDescribePostBansByUserIdTask>> FGs2ChatWebSocketClient::DescribePostBansByUserId(
+        const Request::FDescribePostBansByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FDescribePostBansByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FAddPostBanByUserIdTask>> FGs2ChatWebSocketClient::AddPostBanByUserId(
+        const Request::FAddPostBanByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FAddPostBanByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FDeletePostBanByUserIdTask>> FGs2ChatWebSocketClient::DeletePostBanByUserId(
+        const Request::FDeletePostBanByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FDeletePostBanByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeCategoryModelsTask>> FGs2ChatWebSocketClient::DescribeCategoryModels(
         const Request::FDescribeCategoryModelsRequestPtr Request) const
     {

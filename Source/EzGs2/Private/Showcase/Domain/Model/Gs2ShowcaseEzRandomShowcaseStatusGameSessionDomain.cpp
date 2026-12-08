@@ -21,6 +21,10 @@ namespace Gs2::UE5::Showcase::Domain::Model
 
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Showcase::Model::FEzAcquireAction>>> FEzRandomShowcaseStatusGameSessionDomain::RevertAcquireActions() const
     {
+        if (!Domain->RevertAcquireActions.IsValid())
+        {
+            return nullptr;
+        }
         return [&]{
             auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Showcase::Model::FEzAcquireAction>>>();
             for (auto Value : *Domain->RevertAcquireActions) {

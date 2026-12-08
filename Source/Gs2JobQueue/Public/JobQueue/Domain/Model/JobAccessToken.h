@@ -56,6 +56,11 @@ namespace Gs2::JobQueue::Domain::Model
         const Gs2::JobQueue::FGs2JobQueueRestClientPtr Client;
 
         public:
+        TSharedPtr<TArray<TSharedPtr<Gs2::JobQueue::Model::FAcquireAction>>> RevertAcquireActions;
+        TSharedPtr<TArray<TSharedPtr<Gs2::JobQueue::Model::FAcquireAction>>> GetRevertAcquireActions() const
+        {
+            return RevertAcquireActions;
+        }
         TOptional<bool> AutoRun;
         TOptional<bool> IsLastJob;
         Gs2::JobQueue::Model::FJobPtr Item;

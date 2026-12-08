@@ -19,14 +19,16 @@
 namespace Gs2::Mission::Result
 {
     FEvaluateCompleteByUserIdResult::FEvaluateCompleteByUserIdResult():
-        ItemValue(nullptr)
+        ItemValue(nullptr),
+        NewlyCompletedMissionTasksValue(nullptr)
     {
     }
 
     FEvaluateCompleteByUserIdResult::FEvaluateCompleteByUserIdResult(
         const FEvaluateCompleteByUserIdResult& From
     ):
-        ItemValue(From.ItemValue)
+        ItemValue(From.ItemValue),
+        NewlyCompletedMissionTasksValue(From.NewlyCompletedMissionTasksValue)
     {
     }
 
@@ -38,6 +40,14 @@ namespace Gs2::Mission::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FEvaluateCompleteByUserIdResult> FEvaluateCompleteByUserIdResult::WithNewlyCompletedMissionTasks(
+        const TSharedPtr<TArray<TSharedPtr<Model::FCompletedMissionTask>>> NewlyCompletedMissionTasks
+    )
+    {
+        this->NewlyCompletedMissionTasksValue = NewlyCompletedMissionTasks;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FComplete> FEvaluateCompleteByUserIdResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -45,6 +55,15 @@ namespace Gs2::Mission::Result
             return nullptr;
         }
         return ItemValue;
+    }
+
+    TSharedPtr<TArray<TSharedPtr<Model::FCompletedMissionTask>>> FEvaluateCompleteByUserIdResult::GetNewlyCompletedMissionTasks() const
+    {
+        if (!NewlyCompletedMissionTasksValue.IsValid())
+        {
+            return nullptr;
+        }
+        return NewlyCompletedMissionTasksValue;
     }
 
     TSharedPtr<FEvaluateCompleteByUserIdResult> FEvaluateCompleteByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -60,6 +79,19 @@ namespace Gs2::Mission::Result
                         return nullptr;
                     }
                     return Model::FComplete::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("item")));
+                 }() : nullptr)
+            ->WithNewlyCompletedMissionTasks(Data->HasField(ANSI_TO_TCHAR("newlyCompletedMissionTasks")) ? [Data]() -> TSharedPtr<TArray<Model::FCompletedMissionTaskPtr>>
+                 {
+                    if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("newlyCompletedMissionTasks")))
+                    {
+                        return nullptr;
+                    }
+                    auto v = MakeShared<TArray<Model::FCompletedMissionTaskPtr>>();
+                    for (auto JsonObjectValue : Data->GetArrayField(ANSI_TO_TCHAR("newlyCompletedMissionTasks")))
+                    {
+                        v->Add(Model::FCompletedMissionTask::FromJson(JsonObjectValue->AsObject()));
+                    }
+                    return v;
                  }() : nullptr);
     }
 
@@ -69,6 +101,15 @@ namespace Gs2::Mission::Result
         if (ItemValue != nullptr && ItemValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("item"), ItemValue->ToJson());
+        }
+        if (NewlyCompletedMissionTasksValue != nullptr && NewlyCompletedMissionTasksValue.IsValid())
+        {
+            TArray<TSharedPtr<FJsonValue>> v;
+            for (auto JsonObjectValue : *NewlyCompletedMissionTasksValue)
+            {
+                v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+            }
+            JsonRootObject->SetArrayField(TEXT("newlyCompletedMissionTasks"), v);
         }
         return JsonRootObject;
     }

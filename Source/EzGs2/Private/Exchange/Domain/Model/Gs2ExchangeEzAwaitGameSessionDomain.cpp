@@ -21,6 +21,10 @@ namespace Gs2::UE5::Exchange::Domain::Model
 
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Exchange::Model::FEzAcquireAction>>> FEzAwaitGameSessionDomain::RevertAcquireActions() const
     {
+        if (!Domain->RevertAcquireActions.IsValid())
+        {
+            return nullptr;
+        }
         return [&]{
             auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Exchange::Model::FEzAcquireAction>>>();
             for (auto Value : *Domain->RevertAcquireActions) {

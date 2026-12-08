@@ -71,6 +71,10 @@ namespace Gs2::UE5::Distributor::Domain::Model
 
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Distributor::Model::FEzBatchResultPayload>>> FEzNamespaceDomain::Results() const
     {
+        if (!Domain->Results.IsValid())
+        {
+            return nullptr;
+        }
         return [&]{
             auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Distributor::Model::FEzBatchResultPayload>>>();
             for (auto Value : *Domain->Results) {

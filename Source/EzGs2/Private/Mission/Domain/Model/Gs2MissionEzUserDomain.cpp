@@ -21,11 +21,34 @@ namespace Gs2::UE5::Mission::Domain::Model
 
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Mission::Model::FEzComplete>>> FEzUserDomain::ChangedCompletes() const
     {
+        if (!Domain->ChangedCompletes.IsValid())
+        {
+            return nullptr;
+        }
         return [&]{
             auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Mission::Model::FEzComplete>>>();
             for (auto Value : *Domain->ChangedCompletes) {
                 Result->Add(
                     Gs2::UE5::Mission::Model::FEzComplete::FromModel(
+                        Value
+                    )
+                );
+            }
+            return Result;
+        }();
+    }
+
+    TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Mission::Model::FEzCompletedMissionTask>>> FEzUserDomain::NewlyCompletedMissionTasks() const
+    {
+        if (!Domain->NewlyCompletedMissionTasks.IsValid())
+        {
+            return nullptr;
+        }
+        return [&]{
+            auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Mission::Model::FEzCompletedMissionTask>>>();
+            for (auto Value : *Domain->NewlyCompletedMissionTasks) {
+                Result->Add(
+                    Gs2::UE5::Mission::Model::FEzCompletedMissionTask::FromModel(
                         Value
                     )
                 );

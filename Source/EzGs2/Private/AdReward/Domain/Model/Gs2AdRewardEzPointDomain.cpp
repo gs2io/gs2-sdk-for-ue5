@@ -21,6 +21,10 @@ namespace Gs2::UE5::AdReward::Domain::Model
 
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::AdReward::Model::FEzAcquireAction>>> FEzPointDomain::RevertAcquireActions() const
     {
+        if (!Domain->RevertAcquireActions.IsValid())
+        {
+            return nullptr;
+        }
         return [&]{
             auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::AdReward::Model::FEzAcquireAction>>>();
             for (auto Value : *Domain->RevertAcquireActions) {

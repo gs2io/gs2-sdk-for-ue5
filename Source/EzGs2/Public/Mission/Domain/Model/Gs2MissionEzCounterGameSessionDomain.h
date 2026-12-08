@@ -30,6 +30,7 @@
 #include "Mission/Model/Gs2MissionEzMissionTaskModel.h"
 #include "Mission/Model/Gs2MissionEzTargetCounterModel.h"
 #include "Mission/Model/Gs2MissionEzScopedValue.h"
+#include "Mission/Model/Gs2MissionEzCompletedMissionTask.h"
 #include "Mission/Model/Gs2MissionEzVerifyActionResult.h"
 #include "Mission/Model/Gs2MissionEzConsumeActionResult.h"
 #include "Mission/Model/Gs2MissionEzAcquireActionResult.h"
@@ -52,6 +53,7 @@ namespace Gs2::UE5::Mission::Domain::Model
 
         public:
         TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Mission::Model::FEzComplete>>> ChangedCompletes() const;
+        TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Mission::Model::FEzCompletedMissionTask>>> NewlyCompletedMissionTasks() const;
         TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Mission::Model::FEzAcquireAction>>> RevertAcquireActions() const;
         TOptional<FString> NamespaceName() const;
         TOptional<FString> UserId() const;

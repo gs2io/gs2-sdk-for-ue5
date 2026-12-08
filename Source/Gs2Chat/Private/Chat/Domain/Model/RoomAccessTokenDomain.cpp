@@ -31,6 +31,8 @@
 #include "Chat/Domain/Model/MessageAccessToken.h"
 #include "Chat/Domain/Model/Subscribe.h"
 #include "Chat/Domain/Model/SubscribeAccessToken.h"
+#include "Chat/Domain/Model/PostBan.h"
+#include "Chat/Domain/Model/PostBanAccessToken.h"
 #include "Chat/Domain/Model/CategoryModel.h"
 #include "Chat/Domain/Model/CategoryModelMaster.h"
 #include "Chat/Domain/Model/CurrentModelMaster.h"

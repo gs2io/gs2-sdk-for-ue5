@@ -31,6 +31,10 @@ namespace Gs2::UE5::Enhance::Domain::Model
 
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Enhance::Model::FEzAcquireAction>>> FEzProgressDomain::RevertAcquireActions() const
     {
+        if (!Domain->RevertAcquireActions.IsValid())
+        {
+            return nullptr;
+        }
         return [&]{
             auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Enhance::Model::FEzAcquireAction>>>();
             for (auto Value : *Domain->RevertAcquireActions) {

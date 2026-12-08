@@ -12,6 +12,8 @@
  * on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
  * express or implied. See the License for the specific language governing
  * permissions and limitations under the License.
+ *
+ * deny overwrite
  */
 
 #if defined(_MSC_VER)
@@ -59,38 +61,11 @@ namespace Gs2::Exchange::Domain::Transaction::SpeculativeExecutor
     Gs2::Core::Model::FGs2ErrorPtr FCancelAwaitByUserIdSpeculativeExecutor::FCommitTask::Action(
         TSharedPtr<TSharedPtr<Gs2::Core::Domain::SpeculativeExecutor::FPreparedSpeculativeCommit>> Result)
     {
-        // TODO: Speculative execution not supported
-        UE_LOG(Gs2Log, Warning, TEXT("Speculative execution not supported on this action: %s"), ToCStr(FCancelAwaitByUserIdSpeculativeExecutor::Action()))
-
-        const auto Future = Domain->Exchange->Namespace(
-                Request->GetNamespaceName().IsSet() ? *Request->GetNamespaceName() : ""
-            )->AccessToken(
-                AccessToken
-            )->Await(
-                Request->GetAwaitName().IsSet() ? *Request->GetAwaitName() : ""
-            )->Model();
-        Future->StartSynchronousTask();
-        if (Future->GetTask().IsError())
+        // 投機的には実行しない（対象のモデルやドメインの形が生成の前提と合わないため）
+        *Result = Gs2::Core::Domain::SpeculativeExecutor::FPreparedSpeculativeCommit::WrapLegacy(MakeShared<TFunction<void()>>([]()
         {
-            return Future->GetTask().Error();
-        }
-        const auto Item = Future->GetTask().Result();
-
-        if (!Item.IsValid())
-        {
-            *Result = Gs2::Core::Domain::SpeculativeExecutor::FPreparedSpeculativeCommit::WrapLegacy(MakeShared<TFunction<void()>>([]{}));
             return nullptr;
-        }
-
-        Service->OnIssueTransaction.Broadcast(
-            MakeShared<Gs2::Core::Domain::Model::FIssueTransactionEvent>(
-                AccessToken,
-                Item->GetConsumeActions(),
-                Item->GetAcquireActions(),
-                1.0
-            )
-        );
-
+        }));
         return nullptr;
     }
 

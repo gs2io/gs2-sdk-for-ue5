@@ -26,6 +26,7 @@ namespace Gs2::Chat::Model
         TransactionSettingV2Value(nullptr),
         AllowCreateRoomValue(TOptional<bool>()),
         MessageLifeTimeDaysValue(TOptional<int32>()),
+        EnableBackendPostBanValue(TOptional<bool>()),
         PostMessageScriptValue(nullptr),
         CreateRoomScriptValue(nullptr),
         DeleteRoomScriptValue(nullptr),
@@ -49,6 +50,7 @@ namespace Gs2::Chat::Model
         TransactionSettingV2Value(From.TransactionSettingV2Value),
         AllowCreateRoomValue(From.AllowCreateRoomValue),
         MessageLifeTimeDaysValue(From.MessageLifeTimeDaysValue),
+        EnableBackendPostBanValue(From.EnableBackendPostBanValue),
         PostMessageScriptValue(From.PostMessageScriptValue),
         CreateRoomScriptValue(From.CreateRoomScriptValue),
         DeleteRoomScriptValue(From.DeleteRoomScriptValue),
@@ -115,6 +117,14 @@ namespace Gs2::Chat::Model
     )
     {
         this->MessageLifeTimeDaysValue = MessageLifeTimeDays;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FNamespace> FNamespace::WithEnableBackendPostBan(
+        const TOptional<bool> EnableBackendPostBan
+    )
+    {
+        this->EnableBackendPostBanValue = EnableBackendPostBan;
         return SharedThis(this);
     }
 
@@ -242,6 +252,19 @@ namespace Gs2::Chat::Model
             return FString("null");
         }
         return FString::Printf(TEXT("%d"), MessageLifeTimeDaysValue.GetValue());
+    }
+    TOptional<bool> FNamespace::GetEnableBackendPostBan() const
+    {
+        return EnableBackendPostBanValue;
+    }
+
+    FString FNamespace::GetEnableBackendPostBanString() const
+    {
+        if (!EnableBackendPostBanValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString(EnableBackendPostBanValue.GetValue() ? "true" : "false");
     }
     TSharedPtr<FScriptSetting> FNamespace::GetPostMessageScript() const
     {
@@ -411,6 +434,15 @@ namespace Gs2::Chat::Model
                     }
                     return TOptional<int32>();
                 }() : TOptional<int32>())
+            ->WithEnableBackendPostBan(Data->HasField(ANSI_TO_TCHAR("enableBackendPostBan")) ? [Data]() -> TOptional<bool>
+                {
+                    bool v;
+                    if (Data->TryGetBoolField(ANSI_TO_TCHAR("enableBackendPostBan"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<bool>();
+                }() : TOptional<bool>())
             ->WithPostMessageScript(Data->HasField(ANSI_TO_TCHAR("postMessageScript")) ? [Data]() -> Model::FScriptSettingPtr
                 {
                     if (Data->HasTypedField<EJson::Null>(ANSI_TO_TCHAR("postMessageScript")))
@@ -526,6 +558,10 @@ namespace Gs2::Chat::Model
         if (MessageLifeTimeDaysValue.IsSet())
         {
             JsonRootObject->SetNumberField(TEXT("messageLifeTimeDays"), MessageLifeTimeDaysValue.GetValue());
+        }
+        if (EnableBackendPostBanValue.IsSet())
+        {
+            JsonRootObject->SetBoolField(TEXT("enableBackendPostBan"), EnableBackendPostBanValue.GetValue());
         }
         if (PostMessageScriptValue != nullptr && PostMessageScriptValue.IsValid())
         {

@@ -21,6 +21,10 @@ namespace Gs2::UE5::Schedule::Domain::Model
 
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Schedule::Model::FEzAcquireAction>>> FEzTriggerDomain::RevertAcquireActions() const
     {
+        if (!Domain->RevertAcquireActions.IsValid())
+        {
+            return nullptr;
+        }
         return [&]{
             auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Schedule::Model::FEzAcquireAction>>>();
             for (auto Value : *Domain->RevertAcquireActions) {

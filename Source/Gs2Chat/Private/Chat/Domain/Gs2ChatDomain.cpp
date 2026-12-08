@@ -29,6 +29,7 @@
 #include "Chat/Domain/Model/Room.h"
 #include "Chat/Domain/Model/Message.h"
 #include "Chat/Domain/Model/Subscribe.h"
+#include "Chat/Domain/Model/PostBan.h"
 #include "Chat/Domain/Model/CategoryModel.h"
 #include "Chat/Domain/Model/CategoryModelMaster.h"
 #include "Chat/Domain/Model/CurrentModelMaster.h"
@@ -40,8 +41,10 @@
 #include "Chat/Model/Cache/CategoryModel.h"
 #include "Chat/Model/Cache/CategoryModelMaster.h"
 #include "Chat/Model/Cache/Room.h"
+#include "Chat/Model/Cache/PostBan.h"
 #include "Chat/Model/Cache/Message.h"
 #include "Chat/Model/Cache/Subscribe.h"
+#include "Chat/Model/Cache/PostBan.h"
 
 #include "Core/Domain/Gs2.h"
 
@@ -573,6 +576,24 @@ namespace Gs2::Chat::Domain
         const FString Kind,
         const FString Payload
     ) {
+        TSharedPtr<FJsonObject> PayloadJson;
+        if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(Payload);
+            !FJsonSerializer::Deserialize(JsonReader, PayloadJson) || !PayloadJson.IsValid())
+        {
+            return TOptional<FString>();
+        }
+        if (Kind == "postBan") {
+            const auto Item = Gs2::Chat::Model::FPostBan::FromJson(PayloadJson);
+            if (!Item.IsValid()) return TOptional<FString>();
+            const auto ParentKey = Gs2::Chat::Model::Cache::FPostBanCache::PutUserData(
+                Gs2->Cache,
+                NamespaceName,
+                UserId,
+                TimeOffset,
+                Item
+            );
+            return ParentKey.IsEmpty() ? TOptional<FString>() : TOptional<FString>(ParentKey);
+        }
         return TOptional<FString>();
     }
 
@@ -581,6 +602,10 @@ namespace Gs2::Chat::Domain
         const FString Kind,
         const FString ParentKey
     ) {
+        if (Kind == "postBan") {
+            Gs2->Cache->SetListCached(Gs2::Chat::Model::FPostBan::TypeName, ParentKey);
+            return true;
+        }
         return false;
     }
 

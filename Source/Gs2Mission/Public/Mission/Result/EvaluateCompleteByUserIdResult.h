@@ -18,12 +18,14 @@
 
 #include "CoreMinimal.h"
 #include "../Model/Complete.h"
+#include "../Model/CompletedMissionTask.h"
 
 namespace Gs2::Mission::Result
 {
     class GS2MISSION_API FEvaluateCompleteByUserIdResult final : public TSharedFromThis<FEvaluateCompleteByUserIdResult>
     {
         TSharedPtr<Model::FComplete> ItemValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FCompletedMissionTask>>> NewlyCompletedMissionTasksValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Mission::Result
         ~FEvaluateCompleteByUserIdResult() = default;
 
         TSharedPtr<FEvaluateCompleteByUserIdResult> WithItem(const TSharedPtr<Model::FComplete> Item);
+        TSharedPtr<FEvaluateCompleteByUserIdResult> WithNewlyCompletedMissionTasks(const TSharedPtr<TArray<TSharedPtr<Model::FCompletedMissionTask>>> NewlyCompletedMissionTasks);
 
         TSharedPtr<Model::FComplete> GetItem() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FCompletedMissionTask>>> GetNewlyCompletedMissionTasks() const;
 
         static TSharedPtr<FEvaluateCompleteByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

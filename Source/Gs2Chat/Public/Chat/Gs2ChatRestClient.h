@@ -102,6 +102,14 @@
 #include "Task/Rest/UnsubscribeTask.h"
 #include "Request/UnsubscribeByUserIdRequest.h"
 #include "Task/Rest/UnsubscribeByUserIdTask.h"
+#include "Request/DescribePostBansRequest.h"
+#include "Task/Rest/DescribePostBansTask.h"
+#include "Request/DescribePostBansByUserIdRequest.h"
+#include "Task/Rest/DescribePostBansByUserIdTask.h"
+#include "Request/AddPostBanByUserIdRequest.h"
+#include "Task/Rest/AddPostBanByUserIdTask.h"
+#include "Request/DeletePostBanByUserIdRequest.h"
+#include "Task/Rest/DeletePostBanByUserIdTask.h"
 #include "Request/DescribeCategoryModelsRequest.h"
 #include "Task/Rest/DescribeCategoryModelsTask.h"
 #include "Request/GetCategoryModelRequest.h"
@@ -304,6 +312,22 @@ namespace Gs2::Chat
 
         TSharedPtr<FAsyncTask<Task::Rest::FUnsubscribeByUserIdTask>> UnsubscribeByUserId(
             const Request::FUnsubscribeByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FDescribePostBansTask>> DescribePostBans(
+            const Request::FDescribePostBansRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FDescribePostBansByUserIdTask>> DescribePostBansByUserId(
+            const Request::FDescribePostBansByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FAddPostBanByUserIdTask>> AddPostBanByUserId(
+            const Request::FAddPostBanByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FDeletePostBanByUserIdTask>> DeletePostBanByUserId(
+            const Request::FDeletePostBanByUserIdRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::Rest::FDescribeCategoryModelsTask>> DescribeCategoryModels(

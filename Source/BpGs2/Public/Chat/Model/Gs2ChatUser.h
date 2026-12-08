@@ -62,4 +62,10 @@ class BPGS2_API UGs2ChatUserFunctionLibrary : public UBlueprintFunctionLibrary
         FGs2ChatOwnUser User,
         FString RoomName
     );
+
+    UFUNCTION(BlueprintCallable, DisplayName="Gs2::Chat::OwnPostBan", Category="Game Server Services|GS2-Chat|Namespace|User|PostBan", meta=(WorldContext="WorldContextObject"))
+    static UPARAM(DisplayName="PostBan") FGs2ChatOwnPostBan OwnPostBan(
+        FGs2ChatOwnUser User,
+        FString PostBanName
+    );
 };

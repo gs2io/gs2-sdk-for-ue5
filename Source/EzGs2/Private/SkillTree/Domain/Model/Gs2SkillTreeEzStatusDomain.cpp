@@ -21,6 +21,10 @@ namespace Gs2::UE5::SkillTree::Domain::Model
 
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::SkillTree::Model::FEzAcquireAction>>> FEzStatusDomain::RevertAcquireActions() const
     {
+        if (!Domain->RevertAcquireActions.IsValid())
+        {
+            return nullptr;
+        }
         return [&]{
             auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::SkillTree::Model::FEzAcquireAction>>>();
             for (auto Value : *Domain->RevertAcquireActions) {

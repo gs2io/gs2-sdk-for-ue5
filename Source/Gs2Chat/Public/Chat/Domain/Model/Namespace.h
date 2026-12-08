@@ -29,6 +29,8 @@
 #include "Chat/Domain/Iterator/DescribeSubscribesIterator.h"
 #include "Chat/Domain/Iterator/DescribeSubscribesByUserIdIterator.h"
 #include "Chat/Domain/Iterator/DescribeSubscribesByRoomNameIterator.h"
+#include "Chat/Domain/Iterator/DescribePostBansIterator.h"
+#include "Chat/Domain/Iterator/DescribePostBansByUserIdIterator.h"
 #include "Chat/Domain/Iterator/DescribeCategoryModelsIterator.h"
 #include "Chat/Domain/Iterator/DescribeCategoryModelMastersIterator.h"
 
@@ -53,6 +55,8 @@ namespace Gs2::Chat::Domain::Model
     class FMessageAccessTokenDomain;
     class FSubscribeDomain;
     class FSubscribeAccessTokenDomain;
+    class FPostBanDomain;
+    class FPostBanAccessTokenDomain;
     class FCategoryModelDomain;
     class FCategoryModelMasterDomain;
     class FCurrentModelMasterDomain;

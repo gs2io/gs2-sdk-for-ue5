@@ -61,6 +61,11 @@ namespace Gs2::SerialKey::Domain::Model
         const Gs2::SerialKey::FGs2SerialKeyRestClientPtr Client;
 
         public:
+        TSharedPtr<TArray<TSharedPtr<Gs2::SerialKey::Model::FAcquireAction>>> RevertAcquireActions;
+        TSharedPtr<TArray<TSharedPtr<Gs2::SerialKey::Model::FAcquireAction>>> GetRevertAcquireActions() const
+        {
+            return RevertAcquireActions;
+        }
         TOptional<FString> Url;
         TOptional<FString> GetUrl() const
         {

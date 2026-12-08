@@ -35,6 +35,10 @@ namespace Gs2::UE5::Buff::Domain::Model
 
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Buff::Model::FEzBuffEntryModel>>> FEzBuffGameSessionDomain::GetBuffEntryModels() const
     {
+        if (!Domain->BuffEntryModels.IsValid())
+        {
+            return nullptr;
+        }
         return [&]{
             auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Buff::Model::FEzBuffEntryModel>>>();
             for (auto Value : *Domain->BuffEntryModels) {

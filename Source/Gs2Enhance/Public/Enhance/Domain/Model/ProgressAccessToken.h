@@ -64,6 +64,11 @@ namespace Gs2::Enhance::Domain::Model
         const Gs2::Enhance::FGs2EnhanceRestClientPtr Client;
 
         public:
+        TSharedPtr<TArray<TSharedPtr<Gs2::Enhance::Model::FAcquireAction>>> RevertAcquireActions;
+        TSharedPtr<TArray<TSharedPtr<Gs2::Enhance::Model::FAcquireAction>>> GetRevertAcquireActions() const
+        {
+            return RevertAcquireActions;
+        }
         TOptional<int64> AcquireExperience;
         TOptional<float> BonusRate;
         TOptional<int64> GetAcquireExperience() const

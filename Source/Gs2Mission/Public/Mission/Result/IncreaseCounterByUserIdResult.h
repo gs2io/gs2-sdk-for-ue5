@@ -19,6 +19,7 @@
 #include "CoreMinimal.h"
 #include "../Model/Counter.h"
 #include "../Model/Complete.h"
+#include "../Model/CompletedMissionTask.h"
 
 namespace Gs2::Mission::Result
 {
@@ -26,6 +27,7 @@ namespace Gs2::Mission::Result
     {
         TSharedPtr<Model::FCounter> ItemValue;
         TSharedPtr<TArray<TSharedPtr<Model::FComplete>>> ChangedCompletesValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FCompletedMissionTask>>> NewlyCompletedMissionTasksValue;
         
     public:
         
@@ -37,9 +39,11 @@ namespace Gs2::Mission::Result
 
         TSharedPtr<FIncreaseCounterByUserIdResult> WithItem(const TSharedPtr<Model::FCounter> Item);
         TSharedPtr<FIncreaseCounterByUserIdResult> WithChangedCompletes(const TSharedPtr<TArray<TSharedPtr<Model::FComplete>>> ChangedCompletes);
+        TSharedPtr<FIncreaseCounterByUserIdResult> WithNewlyCompletedMissionTasks(const TSharedPtr<TArray<TSharedPtr<Model::FCompletedMissionTask>>> NewlyCompletedMissionTasks);
 
         TSharedPtr<Model::FCounter> GetItem() const;
         TSharedPtr<TArray<TSharedPtr<Model::FComplete>>> GetChangedCompletes() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FCompletedMissionTask>>> GetNewlyCompletedMissionTasks() const;
 
         static TSharedPtr<FIncreaseCounterByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -30,6 +30,8 @@
 #include "Chat/Domain/Iterator/DescribeSubscribesIterator.h"
 #include "Chat/Domain/Iterator/DescribeSubscribesByUserIdIterator.h"
 #include "Chat/Domain/Iterator/DescribeSubscribesByRoomNameIterator.h"
+#include "Chat/Domain/Iterator/DescribePostBansIterator.h"
+#include "Chat/Domain/Iterator/DescribePostBansByUserIdIterator.h"
 #include "Chat/Domain/Iterator/DescribeCategoryModelsIterator.h"
 #include "Chat/Domain/Iterator/DescribeCategoryModelMastersIterator.h"
 
@@ -54,6 +56,8 @@ namespace Gs2::Chat::Domain::Model
     class FMessageAccessTokenDomain;
     class FSubscribeDomain;
     class FSubscribeAccessTokenDomain;
+    class FPostBanDomain;
+    class FPostBanAccessTokenDomain;
     class FCategoryModelDomain;
     class FCategoryModelMasterDomain;
     class FCurrentModelMasterDomain;
@@ -165,6 +169,45 @@ namespace Gs2::Chat::Domain::Model
 
         TSharedPtr<Gs2::Chat::Domain::Model::FSubscribeAccessTokenDomain> Subscribe(
             const FString RoomName
+        );
+
+        Gs2::Chat::Domain::Iterator::FDescribePostBansIteratorPtr PostBans(
+        ) const;
+
+        Gs2::Core::Domain::CallbackID SubscribePostBans(
+            TFunction<void()> Callback
+        );
+
+        class FCollectPostBansTask;
+
+        Gs2::Core::Domain::CallbackID SubscribePostBans(
+            TFunction<void(TArray<Gs2::Chat::Model::FPostBanPtr>)> Callback
+        );
+
+        void InvalidatePostBans();
+
+        class GS2CHAT_API FSubscribePostBansWithInitialCallTask final :
+            public Gs2::Core::Util::TGs2Future<Gs2::Core::Domain::CallbackID>,
+            public TSharedFromThis<FSubscribePostBansWithInitialCallTask>
+        {
+            const TSharedPtr<FUserAccessTokenDomain> Self;
+            const TFunction<void(TArray<Gs2::Chat::Model::FPostBanPtr>)> Callback;
+
+        public:
+            FSubscribePostBansWithInitialCallTask(const TSharedPtr<FUserAccessTokenDomain>& Self, TFunction<void(TArray<Gs2::Chat::Model::FPostBanPtr>)> Callback);
+            FSubscribePostBansWithInitialCallTask(const FSubscribePostBansWithInitialCallTask& From);
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(TSharedPtr<TSharedPtr<Gs2::Core::Domain::CallbackID>> Result) override;
+        };
+
+        TSharedPtr<FAsyncTask<FSubscribePostBansWithInitialCallTask>> SubscribePostBansWithInitialCall(
+            TFunction<void(TArray<Gs2::Chat::Model::FPostBanPtr>)> Callback
+        );
+        void UnsubscribePostBans(
+            Gs2::Core::Domain::CallbackID CallbackID
+        );
+
+        TSharedPtr<Gs2::Chat::Domain::Model::FPostBanAccessTokenDomain> PostBan(
+            const FString PostBanName
         );
 
         static FString CreateCacheParentKey(

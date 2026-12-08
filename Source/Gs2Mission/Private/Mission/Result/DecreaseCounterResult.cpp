@@ -21,6 +21,7 @@ namespace Gs2::Mission::Result
     FDecreaseCounterResult::FDecreaseCounterResult():
         ItemValue(nullptr),
         ChangedCompletesValue(nullptr),
+        NewlyCompletedMissionTasksValue(nullptr),
         RevertAcquireActionsValue(nullptr)
     {
     }
@@ -30,6 +31,7 @@ namespace Gs2::Mission::Result
     ):
         ItemValue(From.ItemValue),
         ChangedCompletesValue(From.ChangedCompletesValue),
+        NewlyCompletedMissionTasksValue(From.NewlyCompletedMissionTasksValue),
         RevertAcquireActionsValue(From.RevertAcquireActionsValue)
     {
     }
@@ -47,6 +49,14 @@ namespace Gs2::Mission::Result
     )
     {
         this->ChangedCompletesValue = ChangedCompletes;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FDecreaseCounterResult> FDecreaseCounterResult::WithNewlyCompletedMissionTasks(
+        const TSharedPtr<TArray<TSharedPtr<Model::FCompletedMissionTask>>> NewlyCompletedMissionTasks
+    )
+    {
+        this->NewlyCompletedMissionTasksValue = NewlyCompletedMissionTasks;
         return SharedThis(this);
     }
 
@@ -74,6 +84,15 @@ namespace Gs2::Mission::Result
             return nullptr;
         }
         return ChangedCompletesValue;
+    }
+
+    TSharedPtr<TArray<TSharedPtr<Model::FCompletedMissionTask>>> FDecreaseCounterResult::GetNewlyCompletedMissionTasks() const
+    {
+        if (!NewlyCompletedMissionTasksValue.IsValid())
+        {
+            return nullptr;
+        }
+        return NewlyCompletedMissionTasksValue;
     }
 
     TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> FDecreaseCounterResult::GetRevertAcquireActions() const
@@ -112,6 +131,19 @@ namespace Gs2::Mission::Result
                     }
                     return v;
                  }() : nullptr)
+            ->WithNewlyCompletedMissionTasks(Data->HasField(ANSI_TO_TCHAR("newlyCompletedMissionTasks")) ? [Data]() -> TSharedPtr<TArray<Model::FCompletedMissionTaskPtr>>
+                 {
+                    if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("newlyCompletedMissionTasks")))
+                    {
+                        return nullptr;
+                    }
+                    auto v = MakeShared<TArray<Model::FCompletedMissionTaskPtr>>();
+                    for (auto JsonObjectValue : Data->GetArrayField(ANSI_TO_TCHAR("newlyCompletedMissionTasks")))
+                    {
+                        v->Add(Model::FCompletedMissionTask::FromJson(JsonObjectValue->AsObject()));
+                    }
+                    return v;
+                 }() : nullptr)
             ->WithRevertAcquireActions(Data->HasField(ANSI_TO_TCHAR("revertAcquireActions")) ? [Data]() -> TSharedPtr<TArray<Model::FAcquireActionPtr>>
                  {
                     if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("revertAcquireActions")))
@@ -142,6 +174,15 @@ namespace Gs2::Mission::Result
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("changedCompletes"), v);
+        }
+        if (NewlyCompletedMissionTasksValue != nullptr && NewlyCompletedMissionTasksValue.IsValid())
+        {
+            TArray<TSharedPtr<FJsonValue>> v;
+            for (auto JsonObjectValue : *NewlyCompletedMissionTasksValue)
+            {
+                v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+            }
+            JsonRootObject->SetArrayField(TEXT("newlyCompletedMissionTasks"), v);
         }
         if (RevertAcquireActionsValue != nullptr && RevertAcquireActionsValue.IsValid())
         {

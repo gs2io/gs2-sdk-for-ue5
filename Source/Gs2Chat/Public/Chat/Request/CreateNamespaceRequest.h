@@ -37,6 +37,7 @@ namespace Gs2::Chat::Request
         TSharedPtr<Model::FTransactionSettingV2> TransactionSettingV2Value;
         TOptional<bool> AllowCreateRoomValue;
         TOptional<int32> MessageLifeTimeDaysValue;
+        TOptional<bool> EnableBackendPostBanValue;
         TSharedPtr<Model::FScriptSetting> PostMessageScriptValue;
         TSharedPtr<Model::FScriptSetting> CreateRoomScriptValue;
         TSharedPtr<Model::FScriptSetting> DeleteRoomScriptValue;
@@ -60,6 +61,7 @@ namespace Gs2::Chat::Request
         TSharedPtr<FCreateNamespaceRequest> WithTransactionSettingV2(const TSharedPtr<Model::FTransactionSettingV2> TransactionSettingV2);
         TSharedPtr<FCreateNamespaceRequest> WithAllowCreateRoom(const TOptional<bool> AllowCreateRoom);
         TSharedPtr<FCreateNamespaceRequest> WithMessageLifeTimeDays(const TOptional<int32> MessageLifeTimeDays);
+        TSharedPtr<FCreateNamespaceRequest> WithEnableBackendPostBan(const TOptional<bool> EnableBackendPostBan);
         TSharedPtr<FCreateNamespaceRequest> WithPostMessageScript(const TSharedPtr<Model::FScriptSetting> PostMessageScript);
         TSharedPtr<FCreateNamespaceRequest> WithCreateRoomScript(const TSharedPtr<Model::FScriptSetting> CreateRoomScript);
         TSharedPtr<FCreateNamespaceRequest> WithDeleteRoomScript(const TSharedPtr<Model::FScriptSetting> DeleteRoomScript);
@@ -77,6 +79,8 @@ namespace Gs2::Chat::Request
         FString GetAllowCreateRoomString() const;
         TOptional<int32> GetMessageLifeTimeDays() const;
         FString GetMessageLifeTimeDaysString() const;
+        TOptional<bool> GetEnableBackendPostBan() const;
+        FString GetEnableBackendPostBanString() const;
         TSharedPtr<Model::FScriptSetting> GetPostMessageScript() const;
         TSharedPtr<Model::FScriptSetting> GetCreateRoomScript() const;
         TSharedPtr<Model::FScriptSetting> GetDeleteRoomScript() const;

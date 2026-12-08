@@ -12,6 +12,8 @@
  * on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
  * express or implied. See the License for the specific language governing
  * permissions and limitations under the License.
+ *
+ * deny overwrite
  */
 
 #if defined(_MSC_VER)
@@ -77,56 +79,9 @@ namespace Gs2::Ranking2::Domain::SpeculativeExecutor
         TSharedPtr<TSharedPtr<Gs2::Core::Domain::SpeculativeExecutor::FPreparedSpeculativeCommit>> Result
     )
     {
-        const auto Future = Domain->Ranking2->Namespace(
-                Request->GetNamespaceName().IsSet() ? *Request->GetNamespaceName() : FString("")
-            )->GlobalRankingModel(
-                Request->GetRankingName().IsSet() ? *Request->GetRankingName() : FString("")
-            )->GlobalRankingSeason(
-                Request->GetSeason().IsSet() ? *Request->GetSeason() : 0,
-                Request->GetUserId().IsSet() ? *Request->GetUserId() : FString("")
-            )->GlobalRankingReceivedReward(
-            )->Model();
-        Future->StartSynchronousTask();
-        if (Future->GetTask().IsError())
+        // 投機的には実行しない（対象のモデルやドメインの形が生成の前提と合わないため）
+        *Result = Gs2::Core::Domain::SpeculativeExecutor::FPreparedSpeculativeCommit::WrapLegacy(MakeShared<TFunction<void()>>([]()
         {
-            return Future->GetTask().Error();
-        }
-        auto Item = Future->GetTask().Result();
-
-        if (!Item.IsValid())
-        {
-            *Result = Gs2::Core::Domain::SpeculativeExecutor::FPreparedSpeculativeCommit::WrapLegacy(MakeShared<TFunction<void()>>([]()
-            {
-                return nullptr;
-            }));
-            return nullptr;
-        }
-        auto Err = Transform(Domain, AccessToken, Request, Item);
-        if (Err != nullptr)
-        {
-            return Err;
-        }
-
-        const auto ParentKey = Model::FGlobalRankingSeasonDomain::CreateCacheParentKey(
-            Request->GetNamespaceName(),
-            Request->GetRankingName(),
-            Request->GetSeason(),
-            FString("GlobalRankingReceivedReward")
-        );
-        const auto Key = Model::FGlobalRankingReceivedRewardDomain::CreateCacheKey(
-            Request->GetSeason(),
-            Request->GetUserId()
-        );
-
-        *Result = Gs2::Core::Domain::SpeculativeExecutor::FPreparedSpeculativeCommit::WrapLegacy(MakeShared<TFunction<void()>>([Domain = Domain, ParentKey, Key, Item]()
-        {
-            Domain->Cache->Put(
-                Ranking2::Model::FGlobalRankingReceivedReward::TypeName,
-                ParentKey,
-                Key,
-                Item,
-                FDateTime::Now() + FTimespan::FromSeconds(10)
-            );
             return nullptr;
         }));
         return nullptr;

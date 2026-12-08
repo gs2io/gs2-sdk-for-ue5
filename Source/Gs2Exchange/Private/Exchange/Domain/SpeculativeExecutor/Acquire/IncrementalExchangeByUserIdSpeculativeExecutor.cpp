@@ -66,18 +66,10 @@ namespace Gs2::Exchange::Domain::SpeculativeExecutor
         TSharedPtr<TSharedPtr<Gs2::Core::Domain::SpeculativeExecutor::FPreparedSpeculativeCommit>> Result
     )
     {
-        const auto Future = Transaction::SpeculativeExecutor::FIncrementalExchangeByUserIdSpeculativeExecutor::Execute(
-            Domain,
-            Service,
-            AccessToken,
-            Request
-        );
-        Future->StartSynchronousTask();
-        if (Future->GetTask().IsError())
+        *Result = Gs2::Core::Domain::SpeculativeExecutor::FPreparedSpeculativeCommit::WrapLegacy(MakeShared<TFunction<void()>>([]()
         {
-            return Future->GetTask().Error();
-        }
-        *Result = Future->GetTask().Result();
+            return nullptr;
+        }));
         return nullptr;
     }
 

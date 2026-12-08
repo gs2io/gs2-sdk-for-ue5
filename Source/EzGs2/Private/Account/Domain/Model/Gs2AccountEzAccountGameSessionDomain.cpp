@@ -23,6 +23,10 @@ namespace Gs2::UE5::Account::Domain::Model
 
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Account::Model::FEzBanStatus>>> FEzAccountGameSessionDomain::BanStatuses() const
     {
+        if (!Domain->BanStatuses.IsValid())
+        {
+            return nullptr;
+        }
         return [&]{
             auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Account::Model::FEzBanStatus>>>();
             for (auto Value : *Domain->BanStatuses) {

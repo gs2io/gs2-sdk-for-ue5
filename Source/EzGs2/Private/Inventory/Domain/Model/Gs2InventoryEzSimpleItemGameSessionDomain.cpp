@@ -31,6 +31,10 @@ namespace Gs2::UE5::Inventory::Domain::Model
 
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Inventory::Model::FEzAcquireAction>>> FEzSimpleItemGameSessionDomain::RevertAcquireActions() const
     {
+        if (!Domain->RevertAcquireActions.IsValid())
+        {
+            return nullptr;
+        }
         return [&]{
             auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Inventory::Model::FEzAcquireAction>>>();
             for (auto Value : *Domain->RevertAcquireActions) {

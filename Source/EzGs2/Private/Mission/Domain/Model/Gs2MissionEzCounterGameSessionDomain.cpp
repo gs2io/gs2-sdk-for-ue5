@@ -21,6 +21,10 @@ namespace Gs2::UE5::Mission::Domain::Model
 
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Mission::Model::FEzComplete>>> FEzCounterGameSessionDomain::ChangedCompletes() const
     {
+        if (!Domain->ChangedCompletes.IsValid())
+        {
+            return nullptr;
+        }
         return [&]{
             auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Mission::Model::FEzComplete>>>();
             for (auto Value : *Domain->ChangedCompletes) {
@@ -34,8 +38,31 @@ namespace Gs2::UE5::Mission::Domain::Model
         }();
     }
 
+    TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Mission::Model::FEzCompletedMissionTask>>> FEzCounterGameSessionDomain::NewlyCompletedMissionTasks() const
+    {
+        if (!Domain->NewlyCompletedMissionTasks.IsValid())
+        {
+            return nullptr;
+        }
+        return [&]{
+            auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Mission::Model::FEzCompletedMissionTask>>>();
+            for (auto Value : *Domain->NewlyCompletedMissionTasks) {
+                Result->Add(
+                    Gs2::UE5::Mission::Model::FEzCompletedMissionTask::FromModel(
+                        Value
+                    )
+                );
+            }
+            return Result;
+        }();
+    }
+
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Mission::Model::FEzAcquireAction>>> FEzCounterGameSessionDomain::RevertAcquireActions() const
     {
+        if (!Domain->RevertAcquireActions.IsValid())
+        {
+            return nullptr;
+        }
         return [&]{
             auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Mission::Model::FEzAcquireAction>>>();
             for (auto Value : *Domain->RevertAcquireActions) {

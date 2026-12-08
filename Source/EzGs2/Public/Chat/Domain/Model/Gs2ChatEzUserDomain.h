@@ -21,10 +21,12 @@
 #include "Chat/Model/Gs2ChatEzRoom.h"
 #include "Chat/Model/Gs2ChatEzMessage.h"
 #include "Chat/Model/Gs2ChatEzSubscribe.h"
+#include "Chat/Model/Gs2ChatEzPostBan.h"
 #include "Chat/Model/Gs2ChatEzCategoryModel.h"
 #include "Chat/Model/Gs2ChatEzNotificationType.h"
 #include "Gs2ChatEzRoomDomain.h"
 #include "Gs2ChatEzSubscribeDomain.h"
+#include "Gs2ChatEzPostBanDomain.h"
 #include "Gs2ChatEzUserDomain.h"
 #include "Gs2ChatEzUserDomain.h"
 #include "Gs2ChatEzUserGameSessionDomain.h"
@@ -58,6 +60,10 @@ namespace Gs2::UE5::Chat::Domain::Model
 
         Gs2::UE5::Chat::Domain::Model::FEzSubscribeDomainPtr Subscribe(
             const FString RoomName
+        ) const;
+
+        Gs2::UE5::Chat::Domain::Model::FEzPostBanDomainPtr PostBan(
+            const FString PostBanName
         ) const;
 
     };

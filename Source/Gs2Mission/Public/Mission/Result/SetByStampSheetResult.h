@@ -19,6 +19,7 @@
 #include "CoreMinimal.h"
 #include "../Model/Counter.h"
 #include "../Model/Complete.h"
+#include "../Model/CompletedMissionTask.h"
 
 namespace Gs2::Mission::Result
 {
@@ -27,6 +28,7 @@ namespace Gs2::Mission::Result
         TSharedPtr<Model::FCounter> ItemValue;
         TSharedPtr<Model::FCounter> OldValue;
         TSharedPtr<TArray<TSharedPtr<Model::FComplete>>> ChangedCompletesValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FCompletedMissionTask>>> NewlyCompletedMissionTasksValue;
         
     public:
         
@@ -39,10 +41,12 @@ namespace Gs2::Mission::Result
         TSharedPtr<FSetByStampSheetResult> WithItem(const TSharedPtr<Model::FCounter> Item);
         TSharedPtr<FSetByStampSheetResult> WithOld(const TSharedPtr<Model::FCounter> Old);
         TSharedPtr<FSetByStampSheetResult> WithChangedCompletes(const TSharedPtr<TArray<TSharedPtr<Model::FComplete>>> ChangedCompletes);
+        TSharedPtr<FSetByStampSheetResult> WithNewlyCompletedMissionTasks(const TSharedPtr<TArray<TSharedPtr<Model::FCompletedMissionTask>>> NewlyCompletedMissionTasks);
 
         TSharedPtr<Model::FCounter> GetItem() const;
         TSharedPtr<Model::FCounter> GetOld() const;
         TSharedPtr<TArray<TSharedPtr<Model::FComplete>>> GetChangedCompletes() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FCompletedMissionTask>>> GetNewlyCompletedMissionTasks() const;
 
         static TSharedPtr<FSetByStampSheetResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

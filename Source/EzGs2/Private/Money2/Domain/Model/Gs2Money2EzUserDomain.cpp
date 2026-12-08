@@ -21,6 +21,10 @@ namespace Gs2::UE5::Money2::Domain::Model
 
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Money2::Model::FEzDepositTransaction>>> FEzUserDomain::WithdrawTransactions() const
     {
+        if (!Domain->WithdrawTransactions.IsValid())
+        {
+            return nullptr;
+        }
         return [&]{
             auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Money2::Model::FEzDepositTransaction>>>();
             for (auto Value : *Domain->WithdrawTransactions) {
