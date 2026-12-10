@@ -103,6 +103,10 @@ namespace Gs2::Chat::Task::Rest
                 }
                 JsonRootObject->SetArrayField(TEXT("notificationTypes"), v);
             }
+            if (this->Request->GetTtl() != nullptr && this->Request->GetTtl().IsValid())
+            {
+                JsonRootObject->SetObjectField(TEXT("ttl"), this->Request->GetTtl()->ToJson());
+            }
             if (this->Request->GetContextStack().IsSet())
             {
                 JsonRootObject->SetStringField(TEXT("contextStack"), this->Request->GetContextStack().GetValue());

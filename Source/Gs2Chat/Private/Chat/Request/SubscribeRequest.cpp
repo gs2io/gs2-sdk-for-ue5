@@ -23,7 +23,8 @@ namespace Gs2::Chat::Request
         RoomNameValue(TOptional<FString>()),
         PasswordValue(TOptional<FString>()),
         AccessTokenValue(TOptional<FString>()),
-        NotificationTypesValue(nullptr)
+        NotificationTypesValue(nullptr),
+        TtlValue(nullptr)
     {
     }
 
@@ -34,7 +35,8 @@ namespace Gs2::Chat::Request
         RoomNameValue(From.RoomNameValue),
         PasswordValue(From.PasswordValue),
         AccessTokenValue(From.AccessTokenValue),
-        NotificationTypesValue(From.NotificationTypesValue)
+        NotificationTypesValue(From.NotificationTypesValue),
+        TtlValue(From.TtlValue)
     {
     }
 
@@ -86,6 +88,14 @@ namespace Gs2::Chat::Request
         return SharedThis(this);
     }
 
+    TSharedPtr<FSubscribeRequest> FSubscribeRequest::WithTtl(
+        const TSharedPtr<Model::FTimeSpan> Ttl
+    )
+    {
+        this->TtlValue = Ttl;
+        return SharedThis(this);
+    }
+
     TSharedPtr<FSubscribeRequest> FSubscribeRequest::WithDuplicationAvoider(
         const TOptional<FString> DuplicationAvoider
     )
@@ -126,6 +136,15 @@ namespace Gs2::Chat::Request
             return nullptr;
         }
         return NotificationTypesValue;
+    }
+
+    TSharedPtr<Model::FTimeSpan> FSubscribeRequest::GetTtl() const
+    {
+        if (!TtlValue.IsValid())
+        {
+            return nullptr;
+        }
+        return TtlValue;
     }
 
     TOptional<FString> FSubscribeRequest::GetDuplicationAvoider() const
@@ -189,6 +208,14 @@ namespace Gs2::Chat::Request
                       }
                   return v;
               }() : nullptr)
+          ->WithTtl(Data->HasField(ANSI_TO_TCHAR("ttl")) ? [Data]() -> Model::FTimeSpanPtr
+              {
+                  if (Data->HasTypedField<EJson::Null>(ANSI_TO_TCHAR("ttl")))
+                  {
+                      return nullptr;
+                  }
+                  return Model::FTimeSpan::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("ttl")));
+              }() : nullptr)
           ->WithDuplicationAvoider(Data->HasField(ANSI_TO_TCHAR("duplicationAvoider")) ? TOptional<FString>(Data->GetStringField(ANSI_TO_TCHAR("duplicationAvoider"))) : TOptional<FString>());
     }
 
@@ -223,6 +250,10 @@ namespace Gs2::Chat::Request
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("notificationTypes"), v);
+        }
+        if (TtlValue != nullptr && TtlValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("ttl"), TtlValue->ToJson());
         }
         if (DuplicationAvoiderValue.IsSet())
         {

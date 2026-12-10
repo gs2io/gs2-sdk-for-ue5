@@ -26,6 +26,7 @@
 #include "Model/CategoryModelMaster.h"
 #include "Model/CurrentModelMaster.h"
 #include "Model/NotificationType.h"
+#include "Model/TimeSpan.h"
 #include "Model/ScriptSetting.h"
 #include "Model/NotificationSetting.h"
 #include "Model/MobileNotificationMessage.h"

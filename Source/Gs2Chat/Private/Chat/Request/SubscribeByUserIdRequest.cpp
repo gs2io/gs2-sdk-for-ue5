@@ -24,6 +24,7 @@ namespace Gs2::Chat::Request
         PasswordValue(TOptional<FString>()),
         UserIdValue(TOptional<FString>()),
         NotificationTypesValue(nullptr),
+        TtlValue(nullptr),
         TimeOffsetTokenValue(TOptional<FString>())
     {
     }
@@ -36,6 +37,7 @@ namespace Gs2::Chat::Request
         PasswordValue(From.PasswordValue),
         UserIdValue(From.UserIdValue),
         NotificationTypesValue(From.NotificationTypesValue),
+        TtlValue(From.TtlValue),
         TimeOffsetTokenValue(From.TimeOffsetTokenValue)
     {
     }
@@ -88,6 +90,14 @@ namespace Gs2::Chat::Request
         return SharedThis(this);
     }
 
+    TSharedPtr<FSubscribeByUserIdRequest> FSubscribeByUserIdRequest::WithTtl(
+        const TSharedPtr<Model::FTimeSpan> Ttl
+    )
+    {
+        this->TtlValue = Ttl;
+        return SharedThis(this);
+    }
+
     TSharedPtr<FSubscribeByUserIdRequest> FSubscribeByUserIdRequest::WithTimeOffsetToken(
         const TOptional<FString> TimeOffsetToken
     )
@@ -136,6 +146,15 @@ namespace Gs2::Chat::Request
             return nullptr;
         }
         return NotificationTypesValue;
+    }
+
+    TSharedPtr<Model::FTimeSpan> FSubscribeByUserIdRequest::GetTtl() const
+    {
+        if (!TtlValue.IsValid())
+        {
+            return nullptr;
+        }
+        return TtlValue;
     }
 
     TOptional<FString> FSubscribeByUserIdRequest::GetTimeOffsetToken() const
@@ -204,6 +223,14 @@ namespace Gs2::Chat::Request
                       }
                   return v;
               }() : nullptr)
+          ->WithTtl(Data->HasField(ANSI_TO_TCHAR("ttl")) ? [Data]() -> Model::FTimeSpanPtr
+              {
+                  if (Data->HasTypedField<EJson::Null>(ANSI_TO_TCHAR("ttl")))
+                  {
+                      return nullptr;
+                  }
+                  return Model::FTimeSpan::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("ttl")));
+              }() : nullptr)
             ->WithTimeOffsetToken(Data->HasField(ANSI_TO_TCHAR("timeOffsetToken")) ? [Data]() -> TOptional<FString>
               {
                   FString v("");
@@ -247,6 +274,10 @@ namespace Gs2::Chat::Request
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("notificationTypes"), v);
+        }
+        if (TtlValue != nullptr && TtlValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("ttl"), TtlValue->ToJson());
         }
         if (TimeOffsetTokenValue.IsSet())
         {

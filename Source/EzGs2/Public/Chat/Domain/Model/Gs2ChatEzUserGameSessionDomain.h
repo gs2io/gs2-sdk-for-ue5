@@ -24,6 +24,7 @@
 #include "Chat/Model/Gs2ChatEzPostBan.h"
 #include "Chat/Model/Gs2ChatEzCategoryModel.h"
 #include "Chat/Model/Gs2ChatEzNotificationType.h"
+#include "Chat/Model/Gs2ChatEzTimeSpan.h"
 #include "Gs2ChatEzRoomGameSessionDomain.h"
 #include "Gs2ChatEzSubscribeGameSessionDomain.h"
 #include "Chat/Domain/Iterator/Gs2ChatEzDescribeSubscribesIterator.h"

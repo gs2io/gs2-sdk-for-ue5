@@ -19,6 +19,7 @@
 #include "CoreMinimal.h"
 #include "Chat/Model/Gs2ChatSubscribe.h"
 #include "Chat/Model/Gs2ChatNotificationType.h"
+#include "Chat/Model/Gs2ChatTimeSpan.h"
 #include "Chat/Model/Gs2ChatSubscribe.h"
 #include "../../Core/Model/Gs2Error.h"
 #include "Core/Model/Gs2CoreTransaction.h"
@@ -37,6 +38,7 @@ class BPGS2_API UGs2ChatSubscribeAsyncFunction : public UBlueprintAsyncActionBas
     FGs2ChatOwnSubscribe SubscribeValue;
     TArray<FGs2ChatNotificationType> NotificationTypes;
     FString Password;
+    FGs2ChatTimeSpan Ttl;
 
 public:
 
@@ -53,7 +55,8 @@ public:
         UObject* WorldContextObject,
         FGs2ChatOwnSubscribe SubscribeValue,
         TArray<FGs2ChatNotificationType> NotificationTypes,
-        FString Password
+        FString Password,
+        FGs2ChatTimeSpan Ttl
     );
 
     virtual void Activate() override;

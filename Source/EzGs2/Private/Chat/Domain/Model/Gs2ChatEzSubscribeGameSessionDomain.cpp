@@ -49,8 +49,9 @@ namespace Gs2::UE5::Chat::Domain::Model
     FEzSubscribeGameSessionDomain::FSubscribeTask::FSubscribeTask(
         TSharedPtr<FEzSubscribeGameSessionDomain> Self,
         TOptional<TArray<TSharedPtr<Gs2::UE5::Chat::Model::FEzNotificationType>>> NotificationTypes,
-        TOptional<FString> Password
-    ): Self(Self), NotificationTypes(NotificationTypes), Password(Password)
+        TOptional<FString> Password,
+        Gs2::UE5::Chat::Model::FEzTimeSpanPtr Ttl
+    ): Self(Self), NotificationTypes(NotificationTypes), Password(Password), Ttl(Ttl)
     {
 
     }
@@ -74,6 +75,7 @@ namespace Gs2::UE5::Chat::Domain::Model
                             return Arr;
                         }())
                         ->WithPassword(Password)
+                        ->WithTtl(Ttl == nullptr ? nullptr : Ttl->ToModel())
                 );
                 Task->StartSynchronousTask();
                 if (Task->GetTask().IsError())
@@ -103,13 +105,15 @@ namespace Gs2::UE5::Chat::Domain::Model
 
     TSharedPtr<FAsyncTask<FEzSubscribeGameSessionDomain::FSubscribeTask>> FEzSubscribeGameSessionDomain::Subscribe(
         TOptional<TArray<TSharedPtr<Gs2::UE5::Chat::Model::FEzNotificationType>>> NotificationTypes,
-        TOptional<FString> Password
+        TOptional<FString> Password,
+        Gs2::UE5::Chat::Model::FEzTimeSpanPtr Ttl
     )
     {
         return Gs2::Core::Util::New<FAsyncTask<FSubscribeTask>>(
             this->AsShared(),
             NotificationTypes,
-            Password
+            Password,
+            Ttl
         );
     }
 

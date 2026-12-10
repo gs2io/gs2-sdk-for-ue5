@@ -29,6 +29,7 @@ namespace Gs2::Chat::Model
         TOptional<FString> RoomNameValue;
         TSharedPtr<TArray<TSharedPtr<FNotificationType>>> NotificationTypesValue;
         TOptional<int64> CreatedAtValue;
+        TOptional<int64> ExpiresAtValue;
         TOptional<int64> RevisionValue;
 
     public:
@@ -43,6 +44,7 @@ namespace Gs2::Chat::Model
         TSharedPtr<FSubscribe> WithRoomName(const TOptional<FString> RoomName);
         TSharedPtr<FSubscribe> WithNotificationTypes(const TSharedPtr<TArray<TSharedPtr<FNotificationType>>> NotificationTypes);
         TSharedPtr<FSubscribe> WithCreatedAt(const TOptional<int64> CreatedAt);
+        TSharedPtr<FSubscribe> WithExpiresAt(const TOptional<int64> ExpiresAt);
         TSharedPtr<FSubscribe> WithRevision(const TOptional<int64> Revision);
 
         TOptional<FString> GetSubscribeId() const;
@@ -51,6 +53,8 @@ namespace Gs2::Chat::Model
         TSharedPtr<TArray<TSharedPtr<FNotificationType>>> GetNotificationTypes() const;
         TOptional<int64> GetCreatedAt() const;
         FString GetCreatedAtString() const;
+        TOptional<int64> GetExpiresAt() const;
+        FString GetExpiresAtString() const;
         TOptional<int64> GetRevision() const;
         FString GetRevisionString() const;
 

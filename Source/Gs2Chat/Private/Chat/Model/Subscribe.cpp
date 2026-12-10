@@ -24,6 +24,7 @@ namespace Gs2::Chat::Model
         RoomNameValue(TOptional<FString>()),
         NotificationTypesValue(nullptr),
         CreatedAtValue(TOptional<int64>()),
+        ExpiresAtValue(TOptional<int64>()),
         RevisionValue(TOptional<int64>())
     {
     }
@@ -36,6 +37,7 @@ namespace Gs2::Chat::Model
         RoomNameValue(From.RoomNameValue),
         NotificationTypesValue(From.NotificationTypesValue),
         CreatedAtValue(From.CreatedAtValue),
+        ExpiresAtValue(From.ExpiresAtValue),
         RevisionValue(From.RevisionValue)
     {
     }
@@ -80,6 +82,14 @@ namespace Gs2::Chat::Model
         return SharedThis(this);
     }
 
+    TSharedPtr<FSubscribe> FSubscribe::WithExpiresAt(
+        const TOptional<int64> ExpiresAt
+    )
+    {
+        this->ExpiresAtValue = ExpiresAt;
+        return SharedThis(this);
+    }
+
     TSharedPtr<FSubscribe> FSubscribe::WithRevision(
         const TOptional<int64> Revision
     )
@@ -115,6 +125,19 @@ namespace Gs2::Chat::Model
             return FString("null");
         }
         return FString::Printf(TEXT("%lld"), CreatedAtValue.GetValue());
+    }
+    TOptional<int64> FSubscribe::GetExpiresAt() const
+    {
+        return ExpiresAtValue;
+    }
+
+    FString FSubscribe::GetExpiresAtString() const
+    {
+        if (!ExpiresAtValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString::Printf(TEXT("%lld"), ExpiresAtValue.GetValue());
     }
     TOptional<int64> FSubscribe::GetRevision() const
     {
@@ -240,6 +263,15 @@ namespace Gs2::Chat::Model
                     }
                     return TOptional<int64>();
                 }() : TOptional<int64>())
+            ->WithExpiresAt(Data->HasField(ANSI_TO_TCHAR("expiresAt")) ? [Data]() -> TOptional<int64>
+                {
+                    int64 v;
+                    if (Data->TryGetNumberField(ANSI_TO_TCHAR("expiresAt"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<int64>();
+                }() : TOptional<int64>())
             ->WithRevision(Data->HasField(ANSI_TO_TCHAR("revision")) ? [Data]() -> TOptional<int64>
                 {
                     int64 v;
@@ -278,6 +310,10 @@ namespace Gs2::Chat::Model
         if (CreatedAtValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("createdAt"), FString::Printf(TEXT("%lld"), CreatedAtValue.GetValue()));
+        }
+        if (ExpiresAtValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("expiresAt"), FString::Printf(TEXT("%lld"), ExpiresAtValue.GetValue()));
         }
         if (RevisionValue.IsSet())
         {
@@ -387,7 +423,9 @@ namespace Gs2::Chat::Model::Cache
             if (CacheOwnerOldRevision == CacheOwnerNewRevision) return;
         }
         CacheSnapshot->Put(Gs2::Chat::Model::FSubscribe::TypeName, CacheOwnerParentKey, CacheOwnerKey, CacheOwnerValue,
-            FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+            CacheOwnerValue.IsValid() && CacheOwnerValue->GetExpiresAt().IsSet() && CacheOwnerValue->GetExpiresAt().Get(0) != 0
+                ? Gs2::Core::Domain::ToCacheExpiry(CacheOwnerValue->GetExpiresAt().Get(0))
+                : FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
         );
     }
 
