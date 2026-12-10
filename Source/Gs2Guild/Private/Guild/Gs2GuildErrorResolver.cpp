@@ -21,6 +21,7 @@
 #include "Guild/Error/GuildMasterRequiredError.h"
 #include "Guild/Error/NotIncludedGuildMemberError.h"
 #include "Guild/Error/MaximumMembersReachedError.h"
+#include "Guild/Error/BlockedByBlackListError.h"
 #include "Guild/Error/MaximumReceiveRequestsReachedError.h"
 #include "Guild/Error/MaximumSendRequestsReachedError.h"
 #include "Guild/Error/DotMeetJoinRequirementsError.h"
@@ -73,6 +74,10 @@ namespace Gs2::Guild
             {
                 Resolved = MakeShared<Gs2::Guild::Error::FMaximumMembersReachedError>(Source);
             }
+            else if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("guild.blackList.blocked")))
+            {
+                Resolved = MakeShared<Gs2::Guild::Error::FBlockedByBlackListError>(Source);
+            }
         }
         else if (Method == TEXT("SendRequest") || Method == TEXT("SendRequestByUserId"))
         {
@@ -95,6 +100,10 @@ namespace Gs2::Guild
             else if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("guild.sendRequests.notMeetJoinRequirements")))
             {
                 Resolved = MakeShared<Gs2::Guild::Error::FDotMeetJoinRequirementsError>(Source);
+            }
+            else if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("guild.blackList.blocked")))
+            {
+                Resolved = MakeShared<Gs2::Guild::Error::FBlockedByBlackListError>(Source);
             }
         }
         if (!Resolved.IsValid())

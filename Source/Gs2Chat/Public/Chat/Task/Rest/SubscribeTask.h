@@ -39,6 +39,8 @@ namespace Gs2::Chat::Task::Rest
         virtual ~FSubscribeTask() override = default;
 
         virtual Core::Model::FGs2ErrorPtr Action(const TSharedPtr<Result::FSubscribeResultPtr> Result) override;
+    protected:
+        virtual void OnError(Core::Model::FGs2ErrorPtr Error) override;
     };
     typedef TSharedPtr<FSubscribeTask, ESPMode::ThreadSafe> FSubscribeTaskPtr;
 }

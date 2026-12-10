@@ -33,6 +33,7 @@ namespace Gs2::Friend::Model
         TOptional<FString> DescriptionValue;
         TSharedPtr<FTransactionSetting> TransactionSettingValue;
         TSharedPtr<FTransactionSettingV2> TransactionSettingV2Value;
+        TOptional<bool> EnableBlackListRestrictionValue;
         TSharedPtr<FScriptSetting> FollowScriptValue;
         TSharedPtr<FScriptSetting> UnfollowScriptValue;
         TSharedPtr<FScriptSetting> SendRequestScriptValue;
@@ -64,6 +65,7 @@ namespace Gs2::Friend::Model
         TSharedPtr<FNamespace> WithDescription(const TOptional<FString> Description);
         TSharedPtr<FNamespace> WithTransactionSetting(const TSharedPtr<FTransactionSetting> TransactionSetting);
         TSharedPtr<FNamespace> WithTransactionSettingV2(const TSharedPtr<FTransactionSettingV2> TransactionSettingV2);
+        TSharedPtr<FNamespace> WithEnableBlackListRestriction(const TOptional<bool> EnableBlackListRestriction);
         TSharedPtr<FNamespace> WithFollowScript(const TSharedPtr<FScriptSetting> FollowScript);
         TSharedPtr<FNamespace> WithUnfollowScript(const TSharedPtr<FScriptSetting> UnfollowScript);
         TSharedPtr<FNamespace> WithSendRequestScript(const TSharedPtr<FScriptSetting> SendRequestScript);
@@ -88,6 +90,8 @@ namespace Gs2::Friend::Model
         TOptional<FString> GetDescription() const;
         TSharedPtr<FTransactionSetting> GetTransactionSetting() const;
         TSharedPtr<FTransactionSettingV2> GetTransactionSettingV2() const;
+        TOptional<bool> GetEnableBlackListRestriction() const;
+        FString GetEnableBlackListRestrictionString() const;
         TSharedPtr<FScriptSetting> GetFollowScript() const;
         TSharedPtr<FScriptSetting> GetUnfollowScript() const;
         TSharedPtr<FScriptSetting> GetSendRequestScript() const;

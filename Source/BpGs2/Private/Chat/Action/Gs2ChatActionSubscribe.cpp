@@ -27,7 +27,8 @@ UGs2ChatSubscribeAsyncFunction::UGs2ChatSubscribeAsyncFunction(
 UGs2ChatSubscribeAsyncFunction* UGs2ChatSubscribeAsyncFunction::Subscribe(
     UObject* WorldContextObject,
     FGs2ChatOwnSubscribe SubscribeValue,
-    TArray<FGs2ChatNotificationType> NotificationTypes
+    TArray<FGs2ChatNotificationType> NotificationTypes,
+    FString Password
 )
 {
     UGs2ChatSubscribeAsyncFunction* Action = NewObject<UGs2ChatSubscribeAsyncFunction>();
@@ -38,6 +39,7 @@ UGs2ChatSubscribeAsyncFunction* UGs2ChatSubscribeAsyncFunction::Subscribe(
     }
     Action->SubscribeValue = SubscribeValue;
     Action->NotificationTypes = NotificationTypes;
+    Action->Password = Password;
     return Action;
 }
 
@@ -57,7 +59,8 @@ void UGs2ChatSubscribeAsyncFunction::Activate()
                 r.Add(FGs2ChatNotificationTypeToEzNotificationType(v));
             }
             return r;
-        }()
+        }(),
+        Password
     );
     Future->GetTask().OnSuccessDelegate().BindLambda([&](auto Result)
     {

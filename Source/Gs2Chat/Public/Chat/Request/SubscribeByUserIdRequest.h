@@ -29,6 +29,7 @@ namespace Gs2::Chat::Request
         TOptional<FString> ContextStackValue;
         TOptional<FString> NamespaceNameValue;
         TOptional<FString> RoomNameValue;
+        TOptional<FString> PasswordValue;
         TOptional<FString> UserIdValue;
         TSharedPtr<TArray<TSharedPtr<Model::FNotificationType>>> NotificationTypesValue;
         TOptional<FString> TimeOffsetTokenValue;
@@ -45,6 +46,7 @@ namespace Gs2::Chat::Request
         TSharedPtr<FSubscribeByUserIdRequest> WithContextStack(const TOptional<FString> ContextStack);
         TSharedPtr<FSubscribeByUserIdRequest> WithNamespaceName(const TOptional<FString> NamespaceName);
         TSharedPtr<FSubscribeByUserIdRequest> WithRoomName(const TOptional<FString> RoomName);
+        TSharedPtr<FSubscribeByUserIdRequest> WithPassword(const TOptional<FString> Password);
         TSharedPtr<FSubscribeByUserIdRequest> WithUserId(const TOptional<FString> UserId);
         TSharedPtr<FSubscribeByUserIdRequest> WithNotificationTypes(const TSharedPtr<TArray<TSharedPtr<Model::FNotificationType>>> NotificationTypes);
         TSharedPtr<FSubscribeByUserIdRequest> WithTimeOffsetToken(const TOptional<FString> TimeOffsetToken);
@@ -53,6 +55,7 @@ namespace Gs2::Chat::Request
         TOptional<FString> GetContextStack() const;
         TOptional<FString> GetNamespaceName() const;
         TOptional<FString> GetRoomName() const;
+        TOptional<FString> GetPassword() const;
         TOptional<FString> GetUserId() const;TSharedPtr<TArray<TSharedPtr<Model::FNotificationType>>> GetNotificationTypes() const;
         TOptional<FString> GetTimeOffsetToken() const;
         TOptional<FString> GetDuplicationAvoider() const;

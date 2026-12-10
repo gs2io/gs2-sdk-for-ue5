@@ -94,6 +94,10 @@ namespace Gs2::Friend::Task::Rest
             {
                 JsonRootObject->SetObjectField(TEXT("transactionSettingV2"), this->Request->GetTransactionSettingV2()->ToJson());
             }
+            if (this->Request->GetEnableBlackListRestriction().IsSet())
+            {
+                JsonRootObject->SetBoolField(TEXT("enableBlackListRestriction"), this->Request->GetEnableBlackListRestriction().GetValue());
+            }
             if (this->Request->GetFollowScript() != nullptr && this->Request->GetFollowScript().IsValid())
             {
                 JsonRootObject->SetObjectField(TEXT("followScript"), this->Request->GetFollowScript()->ToJson());

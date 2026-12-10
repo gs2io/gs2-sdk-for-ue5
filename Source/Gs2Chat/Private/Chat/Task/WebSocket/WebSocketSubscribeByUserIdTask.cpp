@@ -20,6 +20,7 @@
 #include "Core/Gs2Constant.h"
 #include "Core/Net/WebSocket/Gs2WebSocketSession.h"
 #include "Core/Net/WebSocket/Task/WebSocketResult.h"
+#include "Chat/Gs2ChatErrorResolver.h"
 
 namespace Gs2::Chat::Task::WebSocket
 {
@@ -73,5 +74,10 @@ namespace Gs2::Chat::Task::WebSocket
         *Result = Result::FSubscribeByUserIdResult::FromJson(WebSocketResult->Body());
 
         return nullptr;
+    }
+
+    void FSubscribeByUserIdTask::OnError(Core::Model::FGs2ErrorPtr Error)
+    {
+        TGs2Future<Result::FSubscribeByUserIdResult>::OnError(FGs2ChatErrorResolver::Resolve(TEXT("SubscribeByUserId"), Error));
     }
 }

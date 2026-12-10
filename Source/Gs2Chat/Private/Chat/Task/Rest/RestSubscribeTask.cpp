@@ -22,6 +22,7 @@
 #include "Core/Gs2Constant.h"
 #include "Core/Net/Rest/Gs2RestSession.h"
 #include "Core/Net/Rest/RestResponseState.h"
+#include "Chat/Gs2ChatErrorResolver.h"
 #include "Interfaces/IHttpResponse.h"
 
 namespace Gs2::Chat::Task::Rest
@@ -89,6 +90,10 @@ namespace Gs2::Chat::Task::Rest
             FString Body;
             const TSharedRef<TJsonWriter<TCHAR>> Writer = TJsonWriterFactory<TCHAR>::Create(&Body);
             const TSharedPtr<FJsonObject> JsonRootObject = MakeShared<FJsonObject>();
+            if (this->Request->GetPassword().IsSet())
+            {
+                JsonRootObject->SetStringField(TEXT("password"), this->Request->GetPassword().GetValue());
+            }
             if (this->Request->GetNotificationTypes() != nullptr && this->Request->GetNotificationTypes().IsValid())
             {
                 TArray<TSharedPtr<FJsonValue>> v;
@@ -157,5 +162,10 @@ namespace Gs2::Chat::Task::Rest
             return MakeShared<Core::Model::FUnknownError>(Details);
         }
         return Core::Model::FGs2Error::FromResponse(ResponseCode, ResponseBody);
+    }
+
+    void FSubscribeTask::OnError(Core::Model::FGs2ErrorPtr Error)
+    {
+        TGs2Future<Result::FSubscribeResult>::OnError(FGs2ChatErrorResolver::Resolve(TEXT("Subscribe"), Error));
     }
 }

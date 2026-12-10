@@ -57,11 +57,13 @@ namespace Gs2::UE5::Chat::Domain::Model
         {
             TSharedPtr<FEzSubscribeGameSessionDomain> Self;
             TOptional<TArray<TSharedPtr<Gs2::UE5::Chat::Model::FEzNotificationType>>> NotificationTypes;
+            TOptional<FString> Password;
 
         public:
             explicit FSubscribeTask(
                 TSharedPtr<FEzSubscribeGameSessionDomain> Self,
-                TOptional<TArray<TSharedPtr<Gs2::UE5::Chat::Model::FEzNotificationType>>> NotificationTypes = TOptional<TArray<TSharedPtr<Gs2::UE5::Chat::Model::FEzNotificationType>>>()
+                TOptional<TArray<TSharedPtr<Gs2::UE5::Chat::Model::FEzNotificationType>>> NotificationTypes = TOptional<TArray<TSharedPtr<Gs2::UE5::Chat::Model::FEzNotificationType>>>(),
+                TOptional<FString> Password = TOptional<FString>()
             );
 
             virtual Gs2::Core::Model::FGs2ErrorPtr Action(
@@ -71,7 +73,8 @@ namespace Gs2::UE5::Chat::Domain::Model
         friend FSubscribeTask;
 
         TSharedPtr<FAsyncTask<FSubscribeTask>> Subscribe(
-            TOptional<TArray<TSharedPtr<Gs2::UE5::Chat::Model::FEzNotificationType>>> NotificationTypes = TOptional<TArray<TSharedPtr<Gs2::UE5::Chat::Model::FEzNotificationType>>>()
+            TOptional<TArray<TSharedPtr<Gs2::UE5::Chat::Model::FEzNotificationType>>> NotificationTypes = TOptional<TArray<TSharedPtr<Gs2::UE5::Chat::Model::FEzNotificationType>>>(),
+            TOptional<FString> Password = TOptional<FString>()
         );
 
         class EZGS2_API FUpdateSubscribeSettingTask :

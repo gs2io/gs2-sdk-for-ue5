@@ -36,6 +36,7 @@ class BPGS2_API UGs2ChatSubscribeAsyncFunction : public UBlueprintAsyncActionBas
 
     FGs2ChatOwnSubscribe SubscribeValue;
     TArray<FGs2ChatNotificationType> NotificationTypes;
+    FString Password;
 
 public:
 
@@ -51,7 +52,8 @@ public:
     static UGs2ChatSubscribeAsyncFunction* Subscribe(
         UObject* WorldContextObject,
         FGs2ChatOwnSubscribe SubscribeValue,
-        TArray<FGs2ChatNotificationType> NotificationTypes
+        TArray<FGs2ChatNotificationType> NotificationTypes,
+        FString Password
     );
 
     virtual void Activate() override;

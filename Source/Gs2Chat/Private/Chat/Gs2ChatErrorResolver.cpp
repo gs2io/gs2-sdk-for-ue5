@@ -46,7 +46,7 @@ namespace Gs2::Chat
                 Resolved = MakeShared<Gs2::Chat::Error::FNoAccessPrivilegesError>(Source);
             }
         }
-        else if (Method == TEXT("DescribeMessages") || Method == TEXT("DescribeMessagesByUserId") || Method == TEXT("DescribeLatestMessages") || Method == TEXT("DescribeLatestMessagesByUserId") || Method == TEXT("GetMessage") || Method == TEXT("GetMessageByUserId"))
+        else if (Method == TEXT("DescribeMessages") || Method == TEXT("DescribeMessagesByUserId") || Method == TEXT("DescribeLatestMessages") || Method == TEXT("DescribeLatestMessagesByUserId") || Method == TEXT("GetMessage") || Method == TEXT("GetMessageByUserId") || Method == TEXT("Subscribe") || Method == TEXT("SubscribeByUserId"))
         {
             if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("room.allowUserIds.notInclude")))
             {

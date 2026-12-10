@@ -19,6 +19,7 @@
 #include "Core/Model/Gs2ErrorResolver.h"
 #include "Friend/Error/AlreadyInBlackListError.h"
 #include "Friend/Error/AlreadyFollowingError.h"
+#include "Friend/Error/BlockedByBlackListError.h"
 #include "Friend/Error/AlreadyFriendError.h"
 #include "Friend/Error/SendRequestToSelfError.h"
 #include "Friend/Error/SendRequestCapacityFullError.h"
@@ -54,8 +55,12 @@ namespace Gs2::Friend
             {
                 Resolved = MakeShared<Gs2::Friend::Error::FAlreadyFollowingError>(Source);
             }
+            else if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("friend.blackList.targetUserId.blocked")))
+            {
+                Resolved = MakeShared<Gs2::Friend::Error::FBlockedByBlackListError>(Source);
+            }
         }
-        else if (Method == TEXT("AddFriend") || Method == TEXT("AddFriendByUserId") || Method == TEXT("AcceptRequest") || Method == TEXT("AcceptRequestByUserId"))
+        else if (Method == TEXT("AddFriend") || Method == TEXT("AddFriendByUserId"))
         {
             if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("friend.friend.targetUserId.duplicate")))
             {
@@ -75,6 +80,21 @@ namespace Gs2::Friend
             else if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("friend.sendFriendRequest.targetUserId.duplicate")))
             {
                 Resolved = MakeShared<Gs2::Friend::Error::FDuplicateFriendRequestError>(Source);
+            }
+            else if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("friend.blackList.targetUserId.blocked")))
+            {
+                Resolved = MakeShared<Gs2::Friend::Error::FBlockedByBlackListError>(Source);
+            }
+        }
+        else if (Method == TEXT("AcceptRequest") || Method == TEXT("AcceptRequestByUserId"))
+        {
+            if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("friend.friend.targetUserId.duplicate")))
+            {
+                Resolved = MakeShared<Gs2::Friend::Error::FAlreadyFriendError>(Source);
+            }
+            else if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("friend.blackList.targetUserId.blocked")))
+            {
+                Resolved = MakeShared<Gs2::Friend::Error::FBlockedByBlackListError>(Source);
             }
         }
         if (!Resolved.IsValid())

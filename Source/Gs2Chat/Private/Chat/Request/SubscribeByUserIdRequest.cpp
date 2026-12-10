@@ -21,6 +21,7 @@ namespace Gs2::Chat::Request
     FSubscribeByUserIdRequest::FSubscribeByUserIdRequest():
         NamespaceNameValue(TOptional<FString>()),
         RoomNameValue(TOptional<FString>()),
+        PasswordValue(TOptional<FString>()),
         UserIdValue(TOptional<FString>()),
         NotificationTypesValue(nullptr),
         TimeOffsetTokenValue(TOptional<FString>())
@@ -32,6 +33,7 @@ namespace Gs2::Chat::Request
     ):
         NamespaceNameValue(From.NamespaceNameValue),
         RoomNameValue(From.RoomNameValue),
+        PasswordValue(From.PasswordValue),
         UserIdValue(From.UserIdValue),
         NotificationTypesValue(From.NotificationTypesValue),
         TimeOffsetTokenValue(From.TimeOffsetTokenValue)
@@ -59,6 +61,14 @@ namespace Gs2::Chat::Request
     )
     {
         this->RoomNameValue = RoomName;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FSubscribeByUserIdRequest> FSubscribeByUserIdRequest::WithPassword(
+        const TOptional<FString> Password
+    )
+    {
+        this->PasswordValue = Password;
         return SharedThis(this);
     }
 
@@ -109,6 +119,11 @@ namespace Gs2::Chat::Request
         return RoomNameValue;
     }
 
+    TOptional<FString> FSubscribeByUserIdRequest::GetPassword() const
+    {
+        return PasswordValue;
+    }
+
     TOptional<FString> FSubscribeByUserIdRequest::GetUserId() const
     {
         return UserIdValue;
@@ -153,6 +168,15 @@ namespace Gs2::Chat::Request
               {
                   FString v("");
                     if (Data->TryGetStringField(ANSI_TO_TCHAR("roomName"), v))
+                  {
+                        return TOptional(v);
+                  }
+                  return TOptional<FString>();
+              }() : TOptional<FString>())
+            ->WithPassword(Data->HasField(ANSI_TO_TCHAR("password")) ? [Data]() -> TOptional<FString>
+              {
+                  FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("password"), v))
                   {
                         return TOptional(v);
                   }
@@ -206,6 +230,10 @@ namespace Gs2::Chat::Request
         if (RoomNameValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("roomName"), RoomNameValue.GetValue());
+        }
+        if (PasswordValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("password"), PasswordValue.GetValue());
         }
         if (UserIdValue.IsSet())
         {

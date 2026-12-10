@@ -24,6 +24,7 @@ namespace Gs2::Friend::Model
         DescriptionValue(TOptional<FString>()),
         TransactionSettingValue(nullptr),
         TransactionSettingV2Value(nullptr),
+        EnableBlackListRestrictionValue(TOptional<bool>()),
         FollowScriptValue(nullptr),
         UnfollowScriptValue(nullptr),
         SendRequestScriptValue(nullptr),
@@ -53,6 +54,7 @@ namespace Gs2::Friend::Model
         DescriptionValue(From.DescriptionValue),
         TransactionSettingValue(From.TransactionSettingValue),
         TransactionSettingV2Value(From.TransactionSettingV2Value),
+        EnableBlackListRestrictionValue(From.EnableBlackListRestrictionValue),
         FollowScriptValue(From.FollowScriptValue),
         UnfollowScriptValue(From.UnfollowScriptValue),
         SendRequestScriptValue(From.SendRequestScriptValue),
@@ -111,6 +113,14 @@ namespace Gs2::Friend::Model
     )
     {
         this->TransactionSettingV2Value = TransactionSettingV2;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FNamespace> FNamespace::WithEnableBlackListRestriction(
+        const TOptional<bool> EnableBlackListRestriction
+    )
+    {
+        this->EnableBlackListRestrictionValue = EnableBlackListRestriction;
         return SharedThis(this);
     }
 
@@ -276,6 +286,19 @@ namespace Gs2::Friend::Model
     TSharedPtr<FTransactionSettingV2> FNamespace::GetTransactionSettingV2() const
     {
         return TransactionSettingV2Value;
+    }
+    TOptional<bool> FNamespace::GetEnableBlackListRestriction() const
+    {
+        return EnableBlackListRestrictionValue;
+    }
+
+    FString FNamespace::GetEnableBlackListRestrictionString() const
+    {
+        if (!EnableBlackListRestrictionValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString(EnableBlackListRestrictionValue.GetValue() ? "true" : "false");
     }
     TSharedPtr<FScriptSetting> FNamespace::GetFollowScript() const
     {
@@ -459,6 +482,15 @@ namespace Gs2::Friend::Model
                     }
                     return Model::FTransactionSettingV2::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("transactionSettingV2")));
                  }() : nullptr)
+            ->WithEnableBlackListRestriction(Data->HasField(ANSI_TO_TCHAR("enableBlackListRestriction")) ? [Data]() -> TOptional<bool>
+                {
+                    bool v;
+                    if (Data->TryGetBoolField(ANSI_TO_TCHAR("enableBlackListRestriction"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<bool>();
+                }() : TOptional<bool>())
             ->WithFollowScript(Data->HasField(ANSI_TO_TCHAR("followScript")) ? [Data]() -> Model::FScriptSettingPtr
                 {
                     if (Data->HasTypedField<EJson::Null>(ANSI_TO_TCHAR("followScript")))
@@ -630,6 +662,10 @@ namespace Gs2::Friend::Model
         if (TransactionSettingV2Value != nullptr && TransactionSettingV2Value.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("transactionSettingV2"), TransactionSettingV2Value->ToJson());
+        }
+        if (EnableBlackListRestrictionValue.IsSet())
+        {
+            JsonRootObject->SetBoolField(TEXT("enableBlackListRestriction"), EnableBlackListRestrictionValue.GetValue());
         }
         if (FollowScriptValue != nullptr && FollowScriptValue.IsValid())
         {
