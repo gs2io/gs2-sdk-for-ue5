@@ -66,6 +66,7 @@ namespace Gs2::Stamina::Domain::Model
         public:
         TSharedPtr<TArray<TSharedPtr<Gs2::Stamina::Model::FAcquireAction>>> RevertAcquireActions;
         TOptional<int32> OverflowValue;
+        TOptional<int32> RecoverValue;
         TSharedPtr<TArray<TSharedPtr<Gs2::Stamina::Model::FAcquireAction>>> GetRevertAcquireActions() const
         {
             return RevertAcquireActions;
@@ -73,6 +74,10 @@ namespace Gs2::Stamina::Domain::Model
         TOptional<int32> GetOverflowValue() const
         {
             return OverflowValue;
+        }
+        TOptional<int32> GetRecoverValue() const
+        {
+            return RecoverValue;
         }
         TOptional<FString> NamespaceName;
         Gs2::Auth::Model::FAccessTokenPtr AccessToken;

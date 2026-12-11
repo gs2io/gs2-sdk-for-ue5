@@ -120,6 +120,8 @@
 #include "Task/Rest/ApplyStaminaByUserIdTask.h"
 #include "Request/RecoverStaminaByUserIdRequest.h"
 #include "Task/Rest/RecoverStaminaByUserIdTask.h"
+#include "Request/RecoverStaminaByRateByUserIdRequest.h"
+#include "Task/Rest/RecoverStaminaByRateByUserIdTask.h"
 #include "Request/RaiseMaxValueByUserIdRequest.h"
 #include "Task/Rest/RaiseMaxValueByUserIdTask.h"
 #include "Request/DecreaseMaxValueRequest.h"
@@ -162,6 +164,8 @@
 #include "Task/Rest/VerifyStaminaOverflowValueByUserIdTask.h"
 #include "Request/RecoverStaminaByStampSheetRequest.h"
 #include "Task/Rest/RecoverStaminaByStampSheetTask.h"
+#include "Request/RecoverStaminaByRateByStampSheetRequest.h"
+#include "Task/Rest/RecoverStaminaByRateByStampSheetTask.h"
 #include "Request/RaiseMaxValueByStampSheetRequest.h"
 #include "Task/Rest/RaiseMaxValueByStampSheetTask.h"
 #include "Request/DecreaseMaxValueByStampTaskRequest.h"
@@ -400,6 +404,10 @@ namespace Gs2::Stamina
             const Request::FRecoverStaminaByUserIdRequestPtr Request
         ) const;
 
+        TSharedPtr<FAsyncTask<Task::Rest::FRecoverStaminaByRateByUserIdTask>> RecoverStaminaByRateByUserId(
+            const Request::FRecoverStaminaByRateByUserIdRequestPtr Request
+        ) const;
+
         TSharedPtr<FAsyncTask<Task::Rest::FRaiseMaxValueByUserIdTask>> RaiseMaxValueByUserId(
             const Request::FRaiseMaxValueByUserIdRequestPtr Request
         ) const;
@@ -482,6 +490,10 @@ namespace Gs2::Stamina
 
         TSharedPtr<FAsyncTask<Task::Rest::FRecoverStaminaByStampSheetTask>> RecoverStaminaByStampSheet(
             const Request::FRecoverStaminaByStampSheetRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FRecoverStaminaByRateByStampSheetTask>> RecoverStaminaByRateByStampSheet(
+            const Request::FRecoverStaminaByRateByStampSheetRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::Rest::FRaiseMaxValueByStampSheetTask>> RaiseMaxValueByStampSheet(

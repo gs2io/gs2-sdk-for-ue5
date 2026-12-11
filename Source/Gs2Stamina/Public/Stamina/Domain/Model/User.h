@@ -64,10 +64,15 @@ namespace Gs2::Stamina::Domain::Model
 
         public:
         TOptional<int32> OverflowValue;
+        TOptional<int32> RecoverValue;
         TOptional<FString> NextPageToken;
         TOptional<int32> GetOverflowValue() const
         {
             return OverflowValue;
+        }
+        TOptional<int32> GetRecoverValue() const
+        {
+            return RecoverValue;
         }
         TOptional<FString> GetNextPageToken() const
         {

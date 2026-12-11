@@ -24,6 +24,7 @@
 
 #include "Stamina/Domain/SpeculativeExecutor/Acquire/AcquireActionSpeculativeExecutorIndex.h"
 #include "Stamina/Domain/SpeculativeExecutor/Acquire/RecoverStaminaByUserIdSpeculativeExecutor.h"
+#include "Stamina/Domain/SpeculativeExecutor/Acquire/RecoverStaminaByRateByUserIdSpeculativeExecutor.h"
 #include "Stamina/Domain/SpeculativeExecutor/Acquire/RaiseMaxValueByUserIdSpeculativeExecutor.h"
 #include "Stamina/Domain/SpeculativeExecutor/Acquire/SetMaxValueByUserIdSpeculativeExecutor.h"
 #include "Stamina/Domain/SpeculativeExecutor/Acquire/SetRecoverIntervalByUserIdSpeculativeExecutor.h"
@@ -79,6 +80,28 @@ namespace Gs2::Stamina::Domain::SpeculativeExecutor
             auto Request = Request::FRecoverStaminaByUserIdRequest::FromJson(RequestModelJson);
             Request = FRecoverStaminaByUserIdSpeculativeExecutor::Rate(Request, Rate);
             auto Future = FRecoverStaminaByUserIdSpeculativeExecutor::Execute(
+                Domain,
+                Service,
+                AccessToken,
+                Request
+            );
+            Future->StartSynchronousTask();
+            if (Future->GetTask().IsError())
+            {
+                return Future->GetTask().Error();
+            }
+            *Result = Future->GetTask().Result();
+        }
+        if (FRecoverStaminaByRateByUserIdSpeculativeExecutor::Action() == NewAcquireAction->GetAction()) {
+            TSharedPtr<FJsonObject> RequestModelJson;
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(NewAcquireAction->GetRequest().IsSet() ? *NewAcquireAction->GetRequest() : "{}");
+                !FJsonSerializer::Deserialize(JsonReader, RequestModelJson))
+            {
+                return nullptr;
+            }
+            auto Request = Request::FRecoverStaminaByRateByUserIdRequest::FromJson(RequestModelJson);
+            Request = FRecoverStaminaByRateByUserIdSpeculativeExecutor::Rate(Request, Rate);
+            auto Future = FRecoverStaminaByRateByUserIdSpeculativeExecutor::Execute(
                 Domain,
                 Service,
                 AccessToken,

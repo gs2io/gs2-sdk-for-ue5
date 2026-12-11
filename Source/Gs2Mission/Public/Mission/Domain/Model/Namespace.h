@@ -361,14 +361,6 @@ namespace Gs2::Mission::Domain::Model
             const FString CounterName
         );
 
-        TSharedPtr<Gs2::Mission::Domain::Model::FUserDomain> User(
-            const FString UserId
-        );
-
-        TSharedPtr<Gs2::Mission::Domain::Model::FUserAccessTokenDomain> AccessToken(
-            Gs2::Auth::Model::FAccessTokenPtr AccessToken
-        );
-
         Gs2::Mission::Domain::Iterator::FDescribeCounterModelMastersIteratorPtr CounterModelMasters(
             const TOptional<FString> NamePrefix = TOptional<FString>()
         ) const;
@@ -407,6 +399,14 @@ namespace Gs2::Mission::Domain::Model
 
         TSharedPtr<Gs2::Mission::Domain::Model::FCounterModelMasterDomain> CounterModelMaster(
             const FString CounterName
+        );
+
+        TSharedPtr<Gs2::Mission::Domain::Model::FUserDomain> User(
+            const FString UserId
+        );
+
+        TSharedPtr<Gs2::Mission::Domain::Model::FUserAccessTokenDomain> AccessToken(
+            Gs2::Auth::Model::FAccessTokenPtr AccessToken
         );
 
         Gs2::Mission::Domain::Iterator::FDescribeMissionGroupModelMastersIteratorPtr MissionGroupModelMasters(

@@ -43,6 +43,11 @@ namespace Gs2::UE5::Stamina::Domain::Model
         return Domain->OverflowValue;
     }
 
+    TOptional<int32> FEzStaminaDomain::RecoverValue() const
+    {
+        return Domain->RecoverValue;
+    }
+
     TOptional<FString> FEzStaminaDomain::NamespaceName() const
     {
         return Domain->NamespaceName;

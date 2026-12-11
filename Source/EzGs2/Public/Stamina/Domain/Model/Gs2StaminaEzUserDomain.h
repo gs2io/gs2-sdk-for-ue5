@@ -43,6 +43,7 @@ namespace Gs2::UE5::Stamina::Domain::Model
 
         public:
         TOptional<int32> OverflowValue() const;
+        TOptional<int32> RecoverValue() const;
         TOptional<FString> NextPageToken() const;
         TOptional<FString> NamespaceName() const;
         TOptional<FString> UserId() const;

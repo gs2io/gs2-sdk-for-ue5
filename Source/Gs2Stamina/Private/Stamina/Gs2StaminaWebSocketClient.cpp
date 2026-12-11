@@ -478,6 +478,15 @@ namespace Gs2::Stamina
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::WebSocket::FRecoverStaminaByRateByUserIdTask>> FGs2StaminaWebSocketClient::RecoverStaminaByRateByUserId(
+        const Request::FRecoverStaminaByRateByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FRecoverStaminaByRateByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::WebSocket::FRaiseMaxValueByUserIdTask>> FGs2StaminaWebSocketClient::RaiseMaxValueByUserId(
         const Request::FRaiseMaxValueByUserIdRequestPtr Request) const
     {
@@ -662,6 +671,15 @@ namespace Gs2::Stamina
         const Request::FRecoverStaminaByStampSheetRequestPtr Request) const
     {
         return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FRecoverStaminaByStampSheetTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FRecoverStaminaByRateByStampSheetTask>> FGs2StaminaWebSocketClient::RecoverStaminaByRateByStampSheet(
+        const Request::FRecoverStaminaByRateByStampSheetRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FRecoverStaminaByRateByStampSheetTask>>(
             Session,
             Request
         );

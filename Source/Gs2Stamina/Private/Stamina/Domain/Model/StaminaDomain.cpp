@@ -526,6 +526,105 @@ namespace Gs2::Stamina::Domain::Model
         return Gs2::Core::Util::New<FAsyncTask<FRecoverTask>>(this->AsShared(), Request);
     }
 
+    FStaminaDomain::FRecoverByRateTask::FRecoverByRateTask(
+        const TSharedPtr<FStaminaDomain>& Self,
+        const Request::FRecoverStaminaByRateByUserIdRequestPtr Request
+    ): Self(Self), Request(Request)
+    {
+
+    }
+
+    FStaminaDomain::FRecoverByRateTask::FRecoverByRateTask(
+        const FRecoverByRateTask& From
+    ): TGs2Future(From), Self(From.Self), Request(From.Request)
+    {
+    }
+
+    Gs2::Core::Model::FGs2ErrorPtr FStaminaDomain::FRecoverByRateTask::Action(
+        TSharedPtr<TSharedPtr<Gs2::Stamina::Domain::Model::FStaminaDomain>> Result
+    )
+    {
+        Request
+            ->WithContextStack((!Request->GetContextStack().IsSet() || Request->GetContextStack()->IsEmpty()) ? Self->Gs2->DefaultContextStack : Request->GetContextStack())
+            ->WithNamespaceName(Self->NamespaceName)
+            ->WithStaminaName(Self->StaminaName)
+            ->WithUserId(Self->UserId);
+        const auto Future = Self->Client->RecoverStaminaByRateByUserId(
+            Request
+        );
+        Future->StartSynchronousTask();
+        if (Future->GetTask().IsError())
+        {
+            return Future->GetTask().Error();
+        }
+        const auto ResultModel = Future->GetTask().Result();
+        Future->EnsureCompletion();
+
+            if (ResultModel.IsValid() && ResultModel->GetItem() != nullptr)
+            {
+
+        if (!ResultModel.IsValid() || !ResultModel->GetItem().IsValid())
+            {
+              const auto Details = MakeShared<TArray<TSharedPtr<Gs2::Core::Model::FGs2ErrorDetail>>>();
+                Details->Add(MakeShared<Gs2::Core::Model::FGs2ErrorDetail>(TEXT("result.item"), TEXT("result.item is invalid."), TEXT("invalid_response")));
+                return MakeShared<Gs2::Core::Model::FUnknownError>(Details);
+              }if (!ResultModel.IsValid() || !((ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>())).IsSet())
+            {
+              const auto Details = MakeShared<TArray<TSharedPtr<Gs2::Core::Model::FGs2ErrorDetail>>>();
+                Details->Add(MakeShared<Gs2::Core::Model::FGs2ErrorDetail>(TEXT("userId"), TEXT("userId is invalid."), TEXT("invalid_response")));
+                return MakeShared<Gs2::Core::Model::FUnknownError>(Details);
+              }
+        Gs2::Stamina::Model::Cache::FStaminaCache::Put(
+            Self->Gs2->Cache,
+
+            Request->GetNamespaceName(),
+            (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
+            ResultModel->GetItem()->GetStaminaName(),
+            TOptional<int32>(),
+            ResultModel->GetItem()
+        );
+            }
+            if (ResultModel.IsValid() && ResultModel->GetStaminaModel() != nullptr)
+            {
+
+        if (!ResultModel.IsValid() || !ResultModel->GetItem().IsValid())
+            {
+              const auto Details = MakeShared<TArray<TSharedPtr<Gs2::Core::Model::FGs2ErrorDetail>>>();
+                Details->Add(MakeShared<Gs2::Core::Model::FGs2ErrorDetail>(TEXT("result.item"), TEXT("result.item is invalid."), TEXT("invalid_response")));
+                return MakeShared<Gs2::Core::Model::FUnknownError>(Details);
+              }
+        Gs2::Stamina::Model::Cache::FStaminaModelCache::Put(
+            Self->Gs2->Cache,
+
+            Request->GetNamespaceName(),
+            ResultModel->GetItem()->GetStaminaName(),
+            TOptional<int32>(),
+            ResultModel->GetStaminaModel()
+        );
+            }
+        auto Domain = Self;
+        if (ResultModel != nullptr)
+        {
+            if (ResultModel->GetRecoverValue().IsSet())
+            {
+                Domain->RecoverValue = *ResultModel->GetRecoverValue();
+            }
+            if (ResultModel->GetOverflowValue().IsSet())
+            {
+                Domain->OverflowValue = *ResultModel->GetOverflowValue();
+            }
+        }
+
+        *Result = Domain;
+        return nullptr;
+    }
+
+    TSharedPtr<FAsyncTask<FStaminaDomain::FRecoverByRateTask>> FStaminaDomain::RecoverByRate(
+        Request::FRecoverStaminaByRateByUserIdRequestPtr Request
+    ) {
+        return Gs2::Core::Util::New<FAsyncTask<FRecoverByRateTask>>(this->AsShared(), Request);
+    }
+
     FStaminaDomain::FRaiseMaxValueTask::FRaiseMaxValueTask(
         const TSharedPtr<FStaminaDomain>& Self,
         const Request::FRaiseMaxValueByUserIdRequestPtr Request

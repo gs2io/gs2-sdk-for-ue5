@@ -341,6 +341,12 @@
 #include "Task/Rest/RecoverStaminaByUserIdTask.h"
 #include "Task/WebSocket/RecoverStaminaByUserIdTask.h"
 
+// RecoverStaminaByRateByUserId
+#include "Request/RecoverStaminaByRateByUserIdRequest.h"
+#include "Result/RecoverStaminaByRateByUserIdResult.h"
+#include "Task/Rest/RecoverStaminaByRateByUserIdTask.h"
+#include "Task/WebSocket/RecoverStaminaByRateByUserIdTask.h"
+
 // RaiseMaxValueByUserId
 #include "Request/RaiseMaxValueByUserIdRequest.h"
 #include "Result/RaiseMaxValueByUserIdResult.h"
@@ -466,6 +472,12 @@
 #include "Result/RecoverStaminaByStampSheetResult.h"
 #include "Task/Rest/RecoverStaminaByStampSheetTask.h"
 #include "Task/WebSocket/RecoverStaminaByStampSheetTask.h"
+
+// RecoverStaminaByRateByStampSheet
+#include "Request/RecoverStaminaByRateByStampSheetRequest.h"
+#include "Result/RecoverStaminaByRateByStampSheetResult.h"
+#include "Task/Rest/RecoverStaminaByRateByStampSheetTask.h"
+#include "Task/WebSocket/RecoverStaminaByRateByStampSheetTask.h"
 
 // RaiseMaxValueByStampSheet
 #include "Request/RaiseMaxValueByStampSheetRequest.h"

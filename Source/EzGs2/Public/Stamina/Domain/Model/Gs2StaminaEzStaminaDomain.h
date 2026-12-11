@@ -41,6 +41,7 @@ namespace Gs2::UE5::Stamina::Domain::Model
         public:
         TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Stamina::Model::FEzAcquireAction>>> RevertAcquireActions() const;
         TOptional<int32> OverflowValue() const;
+        TOptional<int32> RecoverValue() const;
         TOptional<FString> NamespaceName() const;
         TOptional<FString> UserId() const;
         TOptional<FString> StaminaName() const;

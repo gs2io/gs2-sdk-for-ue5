@@ -65,6 +65,7 @@ namespace Gs2::Stamina::Domain::Model
         public:
         TSharedPtr<TArray<TSharedPtr<Gs2::Stamina::Model::FAcquireAction>>> RevertAcquireActions;
         TOptional<int32> OverflowValue;
+        TOptional<int32> RecoverValue;
         TSharedPtr<TArray<TSharedPtr<Gs2::Stamina::Model::FAcquireAction>>> GetRevertAcquireActions() const
         {
             return RevertAcquireActions;
@@ -72,6 +73,10 @@ namespace Gs2::Stamina::Domain::Model
         TOptional<int32> GetOverflowValue() const
         {
             return OverflowValue;
+        }
+        TOptional<int32> GetRecoverValue() const
+        {
+            return RecoverValue;
         }
         TOptional<FString> NamespaceName;
         TOptional<FString> UserId;
@@ -233,6 +238,34 @@ namespace Gs2::Stamina::Domain::Model
 
         TSharedPtr<FAsyncTask<FRecoverTask>> Recover(
             Request::FRecoverStaminaByUserIdRequestPtr Request
+        );
+
+
+
+        class GS2STAMINA_API FRecoverByRateTask final :
+            public Gs2::Core::Util::TGs2Future<Gs2::Stamina::Domain::Model::FStaminaDomain>,
+            public TSharedFromThis<FRecoverByRateTask>
+        {
+            const TSharedPtr<FStaminaDomain> Self;
+            const Request::FRecoverStaminaByRateByUserIdRequestPtr Request;
+        public:
+            explicit FRecoverByRateTask(
+                const TSharedPtr<FStaminaDomain>& Self,
+                const Request::FRecoverStaminaByRateByUserIdRequestPtr Request
+            );
+
+            FRecoverByRateTask(
+                const FRecoverByRateTask& From
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::Stamina::Domain::Model::FStaminaDomain>> Result
+            ) override;
+        };
+        friend FRecoverByRateTask;
+
+        TSharedPtr<FAsyncTask<FRecoverByRateTask>> RecoverByRate(
+            Request::FRecoverStaminaByRateByUserIdRequestPtr Request
         );
 
 

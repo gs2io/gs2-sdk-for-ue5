@@ -120,6 +120,8 @@
 #include "Task/WebSocket/ApplyStaminaByUserIdTask.h"
 #include "Request/RecoverStaminaByUserIdRequest.h"
 #include "Task/WebSocket/RecoverStaminaByUserIdTask.h"
+#include "Request/RecoverStaminaByRateByUserIdRequest.h"
+#include "Task/WebSocket/RecoverStaminaByRateByUserIdTask.h"
 #include "Request/RaiseMaxValueByUserIdRequest.h"
 #include "Task/WebSocket/RaiseMaxValueByUserIdTask.h"
 #include "Request/DecreaseMaxValueRequest.h"
@@ -162,6 +164,8 @@
 #include "Task/WebSocket/VerifyStaminaOverflowValueByUserIdTask.h"
 #include "Request/RecoverStaminaByStampSheetRequest.h"
 #include "Task/WebSocket/RecoverStaminaByStampSheetTask.h"
+#include "Request/RecoverStaminaByRateByStampSheetRequest.h"
+#include "Task/WebSocket/RecoverStaminaByRateByStampSheetTask.h"
 #include "Request/RaiseMaxValueByStampSheetRequest.h"
 #include "Task/WebSocket/RaiseMaxValueByStampSheetTask.h"
 #include "Request/DecreaseMaxValueByStampTaskRequest.h"
@@ -400,6 +404,10 @@ namespace Gs2::Stamina
             const Request::FRecoverStaminaByUserIdRequestPtr Request
         ) const;
 
+        TSharedPtr<FAsyncTask<Task::WebSocket::FRecoverStaminaByRateByUserIdTask>> RecoverStaminaByRateByUserId(
+            const Request::FRecoverStaminaByRateByUserIdRequestPtr Request
+        ) const;
+
         TSharedPtr<FAsyncTask<Task::WebSocket::FRaiseMaxValueByUserIdTask>> RaiseMaxValueByUserId(
             const Request::FRaiseMaxValueByUserIdRequestPtr Request
         ) const;
@@ -482,6 +490,10 @@ namespace Gs2::Stamina
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FRecoverStaminaByStampSheetTask>> RecoverStaminaByStampSheet(
             const Request::FRecoverStaminaByStampSheetRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FRecoverStaminaByRateByStampSheetTask>> RecoverStaminaByRateByStampSheet(
+            const Request::FRecoverStaminaByRateByStampSheetRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FRaiseMaxValueByStampSheetTask>> RaiseMaxValueByStampSheet(

@@ -24,6 +24,11 @@ namespace Gs2::UE5::Stamina::Domain::Model
         return Domain->OverflowValue;
     }
 
+    TOptional<int32> FEzUserDomain::RecoverValue() const
+    {
+        return Domain->RecoverValue;
+    }
+
     TOptional<FString> FEzUserDomain::NextPageToken() const
     {
         return Domain->NextPageToken;
