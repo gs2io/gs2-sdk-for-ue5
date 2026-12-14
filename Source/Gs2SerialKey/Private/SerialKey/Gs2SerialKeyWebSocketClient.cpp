@@ -172,6 +172,15 @@ namespace Gs2::SerialKey
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::WebSocket::FInvalidateIssueJobTask>> FGs2SerialKeyWebSocketClient::InvalidateIssueJob(
+        const Request::FInvalidateIssueJobRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FInvalidateIssueJobTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeSerialKeysTask>> FGs2SerialKeyWebSocketClient::DescribeSerialKeys(
         const Request::FDescribeSerialKeysRequestPtr Request) const
     {
@@ -248,6 +257,24 @@ namespace Gs2::SerialKey
         const Request::FRevertUseByUserIdRequestPtr Request) const
     {
         return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FRevertUseByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FInvalidateSerialKeyTask>> FGs2SerialKeyWebSocketClient::InvalidateSerialKey(
+        const Request::FInvalidateSerialKeyRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FInvalidateSerialKeyTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FActivateSerialKeyTask>> FGs2SerialKeyWebSocketClient::ActivateSerialKey(
+        const Request::FActivateSerialKeyRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FActivateSerialKeyTask>>(
             Session,
             Request
         );

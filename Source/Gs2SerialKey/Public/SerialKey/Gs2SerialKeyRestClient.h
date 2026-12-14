@@ -52,6 +52,8 @@
 #include "Task/Rest/GetIssueJobTask.h"
 #include "Request/IssueRequest.h"
 #include "Task/Rest/IssueTask.h"
+#include "Request/InvalidateIssueJobRequest.h"
+#include "Task/Rest/InvalidateIssueJobTask.h"
 #include "Request/DescribeSerialKeysRequest.h"
 #include "Task/Rest/DescribeSerialKeysTask.h"
 #include "Request/DownloadSerialCodesRequest.h"
@@ -70,6 +72,10 @@
 #include "Task/Rest/UseByUserIdTask.h"
 #include "Request/RevertUseByUserIdRequest.h"
 #include "Task/Rest/RevertUseByUserIdTask.h"
+#include "Request/InvalidateSerialKeyRequest.h"
+#include "Task/Rest/InvalidateSerialKeyTask.h"
+#include "Request/ActivateSerialKeyRequest.h"
+#include "Task/Rest/ActivateSerialKeyTask.h"
 #include "Request/UseByStampTaskRequest.h"
 #include "Task/Rest/UseByStampTaskTask.h"
 #include "Request/RevertUseByStampSheetRequest.h"
@@ -182,6 +188,10 @@ namespace Gs2::SerialKey
             const Request::FIssueRequestPtr Request
         ) const;
 
+        TSharedPtr<FAsyncTask<Task::Rest::FInvalidateIssueJobTask>> InvalidateIssueJob(
+            const Request::FInvalidateIssueJobRequestPtr Request
+        ) const;
+
         TSharedPtr<FAsyncTask<Task::Rest::FDescribeSerialKeysTask>> DescribeSerialKeys(
             const Request::FDescribeSerialKeysRequestPtr Request
         ) const;
@@ -216,6 +226,14 @@ namespace Gs2::SerialKey
 
         TSharedPtr<FAsyncTask<Task::Rest::FRevertUseByUserIdTask>> RevertUseByUserId(
             const Request::FRevertUseByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FInvalidateSerialKeyTask>> InvalidateSerialKey(
+            const Request::FInvalidateSerialKeyRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FActivateSerialKeyTask>> ActivateSerialKey(
+            const Request::FActivateSerialKeyRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::Rest::FUseByStampTaskTask>> UseByStampTask(

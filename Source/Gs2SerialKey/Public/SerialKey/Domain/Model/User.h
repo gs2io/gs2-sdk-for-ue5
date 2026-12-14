@@ -200,6 +200,62 @@ namespace Gs2::SerialKey::Domain::Model
             Request::FRevertUseByUserIdRequestPtr Request
         );
 
+
+
+        class GS2SERIALKEY_API FInvalidateSerialKeyTask final :
+            public Gs2::Core::Util::TGs2Future<Gs2::SerialKey::Domain::Model::FSerialKeyDomain>,
+            public TSharedFromThis<FInvalidateSerialKeyTask>
+        {
+            const TSharedPtr<FUserDomain> Self;
+            const Request::FInvalidateSerialKeyRequestPtr Request;
+        public:
+            explicit FInvalidateSerialKeyTask(
+                const TSharedPtr<FUserDomain>& Self,
+                const Request::FInvalidateSerialKeyRequestPtr Request
+            );
+
+            FInvalidateSerialKeyTask(
+                const FInvalidateSerialKeyTask& From
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::SerialKey::Domain::Model::FSerialKeyDomain>> Result
+            ) override;
+        };
+        friend FInvalidateSerialKeyTask;
+
+        TSharedPtr<FAsyncTask<FInvalidateSerialKeyTask>> InvalidateSerialKey(
+            Request::FInvalidateSerialKeyRequestPtr Request
+        );
+
+
+
+        class GS2SERIALKEY_API FActivateSerialKeyTask final :
+            public Gs2::Core::Util::TGs2Future<Gs2::SerialKey::Domain::Model::FSerialKeyDomain>,
+            public TSharedFromThis<FActivateSerialKeyTask>
+        {
+            const TSharedPtr<FUserDomain> Self;
+            const Request::FActivateSerialKeyRequestPtr Request;
+        public:
+            explicit FActivateSerialKeyTask(
+                const TSharedPtr<FUserDomain>& Self,
+                const Request::FActivateSerialKeyRequestPtr Request
+            );
+
+            FActivateSerialKeyTask(
+                const FActivateSerialKeyTask& From
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::SerialKey::Domain::Model::FSerialKeyDomain>> Result
+            ) override;
+        };
+        friend FActivateSerialKeyTask;
+
+        TSharedPtr<FAsyncTask<FActivateSerialKeyTask>> ActivateSerialKey(
+            Request::FActivateSerialKeyRequestPtr Request
+        );
+
         Gs2::SerialKey::Domain::Iterator::FDescribeSerialKeysIteratorPtr SerialKeys(
             const FString CampaignModelName,
             const TOptional<FString> IssueJobName = TOptional<FString>()

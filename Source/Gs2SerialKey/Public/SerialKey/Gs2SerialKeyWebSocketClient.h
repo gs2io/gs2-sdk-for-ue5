@@ -52,6 +52,8 @@
 #include "Task/WebSocket/GetIssueJobTask.h"
 #include "Request/IssueRequest.h"
 #include "Task/WebSocket/IssueTask.h"
+#include "Request/InvalidateIssueJobRequest.h"
+#include "Task/WebSocket/InvalidateIssueJobTask.h"
 #include "Request/DescribeSerialKeysRequest.h"
 #include "Task/WebSocket/DescribeSerialKeysTask.h"
 #include "Request/DownloadSerialCodesRequest.h"
@@ -70,6 +72,10 @@
 #include "Task/WebSocket/UseByUserIdTask.h"
 #include "Request/RevertUseByUserIdRequest.h"
 #include "Task/WebSocket/RevertUseByUserIdTask.h"
+#include "Request/InvalidateSerialKeyRequest.h"
+#include "Task/WebSocket/InvalidateSerialKeyTask.h"
+#include "Request/ActivateSerialKeyRequest.h"
+#include "Task/WebSocket/ActivateSerialKeyTask.h"
 #include "Request/UseByStampTaskRequest.h"
 #include "Task/WebSocket/UseByStampTaskTask.h"
 #include "Request/RevertUseByStampSheetRequest.h"
@@ -182,6 +188,10 @@ namespace Gs2::SerialKey
             const Request::FIssueRequestPtr Request
         ) const;
 
+        TSharedPtr<FAsyncTask<Task::WebSocket::FInvalidateIssueJobTask>> InvalidateIssueJob(
+            const Request::FInvalidateIssueJobRequestPtr Request
+        ) const;
+
         TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeSerialKeysTask>> DescribeSerialKeys(
             const Request::FDescribeSerialKeysRequestPtr Request
         ) const;
@@ -216,6 +226,14 @@ namespace Gs2::SerialKey
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FRevertUseByUserIdTask>> RevertUseByUserId(
             const Request::FRevertUseByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FInvalidateSerialKeyTask>> InvalidateSerialKey(
+            const Request::FInvalidateSerialKeyRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FActivateSerialKeyTask>> ActivateSerialKey(
+            const Request::FActivateSerialKeyRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FUseByStampTaskTask>> UseByStampTask(

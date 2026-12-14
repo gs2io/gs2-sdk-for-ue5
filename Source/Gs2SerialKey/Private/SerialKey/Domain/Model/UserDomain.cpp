@@ -351,6 +351,106 @@ namespace Gs2::SerialKey::Domain::Model
         return Gs2::Core::Util::New<FAsyncTask<FRevertUseTask>>(this->AsShared(), Request);
     }
 
+    FUserDomain::FInvalidateSerialKeyTask::FInvalidateSerialKeyTask(
+        const TSharedPtr<FUserDomain>& Self,
+        const Request::FInvalidateSerialKeyRequestPtr Request
+    ): Self(Self), Request(Request)
+    {
+
+    }
+
+    FUserDomain::FInvalidateSerialKeyTask::FInvalidateSerialKeyTask(
+        const FInvalidateSerialKeyTask& From
+    ): TGs2Future(From), Self(From.Self), Request(From.Request)
+    {
+    }
+
+    Gs2::Core::Model::FGs2ErrorPtr FUserDomain::FInvalidateSerialKeyTask::Action(
+        TSharedPtr<TSharedPtr<Gs2::SerialKey::Domain::Model::FSerialKeyDomain>> Result
+    )
+    {
+        Request
+            ->WithContextStack((!Request->GetContextStack().IsSet() || Request->GetContextStack()->IsEmpty()) ? Self->Gs2->DefaultContextStack : Request->GetContextStack())
+            ->WithNamespaceName(Self->NamespaceName);
+        const auto Future = Self->Client->InvalidateSerialKey(
+            Request
+        );
+        Future->StartSynchronousTask();
+        if (Future->GetTask().IsError())
+        {
+            return Future->GetTask().Error();
+        }
+        const auto ResultModel = Future->GetTask().Result();
+        Future->EnsureCompletion();
+
+        auto Domain = MakeShared<Gs2::SerialKey::Domain::Model::FSerialKeyDomain>(
+            Self->Gs2,
+            Self->Service,
+            Request->GetNamespaceName(),
+            Self->UserId,
+            ResultModel->GetItem()->GetCode()
+        );
+
+        *Result = Domain;
+        return nullptr;
+    }
+
+    TSharedPtr<FAsyncTask<FUserDomain::FInvalidateSerialKeyTask>> FUserDomain::InvalidateSerialKey(
+        Request::FInvalidateSerialKeyRequestPtr Request
+    ) {
+        return Gs2::Core::Util::New<FAsyncTask<FInvalidateSerialKeyTask>>(this->AsShared(), Request);
+    }
+
+    FUserDomain::FActivateSerialKeyTask::FActivateSerialKeyTask(
+        const TSharedPtr<FUserDomain>& Self,
+        const Request::FActivateSerialKeyRequestPtr Request
+    ): Self(Self), Request(Request)
+    {
+
+    }
+
+    FUserDomain::FActivateSerialKeyTask::FActivateSerialKeyTask(
+        const FActivateSerialKeyTask& From
+    ): TGs2Future(From), Self(From.Self), Request(From.Request)
+    {
+    }
+
+    Gs2::Core::Model::FGs2ErrorPtr FUserDomain::FActivateSerialKeyTask::Action(
+        TSharedPtr<TSharedPtr<Gs2::SerialKey::Domain::Model::FSerialKeyDomain>> Result
+    )
+    {
+        Request
+            ->WithContextStack((!Request->GetContextStack().IsSet() || Request->GetContextStack()->IsEmpty()) ? Self->Gs2->DefaultContextStack : Request->GetContextStack())
+            ->WithNamespaceName(Self->NamespaceName);
+        const auto Future = Self->Client->ActivateSerialKey(
+            Request
+        );
+        Future->StartSynchronousTask();
+        if (Future->GetTask().IsError())
+        {
+            return Future->GetTask().Error();
+        }
+        const auto ResultModel = Future->GetTask().Result();
+        Future->EnsureCompletion();
+
+        auto Domain = MakeShared<Gs2::SerialKey::Domain::Model::FSerialKeyDomain>(
+            Self->Gs2,
+            Self->Service,
+            Request->GetNamespaceName(),
+            Self->UserId,
+            ResultModel->GetItem()->GetCode()
+        );
+
+        *Result = Domain;
+        return nullptr;
+    }
+
+    TSharedPtr<FAsyncTask<FUserDomain::FActivateSerialKeyTask>> FUserDomain::ActivateSerialKey(
+        Request::FActivateSerialKeyRequestPtr Request
+    ) {
+        return Gs2::Core::Util::New<FAsyncTask<FActivateSerialKeyTask>>(this->AsShared(), Request);
+    }
+
     Gs2::SerialKey::Domain::Iterator::FDescribeSerialKeysIteratorPtr FUserDomain::SerialKeys(
         const FString CampaignModelName,
         const TOptional<FString> IssueJobName

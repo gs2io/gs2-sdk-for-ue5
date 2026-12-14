@@ -37,7 +37,7 @@ namespace Gs2::SerialKey
             return Source;
         }
         Core::Model::FGs2ErrorPtr Resolved;
-        if (Method == TEXT("Use") || Method == TEXT("UseByUserId"))
+        if (Method == TEXT("Use") || Method == TEXT("UseByUserId") || Method == TEXT("InvalidateSerialKey") || Method == TEXT("ActivateSerialKey"))
         {
             if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("code.status.invalid")))
             {

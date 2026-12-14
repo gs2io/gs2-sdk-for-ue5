@@ -131,6 +131,12 @@
 #include "Task/Rest/IssueTask.h"
 #include "Task/WebSocket/IssueTask.h"
 
+// InvalidateIssueJob
+#include "Request/InvalidateIssueJobRequest.h"
+#include "Result/InvalidateIssueJobResult.h"
+#include "Task/Rest/InvalidateIssueJobTask.h"
+#include "Task/WebSocket/InvalidateIssueJobTask.h"
+
 // DescribeSerialKeys
 #include "Request/DescribeSerialKeysRequest.h"
 #include "Result/DescribeSerialKeysResult.h"
@@ -184,6 +190,18 @@
 #include "Result/RevertUseByUserIdResult.h"
 #include "Task/Rest/RevertUseByUserIdTask.h"
 #include "Task/WebSocket/RevertUseByUserIdTask.h"
+
+// InvalidateSerialKey
+#include "Request/InvalidateSerialKeyRequest.h"
+#include "Result/InvalidateSerialKeyResult.h"
+#include "Task/Rest/InvalidateSerialKeyTask.h"
+#include "Task/WebSocket/InvalidateSerialKeyTask.h"
+
+// ActivateSerialKey
+#include "Request/ActivateSerialKeyRequest.h"
+#include "Result/ActivateSerialKeyResult.h"
+#include "Task/Rest/ActivateSerialKeyTask.h"
+#include "Task/WebSocket/ActivateSerialKeyTask.h"
 
 // UseByStampTask
 #include "Request/UseByStampTaskRequest.h"

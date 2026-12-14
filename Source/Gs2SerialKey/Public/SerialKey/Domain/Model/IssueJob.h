@@ -113,6 +113,34 @@ namespace Gs2::SerialKey::Domain::Model
             Request::FGetIssueJobRequestPtr Request
         );
 
+
+
+        class GS2SERIALKEY_API FInvalidateTask final :
+            public Gs2::Core::Util::TGs2Future<Gs2::SerialKey::Domain::Model::FIssueJobDomain>,
+            public TSharedFromThis<FInvalidateTask>
+        {
+            const TSharedPtr<FIssueJobDomain> Self;
+            const Request::FInvalidateIssueJobRequestPtr Request;
+        public:
+            explicit FInvalidateTask(
+                const TSharedPtr<FIssueJobDomain>& Self,
+                const Request::FInvalidateIssueJobRequestPtr Request
+            );
+
+            FInvalidateTask(
+                const FInvalidateTask& From
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::SerialKey::Domain::Model::FIssueJobDomain>> Result
+            ) override;
+        };
+        friend FInvalidateTask;
+
+        TSharedPtr<FAsyncTask<FInvalidateTask>> Invalidate(
+            Request::FInvalidateIssueJobRequestPtr Request
+        );
+
         static FString CreateCacheParentKey(
             TOptional<FString> NamespaceName,
             TOptional<FString> CampaignModelName,

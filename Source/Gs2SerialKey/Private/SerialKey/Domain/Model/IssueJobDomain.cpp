@@ -136,6 +136,66 @@ namespace Gs2::SerialKey::Domain::Model
         return Gs2::Core::Util::New<FAsyncTask<FGetTask>>(this->AsShared(), Request);
     }
 
+    FIssueJobDomain::FInvalidateTask::FInvalidateTask(
+        const TSharedPtr<FIssueJobDomain>& Self,
+        const Request::FInvalidateIssueJobRequestPtr Request
+    ): Self(Self), Request(Request)
+    {
+
+    }
+
+    FIssueJobDomain::FInvalidateTask::FInvalidateTask(
+        const FInvalidateTask& From
+    ): TGs2Future(From), Self(From.Self), Request(From.Request)
+    {
+    }
+
+    Gs2::Core::Model::FGs2ErrorPtr FIssueJobDomain::FInvalidateTask::Action(
+        TSharedPtr<TSharedPtr<Gs2::SerialKey::Domain::Model::FIssueJobDomain>> Result
+    )
+    {
+        Request
+            ->WithContextStack((!Request->GetContextStack().IsSet() || Request->GetContextStack()->IsEmpty()) ? Self->Gs2->DefaultContextStack : Request->GetContextStack())
+            ->WithNamespaceName(Self->NamespaceName)
+            ->WithCampaignModelName(Self->CampaignModelName)
+            ->WithIssueJobName(Self->IssueJobName);
+        const auto Future = Self->Client->InvalidateIssueJob(
+            Request
+        );
+        Future->StartSynchronousTask();
+        if (Future->GetTask().IsError())
+        {
+            return Future->GetTask().Error();
+        }
+        const auto ResultModel = Future->GetTask().Result();
+        Future->EnsureCompletion();
+
+            if (ResultModel.IsValid() && ResultModel->GetItem() != nullptr)
+            {
+
+
+        Gs2::SerialKey::Model::Cache::FIssueJobCache::Put(
+            Self->Gs2->Cache,
+
+            Request->GetNamespaceName(),
+            Request->GetCampaignModelName(),
+            Request->GetIssueJobName(),
+            TOptional<int32>(),
+            ResultModel->GetItem()
+        );
+            }
+        auto Domain = Self;
+
+        *Result = Domain;
+        return nullptr;
+    }
+
+    TSharedPtr<FAsyncTask<FIssueJobDomain::FInvalidateTask>> FIssueJobDomain::Invalidate(
+        Request::FInvalidateIssueJobRequestPtr Request
+    ) {
+        return Gs2::Core::Util::New<FAsyncTask<FInvalidateTask>>(this->AsShared(), Request);
+    }
+
     FString FIssueJobDomain::CreateCacheParentKey(
         TOptional<FString> NamespaceName,
         TOptional<FString> CampaignModelName,
