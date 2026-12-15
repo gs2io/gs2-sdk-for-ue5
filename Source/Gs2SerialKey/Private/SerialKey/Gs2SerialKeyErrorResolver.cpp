@@ -17,6 +17,7 @@
 #include "SerialKey/Gs2SerialKeyErrorResolver.h"
 
 #include "Core/Model/Gs2ErrorResolver.h"
+#include "SerialKey/Error/TooManyFailedAttemptsError.h"
 #include "SerialKey/Error/AlreadyUsedError.h"
 #include "SerialKey/Error/CodeNotFoundError.h"
 
@@ -37,7 +38,29 @@ namespace Gs2::SerialKey
             return Source;
         }
         Core::Model::FGs2ErrorPtr Resolved;
-        if (Method == TEXT("Use") || Method == TEXT("UseByUserId") || Method == TEXT("InvalidateSerialKey") || Method == TEXT("ActivateSerialKey"))
+        if (Method == TEXT("VerifyCode") || Method == TEXT("VerifyCodeByUserId"))
+        {
+            if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("code.failedAttempt.locked")))
+            {
+                Resolved = MakeShared<Gs2::SerialKey::Error::FTooManyFailedAttemptsError>(Source);
+            }
+        }
+        else if (Method == TEXT("Use") || Method == TEXT("UseByUserId"))
+        {
+            if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("code.status.invalid")))
+            {
+                Resolved = MakeShared<Gs2::SerialKey::Error::FAlreadyUsedError>(Source);
+            }
+            else if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("code.code.notFound")))
+            {
+                Resolved = MakeShared<Gs2::SerialKey::Error::FCodeNotFoundError>(Source);
+            }
+            else if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("code.failedAttempt.locked")))
+            {
+                Resolved = MakeShared<Gs2::SerialKey::Error::FTooManyFailedAttemptsError>(Source);
+            }
+        }
+        else if (Method == TEXT("InvalidateSerialKey") || Method == TEXT("ActivateSerialKey"))
         {
             if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("code.status.invalid")))
             {

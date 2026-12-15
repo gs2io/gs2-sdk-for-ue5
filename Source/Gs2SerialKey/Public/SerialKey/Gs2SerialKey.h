@@ -24,6 +24,7 @@
 #include "Model/CampaignModel.h"
 #include "Model/CampaignModelMaster.h"
 #include "Model/CurrentCampaignMaster.h"
+#include "Model/LockoutSetting.h"
 #include "Model/LogSetting.h"
 #include "Model/TransactionSetting.h"
 #include "Model/TransactionSettingV2.h"

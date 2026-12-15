@@ -22,6 +22,7 @@ namespace Gs2::SerialKey::Model
         NamespaceIdValue(TOptional<FString>()),
         NameValue(TOptional<FString>()),
         DescriptionValue(TOptional<FString>()),
+        LockoutSettingValue(nullptr),
         TransactionSettingValue(nullptr),
         TransactionSettingV2Value(nullptr),
         LogSettingValue(nullptr),
@@ -37,6 +38,7 @@ namespace Gs2::SerialKey::Model
         NamespaceIdValue(From.NamespaceIdValue),
         NameValue(From.NameValue),
         DescriptionValue(From.DescriptionValue),
+        LockoutSettingValue(From.LockoutSettingValue),
         TransactionSettingValue(From.TransactionSettingValue),
         TransactionSettingV2Value(From.TransactionSettingV2Value),
         LogSettingValue(From.LogSettingValue),
@@ -67,6 +69,14 @@ namespace Gs2::SerialKey::Model
     )
     {
         this->DescriptionValue = Description;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FNamespace> FNamespace::WithLockoutSetting(
+        const TSharedPtr<FLockoutSetting> LockoutSetting
+    )
+    {
+        this->LockoutSettingValue = LockoutSetting;
         return SharedThis(this);
     }
 
@@ -128,6 +138,10 @@ namespace Gs2::SerialKey::Model
     TOptional<FString> FNamespace::GetDescription() const
     {
         return DescriptionValue;
+    }
+    TSharedPtr<FLockoutSetting> FNamespace::GetLockoutSetting() const
+    {
+        return LockoutSettingValue;
     }
     TSharedPtr<FTransactionSetting> FNamespace::GetTransactionSetting() const
     {
@@ -247,6 +261,14 @@ namespace Gs2::SerialKey::Model
                     }
                     return TOptional<FString>();
                 }() : TOptional<FString>())
+            ->WithLockoutSetting(Data->HasField(ANSI_TO_TCHAR("lockoutSetting")) ? [Data]() -> Model::FLockoutSettingPtr
+                {
+                    if (Data->HasTypedField<EJson::Null>(ANSI_TO_TCHAR("lockoutSetting")))
+                    {
+                        return nullptr;
+                    }
+                    return Model::FLockoutSetting::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("lockoutSetting")));
+                 }() : nullptr)
             ->WithTransactionSetting(Data->HasField(ANSI_TO_TCHAR("transactionSetting")) ? [Data]() -> Model::FTransactionSettingPtr
                 {
                     if (Data->HasTypedField<EJson::Null>(ANSI_TO_TCHAR("transactionSetting")))
@@ -314,6 +336,10 @@ namespace Gs2::SerialKey::Model
         if (DescriptionValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("description"), DescriptionValue.GetValue());
+        }
+        if (LockoutSettingValue != nullptr && LockoutSettingValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("lockoutSetting"), LockoutSettingValue->ToJson());
         }
         if (TransactionSettingValue != nullptr && TransactionSettingValue.IsValid())
         {

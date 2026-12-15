@@ -86,6 +86,10 @@ namespace Gs2::SerialKey::Task::Rest
             {
                 JsonRootObject->SetStringField(TEXT("description"), this->Request->GetDescription().GetValue());
             }
+            if (this->Request->GetLockoutSetting() != nullptr && this->Request->GetLockoutSetting().IsValid())
+            {
+                JsonRootObject->SetObjectField(TEXT("lockoutSetting"), this->Request->GetLockoutSetting()->ToJson());
+            }
             if (this->Request->GetTransactionSetting() != nullptr && this->Request->GetTransactionSetting().IsValid())
             {
                 JsonRootObject->SetObjectField(TEXT("transactionSetting"), this->Request->GetTransactionSetting()->ToJson());

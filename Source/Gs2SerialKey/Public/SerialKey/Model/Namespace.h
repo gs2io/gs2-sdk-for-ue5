@@ -18,6 +18,7 @@
 
 #include "CoreMinimal.h"
 #include "Core/Gs2Object.h"
+#include "LockoutSetting.h"
 #include "TransactionSetting.h"
 #include "TransactionSettingV2.h"
 #include "LogSetting.h"
@@ -29,6 +30,7 @@ namespace Gs2::SerialKey::Model
         TOptional<FString> NamespaceIdValue;
         TOptional<FString> NameValue;
         TOptional<FString> DescriptionValue;
+        TSharedPtr<FLockoutSetting> LockoutSettingValue;
         TSharedPtr<FTransactionSetting> TransactionSettingValue;
         TSharedPtr<FTransactionSettingV2> TransactionSettingV2Value;
         TSharedPtr<FLogSetting> LogSettingValue;
@@ -46,6 +48,7 @@ namespace Gs2::SerialKey::Model
         TSharedPtr<FNamespace> WithNamespaceId(const TOptional<FString> NamespaceId);
         TSharedPtr<FNamespace> WithName(const TOptional<FString> Name);
         TSharedPtr<FNamespace> WithDescription(const TOptional<FString> Description);
+        TSharedPtr<FNamespace> WithLockoutSetting(const TSharedPtr<FLockoutSetting> LockoutSetting);
         TSharedPtr<FNamespace> WithTransactionSetting(const TSharedPtr<FTransactionSetting> TransactionSetting);
         TSharedPtr<FNamespace> WithTransactionSettingV2(const TSharedPtr<FTransactionSettingV2> TransactionSettingV2);
         TSharedPtr<FNamespace> WithLogSetting(const TSharedPtr<FLogSetting> LogSetting);
@@ -56,6 +59,7 @@ namespace Gs2::SerialKey::Model
         TOptional<FString> GetNamespaceId() const;
         TOptional<FString> GetName() const;
         TOptional<FString> GetDescription() const;
+        TSharedPtr<FLockoutSetting> GetLockoutSetting() const;
         TSharedPtr<FTransactionSetting> GetTransactionSetting() const;
         TSharedPtr<FTransactionSettingV2> GetTransactionSettingV2() const;
         TSharedPtr<FLogSetting> GetLogSetting() const;

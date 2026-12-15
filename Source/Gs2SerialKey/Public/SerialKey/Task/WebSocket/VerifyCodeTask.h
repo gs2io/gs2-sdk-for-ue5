@@ -39,6 +39,8 @@ namespace Gs2::SerialKey::Task::WebSocket
         virtual ~FVerifyCodeTask() override = default;
 
         virtual Core::Model::FGs2ErrorPtr Action(const TSharedPtr<Result::FVerifyCodeResultPtr> Result) override;
+    protected:
+        virtual void OnError(Core::Model::FGs2ErrorPtr Error) override;
     };
     typedef TSharedPtr<FVerifyCodeTask, ESPMode::ThreadSafe> FVerifyCodeTaskPtr;
 }
