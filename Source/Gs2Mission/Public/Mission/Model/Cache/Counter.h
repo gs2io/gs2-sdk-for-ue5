@@ -34,7 +34,8 @@ namespace Gs2::Mission::Model::Cache
             TOptional<FString> CacheOwnerArgumentUserId,
             TOptional<FString> CacheOwnerArgumentCounterName,
             TOptional<int32> CacheOwnerArgumentTimeOffset,
-            const Gs2::Mission::Model::FCounterPtr& CacheOwnerArgumentItem
+            const Gs2::Mission::Model::FCounterPtr& CacheOwnerArgumentItem,
+            bool bKeepCompletes = false
         );
 
         static FString PutUserData(

@@ -390,7 +390,8 @@ namespace Gs2::Mission::Model::Cache
         TOptional<FString> CacheOwnerArgumentUserId,
         TOptional<FString> CacheOwnerArgumentCounterName,
         TOptional<int32> CacheOwnerArgumentTimeOffset,
-        const Gs2::Mission::Model::FCounterPtr& CacheOwnerArgumentItem
+        const Gs2::Mission::Model::FCounterPtr& CacheOwnerArgumentItem,
+        bool bKeepCompletes
     )
     {
         const auto CacheSnapshot = CacheOwnerArgumentCache;
@@ -425,6 +426,7 @@ namespace Gs2::Mission::Model::Cache
         CacheSnapshot->Put(Gs2::Mission::Model::FCounter::TypeName, CacheOwnerParentKey, CacheOwnerKey, CacheOwnerValue,
             FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
         );
+        if (bKeepCompletes) return;
         CacheSnapshot->ClearListCache(
             Gs2::Mission::Model::FComplete::TypeName,
             Gs2::Mission::Model::Cache::FCompleteCache::CreateCacheParentKey(
@@ -450,7 +452,8 @@ namespace Gs2::Mission::Model::Cache
             UserId,
             Item->GetName(),
             TimeOffset,
-            Item
+            Item,
+            true
         );
         return CreateCacheParentKey(
             NamespaceName,
