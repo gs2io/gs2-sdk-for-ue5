@@ -22,6 +22,7 @@ namespace Gs2::Realtime::Model
         RoomIdValue(TOptional<FString>()),
         NameValue(TOptional<FString>()),
         IpAddressValue(TOptional<FString>()),
+        HostNameValue(TOptional<FString>()),
         PortValue(TOptional<int32>()),
         EncryptionKeyValue(TOptional<FString>()),
         NotificationUserIdsValue(nullptr),
@@ -37,6 +38,7 @@ namespace Gs2::Realtime::Model
         RoomIdValue(From.RoomIdValue),
         NameValue(From.NameValue),
         IpAddressValue(From.IpAddressValue),
+        HostNameValue(From.HostNameValue),
         PortValue(From.PortValue),
         EncryptionKeyValue(From.EncryptionKeyValue),
         NotificationUserIdsValue(From.NotificationUserIdsValue),
@@ -67,6 +69,14 @@ namespace Gs2::Realtime::Model
     )
     {
         this->IpAddressValue = IpAddress;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FRoom> FRoom::WithHostName(
+        const TOptional<FString> HostName
+    )
+    {
+        this->HostNameValue = HostName;
         return SharedThis(this);
     }
 
@@ -128,6 +138,10 @@ namespace Gs2::Realtime::Model
     TOptional<FString> FRoom::GetIpAddress() const
     {
         return IpAddressValue;
+    }
+    TOptional<FString> FRoom::GetHostName() const
+    {
+        return HostNameValue;
     }
     TOptional<int32> FRoom::GetPort() const
     {
@@ -267,6 +281,15 @@ namespace Gs2::Realtime::Model
                     }
                     return TOptional<FString>();
                 }() : TOptional<FString>())
+            ->WithHostName(Data->HasField(ANSI_TO_TCHAR("hostName")) ? [Data]() -> TOptional<FString>
+                {
+                    FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("hostName"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<FString>();
+                }() : TOptional<FString>())
             ->WithPort(Data->HasField(ANSI_TO_TCHAR("port")) ? [Data]() -> TOptional<int32>
                 {
                     int32 v;
@@ -341,6 +364,10 @@ namespace Gs2::Realtime::Model
         if (IpAddressValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("ipAddress"), IpAddressValue.GetValue());
+        }
+        if (HostNameValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("hostName"), HostNameValue.GetValue());
         }
         if (PortValue.IsSet())
         {

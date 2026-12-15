@@ -26,6 +26,7 @@ namespace Gs2::Realtime::Model
         TOptional<FString> RoomIdValue;
         TOptional<FString> NameValue;
         TOptional<FString> IpAddressValue;
+        TOptional<FString> HostNameValue;
         TOptional<int32> PortValue;
         TOptional<FString> EncryptionKeyValue;
         TSharedPtr<TArray<FString>> NotificationUserIdsValue;
@@ -43,6 +44,7 @@ namespace Gs2::Realtime::Model
         TSharedPtr<FRoom> WithRoomId(const TOptional<FString> RoomId);
         TSharedPtr<FRoom> WithName(const TOptional<FString> Name);
         TSharedPtr<FRoom> WithIpAddress(const TOptional<FString> IpAddress);
+        TSharedPtr<FRoom> WithHostName(const TOptional<FString> HostName);
         TSharedPtr<FRoom> WithPort(const TOptional<int32> Port);
         TSharedPtr<FRoom> WithEncryptionKey(const TOptional<FString> EncryptionKey);
         TSharedPtr<FRoom> WithNotificationUserIds(const TSharedPtr<TArray<FString>> NotificationUserIds);
@@ -53,6 +55,7 @@ namespace Gs2::Realtime::Model
         TOptional<FString> GetRoomId() const;
         TOptional<FString> GetName() const;
         TOptional<FString> GetIpAddress() const;
+        TOptional<FString> GetHostName() const;
         TOptional<int32> GetPort() const;
         FString GetPortString() const;
         TOptional<FString> GetEncryptionKey() const;

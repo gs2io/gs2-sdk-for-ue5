@@ -25,18 +25,22 @@ namespace Gs2::UE5::Realtime::Model
 	{
         TOptional<FString> NameValue;
         TOptional<FString> IpAddressValue;
+        TOptional<FString> HostNameValue;
         TOptional<int32> PortValue;
         TOptional<FString> EncryptionKeyValue;
 
 	public:
         TSharedPtr<FEzRoom> WithName(const TOptional<FString> Name);
         TSharedPtr<FEzRoom> WithIpAddress(const TOptional<FString> IpAddress);
+        TSharedPtr<FEzRoom> WithHostName(const TOptional<FString> HostName);
         TSharedPtr<FEzRoom> WithPort(const TOptional<int32> Port);
         TSharedPtr<FEzRoom> WithEncryptionKey(const TOptional<FString> EncryptionKey);
 
         TOptional<FString> GetName() const;
 
         TOptional<FString> GetIpAddress() const;
+
+        TOptional<FString> GetHostName() const;
 
         TOptional<int32> GetPort() const;
         FString GetPortString() const;

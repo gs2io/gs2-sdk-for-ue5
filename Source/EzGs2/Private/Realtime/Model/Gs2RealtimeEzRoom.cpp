@@ -35,6 +35,14 @@ namespace Gs2::UE5::Realtime::Model
         return SharedThis(this);
     }
 
+    TSharedPtr<FEzRoom> FEzRoom::WithHostName(
+        const TOptional<FString> HostName
+    )
+    {
+        this->HostNameValue = HostName;
+        return SharedThis(this);
+    }
+
     TSharedPtr<FEzRoom> FEzRoom::WithPort(
         const TOptional<int32> Port
     )
@@ -57,6 +65,10 @@ namespace Gs2::UE5::Realtime::Model
     TOptional<FString> FEzRoom::GetIpAddress() const
     {
         return IpAddressValue;
+    }
+    TOptional<FString> FEzRoom::GetHostName() const
+    {
+        return HostNameValue;
     }
     TOptional<int32> FEzRoom::GetPort() const
     {
@@ -81,6 +93,7 @@ namespace Gs2::UE5::Realtime::Model
         return MakeShared<Gs2::Realtime::Model::FRoom>()
             ->WithName(NameValue)
             ->WithIpAddress(IpAddressValue)
+            ->WithHostName(HostNameValue)
             ->WithPort(PortValue)
             ->WithEncryptionKey(EncryptionKeyValue);
     }
@@ -94,6 +107,7 @@ namespace Gs2::UE5::Realtime::Model
         return MakeShared<FEzRoom>()
             ->WithName(Model->GetName())
             ->WithIpAddress(Model->GetIpAddress())
+            ->WithHostName(Model->GetHostName())
             ->WithPort(Model->GetPort())
             ->WithEncryptionKey(Model->GetEncryptionKey());
     }

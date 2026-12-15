@@ -39,6 +39,8 @@ struct FGs2RealtimeRoomValue
     UPROPERTY(Category = Gs2, BlueprintReadOnly)
     FString IpAddress = "";
     UPROPERTY(Category = Gs2, BlueprintReadOnly)
+    FString HostName = "";
+    UPROPERTY(Category = Gs2, BlueprintReadOnly)
     int32 Port = 0;
     UPROPERTY(Category = Gs2, BlueprintReadOnly)
     FString EncryptionKey = "";
@@ -55,6 +57,7 @@ inline FGs2RealtimeRoomValue EzRoomToFGs2RealtimeRoomValue(
     }
     Value.Name = Model->GetName() ? *Model->GetName() : "";
     Value.IpAddress = Model->GetIpAddress() ? *Model->GetIpAddress() : "";
+    Value.HostName = Model->GetHostName() ? *Model->GetHostName() : "";
     Value.Port = Model->GetPort() ? *Model->GetPort() : 0;
     Value.EncryptionKey = Model->GetEncryptionKey() ? *Model->GetEncryptionKey() : "";
     return Value;
@@ -67,6 +70,7 @@ inline Gs2::UE5::Realtime::Model::FEzRoomPtr FGs2RealtimeRoomValueToEzRoom(
     return MakeShared<Gs2::UE5::Realtime::Model::FEzRoom>()
         ->WithName(Model.Name)
         ->WithIpAddress(Model.IpAddress)
+        ->WithHostName(Model.HostName)
         ->WithPort(Model.Port)
         ->WithEncryptionKey(Model.EncryptionKey);
 }
