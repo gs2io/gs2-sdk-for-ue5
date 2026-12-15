@@ -19,14 +19,16 @@
 namespace Gs2::MegaField::Result
 {
     FGetServiceVersionResult::FGetServiceVersionResult():
-        ItemValue(TOptional<FString>())
+        ItemValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
     FGetServiceVersionResult::FGetServiceVersionResult(
         const FGetServiceVersionResult& From
     ):
-        ItemValue(From.ItemValue)
+        ItemValue(From.ItemValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -38,9 +40,22 @@ namespace Gs2::MegaField::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FGetServiceVersionResult> FGetServiceVersionResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TOptional<FString> FGetServiceVersionResult::GetItem() const
     {
         return ItemValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FGetServiceVersionResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FGetServiceVersionResult> FGetServiceVersionResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -57,7 +72,10 @@ namespace Gs2::MegaField::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FGetServiceVersionResult::ToJson() const
@@ -66,6 +84,10 @@ namespace Gs2::MegaField::Result
         if (ItemValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("item"), ItemValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

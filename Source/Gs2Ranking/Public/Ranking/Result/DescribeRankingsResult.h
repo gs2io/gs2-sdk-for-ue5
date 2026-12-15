@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Ranking.h"
 
 namespace Gs2::Ranking::Result
@@ -25,6 +26,7 @@ namespace Gs2::Ranking::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FRanking>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Ranking::Result
 
         TSharedPtr<FDescribeRankingsResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FRanking>>> Items);
         TSharedPtr<FDescribeRankingsResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeRankingsResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FRanking>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeRankingsResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

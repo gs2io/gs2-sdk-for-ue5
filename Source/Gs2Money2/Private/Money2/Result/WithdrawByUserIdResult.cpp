@@ -21,7 +21,8 @@ namespace Gs2::Money2::Result
     FWithdrawByUserIdResult::FWithdrawByUserIdResult():
         ItemValue(nullptr),
         WithdrawTransactionsValue(nullptr),
-        RevertAcquireActionsValue(nullptr)
+        RevertAcquireActionsValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::Money2::Result
     ):
         ItemValue(From.ItemValue),
         WithdrawTransactionsValue(From.WithdrawTransactionsValue),
-        RevertAcquireActionsValue(From.RevertAcquireActionsValue)
+        RevertAcquireActionsValue(From.RevertAcquireActionsValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -55,6 +57,14 @@ namespace Gs2::Money2::Result
     )
     {
         this->RevertAcquireActionsValue = RevertAcquireActions;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FWithdrawByUserIdResult> FWithdrawByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -83,6 +93,11 @@ namespace Gs2::Money2::Result
             return nullptr;
         }
         return RevertAcquireActionsValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FWithdrawByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FWithdrawByUserIdResult> FWithdrawByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -124,7 +139,10 @@ namespace Gs2::Money2::Result
                         v->Add(Model::FAcquireAction::FromJson(JsonObjectValue->AsObject()));
                     }
                     return v;
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FWithdrawByUserIdResult::ToJson() const
@@ -151,6 +169,10 @@ namespace Gs2::Money2::Result
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("revertAcquireActions"), v);
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

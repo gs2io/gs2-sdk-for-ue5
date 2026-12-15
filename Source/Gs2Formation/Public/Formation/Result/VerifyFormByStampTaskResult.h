@@ -17,12 +17,14 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Formation::Result
 {
     class GS2FORMATION_API FVerifyFormByStampTaskResult final : public TSharedFromThis<FVerifyFormByStampTaskResult>
     {
         TOptional<FString> NewContextStackValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -33,8 +35,10 @@ namespace Gs2::Formation::Result
         ~FVerifyFormByStampTaskResult() = default;
 
         TSharedPtr<FVerifyFormByStampTaskResult> WithNewContextStack(const TOptional<FString> NewContextStack);
+        TSharedPtr<FVerifyFormByStampTaskResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<FString> GetNewContextStack() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FVerifyFormByStampTaskResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

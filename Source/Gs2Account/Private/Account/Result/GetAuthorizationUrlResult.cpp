@@ -19,14 +19,16 @@
 namespace Gs2::Account::Result
 {
     FGetAuthorizationUrlResult::FGetAuthorizationUrlResult():
-        AuthorizationUrlValue(TOptional<FString>())
+        AuthorizationUrlValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
     FGetAuthorizationUrlResult::FGetAuthorizationUrlResult(
         const FGetAuthorizationUrlResult& From
     ):
-        AuthorizationUrlValue(From.AuthorizationUrlValue)
+        AuthorizationUrlValue(From.AuthorizationUrlValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -38,9 +40,22 @@ namespace Gs2::Account::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FGetAuthorizationUrlResult> FGetAuthorizationUrlResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TOptional<FString> FGetAuthorizationUrlResult::GetAuthorizationUrl() const
     {
         return AuthorizationUrlValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FGetAuthorizationUrlResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FGetAuthorizationUrlResult> FGetAuthorizationUrlResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -57,7 +72,10 @@ namespace Gs2::Account::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FGetAuthorizationUrlResult::ToJson() const
@@ -66,6 +84,10 @@ namespace Gs2::Account::Result
         if (AuthorizationUrlValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("authorizationUrl"), AuthorizationUrlValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

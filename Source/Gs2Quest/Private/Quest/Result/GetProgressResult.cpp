@@ -21,7 +21,8 @@ namespace Gs2::Quest::Result
     FGetProgressResult::FGetProgressResult():
         ItemValue(nullptr),
         QuestGroupValue(nullptr),
-        QuestValue(nullptr)
+        QuestValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::Quest::Result
     ):
         ItemValue(From.ItemValue),
         QuestGroupValue(From.QuestGroupValue),
-        QuestValue(From.QuestValue)
+        QuestValue(From.QuestValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -55,6 +57,14 @@ namespace Gs2::Quest::Result
     )
     {
         this->QuestValue = Quest;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FGetProgressResult> FGetProgressResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -83,6 +93,11 @@ namespace Gs2::Quest::Result
             return nullptr;
         }
         return QuestValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FGetProgressResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FGetProgressResult> FGetProgressResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -114,7 +129,10 @@ namespace Gs2::Quest::Result
                         return nullptr;
                     }
                     return Model::FQuestModel::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("quest")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FGetProgressResult::ToJson() const
@@ -131,6 +149,10 @@ namespace Gs2::Quest::Result
         if (QuestValue != nullptr && QuestValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("quest"), QuestValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

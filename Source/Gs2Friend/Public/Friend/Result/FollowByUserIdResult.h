@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/FollowUser.h"
 
 namespace Gs2::Friend::Result
@@ -24,6 +25,7 @@ namespace Gs2::Friend::Result
     class GS2FRIEND_API FFollowByUserIdResult final : public TSharedFromThis<FFollowByUserIdResult>
     {
         TSharedPtr<Model::FFollowUser> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Friend::Result
         ~FFollowByUserIdResult() = default;
 
         TSharedPtr<FFollowByUserIdResult> WithItem(const TSharedPtr<Model::FFollowUser> Item);
+        TSharedPtr<FFollowByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FFollowUser> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FFollowByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

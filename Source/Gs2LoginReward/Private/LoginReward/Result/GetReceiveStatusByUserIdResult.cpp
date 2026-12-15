@@ -20,7 +20,8 @@ namespace Gs2::LoginReward::Result
 {
     FGetReceiveStatusByUserIdResult::FGetReceiveStatusByUserIdResult():
         ItemValue(nullptr),
-        BonusModelValue(nullptr)
+        BonusModelValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::LoginReward::Result
         const FGetReceiveStatusByUserIdResult& From
     ):
         ItemValue(From.ItemValue),
-        BonusModelValue(From.BonusModelValue)
+        BonusModelValue(From.BonusModelValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::LoginReward::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FGetReceiveStatusByUserIdResult> FGetReceiveStatusByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FReceiveStatus> FGetReceiveStatusByUserIdResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -64,6 +74,11 @@ namespace Gs2::LoginReward::Result
             return nullptr;
         }
         return BonusModelValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FGetReceiveStatusByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FGetReceiveStatusByUserIdResult> FGetReceiveStatusByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -87,7 +102,10 @@ namespace Gs2::LoginReward::Result
                         return nullptr;
                     }
                     return Model::FBonusModel::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("bonusModel")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FGetReceiveStatusByUserIdResult::ToJson() const
@@ -100,6 +118,10 @@ namespace Gs2::LoginReward::Result
         if (BonusModelValue != nullptr && BonusModelValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("bonusModel"), BonusModelValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

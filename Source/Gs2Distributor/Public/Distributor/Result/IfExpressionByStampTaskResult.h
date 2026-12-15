@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/TransactionResult.h"
 
 namespace Gs2::Distributor::Result
@@ -26,6 +27,7 @@ namespace Gs2::Distributor::Result
         TSharedPtr<Model::FTransactionResult> ItemValue;
         TOptional<bool> ExpressionResultValue;
         TOptional<FString> NewContextStackValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -38,11 +40,13 @@ namespace Gs2::Distributor::Result
         TSharedPtr<FIfExpressionByStampTaskResult> WithItem(const TSharedPtr<Model::FTransactionResult> Item);
         TSharedPtr<FIfExpressionByStampTaskResult> WithExpressionResult(const TOptional<bool> ExpressionResult);
         TSharedPtr<FIfExpressionByStampTaskResult> WithNewContextStack(const TOptional<FString> NewContextStack);
+        TSharedPtr<FIfExpressionByStampTaskResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FTransactionResult> GetItem() const;
         TOptional<bool> GetExpressionResult() const;
         FString GetExpressionResultString() const;
         TOptional<FString> GetNewContextStack() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FIfExpressionByStampTaskResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

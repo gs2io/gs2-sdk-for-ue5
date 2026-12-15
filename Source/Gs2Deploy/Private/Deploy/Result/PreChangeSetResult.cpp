@@ -20,7 +20,8 @@ namespace Gs2::Deploy::Result
 {
     FPreChangeSetResult::FPreChangeSetResult():
         UploadTokenValue(TOptional<FString>()),
-        UploadUrlValue(TOptional<FString>())
+        UploadUrlValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Deploy::Result
         const FPreChangeSetResult& From
     ):
         UploadTokenValue(From.UploadTokenValue),
-        UploadUrlValue(From.UploadUrlValue)
+        UploadUrlValue(From.UploadUrlValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Deploy::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FPreChangeSetResult> FPreChangeSetResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TOptional<FString> FPreChangeSetResult::GetUploadToken() const
     {
         return UploadTokenValue;
@@ -56,6 +66,11 @@ namespace Gs2::Deploy::Result
     TOptional<FString> FPreChangeSetResult::GetUploadUrl() const
     {
         return UploadUrlValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FPreChangeSetResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FPreChangeSetResult> FPreChangeSetResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -81,7 +96,10 @@ namespace Gs2::Deploy::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FPreChangeSetResult::ToJson() const
@@ -94,6 +112,10 @@ namespace Gs2::Deploy::Result
         if (UploadUrlValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("uploadUrl"), UploadUrlValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

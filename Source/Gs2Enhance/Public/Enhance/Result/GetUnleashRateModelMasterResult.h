@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/UnleashRateModelMaster.h"
 
 namespace Gs2::Enhance::Result
@@ -24,6 +25,7 @@ namespace Gs2::Enhance::Result
     class GS2ENHANCE_API FGetUnleashRateModelMasterResult final : public TSharedFromThis<FGetUnleashRateModelMasterResult>
     {
         TSharedPtr<Model::FUnleashRateModelMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Enhance::Result
         ~FGetUnleashRateModelMasterResult() = default;
 
         TSharedPtr<FGetUnleashRateModelMasterResult> WithItem(const TSharedPtr<Model::FUnleashRateModelMaster> Item);
+        TSharedPtr<FGetUnleashRateModelMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FUnleashRateModelMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetUnleashRateModelMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

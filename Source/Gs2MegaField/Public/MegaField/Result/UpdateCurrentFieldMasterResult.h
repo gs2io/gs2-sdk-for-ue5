@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/CurrentFieldMaster.h"
 
 namespace Gs2::MegaField::Result
@@ -24,6 +25,7 @@ namespace Gs2::MegaField::Result
     class GS2MEGAFIELD_API FUpdateCurrentFieldMasterResult final : public TSharedFromThis<FUpdateCurrentFieldMasterResult>
     {
         TSharedPtr<Model::FCurrentFieldMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::MegaField::Result
         ~FUpdateCurrentFieldMasterResult() = default;
 
         TSharedPtr<FUpdateCurrentFieldMasterResult> WithItem(const TSharedPtr<Model::FCurrentFieldMaster> Item);
+        TSharedPtr<FUpdateCurrentFieldMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FCurrentFieldMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FUpdateCurrentFieldMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

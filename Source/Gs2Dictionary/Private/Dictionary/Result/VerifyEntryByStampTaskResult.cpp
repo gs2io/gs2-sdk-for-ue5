@@ -19,14 +19,16 @@
 namespace Gs2::Dictionary::Result
 {
     FVerifyEntryByStampTaskResult::FVerifyEntryByStampTaskResult():
-        NewContextStackValue(TOptional<FString>())
+        NewContextStackValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
     FVerifyEntryByStampTaskResult::FVerifyEntryByStampTaskResult(
         const FVerifyEntryByStampTaskResult& From
     ):
-        NewContextStackValue(From.NewContextStackValue)
+        NewContextStackValue(From.NewContextStackValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -38,9 +40,22 @@ namespace Gs2::Dictionary::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FVerifyEntryByStampTaskResult> FVerifyEntryByStampTaskResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TOptional<FString> FVerifyEntryByStampTaskResult::GetNewContextStack() const
     {
         return NewContextStackValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FVerifyEntryByStampTaskResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FVerifyEntryByStampTaskResult> FVerifyEntryByStampTaskResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -57,7 +72,10 @@ namespace Gs2::Dictionary::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FVerifyEntryByStampTaskResult::ToJson() const
@@ -66,6 +84,10 @@ namespace Gs2::Dictionary::Result
         if (NewContextStackValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("newContextStack"), NewContextStackValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

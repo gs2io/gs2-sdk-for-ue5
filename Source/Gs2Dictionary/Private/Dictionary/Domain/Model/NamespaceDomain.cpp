@@ -101,6 +101,13 @@ namespace Gs2::Dictionary::Domain::Model
         }
         const auto ResultModel = Future->GetTask().Result();
         Future->EnsureCompletion();
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         const auto Domain = Self;
         if (ResultModel != nullptr)
         {
@@ -150,6 +157,13 @@ namespace Gs2::Dictionary::Domain::Model
         }
         const auto ResultModel = Future->GetTask().Result();
         Future->EnsureCompletion();
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         *Result = ResultModel->GetItem();
         return nullptr;
     }
@@ -203,6 +217,13 @@ namespace Gs2::Dictionary::Domain::Model
                 ResultModel->GetItem(),
                 FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
             );
+        }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
         }
         auto Domain = Self;
 
@@ -262,6 +283,13 @@ namespace Gs2::Dictionary::Domain::Model
             Gs2::Dictionary::Model::FNamespace::TypeName,
             Self->ParentKey
         );
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = Self;
 
         *Result = Domain;
@@ -329,6 +357,13 @@ namespace Gs2::Dictionary::Domain::Model
                 "EntryModelMaster"
             )
         );
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = MakeShared<Gs2::Dictionary::Domain::Model::FEntryModelMasterDomain>(
             Self->Gs2,
             Self->Service,
@@ -377,6 +412,13 @@ namespace Gs2::Dictionary::Domain::Model
         }
         const auto ResultModel = Future->GetTask().Result();
         Future->EnsureCompletion();
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         *Result = ResultModel->GetItem();
         return nullptr;
     }
@@ -442,6 +484,13 @@ namespace Gs2::Dictionary::Domain::Model
                 "EntryModelMaster"
             )
         );
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = MakeShared<Gs2::Dictionary::Domain::Model::FEntryModelMasterDomain>(
             Self->Gs2,
             Self->Service,
@@ -512,6 +561,13 @@ namespace Gs2::Dictionary::Domain::Model
                 "EntryModelMaster"
             )
         );
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = MakeShared<Gs2::Dictionary::Domain::Model::FEntryModelMasterDomain>(
             Self->Gs2,
             Self->Service,

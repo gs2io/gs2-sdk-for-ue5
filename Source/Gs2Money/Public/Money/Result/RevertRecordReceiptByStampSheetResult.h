@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Receipt.h"
 
 namespace Gs2::Money::Result
@@ -24,6 +25,7 @@ namespace Gs2::Money::Result
     class GS2MONEY_API FRevertRecordReceiptByStampSheetResult final : public TSharedFromThis<FRevertRecordReceiptByStampSheetResult>
     {
         TSharedPtr<Model::FReceipt> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Money::Result
         ~FRevertRecordReceiptByStampSheetResult() = default;
 
         TSharedPtr<FRevertRecordReceiptByStampSheetResult> WithItem(const TSharedPtr<Model::FReceipt> Item);
+        TSharedPtr<FRevertRecordReceiptByStampSheetResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FReceipt> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FRevertRecordReceiptByStampSheetResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -18,14 +18,29 @@
 
 namespace Gs2::Inventory::Result
 {
-    FDeleteSimpleItemsByUserIdResult::FDeleteSimpleItemsByUserIdResult()
+    FDeleteSimpleItemsByUserIdResult::FDeleteSimpleItemsByUserIdResult():
+        MetadataValue(nullptr)
     {
     }
 
     FDeleteSimpleItemsByUserIdResult::FDeleteSimpleItemsByUserIdResult(
         const FDeleteSimpleItemsByUserIdResult& From
+    ):
+        MetadataValue(From.MetadataValue)
+    {
+    }
+
+    TSharedPtr<FDeleteSimpleItemsByUserIdResult> FDeleteSimpleItemsByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
     )
     {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FDeleteSimpleItemsByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FDeleteSimpleItemsByUserIdResult> FDeleteSimpleItemsByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -33,12 +48,19 @@ namespace Gs2::Inventory::Result
         if (Data == nullptr) {
             return nullptr;
         }
-        return MakeShared<FDeleteSimpleItemsByUserIdResult>();
+        return MakeShared<FDeleteSimpleItemsByUserIdResult>()
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FDeleteSimpleItemsByUserIdResult::ToJson() const
     {
         const TSharedPtr<FJsonObject> JsonRootObject = MakeShared<FJsonObject>();
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
+        }
         return JsonRootObject;
     }
 }

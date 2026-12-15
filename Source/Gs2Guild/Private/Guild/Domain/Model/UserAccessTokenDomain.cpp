@@ -139,6 +139,13 @@ namespace Gs2::Guild::Domain::Model
                 Self->AccessToken->GetTimeOffset()
             )
         );
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = MakeShared<Gs2::Guild::Domain::Model::FGuildDomain>(
             Self->Gs2,
             Self->Service,
@@ -192,6 +199,13 @@ namespace Gs2::Guild::Domain::Model
         Future->EnsureCompletion();
         if (ResultModel != nullptr) {
             
+        }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
         }
         const auto Domain = Self->Gs2->Auth->AccessToken();
         if (ResultModel != nullptr)
@@ -287,6 +301,13 @@ namespace Gs2::Guild::Domain::Model
                 )
             );
         }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = MakeShared<Gs2::Guild::Domain::Model::FGuildDomain>(
             Self->Gs2,
             Self->Service,
@@ -371,6 +392,13 @@ namespace Gs2::Guild::Domain::Model
 
                 );
             }
+        }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
         }
         auto Domain = MakeShared<Gs2::Guild::Domain::Model::FSendMemberRequestAccessTokenDomain>(
             Self->Gs2,

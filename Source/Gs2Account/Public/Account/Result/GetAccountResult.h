@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Account.h"
 
 namespace Gs2::Account::Result
@@ -24,6 +25,7 @@ namespace Gs2::Account::Result
     class GS2ACCOUNT_API FGetAccountResult final : public TSharedFromThis<FGetAccountResult>
     {
         TSharedPtr<Model::FAccount> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Account::Result
         ~FGetAccountResult() = default;
 
         TSharedPtr<FGetAccountResult> WithItem(const TSharedPtr<Model::FAccount> Item);
+        TSharedPtr<FGetAccountResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FAccount> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetAccountResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

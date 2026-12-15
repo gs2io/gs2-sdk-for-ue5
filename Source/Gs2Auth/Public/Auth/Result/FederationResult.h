@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Auth::Result
 {
@@ -25,6 +26,7 @@ namespace Gs2::Auth::Result
         TOptional<FString> TokenValue;
         TOptional<FString> UserIdValue;
         TOptional<int64> ExpireValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -37,11 +39,13 @@ namespace Gs2::Auth::Result
         TSharedPtr<FFederationResult> WithToken(const TOptional<FString> Token);
         TSharedPtr<FFederationResult> WithUserId(const TOptional<FString> UserId);
         TSharedPtr<FFederationResult> WithExpire(const TOptional<int64> Expire);
+        TSharedPtr<FFederationResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<FString> GetToken() const;
         TOptional<FString> GetUserId() const;
         TOptional<int64> GetExpire() const;
         FString GetExpireString() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FFederationResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

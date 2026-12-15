@@ -19,14 +19,16 @@
 namespace Gs2::Limit::Result
 {
     FVerifyCounterResult::FVerifyCounterResult():
-        ItemValue(nullptr)
+        ItemValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
     FVerifyCounterResult::FVerifyCounterResult(
         const FVerifyCounterResult& From
     ):
-        ItemValue(From.ItemValue)
+        ItemValue(From.ItemValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -38,6 +40,14 @@ namespace Gs2::Limit::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FVerifyCounterResult> FVerifyCounterResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FCounter> FVerifyCounterResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -45,6 +55,11 @@ namespace Gs2::Limit::Result
             return nullptr;
         }
         return ItemValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FVerifyCounterResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FVerifyCounterResult> FVerifyCounterResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -60,7 +75,10 @@ namespace Gs2::Limit::Result
                         return nullptr;
                     }
                     return Model::FCounter::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("item")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FVerifyCounterResult::ToJson() const
@@ -69,6 +87,10 @@ namespace Gs2::Limit::Result
         if (ItemValue != nullptr && ItemValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("item"), ItemValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

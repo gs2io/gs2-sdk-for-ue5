@@ -18,14 +18,29 @@
 
 namespace Gs2::Matchmaking::Result
 {
-    FCommitVoteResult::FCommitVoteResult()
+    FCommitVoteResult::FCommitVoteResult():
+        MetadataValue(nullptr)
     {
     }
 
     FCommitVoteResult::FCommitVoteResult(
         const FCommitVoteResult& From
+    ):
+        MetadataValue(From.MetadataValue)
+    {
+    }
+
+    TSharedPtr<FCommitVoteResult> FCommitVoteResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
     )
     {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FCommitVoteResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FCommitVoteResult> FCommitVoteResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -33,12 +48,19 @@ namespace Gs2::Matchmaking::Result
         if (Data == nullptr) {
             return nullptr;
         }
-        return MakeShared<FCommitVoteResult>();
+        return MakeShared<FCommitVoteResult>()
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FCommitVoteResult::ToJson() const
     {
         const TSharedPtr<FJsonObject> JsonRootObject = MakeShared<FJsonObject>();
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
+        }
         return JsonRootObject;
     }
 }

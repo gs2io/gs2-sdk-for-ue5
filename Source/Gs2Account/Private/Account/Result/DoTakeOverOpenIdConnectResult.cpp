@@ -19,14 +19,16 @@
 namespace Gs2::Account::Result
 {
     FDoTakeOverOpenIdConnectResult::FDoTakeOverOpenIdConnectResult():
-        ItemValue(nullptr)
+        ItemValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
     FDoTakeOverOpenIdConnectResult::FDoTakeOverOpenIdConnectResult(
         const FDoTakeOverOpenIdConnectResult& From
     ):
-        ItemValue(From.ItemValue)
+        ItemValue(From.ItemValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -38,6 +40,14 @@ namespace Gs2::Account::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FDoTakeOverOpenIdConnectResult> FDoTakeOverOpenIdConnectResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FAccount> FDoTakeOverOpenIdConnectResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -45,6 +55,11 @@ namespace Gs2::Account::Result
             return nullptr;
         }
         return ItemValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FDoTakeOverOpenIdConnectResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FDoTakeOverOpenIdConnectResult> FDoTakeOverOpenIdConnectResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -60,7 +75,10 @@ namespace Gs2::Account::Result
                         return nullptr;
                     }
                     return Model::FAccount::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("item")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FDoTakeOverOpenIdConnectResult::ToJson() const
@@ -69,6 +87,10 @@ namespace Gs2::Account::Result
         if (ItemValue != nullptr && ItemValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("item"), ItemValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

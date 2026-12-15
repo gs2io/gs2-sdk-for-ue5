@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/SerialKey.h"
 
 namespace Gs2::SerialKey::Result
@@ -24,6 +25,7 @@ namespace Gs2::SerialKey::Result
     class GS2SERIALKEY_API FIssueOnceResult final : public TSharedFromThis<FIssueOnceResult>
     {
         TSharedPtr<Model::FSerialKey> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::SerialKey::Result
         ~FIssueOnceResult() = default;
 
         TSharedPtr<FIssueOnceResult> WithItem(const TSharedPtr<Model::FSerialKey> Item);
+        TSharedPtr<FIssueOnceResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FSerialKey> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FIssueOnceResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -21,7 +21,8 @@ namespace Gs2::Grade::Result
     FAddGradeByStampSheetResult::FAddGradeByStampSheetResult():
         ItemValue(nullptr),
         ExperienceNamespaceNameValue(TOptional<FString>()),
-        ExperienceStatusValue(nullptr)
+        ExperienceStatusValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::Grade::Result
     ):
         ItemValue(From.ItemValue),
         ExperienceNamespaceNameValue(From.ExperienceNamespaceNameValue),
-        ExperienceStatusValue(From.ExperienceStatusValue)
+        ExperienceStatusValue(From.ExperienceStatusValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -58,6 +60,14 @@ namespace Gs2::Grade::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FAddGradeByStampSheetResult> FAddGradeByStampSheetResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FStatus> FAddGradeByStampSheetResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -79,6 +89,11 @@ namespace Gs2::Grade::Result
             return nullptr;
         }
         return ExperienceStatusValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FAddGradeByStampSheetResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FAddGradeByStampSheetResult> FAddGradeByStampSheetResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -111,7 +126,10 @@ namespace Gs2::Grade::Result
                         return nullptr;
                     }
                     return Gs2::Experience::Model::FStatus::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("experienceStatus")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FAddGradeByStampSheetResult::ToJson() const
@@ -128,6 +146,10 @@ namespace Gs2::Grade::Result
         if (ExperienceStatusValue != nullptr && ExperienceStatusValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("experienceStatus"), ExperienceStatusValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

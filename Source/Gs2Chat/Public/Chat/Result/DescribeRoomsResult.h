@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Room.h"
 
 namespace Gs2::Chat::Result
@@ -25,6 +26,7 @@ namespace Gs2::Chat::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FRoom>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Chat::Result
 
         TSharedPtr<FDescribeRoomsResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FRoom>>> Items);
         TSharedPtr<FDescribeRoomsResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeRoomsResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FRoom>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeRoomsResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

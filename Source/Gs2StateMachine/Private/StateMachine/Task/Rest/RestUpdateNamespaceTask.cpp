@@ -116,6 +116,10 @@ namespace Gs2::StateMachine::Task::Rest
             {
                 JsonRootObject->SetStringField(TEXT("lowestStateMachineVersion"), FString::Printf(TEXT("%lld"), this->Request->GetLowestStateMachineVersion().GetValue()));
             }
+            if (this->Request->GetAllowDeleteStatus().IsSet())
+            {
+                JsonRootObject->SetBoolField(TEXT("allowDeleteStatus"), this->Request->GetAllowDeleteStatus().GetValue());
+            }
             if (this->Request->GetLogSetting() != nullptr && this->Request->GetLogSetting().IsValid())
             {
                 JsonRootObject->SetObjectField(TEXT("logSetting"), this->Request->GetLogSetting()->ToJson());

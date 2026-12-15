@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Inventory.h"
 
 namespace Gs2::Inventory::Result
@@ -25,6 +26,7 @@ namespace Gs2::Inventory::Result
     {
         TSharedPtr<Model::FInventory> ItemValue;
         TOptional<FString> NewContextStackValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Inventory::Result
 
         TSharedPtr<FVerifyInventoryCurrentMaxCapacityByStampTaskResult> WithItem(const TSharedPtr<Model::FInventory> Item);
         TSharedPtr<FVerifyInventoryCurrentMaxCapacityByStampTaskResult> WithNewContextStack(const TOptional<FString> NewContextStack);
+        TSharedPtr<FVerifyInventoryCurrentMaxCapacityByStampTaskResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FInventory> GetItem() const;
         TOptional<FString> GetNewContextStack() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FVerifyInventoryCurrentMaxCapacityByStampTaskResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

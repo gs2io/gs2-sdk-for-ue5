@@ -17,12 +17,14 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Friend::Result
 {
     class GS2FRIEND_API FVerifyFriendByStampTaskResult final : public TSharedFromThis<FVerifyFriendByStampTaskResult>
     {
         TOptional<FString> NewContextStackValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -33,8 +35,10 @@ namespace Gs2::Friend::Result
         ~FVerifyFriendByStampTaskResult() = default;
 
         TSharedPtr<FVerifyFriendByStampTaskResult> WithNewContextStack(const TOptional<FString> NewContextStack);
+        TSharedPtr<FVerifyFriendByStampTaskResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<FString> GetNewContextStack() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FVerifyFriendByStampTaskResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

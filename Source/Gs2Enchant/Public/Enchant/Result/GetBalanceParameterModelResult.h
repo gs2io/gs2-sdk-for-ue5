@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/BalanceParameterModel.h"
 
 namespace Gs2::Enchant::Result
@@ -24,6 +25,7 @@ namespace Gs2::Enchant::Result
     class GS2ENCHANT_API FGetBalanceParameterModelResult final : public TSharedFromThis<FGetBalanceParameterModelResult>
     {
         TSharedPtr<Model::FBalanceParameterModel> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Enchant::Result
         ~FGetBalanceParameterModelResult() = default;
 
         TSharedPtr<FGetBalanceParameterModelResult> WithItem(const TSharedPtr<Model::FBalanceParameterModel> Item);
+        TSharedPtr<FGetBalanceParameterModelResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FBalanceParameterModel> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetBalanceParameterModelResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/DataObject.h"
 
 namespace Gs2::Datastore::Result
@@ -25,6 +26,7 @@ namespace Gs2::Datastore::Result
     {
         TSharedPtr<Model::FDataObject> ItemValue;
         TOptional<FString> UploadUrlValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Datastore::Result
 
         TSharedPtr<FPrepareUploadByUserIdResult> WithItem(const TSharedPtr<Model::FDataObject> Item);
         TSharedPtr<FPrepareUploadByUserIdResult> WithUploadUrl(const TOptional<FString> UploadUrl);
+        TSharedPtr<FPrepareUploadByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FDataObject> GetItem() const;
         TOptional<FString> GetUploadUrl() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FPrepareUploadByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

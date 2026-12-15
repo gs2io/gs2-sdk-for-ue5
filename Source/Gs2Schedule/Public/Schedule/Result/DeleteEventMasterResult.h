@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/EventMaster.h"
 
 namespace Gs2::Schedule::Result
@@ -24,6 +25,7 @@ namespace Gs2::Schedule::Result
     class GS2SCHEDULE_API FDeleteEventMasterResult final : public TSharedFromThis<FDeleteEventMasterResult>
     {
         TSharedPtr<Model::FEventMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Schedule::Result
         ~FDeleteEventMasterResult() = default;
 
         TSharedPtr<FDeleteEventMasterResult> WithItem(const TSharedPtr<Model::FEventMaster> Item);
+        TSharedPtr<FDeleteEventMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FEventMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDeleteEventMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

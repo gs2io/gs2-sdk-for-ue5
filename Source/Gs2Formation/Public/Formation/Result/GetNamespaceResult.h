@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Namespace.h"
 
 namespace Gs2::Formation::Result
@@ -24,6 +25,7 @@ namespace Gs2::Formation::Result
     class GS2FORMATION_API FGetNamespaceResult final : public TSharedFromThis<FGetNamespaceResult>
     {
         TSharedPtr<Model::FNamespace> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Formation::Result
         ~FGetNamespaceResult() = default;
 
         TSharedPtr<FGetNamespaceResult> WithItem(const TSharedPtr<Model::FNamespace> Item);
+        TSharedPtr<FGetNamespaceResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FNamespace> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetNamespaceResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

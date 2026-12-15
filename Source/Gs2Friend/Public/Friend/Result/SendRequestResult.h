@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/FriendRequest.h"
 
 namespace Gs2::Friend::Result
@@ -24,6 +25,7 @@ namespace Gs2::Friend::Result
     class GS2FRIEND_API FSendRequestResult final : public TSharedFromThis<FSendRequestResult>
     {
         TSharedPtr<Model::FFriendRequest> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Friend::Result
         ~FSendRequestResult() = default;
 
         TSharedPtr<FSendRequestResult> WithItem(const TSharedPtr<Model::FFriendRequest> Item);
+        TSharedPtr<FSendRequestResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FFriendRequest> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FSendRequestResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

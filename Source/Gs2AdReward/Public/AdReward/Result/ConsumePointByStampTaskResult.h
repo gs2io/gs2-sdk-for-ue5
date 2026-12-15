@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Point.h"
 
 namespace Gs2::AdReward::Result
@@ -25,6 +26,7 @@ namespace Gs2::AdReward::Result
     {
         TSharedPtr<Model::FPoint> ItemValue;
         TOptional<FString> NewContextStackValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::AdReward::Result
 
         TSharedPtr<FConsumePointByStampTaskResult> WithItem(const TSharedPtr<Model::FPoint> Item);
         TSharedPtr<FConsumePointByStampTaskResult> WithNewContextStack(const TOptional<FString> NewContextStack);
+        TSharedPtr<FConsumePointByStampTaskResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FPoint> GetItem() const;
         TOptional<FString> GetNewContextStack() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FConsumePointByStampTaskResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -20,7 +20,8 @@ namespace Gs2::Matchmaking::Result
 {
     FDoSeasonMatchmakingResult::FDoSeasonMatchmakingResult():
         ItemValue(nullptr),
-        MatchmakingContextTokenValue(TOptional<FString>())
+        MatchmakingContextTokenValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Matchmaking::Result
         const FDoSeasonMatchmakingResult& From
     ):
         ItemValue(From.ItemValue),
-        MatchmakingContextTokenValue(From.MatchmakingContextTokenValue)
+        MatchmakingContextTokenValue(From.MatchmakingContextTokenValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Matchmaking::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FDoSeasonMatchmakingResult> FDoSeasonMatchmakingResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FSeasonGathering> FDoSeasonMatchmakingResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -60,6 +70,11 @@ namespace Gs2::Matchmaking::Result
     TOptional<FString> FDoSeasonMatchmakingResult::GetMatchmakingContextToken() const
     {
         return MatchmakingContextTokenValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FDoSeasonMatchmakingResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FDoSeasonMatchmakingResult> FDoSeasonMatchmakingResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -84,7 +99,10 @@ namespace Gs2::Matchmaking::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FDoSeasonMatchmakingResult::ToJson() const
@@ -97,6 +115,10 @@ namespace Gs2::Matchmaking::Result
         if (MatchmakingContextTokenValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("matchmakingContextToken"), MatchmakingContextTokenValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

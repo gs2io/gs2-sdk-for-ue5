@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/AreaModelMaster.h"
 
 namespace Gs2::MegaField::Result
@@ -24,6 +25,7 @@ namespace Gs2::MegaField::Result
     class GS2MEGAFIELD_API FCreateAreaModelMasterResult final : public TSharedFromThis<FCreateAreaModelMasterResult>
     {
         TSharedPtr<Model::FAreaModelMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::MegaField::Result
         ~FCreateAreaModelMasterResult() = default;
 
         TSharedPtr<FCreateAreaModelMasterResult> WithItem(const TSharedPtr<Model::FAreaModelMaster> Item);
+        TSharedPtr<FCreateAreaModelMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FAreaModelMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FCreateAreaModelMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

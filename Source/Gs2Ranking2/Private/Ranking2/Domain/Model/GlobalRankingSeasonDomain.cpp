@@ -145,6 +145,13 @@ namespace Gs2::Ranking2::Domain::Model
         }
         const auto ResultModel = Future->GetTask().Result();
         Future->EnsureCompletion();
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = MakeShared<Gs2::Ranking2::Domain::Model::FGlobalRankingScoreDomain>(
             Self->Gs2,
             Self->Service,
@@ -198,6 +205,13 @@ namespace Gs2::Ranking2::Domain::Model
         }
         const auto ResultModel = Future->GetTask().Result();
         Future->EnsureCompletion();
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = MakeShared<Gs2::Ranking2::Domain::Model::FGlobalRankingDataDomain>(
             Self->Gs2,
             Self->Service,

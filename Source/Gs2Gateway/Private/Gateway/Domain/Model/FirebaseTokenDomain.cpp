@@ -126,6 +126,13 @@ namespace Gs2::Gateway::Domain::Model
             ResultModel->GetItem()
         );
             }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = Self;
 
         *Result = Domain;
@@ -189,6 +196,13 @@ namespace Gs2::Gateway::Domain::Model
             ResultModel->GetItem()
         );
             }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         *Result = ResultModel->GetItem();
         return nullptr;
     }
@@ -251,6 +265,13 @@ namespace Gs2::Gateway::Domain::Model
             (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
             TOptional<int32>()
         );
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = Self;
 
         *Result = Domain;
@@ -296,6 +317,13 @@ namespace Gs2::Gateway::Domain::Model
         const auto ResultModel = Future->GetTask().Result();
         Future->EnsureCompletion();
 
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         const auto Domain = Self;
         *Result = Domain;
         return nullptr;

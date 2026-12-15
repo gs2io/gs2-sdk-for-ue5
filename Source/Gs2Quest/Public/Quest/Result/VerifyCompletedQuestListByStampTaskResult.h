@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/CompletedQuestList.h"
 
 namespace Gs2::Quest::Result
@@ -25,6 +26,7 @@ namespace Gs2::Quest::Result
     {
         TSharedPtr<Model::FCompletedQuestList> ItemValue;
         TOptional<FString> NewContextStackValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Quest::Result
 
         TSharedPtr<FVerifyCompletedQuestListByStampTaskResult> WithItem(const TSharedPtr<Model::FCompletedQuestList> Item);
         TSharedPtr<FVerifyCompletedQuestListByStampTaskResult> WithNewContextStack(const TOptional<FString> NewContextStack);
+        TSharedPtr<FVerifyCompletedQuestListByStampTaskResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FCompletedQuestList> GetItem() const;
         TOptional<FString> GetNewContextStack() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FVerifyCompletedQuestListByStampTaskResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

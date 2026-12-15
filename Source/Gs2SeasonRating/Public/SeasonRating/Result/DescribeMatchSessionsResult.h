@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/MatchSession.h"
 
 namespace Gs2::SeasonRating::Result
@@ -25,6 +26,7 @@ namespace Gs2::SeasonRating::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FMatchSession>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::SeasonRating::Result
 
         TSharedPtr<FDescribeMatchSessionsResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FMatchSession>>> Items);
         TSharedPtr<FDescribeMatchSessionsResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeMatchSessionsResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FMatchSession>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeMatchSessionsResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

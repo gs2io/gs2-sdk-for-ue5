@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/QuestGroupModelMaster.h"
 
 namespace Gs2::Quest::Result
@@ -25,6 +26,7 @@ namespace Gs2::Quest::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FQuestGroupModelMaster>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Quest::Result
 
         TSharedPtr<FDescribeQuestGroupModelMastersResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FQuestGroupModelMaster>>> Items);
         TSharedPtr<FDescribeQuestGroupModelMastersResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeQuestGroupModelMastersResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FQuestGroupModelMaster>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeQuestGroupModelMastersResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

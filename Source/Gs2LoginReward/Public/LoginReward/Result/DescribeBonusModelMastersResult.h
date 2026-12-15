@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/BonusModelMaster.h"
 
 namespace Gs2::LoginReward::Result
@@ -25,6 +26,7 @@ namespace Gs2::LoginReward::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FBonusModelMaster>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::LoginReward::Result
 
         TSharedPtr<FDescribeBonusModelMastersResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FBonusModelMaster>>> Items);
         TSharedPtr<FDescribeBonusModelMastersResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeBonusModelMastersResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FBonusModelMaster>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeBonusModelMastersResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

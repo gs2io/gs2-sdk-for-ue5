@@ -124,6 +124,13 @@ namespace Gs2::Idle::Domain::Model
                 );
             }
         }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         *Result = ResultModel->GetItem();
         return nullptr;
     }
@@ -187,6 +194,13 @@ namespace Gs2::Idle::Domain::Model
                 );
             }
         }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = Self;
 
         *Result = Domain;
@@ -245,6 +259,13 @@ namespace Gs2::Idle::Domain::Model
                 );
                 Self->Gs2->Cache->Delete(Gs2::Idle::Model::FCategoryModelMaster::TypeName, ParentKey, Key);
             }
+        }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
         }
         auto Domain = Self;
 

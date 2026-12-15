@@ -17,11 +17,13 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::News::Result
 {
     class GS2NEWS_API FUpdateCurrentNewsMasterResult final : public TSharedFromThis<FUpdateCurrentNewsMasterResult>
     {
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -31,7 +33,9 @@ namespace Gs2::News::Result
         );
         ~FUpdateCurrentNewsMasterResult() = default;
 
+        TSharedPtr<FUpdateCurrentNewsMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FUpdateCurrentNewsMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

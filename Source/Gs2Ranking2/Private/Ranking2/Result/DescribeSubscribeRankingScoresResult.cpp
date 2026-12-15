@@ -20,7 +20,8 @@ namespace Gs2::Ranking2::Result
 {
     FDescribeSubscribeRankingScoresResult::FDescribeSubscribeRankingScoresResult():
         ItemsValue(nullptr),
-        NextPageTokenValue(TOptional<FString>())
+        NextPageTokenValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Ranking2::Result
         const FDescribeSubscribeRankingScoresResult& From
     ):
         ItemsValue(From.ItemsValue),
-        NextPageTokenValue(From.NextPageTokenValue)
+        NextPageTokenValue(From.NextPageTokenValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Ranking2::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FDescribeSubscribeRankingScoresResult> FDescribeSubscribeRankingScoresResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<TArray<TSharedPtr<Model::FSubscribeRankingScore>>> FDescribeSubscribeRankingScoresResult::GetItems() const
     {
         if (!ItemsValue.IsValid())
@@ -60,6 +70,11 @@ namespace Gs2::Ranking2::Result
     TOptional<FString> FDescribeSubscribeRankingScoresResult::GetNextPageToken() const
     {
         return NextPageTokenValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FDescribeSubscribeRankingScoresResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FDescribeSubscribeRankingScoresResult> FDescribeSubscribeRankingScoresResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -89,7 +104,10 @@ namespace Gs2::Ranking2::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FDescribeSubscribeRankingScoresResult::ToJson() const
@@ -107,6 +125,10 @@ namespace Gs2::Ranking2::Result
         if (NextPageTokenValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("nextPageToken"), NextPageTokenValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

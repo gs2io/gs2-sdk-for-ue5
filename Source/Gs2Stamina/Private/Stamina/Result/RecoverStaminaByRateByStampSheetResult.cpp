@@ -22,7 +22,8 @@ namespace Gs2::Stamina::Result
         ItemValue(nullptr),
         StaminaModelValue(nullptr),
         RecoverValueValue(TOptional<int32>()),
-        OverflowValueValue(TOptional<int32>())
+        OverflowValueValue(TOptional<int32>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -32,7 +33,8 @@ namespace Gs2::Stamina::Result
         ItemValue(From.ItemValue),
         StaminaModelValue(From.StaminaModelValue),
         RecoverValueValue(From.RecoverValueValue),
-        OverflowValueValue(From.OverflowValueValue)
+        OverflowValueValue(From.OverflowValueValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -65,6 +67,14 @@ namespace Gs2::Stamina::Result
     )
     {
         this->OverflowValueValue = OverflowValue;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FRecoverStaminaByRateByStampSheetResult> FRecoverStaminaByRateByStampSheetResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -114,6 +124,11 @@ namespace Gs2::Stamina::Result
         return FString::Printf(TEXT("%d"), OverflowValueValue.GetValue());
     }
 
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FRecoverStaminaByRateByStampSheetResult::GetMetadata() const
+    {
+        return MetadataValue;
+    }
+
     TSharedPtr<FRecoverStaminaByRateByStampSheetResult> FRecoverStaminaByRateByStampSheetResult::FromJson(const TSharedPtr<FJsonObject> Data)
     {
         if (Data == nullptr) {
@@ -153,7 +168,10 @@ namespace Gs2::Stamina::Result
                         return TOptional(v);
                     }
                     return TOptional<int32>();
-                }() : TOptional<int32>());
+                }() : TOptional<int32>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FRecoverStaminaByRateByStampSheetResult::ToJson() const
@@ -174,6 +192,10 @@ namespace Gs2::Stamina::Result
         if (OverflowValueValue.IsSet())
         {
             JsonRootObject->SetNumberField(TEXT("overflowValue"), OverflowValueValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

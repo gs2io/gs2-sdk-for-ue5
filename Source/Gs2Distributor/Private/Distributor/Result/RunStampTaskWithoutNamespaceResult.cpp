@@ -21,7 +21,8 @@ namespace Gs2::Distributor::Result
     FRunStampTaskWithoutNamespaceResult::FRunStampTaskWithoutNamespaceResult():
         ContextStackValue(TOptional<FString>()),
         StatusCodeValue(TOptional<int32>()),
-        ResultValue(TOptional<FString>())
+        ResultValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::Distributor::Result
     ):
         ContextStackValue(From.ContextStackValue),
         StatusCodeValue(From.StatusCodeValue),
-        ResultValue(From.ResultValue)
+        ResultValue(From.ResultValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -58,6 +60,14 @@ namespace Gs2::Distributor::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FRunStampTaskWithoutNamespaceResult> FRunStampTaskWithoutNamespaceResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TOptional<FString> FRunStampTaskWithoutNamespaceResult::GetContextStack() const
     {
         return ContextStackValue;
@@ -80,6 +90,11 @@ namespace Gs2::Distributor::Result
     TOptional<FString> FRunStampTaskWithoutNamespaceResult::GetResult() const
     {
         return ResultValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FRunStampTaskWithoutNamespaceResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FRunStampTaskWithoutNamespaceResult> FRunStampTaskWithoutNamespaceResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -114,7 +129,10 @@ namespace Gs2::Distributor::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FRunStampTaskWithoutNamespaceResult::ToJson() const
@@ -131,6 +149,10 @@ namespace Gs2::Distributor::Result
         if (ResultValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("result"), ResultValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

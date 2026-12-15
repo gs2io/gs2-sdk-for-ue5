@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/CurrentLotteryMaster.h"
 
 namespace Gs2::Lottery::Result
@@ -24,6 +25,7 @@ namespace Gs2::Lottery::Result
     class GS2LOTTERY_API FGetCurrentLotteryMasterResult final : public TSharedFromThis<FGetCurrentLotteryMasterResult>
     {
         TSharedPtr<Model::FCurrentLotteryMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Lottery::Result
         ~FGetCurrentLotteryMasterResult() = default;
 
         TSharedPtr<FGetCurrentLotteryMasterResult> WithItem(const TSharedPtr<Model::FCurrentLotteryMaster> Item);
+        TSharedPtr<FGetCurrentLotteryMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FCurrentLotteryMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetCurrentLotteryMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

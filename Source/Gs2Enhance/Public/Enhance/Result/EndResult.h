@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Progress.h"
 #include "Gs2Core/Public/Core/Model/TransactionResult.h"
 
@@ -34,6 +35,7 @@ namespace Gs2::Enhance::Result
         TSharedPtr<Gs2::Core::Model::FTransactionResult> TransactionResultValue;
         TOptional<int64> AcquireExperienceValue;
         TOptional<float> BonusRateValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -53,6 +55,7 @@ namespace Gs2::Enhance::Result
         TSharedPtr<FEndResult> WithTransactionResult(const TSharedPtr<Gs2::Core::Model::FTransactionResult> TransactionResult);
         TSharedPtr<FEndResult> WithAcquireExperience(const TOptional<int64> AcquireExperience);
         TSharedPtr<FEndResult> WithBonusRate(const TOptional<float> BonusRate);
+        TSharedPtr<FEndResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FProgress> GetItem() const;
         TOptional<FString> GetTransactionId() const;
@@ -68,6 +71,7 @@ namespace Gs2::Enhance::Result
         FString GetAcquireExperienceString() const;
         TOptional<float> GetBonusRate() const;
         FString GetBonusRateString() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FEndResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

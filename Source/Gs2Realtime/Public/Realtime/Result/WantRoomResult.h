@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Room.h"
 
 namespace Gs2::Realtime::Result
@@ -24,6 +25,7 @@ namespace Gs2::Realtime::Result
     class GS2REALTIME_API FWantRoomResult final : public TSharedFromThis<FWantRoomResult>
     {
         TSharedPtr<Model::FRoom> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Realtime::Result
         ~FWantRoomResult() = default;
 
         TSharedPtr<FWantRoomResult> WithItem(const TSharedPtr<Model::FRoom> Item);
+        TSharedPtr<FWantRoomResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FRoom> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FWantRoomResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

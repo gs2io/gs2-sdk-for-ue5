@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/ItemSet.h"
 #include "../Model/ItemModel.h"
 #include "../Model/Inventory.h"
@@ -29,6 +30,7 @@ namespace Gs2::Inventory::Result
         TSharedPtr<Model::FItemSet> ItemSetValue;
         TSharedPtr<Model::FItemModel> ItemModelValue;
         TSharedPtr<Model::FInventory> InventoryValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -42,11 +44,13 @@ namespace Gs2::Inventory::Result
         TSharedPtr<FDeleteReferenceOfItemSetByStampSheetResult> WithItemSet(const TSharedPtr<Model::FItemSet> ItemSet);
         TSharedPtr<FDeleteReferenceOfItemSetByStampSheetResult> WithItemModel(const TSharedPtr<Model::FItemModel> ItemModel);
         TSharedPtr<FDeleteReferenceOfItemSetByStampSheetResult> WithInventory(const TSharedPtr<Model::FInventory> Inventory);
+        TSharedPtr<FDeleteReferenceOfItemSetByStampSheetResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<FString> GetItem() const;
         TSharedPtr<Model::FItemSet> GetItemSet() const;
         TSharedPtr<Model::FItemModel> GetItemModel() const;
         TSharedPtr<Model::FInventory> GetInventory() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDeleteReferenceOfItemSetByStampSheetResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

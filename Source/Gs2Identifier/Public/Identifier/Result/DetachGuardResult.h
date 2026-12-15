@@ -17,12 +17,14 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Identifier::Result
 {
     class GS2IDENTIFIER_API FDetachGuardResult final : public TSharedFromThis<FDetachGuardResult>
     {
         TSharedPtr<TArray<FString>> ItemsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -33,8 +35,10 @@ namespace Gs2::Identifier::Result
         ~FDetachGuardResult() = default;
 
         TSharedPtr<FDetachGuardResult> WithItems(const TSharedPtr<TArray<FString>> Items);
+        TSharedPtr<FDetachGuardResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<FString>> GetItems() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDetachGuardResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

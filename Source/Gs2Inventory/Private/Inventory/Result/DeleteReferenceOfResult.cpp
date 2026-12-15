@@ -22,7 +22,8 @@ namespace Gs2::Inventory::Result
         ItemValue(TOptional<FString>()),
         ItemSetValue(nullptr),
         ItemModelValue(nullptr),
-        InventoryValue(nullptr)
+        InventoryValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -32,7 +33,8 @@ namespace Gs2::Inventory::Result
         ItemValue(From.ItemValue),
         ItemSetValue(From.ItemSetValue),
         ItemModelValue(From.ItemModelValue),
-        InventoryValue(From.InventoryValue)
+        InventoryValue(From.InventoryValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -68,6 +70,14 @@ namespace Gs2::Inventory::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FDeleteReferenceOfResult> FDeleteReferenceOfResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TOptional<FString> FDeleteReferenceOfResult::GetItem() const
     {
         return ItemValue;
@@ -98,6 +108,11 @@ namespace Gs2::Inventory::Result
             return nullptr;
         }
         return InventoryValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FDeleteReferenceOfResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FDeleteReferenceOfResult> FDeleteReferenceOfResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -138,7 +153,10 @@ namespace Gs2::Inventory::Result
                         return nullptr;
                     }
                     return Model::FInventory::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("inventory")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FDeleteReferenceOfResult::ToJson() const
@@ -159,6 +177,10 @@ namespace Gs2::Inventory::Result
         if (InventoryValue != nullptr && InventoryValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("inventory"), InventoryValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

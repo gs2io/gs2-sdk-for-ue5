@@ -20,7 +20,8 @@ namespace Gs2::Formation::Result
 {
     FPrepareImportUserDataByUserIdResult::FPrepareImportUserDataByUserIdResult():
         UploadTokenValue(TOptional<FString>()),
-        UploadUrlValue(TOptional<FString>())
+        UploadUrlValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Formation::Result
         const FPrepareImportUserDataByUserIdResult& From
     ):
         UploadTokenValue(From.UploadTokenValue),
-        UploadUrlValue(From.UploadUrlValue)
+        UploadUrlValue(From.UploadUrlValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Formation::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FPrepareImportUserDataByUserIdResult> FPrepareImportUserDataByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TOptional<FString> FPrepareImportUserDataByUserIdResult::GetUploadToken() const
     {
         return UploadTokenValue;
@@ -56,6 +66,11 @@ namespace Gs2::Formation::Result
     TOptional<FString> FPrepareImportUserDataByUserIdResult::GetUploadUrl() const
     {
         return UploadUrlValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FPrepareImportUserDataByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FPrepareImportUserDataByUserIdResult> FPrepareImportUserDataByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -81,7 +96,10 @@ namespace Gs2::Formation::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FPrepareImportUserDataByUserIdResult::ToJson() const
@@ -94,6 +112,10 @@ namespace Gs2::Formation::Result
         if (UploadUrlValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("uploadUrl"), UploadUrlValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

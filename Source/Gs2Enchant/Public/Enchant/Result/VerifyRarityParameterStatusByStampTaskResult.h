@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/RarityParameterStatus.h"
 
 namespace Gs2::Enchant::Result
@@ -25,6 +26,7 @@ namespace Gs2::Enchant::Result
     {
         TSharedPtr<Model::FRarityParameterStatus> ItemValue;
         TOptional<FString> NewContextStackValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Enchant::Result
 
         TSharedPtr<FVerifyRarityParameterStatusByStampTaskResult> WithItem(const TSharedPtr<Model::FRarityParameterStatus> Item);
         TSharedPtr<FVerifyRarityParameterStatusByStampTaskResult> WithNewContextStack(const TOptional<FString> NewContextStack);
+        TSharedPtr<FVerifyRarityParameterStatusByStampTaskResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FRarityParameterStatus> GetItem() const;
         TOptional<FString> GetNewContextStack() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FVerifyRarityParameterStatusByStampTaskResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

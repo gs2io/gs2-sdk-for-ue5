@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/SendMemberRequest.h"
 
 namespace Gs2::Guild::Result
@@ -24,6 +25,7 @@ namespace Gs2::Guild::Result
     class GS2GUILD_API FDeleteRequestResult final : public TSharedFromThis<FDeleteRequestResult>
     {
         TSharedPtr<Model::FSendMemberRequest> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Guild::Result
         ~FDeleteRequestResult() = default;
 
         TSharedPtr<FDeleteRequestResult> WithItem(const TSharedPtr<Model::FSendMemberRequest> Item);
+        TSharedPtr<FDeleteRequestResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FSendMemberRequest> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDeleteRequestResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Receipt.h"
 
 namespace Gs2::Money::Result
@@ -25,6 +26,7 @@ namespace Gs2::Money::Result
     {
         TSharedPtr<Model::FReceipt> ItemValue;
         TOptional<FString> NewContextStackValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Money::Result
 
         TSharedPtr<FRecordReceiptByStampTaskResult> WithItem(const TSharedPtr<Model::FReceipt> Item);
         TSharedPtr<FRecordReceiptByStampTaskResult> WithNewContextStack(const TOptional<FString> NewContextStack);
+        TSharedPtr<FRecordReceiptByStampTaskResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FReceipt> GetItem() const;
         TOptional<FString> GetNewContextStack() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FRecordReceiptByStampTaskResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

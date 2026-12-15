@@ -20,7 +20,8 @@ namespace Gs2::Mission::Result
 {
     FBatchReceiveByUserIdResult::FBatchReceiveByUserIdResult():
         ItemValue(nullptr),
-        RevertAcquireActionsValue(nullptr)
+        RevertAcquireActionsValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Mission::Result
         const FBatchReceiveByUserIdResult& From
     ):
         ItemValue(From.ItemValue),
-        RevertAcquireActionsValue(From.RevertAcquireActionsValue)
+        RevertAcquireActionsValue(From.RevertAcquireActionsValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Mission::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FBatchReceiveByUserIdResult> FBatchReceiveByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FComplete> FBatchReceiveByUserIdResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -64,6 +74,11 @@ namespace Gs2::Mission::Result
             return nullptr;
         }
         return RevertAcquireActionsValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FBatchReceiveByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FBatchReceiveByUserIdResult> FBatchReceiveByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -92,7 +107,10 @@ namespace Gs2::Mission::Result
                         v->Add(Model::FAcquireAction::FromJson(JsonObjectValue->AsObject()));
                     }
                     return v;
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FBatchReceiveByUserIdResult::ToJson() const
@@ -110,6 +128,10 @@ namespace Gs2::Mission::Result
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("revertAcquireActions"), v);
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

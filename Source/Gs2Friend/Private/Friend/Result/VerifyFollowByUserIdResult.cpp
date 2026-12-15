@@ -18,14 +18,29 @@
 
 namespace Gs2::Friend::Result
 {
-    FVerifyFollowByUserIdResult::FVerifyFollowByUserIdResult()
+    FVerifyFollowByUserIdResult::FVerifyFollowByUserIdResult():
+        MetadataValue(nullptr)
     {
     }
 
     FVerifyFollowByUserIdResult::FVerifyFollowByUserIdResult(
         const FVerifyFollowByUserIdResult& From
+    ):
+        MetadataValue(From.MetadataValue)
+    {
+    }
+
+    TSharedPtr<FVerifyFollowByUserIdResult> FVerifyFollowByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
     )
     {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FVerifyFollowByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FVerifyFollowByUserIdResult> FVerifyFollowByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -33,12 +48,19 @@ namespace Gs2::Friend::Result
         if (Data == nullptr) {
             return nullptr;
         }
-        return MakeShared<FVerifyFollowByUserIdResult>();
+        return MakeShared<FVerifyFollowByUserIdResult>()
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FVerifyFollowByUserIdResult::ToJson() const
     {
         const TSharedPtr<FJsonObject> JsonRootObject = MakeShared<FJsonObject>();
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
+        }
         return JsonRootObject;
     }
 }

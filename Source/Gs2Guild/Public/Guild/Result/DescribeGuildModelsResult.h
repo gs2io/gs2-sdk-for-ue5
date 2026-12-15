@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/GuildModel.h"
 
 namespace Gs2::Guild::Result
@@ -24,6 +25,7 @@ namespace Gs2::Guild::Result
     class GS2GUILD_API FDescribeGuildModelsResult final : public TSharedFromThis<FDescribeGuildModelsResult>
     {
         TSharedPtr<TArray<TSharedPtr<Model::FGuildModel>>> ItemsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Guild::Result
         ~FDescribeGuildModelsResult() = default;
 
         TSharedPtr<FDescribeGuildModelsResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FGuildModel>>> Items);
+        TSharedPtr<FDescribeGuildModelsResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FGuildModel>>> GetItems() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeGuildModelsResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -19,14 +19,16 @@
 namespace Gs2::Mission::Result
 {
     FCreateMissionGroupModelMasterResult::FCreateMissionGroupModelMasterResult():
-        ItemValue(nullptr)
+        ItemValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
     FCreateMissionGroupModelMasterResult::FCreateMissionGroupModelMasterResult(
         const FCreateMissionGroupModelMasterResult& From
     ):
-        ItemValue(From.ItemValue)
+        ItemValue(From.ItemValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -38,6 +40,14 @@ namespace Gs2::Mission::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FCreateMissionGroupModelMasterResult> FCreateMissionGroupModelMasterResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FMissionGroupModelMaster> FCreateMissionGroupModelMasterResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -45,6 +55,11 @@ namespace Gs2::Mission::Result
             return nullptr;
         }
         return ItemValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FCreateMissionGroupModelMasterResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FCreateMissionGroupModelMasterResult> FCreateMissionGroupModelMasterResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -60,7 +75,10 @@ namespace Gs2::Mission::Result
                         return nullptr;
                     }
                     return Model::FMissionGroupModelMaster::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("item")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FCreateMissionGroupModelMasterResult::ToJson() const
@@ -69,6 +87,10 @@ namespace Gs2::Mission::Result
         if (ItemValue != nullptr && ItemValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("item"), ItemValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

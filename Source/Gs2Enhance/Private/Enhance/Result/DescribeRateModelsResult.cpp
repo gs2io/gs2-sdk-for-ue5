@@ -19,14 +19,16 @@
 namespace Gs2::Enhance::Result
 {
     FDescribeRateModelsResult::FDescribeRateModelsResult():
-        ItemsValue(nullptr)
+        ItemsValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
     FDescribeRateModelsResult::FDescribeRateModelsResult(
         const FDescribeRateModelsResult& From
     ):
-        ItemsValue(From.ItemsValue)
+        ItemsValue(From.ItemsValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -38,6 +40,14 @@ namespace Gs2::Enhance::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FDescribeRateModelsResult> FDescribeRateModelsResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<TArray<TSharedPtr<Model::FRateModel>>> FDescribeRateModelsResult::GetItems() const
     {
         if (!ItemsValue.IsValid())
@@ -45,6 +55,11 @@ namespace Gs2::Enhance::Result
             return nullptr;
         }
         return ItemsValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FDescribeRateModelsResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FDescribeRateModelsResult> FDescribeRateModelsResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -65,7 +80,10 @@ namespace Gs2::Enhance::Result
                         v->Add(Model::FRateModel::FromJson(JsonObjectValue->AsObject()));
                     }
                     return v;
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FDescribeRateModelsResult::ToJson() const
@@ -79,6 +97,10 @@ namespace Gs2::Enhance::Result
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("items"), v);
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

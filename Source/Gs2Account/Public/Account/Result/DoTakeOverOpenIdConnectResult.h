@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Account.h"
 
 namespace Gs2::Account::Result
@@ -24,6 +25,7 @@ namespace Gs2::Account::Result
     class GS2ACCOUNT_API FDoTakeOverOpenIdConnectResult final : public TSharedFromThis<FDoTakeOverOpenIdConnectResult>
     {
         TSharedPtr<Model::FAccount> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Account::Result
         ~FDoTakeOverOpenIdConnectResult() = default;
 
         TSharedPtr<FDoTakeOverOpenIdConnectResult> WithItem(const TSharedPtr<Model::FAccount> Item);
+        TSharedPtr<FDoTakeOverOpenIdConnectResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FAccount> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDoTakeOverOpenIdConnectResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

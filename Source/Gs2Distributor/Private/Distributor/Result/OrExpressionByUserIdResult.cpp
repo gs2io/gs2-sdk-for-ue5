@@ -18,14 +18,29 @@
 
 namespace Gs2::Distributor::Result
 {
-    FOrExpressionByUserIdResult::FOrExpressionByUserIdResult()
+    FOrExpressionByUserIdResult::FOrExpressionByUserIdResult():
+        MetadataValue(nullptr)
     {
     }
 
     FOrExpressionByUserIdResult::FOrExpressionByUserIdResult(
         const FOrExpressionByUserIdResult& From
+    ):
+        MetadataValue(From.MetadataValue)
+    {
+    }
+
+    TSharedPtr<FOrExpressionByUserIdResult> FOrExpressionByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
     )
     {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FOrExpressionByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FOrExpressionByUserIdResult> FOrExpressionByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -33,12 +48,19 @@ namespace Gs2::Distributor::Result
         if (Data == nullptr) {
             return nullptr;
         }
-        return MakeShared<FOrExpressionByUserIdResult>();
+        return MakeShared<FOrExpressionByUserIdResult>()
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FOrExpressionByUserIdResult::ToJson() const
     {
         const TSharedPtr<FJsonObject> JsonRootObject = MakeShared<FJsonObject>();
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
+        }
         return JsonRootObject;
     }
 }

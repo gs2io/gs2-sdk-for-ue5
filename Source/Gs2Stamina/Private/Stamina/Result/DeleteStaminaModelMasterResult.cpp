@@ -19,14 +19,16 @@
 namespace Gs2::Stamina::Result
 {
     FDeleteStaminaModelMasterResult::FDeleteStaminaModelMasterResult():
-        ItemValue(nullptr)
+        ItemValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
     FDeleteStaminaModelMasterResult::FDeleteStaminaModelMasterResult(
         const FDeleteStaminaModelMasterResult& From
     ):
-        ItemValue(From.ItemValue)
+        ItemValue(From.ItemValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -38,6 +40,14 @@ namespace Gs2::Stamina::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FDeleteStaminaModelMasterResult> FDeleteStaminaModelMasterResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FStaminaModelMaster> FDeleteStaminaModelMasterResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -45,6 +55,11 @@ namespace Gs2::Stamina::Result
             return nullptr;
         }
         return ItemValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FDeleteStaminaModelMasterResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FDeleteStaminaModelMasterResult> FDeleteStaminaModelMasterResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -60,7 +75,10 @@ namespace Gs2::Stamina::Result
                         return nullptr;
                     }
                     return Model::FStaminaModelMaster::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("item")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FDeleteStaminaModelMasterResult::ToJson() const
@@ -69,6 +87,10 @@ namespace Gs2::Stamina::Result
         if (ItemValue != nullptr && ItemValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("item"), ItemValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

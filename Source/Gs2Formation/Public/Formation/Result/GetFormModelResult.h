@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/FormModel.h"
 
 namespace Gs2::Formation::Result
@@ -24,6 +25,7 @@ namespace Gs2::Formation::Result
     class GS2FORMATION_API FGetFormModelResult final : public TSharedFromThis<FGetFormModelResult>
     {
         TSharedPtr<Model::FFormModel> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Formation::Result
         ~FGetFormModelResult() = default;
 
         TSharedPtr<FGetFormModelResult> WithItem(const TSharedPtr<Model::FFormModel> Item);
+        TSharedPtr<FGetFormModelResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FFormModel> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetFormModelResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

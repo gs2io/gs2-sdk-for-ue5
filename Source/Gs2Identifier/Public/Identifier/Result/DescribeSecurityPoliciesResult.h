@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/SecurityPolicy.h"
 
 namespace Gs2::Identifier::Result
@@ -25,6 +26,7 @@ namespace Gs2::Identifier::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FSecurityPolicy>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Identifier::Result
 
         TSharedPtr<FDescribeSecurityPoliciesResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FSecurityPolicy>>> Items);
         TSharedPtr<FDescribeSecurityPoliciesResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeSecurityPoliciesResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FSecurityPolicy>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeSecurityPoliciesResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

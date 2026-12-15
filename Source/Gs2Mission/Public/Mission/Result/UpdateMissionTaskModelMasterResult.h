@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/MissionTaskModelMaster.h"
 
 namespace Gs2::Mission::Result
@@ -24,6 +25,7 @@ namespace Gs2::Mission::Result
     class GS2MISSION_API FUpdateMissionTaskModelMasterResult final : public TSharedFromThis<FUpdateMissionTaskModelMasterResult>
     {
         TSharedPtr<Model::FMissionTaskModelMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Mission::Result
         ~FUpdateMissionTaskModelMasterResult() = default;
 
         TSharedPtr<FUpdateMissionTaskModelMasterResult> WithItem(const TSharedPtr<Model::FMissionTaskModelMaster> Item);
+        TSharedPtr<FUpdateMissionTaskModelMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FMissionTaskModelMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FUpdateMissionTaskModelMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

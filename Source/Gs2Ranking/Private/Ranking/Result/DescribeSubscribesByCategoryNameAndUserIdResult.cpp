@@ -19,14 +19,16 @@
 namespace Gs2::Ranking::Result
 {
     FDescribeSubscribesByCategoryNameAndUserIdResult::FDescribeSubscribesByCategoryNameAndUserIdResult():
-        ItemsValue(nullptr)
+        ItemsValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
     FDescribeSubscribesByCategoryNameAndUserIdResult::FDescribeSubscribesByCategoryNameAndUserIdResult(
         const FDescribeSubscribesByCategoryNameAndUserIdResult& From
     ):
-        ItemsValue(From.ItemsValue)
+        ItemsValue(From.ItemsValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -38,6 +40,14 @@ namespace Gs2::Ranking::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FDescribeSubscribesByCategoryNameAndUserIdResult> FDescribeSubscribesByCategoryNameAndUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<TArray<TSharedPtr<Model::FSubscribeUser>>> FDescribeSubscribesByCategoryNameAndUserIdResult::GetItems() const
     {
         if (!ItemsValue.IsValid())
@@ -45,6 +55,11 @@ namespace Gs2::Ranking::Result
             return nullptr;
         }
         return ItemsValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FDescribeSubscribesByCategoryNameAndUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FDescribeSubscribesByCategoryNameAndUserIdResult> FDescribeSubscribesByCategoryNameAndUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -65,7 +80,10 @@ namespace Gs2::Ranking::Result
                         v->Add(Model::FSubscribeUser::FromJson(JsonObjectValue->AsObject()));
                     }
                     return v;
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FDescribeSubscribesByCategoryNameAndUserIdResult::ToJson() const
@@ -79,6 +97,10 @@ namespace Gs2::Ranking::Result
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("items"), v);
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Wallet.h"
 
 namespace Gs2::Money2::Result
@@ -24,6 +25,7 @@ namespace Gs2::Money2::Result
     class GS2MONEY2_API FDepositByUserIdResult final : public TSharedFromThis<FDepositByUserIdResult>
     {
         TSharedPtr<Model::FWallet> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Money2::Result
         ~FDepositByUserIdResult() = default;
 
         TSharedPtr<FDepositByUserIdResult> WithItem(const TSharedPtr<Model::FWallet> Item);
+        TSharedPtr<FDepositByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FWallet> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDepositByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

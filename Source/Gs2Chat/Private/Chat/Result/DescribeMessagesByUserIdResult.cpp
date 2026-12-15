@@ -19,14 +19,16 @@
 namespace Gs2::Chat::Result
 {
     FDescribeMessagesByUserIdResult::FDescribeMessagesByUserIdResult():
-        ItemsValue(nullptr)
+        ItemsValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
     FDescribeMessagesByUserIdResult::FDescribeMessagesByUserIdResult(
         const FDescribeMessagesByUserIdResult& From
     ):
-        ItemsValue(From.ItemsValue)
+        ItemsValue(From.ItemsValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -38,6 +40,14 @@ namespace Gs2::Chat::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FDescribeMessagesByUserIdResult> FDescribeMessagesByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<TArray<TSharedPtr<Model::FMessage>>> FDescribeMessagesByUserIdResult::GetItems() const
     {
         if (!ItemsValue.IsValid())
@@ -45,6 +55,11 @@ namespace Gs2::Chat::Result
             return nullptr;
         }
         return ItemsValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FDescribeMessagesByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FDescribeMessagesByUserIdResult> FDescribeMessagesByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -65,7 +80,10 @@ namespace Gs2::Chat::Result
                         v->Add(Model::FMessage::FromJson(JsonObjectValue->AsObject()));
                     }
                     return v;
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FDescribeMessagesByUserIdResult::ToJson() const
@@ -79,6 +97,10 @@ namespace Gs2::Chat::Result
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("items"), v);
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

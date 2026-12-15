@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Await.h"
 
 namespace Gs2::Exchange::Result
@@ -24,6 +25,7 @@ namespace Gs2::Exchange::Result
     class GS2EXCHANGE_API FSkipByStampSheetResult final : public TSharedFromThis<FSkipByStampSheetResult>
     {
         TSharedPtr<Model::FAwait> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Exchange::Result
         ~FSkipByStampSheetResult() = default;
 
         TSharedPtr<FSkipByStampSheetResult> WithItem(const TSharedPtr<Model::FAwait> Item);
+        TSharedPtr<FSkipByStampSheetResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FAwait> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FSkipByStampSheetResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

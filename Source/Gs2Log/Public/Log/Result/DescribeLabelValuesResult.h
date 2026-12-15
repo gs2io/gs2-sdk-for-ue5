@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Label.h"
 
 namespace Gs2::Log::Result
@@ -25,6 +26,7 @@ namespace Gs2::Log::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FLabel>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Log::Result
 
         TSharedPtr<FDescribeLabelValuesResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FLabel>>> Items);
         TSharedPtr<FDescribeLabelValuesResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeLabelValuesResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FLabel>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeLabelValuesResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

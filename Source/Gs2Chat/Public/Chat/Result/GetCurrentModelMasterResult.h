@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/CurrentModelMaster.h"
 
 namespace Gs2::Chat::Result
@@ -24,6 +25,7 @@ namespace Gs2::Chat::Result
     class GS2CHAT_API FGetCurrentModelMasterResult final : public TSharedFromThis<FGetCurrentModelMasterResult>
     {
         TSharedPtr<Model::FCurrentModelMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Chat::Result
         ~FGetCurrentModelMasterResult() = default;
 
         TSharedPtr<FGetCurrentModelMasterResult> WithItem(const TSharedPtr<Model::FCurrentModelMaster> Item);
+        TSharedPtr<FGetCurrentModelMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FCurrentModelMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetCurrentModelMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

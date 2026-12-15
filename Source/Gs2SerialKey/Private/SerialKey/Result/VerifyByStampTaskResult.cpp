@@ -21,7 +21,8 @@ namespace Gs2::SerialKey::Result
     FVerifyByStampTaskResult::FVerifyByStampTaskResult():
         ItemValue(nullptr),
         CampaignModelValue(nullptr),
-        NewContextStackValue(TOptional<FString>())
+        NewContextStackValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::SerialKey::Result
     ):
         ItemValue(From.ItemValue),
         CampaignModelValue(From.CampaignModelValue),
-        NewContextStackValue(From.NewContextStackValue)
+        NewContextStackValue(From.NewContextStackValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -58,6 +60,14 @@ namespace Gs2::SerialKey::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FVerifyByStampTaskResult> FVerifyByStampTaskResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FSerialKey> FVerifyByStampTaskResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -79,6 +89,11 @@ namespace Gs2::SerialKey::Result
     TOptional<FString> FVerifyByStampTaskResult::GetNewContextStack() const
     {
         return NewContextStackValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FVerifyByStampTaskResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FVerifyByStampTaskResult> FVerifyByStampTaskResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -111,7 +126,10 @@ namespace Gs2::SerialKey::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FVerifyByStampTaskResult::ToJson() const
@@ -128,6 +146,10 @@ namespace Gs2::SerialKey::Result
         if (NewContextStackValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("newContextStack"), NewContextStackValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

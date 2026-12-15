@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/SubscribeRankingScore.h"
 
 namespace Gs2::Ranking2::Result
@@ -24,6 +25,7 @@ namespace Gs2::Ranking2::Result
     class GS2RANKING2_API FDeleteSubscribeRankingScoreByUserIdResult final : public TSharedFromThis<FDeleteSubscribeRankingScoreByUserIdResult>
     {
         TSharedPtr<Model::FSubscribeRankingScore> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Ranking2::Result
         ~FDeleteSubscribeRankingScoreByUserIdResult() = default;
 
         TSharedPtr<FDeleteSubscribeRankingScoreByUserIdResult> WithItem(const TSharedPtr<Model::FSubscribeRankingScore> Item);
+        TSharedPtr<FDeleteSubscribeRankingScoreByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FSubscribeRankingScore> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDeleteSubscribeRankingScoreByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

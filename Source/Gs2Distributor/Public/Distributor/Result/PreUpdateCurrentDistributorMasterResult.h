@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Distributor::Result
 {
@@ -24,6 +25,7 @@ namespace Gs2::Distributor::Result
     {
         TOptional<FString> UploadTokenValue;
         TOptional<FString> UploadUrlValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -35,9 +37,11 @@ namespace Gs2::Distributor::Result
 
         TSharedPtr<FPreUpdateCurrentDistributorMasterResult> WithUploadToken(const TOptional<FString> UploadToken);
         TSharedPtr<FPreUpdateCurrentDistributorMasterResult> WithUploadUrl(const TOptional<FString> UploadUrl);
+        TSharedPtr<FPreUpdateCurrentDistributorMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<FString> GetUploadToken() const;
         TOptional<FString> GetUploadUrl() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FPreUpdateCurrentDistributorMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

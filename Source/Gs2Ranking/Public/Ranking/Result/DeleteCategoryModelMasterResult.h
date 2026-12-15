@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/CategoryModelMaster.h"
 
 namespace Gs2::Ranking::Result
@@ -24,6 +25,7 @@ namespace Gs2::Ranking::Result
     class GS2RANKING_API FDeleteCategoryModelMasterResult final : public TSharedFromThis<FDeleteCategoryModelMasterResult>
     {
         TSharedPtr<Model::FCategoryModelMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Ranking::Result
         ~FDeleteCategoryModelMasterResult() = default;
 
         TSharedPtr<FDeleteCategoryModelMasterResult> WithItem(const TSharedPtr<Model::FCategoryModelMaster> Item);
+        TSharedPtr<FDeleteCategoryModelMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FCategoryModelMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDeleteCategoryModelMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

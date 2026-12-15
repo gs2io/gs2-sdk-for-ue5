@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/PrizeTableMaster.h"
 
 namespace Gs2::Lottery::Result
@@ -24,6 +25,7 @@ namespace Gs2::Lottery::Result
     class GS2LOTTERY_API FDeletePrizeTableMasterResult final : public TSharedFromThis<FDeletePrizeTableMasterResult>
     {
         TSharedPtr<Model::FPrizeTableMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Lottery::Result
         ~FDeletePrizeTableMasterResult() = default;
 
         TSharedPtr<FDeletePrizeTableMasterResult> WithItem(const TSharedPtr<Model::FPrizeTableMaster> Item);
+        TSharedPtr<FDeletePrizeTableMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FPrizeTableMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDeletePrizeTableMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

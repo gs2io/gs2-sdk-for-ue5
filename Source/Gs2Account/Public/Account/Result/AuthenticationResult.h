@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Account.h"
 #include "../Model/BanStatus.h"
 
@@ -28,6 +29,7 @@ namespace Gs2::Account::Result
         TSharedPtr<TArray<TSharedPtr<Model::FBanStatus>>> BanStatusesValue;
         TOptional<FString> BodyValue;
         TOptional<FString> SignatureValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -41,11 +43,13 @@ namespace Gs2::Account::Result
         TSharedPtr<FAuthenticationResult> WithBanStatuses(const TSharedPtr<TArray<TSharedPtr<Model::FBanStatus>>> BanStatuses);
         TSharedPtr<FAuthenticationResult> WithBody(const TOptional<FString> Body);
         TSharedPtr<FAuthenticationResult> WithSignature(const TOptional<FString> Signature);
+        TSharedPtr<FAuthenticationResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FAccount> GetItem() const;
         TSharedPtr<TArray<TSharedPtr<Model::FBanStatus>>> GetBanStatuses() const;
         TOptional<FString> GetBody() const;
         TOptional<FString> GetSignature() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FAuthenticationResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

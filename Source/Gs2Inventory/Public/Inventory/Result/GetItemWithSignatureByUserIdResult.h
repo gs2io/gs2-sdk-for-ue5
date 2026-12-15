@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/ItemSet.h"
 #include "../Model/ItemModel.h"
 #include "../Model/Inventory.h"
@@ -30,6 +31,7 @@ namespace Gs2::Inventory::Result
         TSharedPtr<Model::FInventory> InventoryValue;
         TOptional<FString> BodyValue;
         TOptional<FString> SignatureValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -44,12 +46,14 @@ namespace Gs2::Inventory::Result
         TSharedPtr<FGetItemWithSignatureByUserIdResult> WithInventory(const TSharedPtr<Model::FInventory> Inventory);
         TSharedPtr<FGetItemWithSignatureByUserIdResult> WithBody(const TOptional<FString> Body);
         TSharedPtr<FGetItemWithSignatureByUserIdResult> WithSignature(const TOptional<FString> Signature);
+        TSharedPtr<FGetItemWithSignatureByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FItemSet>>> GetItems() const;
         TSharedPtr<Model::FItemModel> GetItemModel() const;
         TSharedPtr<Model::FInventory> GetInventory() const;
         TOptional<FString> GetBody() const;
         TOptional<FString> GetSignature() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetItemWithSignatureByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

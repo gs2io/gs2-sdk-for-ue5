@@ -19,14 +19,16 @@
 namespace Gs2::Ranking::Result
 {
     FCalcRankingResult::FCalcRankingResult():
-        ProcessingValue(TOptional<bool>())
+        ProcessingValue(TOptional<bool>()),
+        MetadataValue(nullptr)
     {
     }
 
     FCalcRankingResult::FCalcRankingResult(
         const FCalcRankingResult& From
     ):
-        ProcessingValue(From.ProcessingValue)
+        ProcessingValue(From.ProcessingValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -35,6 +37,14 @@ namespace Gs2::Ranking::Result
     )
     {
         this->ProcessingValue = Processing;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FCalcRankingResult> FCalcRankingResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -52,6 +62,11 @@ namespace Gs2::Ranking::Result
         return FString(ProcessingValue.GetValue() ? "true" : "false");
     }
 
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FCalcRankingResult::GetMetadata() const
+    {
+        return MetadataValue;
+    }
+
     TSharedPtr<FCalcRankingResult> FCalcRankingResult::FromJson(const TSharedPtr<FJsonObject> Data)
     {
         if (Data == nullptr) {
@@ -66,7 +81,10 @@ namespace Gs2::Ranking::Result
                         return TOptional(v);
                     }
                     return TOptional<bool>();
-                }() : TOptional<bool>());
+                }() : TOptional<bool>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FCalcRankingResult::ToJson() const
@@ -75,6 +93,10 @@ namespace Gs2::Ranking::Result
         if (ProcessingValue.IsSet())
         {
             JsonRootObject->SetBoolField(TEXT("processing"), ProcessingValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

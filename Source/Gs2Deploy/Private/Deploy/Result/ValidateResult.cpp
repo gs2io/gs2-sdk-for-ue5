@@ -18,14 +18,29 @@
 
 namespace Gs2::Deploy::Result
 {
-    FValidateResult::FValidateResult()
+    FValidateResult::FValidateResult():
+        MetadataValue(nullptr)
     {
     }
 
     FValidateResult::FValidateResult(
         const FValidateResult& From
+    ):
+        MetadataValue(From.MetadataValue)
+    {
+    }
+
+    TSharedPtr<FValidateResult> FValidateResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
     )
     {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FValidateResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FValidateResult> FValidateResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -33,12 +48,19 @@ namespace Gs2::Deploy::Result
         if (Data == nullptr) {
             return nullptr;
         }
-        return MakeShared<FValidateResult>();
+        return MakeShared<FValidateResult>()
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FValidateResult::ToJson() const
     {
         const TSharedPtr<FJsonObject> JsonRootObject = MakeShared<FJsonObject>();
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
+        }
         return JsonRootObject;
     }
 }

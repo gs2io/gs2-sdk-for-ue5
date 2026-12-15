@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Stamina.h"
 #include "../Model/StaminaModel.h"
 
@@ -28,6 +29,7 @@ namespace Gs2::Stamina::Result
         TSharedPtr<Model::FStaminaModel> StaminaModelValue;
         TOptional<int32> RecoverValueValue;
         TOptional<int32> OverflowValueValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -41,6 +43,7 @@ namespace Gs2::Stamina::Result
         TSharedPtr<FRecoverStaminaByRateByUserIdResult> WithStaminaModel(const TSharedPtr<Model::FStaminaModel> StaminaModel);
         TSharedPtr<FRecoverStaminaByRateByUserIdResult> WithRecoverValue(const TOptional<int32> RecoverValue);
         TSharedPtr<FRecoverStaminaByRateByUserIdResult> WithOverflowValue(const TOptional<int32> OverflowValue);
+        TSharedPtr<FRecoverStaminaByRateByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FStamina> GetItem() const;
         TSharedPtr<Model::FStaminaModel> GetStaminaModel() const;
@@ -48,6 +51,7 @@ namespace Gs2::Stamina::Result
         FString GetRecoverValueString() const;
         TOptional<int32> GetOverflowValue() const;
         FString GetOverflowValueString() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FRecoverStaminaByRateByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

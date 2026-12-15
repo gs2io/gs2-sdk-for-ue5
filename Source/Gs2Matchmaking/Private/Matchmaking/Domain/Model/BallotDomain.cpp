@@ -106,6 +106,13 @@ namespace Gs2::Matchmaking::Domain::Model
             return Future->GetTask().Error();
         }
         const auto Response = Future->GetTask().Result();
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            Response.IsValid() ? Response->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         Gs2::Matchmaking::Model::FSignedBallotPtr Value;
         if (Response.IsValid())
         {

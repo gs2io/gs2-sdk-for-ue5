@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Stamina.h"
 #include "../Model/StaminaModel.h"
 
@@ -27,6 +28,7 @@ namespace Gs2::Stamina::Result
         TSharedPtr<Model::FStamina> ItemValue;
         TSharedPtr<Model::FStaminaModel> StaminaModelValue;
         TOptional<FString> NewContextStackValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -39,10 +41,12 @@ namespace Gs2::Stamina::Result
         TSharedPtr<FDecreaseMaxValueByStampTaskResult> WithItem(const TSharedPtr<Model::FStamina> Item);
         TSharedPtr<FDecreaseMaxValueByStampTaskResult> WithStaminaModel(const TSharedPtr<Model::FStaminaModel> StaminaModel);
         TSharedPtr<FDecreaseMaxValueByStampTaskResult> WithNewContextStack(const TOptional<FString> NewContextStack);
+        TSharedPtr<FDecreaseMaxValueByStampTaskResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FStamina> GetItem() const;
         TSharedPtr<Model::FStaminaModel> GetStaminaModel() const;
         TOptional<FString> GetNewContextStack() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDecreaseMaxValueByStampTaskResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

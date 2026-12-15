@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/User.h"
 
 namespace Gs2::Identifier::Result
@@ -24,6 +25,7 @@ namespace Gs2::Identifier::Result
     class GS2IDENTIFIER_API FDeleteUserResult final : public TSharedFromThis<FDeleteUserResult>
     {
         TSharedPtr<Model::FUser> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Identifier::Result
         ~FDeleteUserResult() = default;
 
         TSharedPtr<FDeleteUserResult> WithItem(const TSharedPtr<Model::FUser> Item);
+        TSharedPtr<FDeleteUserResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FUser> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDeleteUserResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

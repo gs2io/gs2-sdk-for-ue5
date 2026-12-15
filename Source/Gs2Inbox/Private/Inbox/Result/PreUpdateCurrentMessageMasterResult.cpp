@@ -20,7 +20,8 @@ namespace Gs2::Inbox::Result
 {
     FPreUpdateCurrentMessageMasterResult::FPreUpdateCurrentMessageMasterResult():
         UploadTokenValue(TOptional<FString>()),
-        UploadUrlValue(TOptional<FString>())
+        UploadUrlValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Inbox::Result
         const FPreUpdateCurrentMessageMasterResult& From
     ):
         UploadTokenValue(From.UploadTokenValue),
-        UploadUrlValue(From.UploadUrlValue)
+        UploadUrlValue(From.UploadUrlValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Inbox::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FPreUpdateCurrentMessageMasterResult> FPreUpdateCurrentMessageMasterResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TOptional<FString> FPreUpdateCurrentMessageMasterResult::GetUploadToken() const
     {
         return UploadTokenValue;
@@ -56,6 +66,11 @@ namespace Gs2::Inbox::Result
     TOptional<FString> FPreUpdateCurrentMessageMasterResult::GetUploadUrl() const
     {
         return UploadUrlValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FPreUpdateCurrentMessageMasterResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FPreUpdateCurrentMessageMasterResult> FPreUpdateCurrentMessageMasterResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -81,7 +96,10 @@ namespace Gs2::Inbox::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FPreUpdateCurrentMessageMasterResult::ToJson() const
@@ -94,6 +112,10 @@ namespace Gs2::Inbox::Result
         if (UploadUrlValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("uploadUrl"), UploadUrlValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

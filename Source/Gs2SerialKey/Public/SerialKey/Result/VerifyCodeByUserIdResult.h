@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/SerialKey.h"
 #include "../Model/CampaignModel.h"
 
@@ -26,6 +27,7 @@ namespace Gs2::SerialKey::Result
     {
         TSharedPtr<Model::FSerialKey> ItemValue;
         TSharedPtr<Model::FCampaignModel> CampaignModelValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -37,9 +39,11 @@ namespace Gs2::SerialKey::Result
 
         TSharedPtr<FVerifyCodeByUserIdResult> WithItem(const TSharedPtr<Model::FSerialKey> Item);
         TSharedPtr<FVerifyCodeByUserIdResult> WithCampaignModel(const TSharedPtr<Model::FCampaignModel> CampaignModel);
+        TSharedPtr<FVerifyCodeByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FSerialKey> GetItem() const;
         TSharedPtr<Model::FCampaignModel> GetCampaignModel() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FVerifyCodeByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

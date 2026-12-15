@@ -21,7 +21,8 @@ namespace Gs2::Experience::Result
     FSubLevelSyncCapacityByStampTaskResult::FSubLevelSyncCapacityByStampTaskResult():
         ItemValue(nullptr),
         ExperienceModelValue(nullptr),
-        NewContextStackValue(TOptional<FString>())
+        NewContextStackValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::Experience::Result
     ):
         ItemValue(From.ItemValue),
         ExperienceModelValue(From.ExperienceModelValue),
-        NewContextStackValue(From.NewContextStackValue)
+        NewContextStackValue(From.NewContextStackValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -58,6 +60,14 @@ namespace Gs2::Experience::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FSubLevelSyncCapacityByStampTaskResult> FSubLevelSyncCapacityByStampTaskResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FLevelSync> FSubLevelSyncCapacityByStampTaskResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -79,6 +89,11 @@ namespace Gs2::Experience::Result
     TOptional<FString> FSubLevelSyncCapacityByStampTaskResult::GetNewContextStack() const
     {
         return NewContextStackValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FSubLevelSyncCapacityByStampTaskResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FSubLevelSyncCapacityByStampTaskResult> FSubLevelSyncCapacityByStampTaskResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -111,7 +126,10 @@ namespace Gs2::Experience::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FSubLevelSyncCapacityByStampTaskResult::ToJson() const
@@ -128,6 +146,10 @@ namespace Gs2::Experience::Result
         if (NewContextStackValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("newContextStack"), NewContextStackValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

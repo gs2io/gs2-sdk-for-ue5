@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Counter.h"
 
 namespace Gs2::Limit::Result
@@ -24,6 +25,7 @@ namespace Gs2::Limit::Result
     class GS2LIMIT_API FDeleteByStampSheetResult final : public TSharedFromThis<FDeleteByStampSheetResult>
     {
         TSharedPtr<Model::FCounter> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Limit::Result
         ~FDeleteByStampSheetResult() = default;
 
         TSharedPtr<FDeleteByStampSheetResult> WithItem(const TSharedPtr<Model::FCounter> Item);
+        TSharedPtr<FDeleteByStampSheetResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FCounter> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDeleteByStampSheetResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

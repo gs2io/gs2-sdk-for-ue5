@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/BatchResultPayload.h"
 
 namespace Gs2::Distributor::Result
@@ -24,6 +25,7 @@ namespace Gs2::Distributor::Result
     class GS2DISTRIBUTOR_API FBatchExecuteApiResult final : public TSharedFromThis<FBatchExecuteApiResult>
     {
         TSharedPtr<TArray<TSharedPtr<Model::FBatchResultPayload>>> ResultsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Distributor::Result
         ~FBatchExecuteApiResult() = default;
 
         TSharedPtr<FBatchExecuteApiResult> WithResults(const TSharedPtr<TArray<TSharedPtr<Model::FBatchResultPayload>>> Results);
+        TSharedPtr<FBatchExecuteApiResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FBatchResultPayload>>> GetResults() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FBatchExecuteApiResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

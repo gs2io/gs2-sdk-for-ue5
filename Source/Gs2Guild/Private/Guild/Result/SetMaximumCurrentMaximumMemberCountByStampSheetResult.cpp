@@ -20,7 +20,8 @@ namespace Gs2::Guild::Result
 {
     FSetMaximumCurrentMaximumMemberCountByStampSheetResult::FSetMaximumCurrentMaximumMemberCountByStampSheetResult():
         ItemValue(nullptr),
-        OldValue(nullptr)
+        OldValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Guild::Result
         const FSetMaximumCurrentMaximumMemberCountByStampSheetResult& From
     ):
         ItemValue(From.ItemValue),
-        OldValue(From.OldValue)
+        OldValue(From.OldValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Guild::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FSetMaximumCurrentMaximumMemberCountByStampSheetResult> FSetMaximumCurrentMaximumMemberCountByStampSheetResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FGuild> FSetMaximumCurrentMaximumMemberCountByStampSheetResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -64,6 +74,11 @@ namespace Gs2::Guild::Result
             return nullptr;
         }
         return OldValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FSetMaximumCurrentMaximumMemberCountByStampSheetResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FSetMaximumCurrentMaximumMemberCountByStampSheetResult> FSetMaximumCurrentMaximumMemberCountByStampSheetResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -87,7 +102,10 @@ namespace Gs2::Guild::Result
                         return nullptr;
                     }
                     return Model::FGuild::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("old")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FSetMaximumCurrentMaximumMemberCountByStampSheetResult::ToJson() const
@@ -100,6 +118,10 @@ namespace Gs2::Guild::Result
         if (OldValue != nullptr && OldValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("old"), OldValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

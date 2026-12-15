@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/RatingModelMaster.h"
 
 namespace Gs2::Matchmaking::Result
@@ -24,6 +25,7 @@ namespace Gs2::Matchmaking::Result
     class GS2MATCHMAKING_API FGetRatingModelMasterResult final : public TSharedFromThis<FGetRatingModelMasterResult>
     {
         TSharedPtr<Model::FRatingModelMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Matchmaking::Result
         ~FGetRatingModelMasterResult() = default;
 
         TSharedPtr<FGetRatingModelMasterResult> WithItem(const TSharedPtr<Model::FRatingModelMaster> Item);
+        TSharedPtr<FGetRatingModelMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FRatingModelMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetRatingModelMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

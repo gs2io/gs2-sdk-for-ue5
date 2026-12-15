@@ -20,7 +20,8 @@ namespace Gs2::Identifier::Result
 {
     FCreateIdentifierResult::FCreateIdentifierResult():
         ItemValue(nullptr),
-        ClientSecretValue(TOptional<FString>())
+        ClientSecretValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Identifier::Result
         const FCreateIdentifierResult& From
     ):
         ItemValue(From.ItemValue),
-        ClientSecretValue(From.ClientSecretValue)
+        ClientSecretValue(From.ClientSecretValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Identifier::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FCreateIdentifierResult> FCreateIdentifierResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FIdentifier> FCreateIdentifierResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -60,6 +70,11 @@ namespace Gs2::Identifier::Result
     TOptional<FString> FCreateIdentifierResult::GetClientSecret() const
     {
         return ClientSecretValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FCreateIdentifierResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FCreateIdentifierResult> FCreateIdentifierResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -84,7 +99,10 @@ namespace Gs2::Identifier::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FCreateIdentifierResult::ToJson() const
@@ -97,6 +115,10 @@ namespace Gs2::Identifier::Result
         if (ClientSecretValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("clientSecret"), ClientSecretValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

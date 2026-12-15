@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/CategoryModelMaster.h"
 
 namespace Gs2::Idle::Result
@@ -24,6 +25,7 @@ namespace Gs2::Idle::Result
     class GS2IDLE_API FCreateCategoryModelMasterResult final : public TSharedFromThis<FCreateCategoryModelMasterResult>
     {
         TSharedPtr<Model::FCategoryModelMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Idle::Result
         ~FCreateCategoryModelMasterResult() = default;
 
         TSharedPtr<FCreateCategoryModelMasterResult> WithItem(const TSharedPtr<Model::FCategoryModelMaster> Item);
+        TSharedPtr<FCreateCategoryModelMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FCategoryModelMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FCreateCategoryModelMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

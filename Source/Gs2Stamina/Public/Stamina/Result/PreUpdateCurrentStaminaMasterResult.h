@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Stamina::Result
 {
@@ -24,6 +25,7 @@ namespace Gs2::Stamina::Result
     {
         TOptional<FString> UploadTokenValue;
         TOptional<FString> UploadUrlValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -35,9 +37,11 @@ namespace Gs2::Stamina::Result
 
         TSharedPtr<FPreUpdateCurrentStaminaMasterResult> WithUploadToken(const TOptional<FString> UploadToken);
         TSharedPtr<FPreUpdateCurrentStaminaMasterResult> WithUploadUrl(const TOptional<FString> UploadUrl);
+        TSharedPtr<FPreUpdateCurrentStaminaMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<FString> GetUploadToken() const;
         TOptional<FString> GetUploadUrl() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FPreUpdateCurrentStaminaMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

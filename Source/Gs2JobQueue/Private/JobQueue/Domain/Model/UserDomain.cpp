@@ -118,6 +118,13 @@ namespace Gs2::JobQueue::Domain::Model
             }
         }
 
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = MakeShared<TArray<TSharedPtr<Gs2::JobQueue::Domain::Model::FJobDomain>>>();
         if (ResultModel.IsValid() && ResultModel->GetItems().IsValid())
         {
@@ -206,6 +213,13 @@ namespace Gs2::JobQueue::Domain::Model
             TOptional<FString>(),
             TOptional<int32>()
         );
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = MakeShared<Gs2::JobQueue::Domain::Model::FJobDomain>(
             Self->Gs2,
             Self->Service,
@@ -283,6 +297,13 @@ namespace Gs2::JobQueue::Domain::Model
             ResultModel->GetItem()
         );
             }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = MakeShared<Gs2::JobQueue::Domain::Model::FJobDomain>(
             Self->Gs2,
             Self->Service,

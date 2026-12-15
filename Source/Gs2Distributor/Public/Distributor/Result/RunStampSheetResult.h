@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Distributor::Result
 {
@@ -24,6 +25,7 @@ namespace Gs2::Distributor::Result
     {
         TOptional<int32> StatusCodeValue;
         TOptional<FString> ResultValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -35,10 +37,12 @@ namespace Gs2::Distributor::Result
 
         TSharedPtr<FRunStampSheetResult> WithStatusCode(const TOptional<int32> StatusCode);
         TSharedPtr<FRunStampSheetResult> WithResult(const TOptional<FString> Result);
+        TSharedPtr<FRunStampSheetResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<int32> GetStatusCode() const;
         FString GetStatusCodeString() const;
         TOptional<FString> GetResult() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FRunStampSheetResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

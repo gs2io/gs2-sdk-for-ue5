@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/ItemModel.h"
 
 namespace Gs2::Inventory::Result
@@ -24,6 +25,7 @@ namespace Gs2::Inventory::Result
     class GS2INVENTORY_API FDescribeItemModelsResult final : public TSharedFromThis<FDescribeItemModelsResult>
     {
         TSharedPtr<TArray<TSharedPtr<Model::FItemModel>>> ItemsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Inventory::Result
         ~FDescribeItemModelsResult() = default;
 
         TSharedPtr<FDescribeItemModelsResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FItemModel>>> Items);
+        TSharedPtr<FDescribeItemModelsResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FItemModel>>> GetItems() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeItemModelsResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

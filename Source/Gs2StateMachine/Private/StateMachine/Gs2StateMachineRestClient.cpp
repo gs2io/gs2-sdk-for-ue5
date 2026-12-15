@@ -271,6 +271,15 @@ namespace Gs2::StateMachine
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::Rest::FDeleteStatusTask>> FGs2StateMachineRestClient::DeleteStatus(
+        const Request::FDeleteStatusRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FDeleteStatusTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::Rest::FDeleteStatusByUserIdTask>> FGs2StateMachineRestClient::DeleteStatusByUserId(
         const Request::FDeleteStatusByUserIdRequestPtr Request) const
     {

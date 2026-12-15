@@ -20,7 +20,8 @@ namespace Gs2::SerialKey::Result
 {
     FRevertUseByUserIdResult::FRevertUseByUserIdResult():
         ItemValue(nullptr),
-        CampaignModelValue(nullptr)
+        CampaignModelValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::SerialKey::Result
         const FRevertUseByUserIdResult& From
     ):
         ItemValue(From.ItemValue),
-        CampaignModelValue(From.CampaignModelValue)
+        CampaignModelValue(From.CampaignModelValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::SerialKey::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FRevertUseByUserIdResult> FRevertUseByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FSerialKey> FRevertUseByUserIdResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -64,6 +74,11 @@ namespace Gs2::SerialKey::Result
             return nullptr;
         }
         return CampaignModelValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FRevertUseByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FRevertUseByUserIdResult> FRevertUseByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -87,7 +102,10 @@ namespace Gs2::SerialKey::Result
                         return nullptr;
                     }
                     return Model::FCampaignModel::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("campaignModel")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FRevertUseByUserIdResult::ToJson() const
@@ -100,6 +118,10 @@ namespace Gs2::SerialKey::Result
         if (CampaignModelValue != nullptr && CampaignModelValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("campaignModel"), CampaignModelValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

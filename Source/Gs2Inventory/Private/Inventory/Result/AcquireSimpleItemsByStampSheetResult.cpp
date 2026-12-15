@@ -19,14 +19,16 @@
 namespace Gs2::Inventory::Result
 {
     FAcquireSimpleItemsByStampSheetResult::FAcquireSimpleItemsByStampSheetResult():
-        ItemsValue(nullptr)
+        ItemsValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
     FAcquireSimpleItemsByStampSheetResult::FAcquireSimpleItemsByStampSheetResult(
         const FAcquireSimpleItemsByStampSheetResult& From
     ):
-        ItemsValue(From.ItemsValue)
+        ItemsValue(From.ItemsValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -38,6 +40,14 @@ namespace Gs2::Inventory::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FAcquireSimpleItemsByStampSheetResult> FAcquireSimpleItemsByStampSheetResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<TArray<TSharedPtr<Model::FSimpleItem>>> FAcquireSimpleItemsByStampSheetResult::GetItems() const
     {
         if (!ItemsValue.IsValid())
@@ -45,6 +55,11 @@ namespace Gs2::Inventory::Result
             return nullptr;
         }
         return ItemsValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FAcquireSimpleItemsByStampSheetResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FAcquireSimpleItemsByStampSheetResult> FAcquireSimpleItemsByStampSheetResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -65,7 +80,10 @@ namespace Gs2::Inventory::Result
                         v->Add(Model::FSimpleItem::FromJson(JsonObjectValue->AsObject()));
                     }
                     return v;
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FAcquireSimpleItemsByStampSheetResult::ToJson() const
@@ -79,6 +97,10 @@ namespace Gs2::Inventory::Result
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("items"), v);
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/SerialKey.h"
 #include "../Model/CampaignModel.h"
 
@@ -27,6 +28,7 @@ namespace Gs2::SerialKey::Result
         TSharedPtr<Model::FSerialKey> ItemValue;
         TSharedPtr<Model::FCampaignModel> CampaignModelValue;
         TOptional<FString> NewContextStackValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -39,10 +41,12 @@ namespace Gs2::SerialKey::Result
         TSharedPtr<FVerifyByStampTaskResult> WithItem(const TSharedPtr<Model::FSerialKey> Item);
         TSharedPtr<FVerifyByStampTaskResult> WithCampaignModel(const TSharedPtr<Model::FCampaignModel> CampaignModel);
         TSharedPtr<FVerifyByStampTaskResult> WithNewContextStack(const TOptional<FString> NewContextStack);
+        TSharedPtr<FVerifyByStampTaskResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FSerialKey> GetItem() const;
         TSharedPtr<Model::FCampaignModel> GetCampaignModel() const;
         TOptional<FString> GetNewContextStack() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FVerifyByStampTaskResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -17,11 +17,13 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Exchange::Result
 {
     class GS2EXCHANGE_API FImportUserDataByUserIdResult final : public TSharedFromThis<FImportUserDataByUserIdResult>
     {
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -31,7 +33,9 @@ namespace Gs2::Exchange::Result
         );
         ~FImportUserDataByUserIdResult() = default;
 
+        TSharedPtr<FImportUserDataByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FImportUserDataByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

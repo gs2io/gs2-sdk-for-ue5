@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/FacetModel.h"
 
 namespace Gs2::Log::Result
@@ -24,6 +25,7 @@ namespace Gs2::Log::Result
     class GS2LOG_API FGetFacetModelResult final : public TSharedFromThis<FGetFacetModelResult>
     {
         TSharedPtr<Model::FFacetModel> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Log::Result
         ~FGetFacetModelResult() = default;
 
         TSharedPtr<FGetFacetModelResult> WithItem(const TSharedPtr<Model::FFacetModel> Item);
+        TSharedPtr<FGetFacetModelResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FFacetModel> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetFacetModelResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

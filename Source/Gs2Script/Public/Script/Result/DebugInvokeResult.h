@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Transaction.h"
 #include "../Model/RandomStatus.h"
 #include "Gs2Core/Public/Core/Model/TransactionResult.h"
@@ -34,6 +35,7 @@ namespace Gs2::Script::Result
         TOptional<int32> ExecuteTimeValue;
         TOptional<int32> ChargedValue;
         TSharedPtr<TArray<FString>> OutputValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -52,6 +54,7 @@ namespace Gs2::Script::Result
         TSharedPtr<FDebugInvokeResult> WithExecuteTime(const TOptional<int32> ExecuteTime);
         TSharedPtr<FDebugInvokeResult> WithCharged(const TOptional<int32> Charged);
         TSharedPtr<FDebugInvokeResult> WithOutput(const TSharedPtr<TArray<FString>> Output);
+        TSharedPtr<FDebugInvokeResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<int32> GetCode() const;
         FString GetCodeString() const;
@@ -66,6 +69,7 @@ namespace Gs2::Script::Result
         TOptional<int32> GetCharged() const;
         FString GetChargedString() const;
         TSharedPtr<TArray<FString>> GetOutput() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDebugInvokeResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

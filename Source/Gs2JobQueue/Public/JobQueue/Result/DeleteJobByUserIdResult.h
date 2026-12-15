@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Job.h"
 #include "../Model/AcquireAction.h"
 
@@ -26,6 +27,7 @@ namespace Gs2::JobQueue::Result
     {
         TSharedPtr<Model::FJob> ItemValue;
         TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -37,9 +39,11 @@ namespace Gs2::JobQueue::Result
 
         TSharedPtr<FDeleteJobByUserIdResult> WithItem(const TSharedPtr<Model::FJob> Item);
         TSharedPtr<FDeleteJobByUserIdResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
+        TSharedPtr<FDeleteJobByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FJob> GetItem() const;
         TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDeleteJobByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

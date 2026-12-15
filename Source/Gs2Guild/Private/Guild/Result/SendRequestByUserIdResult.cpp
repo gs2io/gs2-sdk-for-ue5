@@ -20,7 +20,8 @@ namespace Gs2::Guild::Result
 {
     FSendRequestByUserIdResult::FSendRequestByUserIdResult():
         ItemValue(nullptr),
-        SendMemberRequestValue(nullptr)
+        SendMemberRequestValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Guild::Result
         const FSendRequestByUserIdResult& From
     ):
         ItemValue(From.ItemValue),
-        SendMemberRequestValue(From.SendMemberRequestValue)
+        SendMemberRequestValue(From.SendMemberRequestValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Guild::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FSendRequestByUserIdResult> FSendRequestByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FGuild> FSendRequestByUserIdResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -64,6 +74,11 @@ namespace Gs2::Guild::Result
             return nullptr;
         }
         return SendMemberRequestValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FSendRequestByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FSendRequestByUserIdResult> FSendRequestByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -87,7 +102,10 @@ namespace Gs2::Guild::Result
                         return nullptr;
                     }
                     return Model::FSendMemberRequest::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("sendMemberRequest")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FSendRequestByUserIdResult::ToJson() const
@@ -100,6 +118,10 @@ namespace Gs2::Guild::Result
         if (SendMemberRequestValue != nullptr && SendMemberRequestValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("sendMemberRequest"), SendMemberRequestValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

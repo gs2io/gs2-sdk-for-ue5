@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::News::Result
 {
@@ -24,6 +25,7 @@ namespace Gs2::News::Result
     {
         TOptional<FString> UploadTokenValue;
         TOptional<FString> TemplateUploadUrlValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -35,9 +37,11 @@ namespace Gs2::News::Result
 
         TSharedPtr<FPrepareUpdateCurrentNewsMasterResult> WithUploadToken(const TOptional<FString> UploadToken);
         TSharedPtr<FPrepareUpdateCurrentNewsMasterResult> WithTemplateUploadUrl(const TOptional<FString> TemplateUploadUrl);
+        TSharedPtr<FPrepareUpdateCurrentNewsMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<FString> GetUploadToken() const;
         TOptional<FString> GetTemplateUploadUrl() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FPrepareUpdateCurrentNewsMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

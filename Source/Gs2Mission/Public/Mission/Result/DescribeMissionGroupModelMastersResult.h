@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/MissionGroupModelMaster.h"
 
 namespace Gs2::Mission::Result
@@ -25,6 +26,7 @@ namespace Gs2::Mission::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FMissionGroupModelMaster>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Mission::Result
 
         TSharedPtr<FDescribeMissionGroupModelMastersResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FMissionGroupModelMaster>>> Items);
         TSharedPtr<FDescribeMissionGroupModelMastersResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeMissionGroupModelMastersResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FMissionGroupModelMaster>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeMissionGroupModelMastersResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

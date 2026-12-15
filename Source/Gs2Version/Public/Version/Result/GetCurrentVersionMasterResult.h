@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/CurrentVersionMaster.h"
 
 namespace Gs2::Version::Result
@@ -24,6 +25,7 @@ namespace Gs2::Version::Result
     class GS2VERSION_API FGetCurrentVersionMasterResult final : public TSharedFromThis<FGetCurrentVersionMasterResult>
     {
         TSharedPtr<Model::FCurrentVersionMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Version::Result
         ~FGetCurrentVersionMasterResult() = default;
 
         TSharedPtr<FGetCurrentVersionMasterResult> WithItem(const TSharedPtr<Model::FCurrentVersionMaster> Item);
+        TSharedPtr<FGetCurrentVersionMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FCurrentVersionMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetCurrentVersionMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Gathering.h"
 
 namespace Gs2::Matchmaking::Result
@@ -24,6 +25,7 @@ namespace Gs2::Matchmaking::Result
     class GS2MATCHMAKING_API FDeleteGatheringResult final : public TSharedFromThis<FDeleteGatheringResult>
     {
         TSharedPtr<Model::FGathering> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Matchmaking::Result
         ~FDeleteGatheringResult() = default;
 
         TSharedPtr<FDeleteGatheringResult> WithItem(const TSharedPtr<Model::FGathering> Item);
+        TSharedPtr<FDeleteGatheringResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FGathering> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDeleteGatheringResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Distributor::Result
 {
@@ -28,6 +29,7 @@ namespace Gs2::Distributor::Result
         TSharedPtr<TArray<FString>> TaskResultsValue;
         TOptional<int32> SheetResultCodeValue;
         TOptional<FString> SheetResultValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -43,6 +45,7 @@ namespace Gs2::Distributor::Result
         TSharedPtr<FRunStampSheetExpressResult> WithTaskResults(const TSharedPtr<TArray<FString>> TaskResults);
         TSharedPtr<FRunStampSheetExpressResult> WithSheetResultCode(const TOptional<int32> SheetResultCode);
         TSharedPtr<FRunStampSheetExpressResult> WithSheetResult(const TOptional<FString> SheetResult);
+        TSharedPtr<FRunStampSheetExpressResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<int32>> GetVerifyTaskResultCodes() const;
         TSharedPtr<TArray<FString>> GetVerifyTaskResults() const;
@@ -51,6 +54,7 @@ namespace Gs2::Distributor::Result
         TOptional<int32> GetSheetResultCode() const;
         FString GetSheetResultCodeString() const;
         TOptional<FString> GetSheetResult() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FRunStampSheetExpressResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

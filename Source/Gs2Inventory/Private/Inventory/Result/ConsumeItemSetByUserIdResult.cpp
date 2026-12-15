@@ -22,7 +22,8 @@ namespace Gs2::Inventory::Result
         ItemsValue(nullptr),
         ItemModelValue(nullptr),
         InventoryValue(nullptr),
-        RevertAcquireActionsValue(nullptr)
+        RevertAcquireActionsValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -32,7 +33,8 @@ namespace Gs2::Inventory::Result
         ItemsValue(From.ItemsValue),
         ItemModelValue(From.ItemModelValue),
         InventoryValue(From.InventoryValue),
-        RevertAcquireActionsValue(From.RevertAcquireActionsValue)
+        RevertAcquireActionsValue(From.RevertAcquireActionsValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -65,6 +67,14 @@ namespace Gs2::Inventory::Result
     )
     {
         this->RevertAcquireActionsValue = RevertAcquireActions;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FConsumeItemSetByUserIdResult> FConsumeItemSetByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -102,6 +112,11 @@ namespace Gs2::Inventory::Result
             return nullptr;
         }
         return RevertAcquireActionsValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FConsumeItemSetByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FConsumeItemSetByUserIdResult> FConsumeItemSetByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -151,7 +166,10 @@ namespace Gs2::Inventory::Result
                         v->Add(Model::FAcquireAction::FromJson(JsonObjectValue->AsObject()));
                     }
                     return v;
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FConsumeItemSetByUserIdResult::ToJson() const
@@ -182,6 +200,10 @@ namespace Gs2::Inventory::Result
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("revertAcquireActions"), v);
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

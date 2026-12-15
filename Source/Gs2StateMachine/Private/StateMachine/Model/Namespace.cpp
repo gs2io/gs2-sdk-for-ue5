@@ -29,6 +29,7 @@ namespace Gs2::StateMachine::Model
         PassScriptValue(nullptr),
         ErrorScriptValue(nullptr),
         LowestStateMachineVersionValue(TOptional<int64>()),
+        AllowDeleteStatusValue(TOptional<bool>()),
         LogSettingValue(nullptr),
         CreatedAtValue(TOptional<int64>()),
         UpdatedAtValue(TOptional<int64>()),
@@ -49,6 +50,7 @@ namespace Gs2::StateMachine::Model
         PassScriptValue(From.PassScriptValue),
         ErrorScriptValue(From.ErrorScriptValue),
         LowestStateMachineVersionValue(From.LowestStateMachineVersionValue),
+        AllowDeleteStatusValue(From.AllowDeleteStatusValue),
         LogSettingValue(From.LogSettingValue),
         CreatedAtValue(From.CreatedAtValue),
         UpdatedAtValue(From.UpdatedAtValue),
@@ -136,6 +138,14 @@ namespace Gs2::StateMachine::Model
         return SharedThis(this);
     }
 
+    TSharedPtr<FNamespace> FNamespace::WithAllowDeleteStatus(
+        const TOptional<bool> AllowDeleteStatus
+    )
+    {
+        this->AllowDeleteStatusValue = AllowDeleteStatus;
+        return SharedThis(this);
+    }
+
     TSharedPtr<FNamespace> FNamespace::WithLogSetting(
         const TSharedPtr<FLogSetting> LogSetting
     )
@@ -215,6 +225,19 @@ namespace Gs2::StateMachine::Model
             return FString("null");
         }
         return FString::Printf(TEXT("%lld"), LowestStateMachineVersionValue.GetValue());
+    }
+    TOptional<bool> FNamespace::GetAllowDeleteStatus() const
+    {
+        return AllowDeleteStatusValue;
+    }
+
+    FString FNamespace::GetAllowDeleteStatusString() const
+    {
+        if (!AllowDeleteStatusValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString(AllowDeleteStatusValue.GetValue() ? "true" : "false");
     }
     TSharedPtr<FLogSetting> FNamespace::GetLogSetting() const
     {
@@ -384,6 +407,15 @@ namespace Gs2::StateMachine::Model
                     }
                     return TOptional<int64>();
                 }() : TOptional<int64>())
+            ->WithAllowDeleteStatus(Data->HasField(ANSI_TO_TCHAR("allowDeleteStatus")) ? [Data]() -> TOptional<bool>
+                {
+                    bool v;
+                    if (Data->TryGetBoolField(ANSI_TO_TCHAR("allowDeleteStatus"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<bool>();
+                }() : TOptional<bool>())
             ->WithLogSetting(Data->HasField(ANSI_TO_TCHAR("logSetting")) ? [Data]() -> Model::FLogSettingPtr
                 {
                     if (Data->HasTypedField<EJson::Null>(ANSI_TO_TCHAR("logSetting")))
@@ -463,6 +495,10 @@ namespace Gs2::StateMachine::Model
         if (LowestStateMachineVersionValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("lowestStateMachineVersion"), FString::Printf(TEXT("%lld"), LowestStateMachineVersionValue.GetValue()));
+        }
+        if (AllowDeleteStatusValue.IsSet())
+        {
+            JsonRootObject->SetBoolField(TEXT("allowDeleteStatus"), AllowDeleteStatusValue.GetValue());
         }
         if (LogSettingValue != nullptr && LogSettingValue.IsValid())
         {

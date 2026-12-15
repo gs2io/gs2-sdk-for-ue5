@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/TakeOverTypeModelMaster.h"
 
 namespace Gs2::Account::Result
@@ -24,6 +25,7 @@ namespace Gs2::Account::Result
     class GS2ACCOUNT_API FGetTakeOverTypeModelMasterResult final : public TSharedFromThis<FGetTakeOverTypeModelMasterResult>
     {
         TSharedPtr<Model::FTakeOverTypeModelMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Account::Result
         ~FGetTakeOverTypeModelMasterResult() = default;
 
         TSharedPtr<FGetTakeOverTypeModelMasterResult> WithItem(const TSharedPtr<Model::FTakeOverTypeModelMaster> Item);
+        TSharedPtr<FGetTakeOverTypeModelMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FTakeOverTypeModelMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetTakeOverTypeModelMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/TimeseriesPoint.h"
 #include "../Model/TimeseriesMetadata.h"
 
@@ -27,6 +28,7 @@ namespace Gs2::Log::Result
         TSharedPtr<TArray<TSharedPtr<Model::FTimeseriesPoint>>> ItemsValue;
         TSharedPtr<Model::FTimeseriesMetadata> TimeseriesMetadataValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -39,10 +41,12 @@ namespace Gs2::Log::Result
         TSharedPtr<FQueryTimeseriesResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FTimeseriesPoint>>> Items);
         TSharedPtr<FQueryTimeseriesResult> WithTimeseriesMetadata(const TSharedPtr<Model::FTimeseriesMetadata> TimeseriesMetadata);
         TSharedPtr<FQueryTimeseriesResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FQueryTimeseriesResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FTimeseriesPoint>>> GetItems() const;
         TSharedPtr<Model::FTimeseriesMetadata> GetTimeseriesMetadata() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FQueryTimeseriesResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

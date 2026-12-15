@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/WebSocketSession.h"
 
 namespace Gs2::Gateway::Result
@@ -25,6 +26,7 @@ namespace Gs2::Gateway::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FWebSocketSession>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Gateway::Result
 
         TSharedPtr<FDescribeWebSocketSessionsByUserIdResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FWebSocketSession>>> Items);
         TSharedPtr<FDescribeWebSocketSessionsByUserIdResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeWebSocketSessionsByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FWebSocketSession>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeWebSocketSessionsByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

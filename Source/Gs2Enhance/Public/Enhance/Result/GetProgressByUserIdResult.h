@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Progress.h"
 
 namespace Gs2::Enhance::Result
@@ -24,6 +25,7 @@ namespace Gs2::Enhance::Result
     class GS2ENHANCE_API FGetProgressByUserIdResult final : public TSharedFromThis<FGetProgressByUserIdResult>
     {
         TSharedPtr<Model::FProgress> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Enhance::Result
         ~FGetProgressByUserIdResult() = default;
 
         TSharedPtr<FGetProgressByUserIdResult> WithItem(const TSharedPtr<Model::FProgress> Item);
+        TSharedPtr<FGetProgressByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FProgress> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetProgressByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

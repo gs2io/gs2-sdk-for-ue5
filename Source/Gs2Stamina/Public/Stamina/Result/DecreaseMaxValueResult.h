@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Stamina.h"
 #include "../Model/StaminaModel.h"
 #include "../Model/AcquireAction.h"
@@ -28,6 +29,7 @@ namespace Gs2::Stamina::Result
         TSharedPtr<Model::FStamina> ItemValue;
         TSharedPtr<Model::FStaminaModel> StaminaModelValue;
         TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -40,10 +42,12 @@ namespace Gs2::Stamina::Result
         TSharedPtr<FDecreaseMaxValueResult> WithItem(const TSharedPtr<Model::FStamina> Item);
         TSharedPtr<FDecreaseMaxValueResult> WithStaminaModel(const TSharedPtr<Model::FStaminaModel> StaminaModel);
         TSharedPtr<FDecreaseMaxValueResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
+        TSharedPtr<FDecreaseMaxValueResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FStamina> GetItem() const;
         TSharedPtr<Model::FStaminaModel> GetStaminaModel() const;
         TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDecreaseMaxValueResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

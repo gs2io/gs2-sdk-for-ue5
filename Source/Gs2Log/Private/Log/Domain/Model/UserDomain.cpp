@@ -131,6 +131,13 @@ namespace Gs2::Log::Domain::Model
                 );
             }
         }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = MakeShared<Gs2::Log::Domain::Model::FInGameLogDomain>(
             Self->Gs2,
             Self->Service,

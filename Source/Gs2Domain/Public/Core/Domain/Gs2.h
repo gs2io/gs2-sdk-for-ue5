@@ -452,6 +452,15 @@ namespace Gs2::Core::Domain
             const TOptional<int32> TimeOffset = TOptional<int32>()
         ) const;
 
+        // Inline, because the modules of the services call it without linking to this one.
+        Gs2::Core::Model::FGs2ErrorPtr UpdateCacheFromScriptTransactionResults(
+            const TSharedPtr<Gs2::Core::Model::FResultMetadata>& Metadata,
+            const TOptional<int32> TimeOffset = TOptional<int32>()
+        ) const
+        {
+            return TransactionConfiguration->ApplyScriptTransactionResults(Cache, Metadata, TimeOffset);
+        }
+
         void PushJobQueue(
             TOptional<FString> NamespaceName
         ) const;

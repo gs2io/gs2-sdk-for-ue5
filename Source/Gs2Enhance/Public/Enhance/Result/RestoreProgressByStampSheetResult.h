@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Progress.h"
 
 namespace Gs2::Enhance::Result
@@ -24,6 +25,7 @@ namespace Gs2::Enhance::Result
     class GS2ENHANCE_API FRestoreProgressByStampSheetResult final : public TSharedFromThis<FRestoreProgressByStampSheetResult>
     {
         TSharedPtr<Model::FProgress> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Enhance::Result
         ~FRestoreProgressByStampSheetResult() = default;
 
         TSharedPtr<FRestoreProgressByStampSheetResult> WithItem(const TSharedPtr<Model::FProgress> Item);
+        TSharedPtr<FRestoreProgressByStampSheetResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FProgress> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FRestoreProgressByStampSheetResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/RandomDisplayItem.h"
 
 namespace Gs2::Showcase::Result
@@ -25,6 +26,7 @@ namespace Gs2::Showcase::Result
     {
         TSharedPtr<Model::FRandomDisplayItem> ItemValue;
         TOptional<FString> NewContextStackValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Showcase::Result
 
         TSharedPtr<FIncrementPurchaseCountByStampTaskResult> WithItem(const TSharedPtr<Model::FRandomDisplayItem> Item);
         TSharedPtr<FIncrementPurchaseCountByStampTaskResult> WithNewContextStack(const TOptional<FString> NewContextStack);
+        TSharedPtr<FIncrementPurchaseCountByStampTaskResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FRandomDisplayItem> GetItem() const;
         TOptional<FString> GetNewContextStack() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FIncrementPurchaseCountByStampTaskResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

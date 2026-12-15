@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/IssueJob.h"
 
 namespace Gs2::SerialKey::Result
@@ -24,6 +25,7 @@ namespace Gs2::SerialKey::Result
     class GS2SERIALKEY_API FGetIssueJobResult final : public TSharedFromThis<FGetIssueJobResult>
     {
         TSharedPtr<Model::FIssueJob> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::SerialKey::Result
         ~FGetIssueJobResult() = default;
 
         TSharedPtr<FGetIssueJobResult> WithItem(const TSharedPtr<Model::FIssueJob> Item);
+        TSharedPtr<FGetIssueJobResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FIssueJob> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetIssueJobResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

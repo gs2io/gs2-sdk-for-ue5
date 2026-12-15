@@ -20,7 +20,8 @@ namespace Gs2::Limit::Result
 {
     FPreUpdateCurrentLimitMasterResult::FPreUpdateCurrentLimitMasterResult():
         UploadTokenValue(TOptional<FString>()),
-        UploadUrlValue(TOptional<FString>())
+        UploadUrlValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Limit::Result
         const FPreUpdateCurrentLimitMasterResult& From
     ):
         UploadTokenValue(From.UploadTokenValue),
-        UploadUrlValue(From.UploadUrlValue)
+        UploadUrlValue(From.UploadUrlValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Limit::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FPreUpdateCurrentLimitMasterResult> FPreUpdateCurrentLimitMasterResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TOptional<FString> FPreUpdateCurrentLimitMasterResult::GetUploadToken() const
     {
         return UploadTokenValue;
@@ -56,6 +66,11 @@ namespace Gs2::Limit::Result
     TOptional<FString> FPreUpdateCurrentLimitMasterResult::GetUploadUrl() const
     {
         return UploadUrlValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FPreUpdateCurrentLimitMasterResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FPreUpdateCurrentLimitMasterResult> FPreUpdateCurrentLimitMasterResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -81,7 +96,10 @@ namespace Gs2::Limit::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FPreUpdateCurrentLimitMasterResult::ToJson() const
@@ -94,6 +112,10 @@ namespace Gs2::Limit::Result
         if (UploadUrlValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("uploadUrl"), UploadUrlValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

@@ -17,11 +17,13 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Dictionary::Result
 {
     class GS2DICTIONARY_API FResetByUserIdResult final : public TSharedFromThis<FResetByUserIdResult>
     {
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -31,7 +33,9 @@ namespace Gs2::Dictionary::Result
         );
         ~FResetByUserIdResult() = default;
 
+        TSharedPtr<FResetByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FResetByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

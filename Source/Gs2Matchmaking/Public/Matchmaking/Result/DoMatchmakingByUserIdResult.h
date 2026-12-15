@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Gathering.h"
 
 namespace Gs2::Matchmaking::Result
@@ -25,6 +26,7 @@ namespace Gs2::Matchmaking::Result
     {
         TSharedPtr<Model::FGathering> ItemValue;
         TOptional<FString> MatchmakingContextTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Matchmaking::Result
 
         TSharedPtr<FDoMatchmakingByUserIdResult> WithItem(const TSharedPtr<Model::FGathering> Item);
         TSharedPtr<FDoMatchmakingByUserIdResult> WithMatchmakingContextToken(const TOptional<FString> MatchmakingContextToken);
+        TSharedPtr<FDoMatchmakingByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FGathering> GetItem() const;
         TOptional<FString> GetMatchmakingContextToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDoMatchmakingByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

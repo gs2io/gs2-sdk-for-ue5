@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Spatial.h"
 
 namespace Gs2::MegaField::Result
@@ -24,6 +25,7 @@ namespace Gs2::MegaField::Result
     class GS2MEGAFIELD_API FFetchPositionResult final : public TSharedFromThis<FFetchPositionResult>
     {
         TSharedPtr<TArray<TSharedPtr<Model::FSpatial>>> ItemsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::MegaField::Result
         ~FFetchPositionResult() = default;
 
         TSharedPtr<FFetchPositionResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FSpatial>>> Items);
+        TSharedPtr<FFetchPositionResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FSpatial>>> GetItems() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FFetchPositionResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

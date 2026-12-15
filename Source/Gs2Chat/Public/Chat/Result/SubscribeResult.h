@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Subscribe.h"
 
 namespace Gs2::Chat::Result
@@ -24,6 +25,7 @@ namespace Gs2::Chat::Result
     class GS2CHAT_API FSubscribeResult final : public TSharedFromThis<FSubscribeResult>
     {
         TSharedPtr<Model::FSubscribe> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Chat::Result
         ~FSubscribeResult() = default;
 
         TSharedPtr<FSubscribeResult> WithItem(const TSharedPtr<Model::FSubscribe> Item);
+        TSharedPtr<FSubscribeResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FSubscribe> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FSubscribeResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

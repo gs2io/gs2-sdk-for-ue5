@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/StaminaModel.h"
 
 namespace Gs2::Stamina::Result
@@ -24,6 +25,7 @@ namespace Gs2::Stamina::Result
     class GS2STAMINA_API FDescribeStaminaModelsResult final : public TSharedFromThis<FDescribeStaminaModelsResult>
     {
         TSharedPtr<TArray<TSharedPtr<Model::FStaminaModel>>> ItemsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Stamina::Result
         ~FDescribeStaminaModelsResult() = default;
 
         TSharedPtr<FDescribeStaminaModelsResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FStaminaModel>>> Items);
+        TSharedPtr<FDescribeStaminaModelsResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FStaminaModel>>> GetItems() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeStaminaModelsResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

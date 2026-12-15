@@ -22,7 +22,8 @@ namespace Gs2::Formation::Result
         ItemValue(nullptr),
         MoldValue(nullptr),
         MoldModelValue(nullptr),
-        FormModelValue(nullptr)
+        FormModelValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -32,7 +33,8 @@ namespace Gs2::Formation::Result
         ItemValue(From.ItemValue),
         MoldValue(From.MoldValue),
         MoldModelValue(From.MoldModelValue),
-        FormModelValue(From.FormModelValue)
+        FormModelValue(From.FormModelValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -65,6 +67,14 @@ namespace Gs2::Formation::Result
     )
     {
         this->FormModelValue = FormModel;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FDeleteFormByUserIdResult> FDeleteFormByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -104,6 +114,11 @@ namespace Gs2::Formation::Result
         return FormModelValue;
     }
 
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FDeleteFormByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
+    }
+
     TSharedPtr<FDeleteFormByUserIdResult> FDeleteFormByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
     {
         if (Data == nullptr) {
@@ -141,7 +156,10 @@ namespace Gs2::Formation::Result
                         return nullptr;
                     }
                     return Model::FFormModel::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("formModel")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FDeleteFormByUserIdResult::ToJson() const
@@ -162,6 +180,10 @@ namespace Gs2::Formation::Result
         if (FormModelValue != nullptr && FormModelValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("formModel"), FormModelValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

@@ -17,12 +17,14 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::News::Result
 {
     class GS2NEWS_API FPrepareUpdateCurrentNewsMasterFromGitHubResult final : public TSharedFromThis<FPrepareUpdateCurrentNewsMasterFromGitHubResult>
     {
         TOptional<FString> UploadTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -33,8 +35,10 @@ namespace Gs2::News::Result
         ~FPrepareUpdateCurrentNewsMasterFromGitHubResult() = default;
 
         TSharedPtr<FPrepareUpdateCurrentNewsMasterFromGitHubResult> WithUploadToken(const TOptional<FString> UploadToken);
+        TSharedPtr<FPrepareUpdateCurrentNewsMasterFromGitHubResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<FString> GetUploadToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FPrepareUpdateCurrentNewsMasterFromGitHubResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

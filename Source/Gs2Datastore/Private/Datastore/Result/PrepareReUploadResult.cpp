@@ -20,7 +20,8 @@ namespace Gs2::Datastore::Result
 {
     FPrepareReUploadResult::FPrepareReUploadResult():
         ItemValue(nullptr),
-        UploadUrlValue(TOptional<FString>())
+        UploadUrlValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Datastore::Result
         const FPrepareReUploadResult& From
     ):
         ItemValue(From.ItemValue),
-        UploadUrlValue(From.UploadUrlValue)
+        UploadUrlValue(From.UploadUrlValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Datastore::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FPrepareReUploadResult> FPrepareReUploadResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FDataObject> FPrepareReUploadResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -60,6 +70,11 @@ namespace Gs2::Datastore::Result
     TOptional<FString> FPrepareReUploadResult::GetUploadUrl() const
     {
         return UploadUrlValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FPrepareReUploadResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FPrepareReUploadResult> FPrepareReUploadResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -84,7 +99,10 @@ namespace Gs2::Datastore::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FPrepareReUploadResult::ToJson() const
@@ -97,6 +115,10 @@ namespace Gs2::Datastore::Result
         if (UploadUrlValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("uploadUrl"), UploadUrlValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

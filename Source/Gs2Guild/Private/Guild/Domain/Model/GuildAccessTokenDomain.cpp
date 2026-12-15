@@ -143,6 +143,13 @@ namespace Gs2::Guild::Domain::Model
                 );
             }
         }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         *Result = ResultModel->GetItem();
         return nullptr;
     }
@@ -200,6 +207,13 @@ namespace Gs2::Guild::Domain::Model
                     ResultModel->GetItem()
                 );
             }
+        }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
         }
         auto Domain = Self;
 
@@ -276,6 +290,13 @@ namespace Gs2::Guild::Domain::Model
                 Self->AccessToken->GetTimeOffset()
             )
         );
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = Self;
 
         *Result = Domain;
@@ -336,6 +357,13 @@ namespace Gs2::Guild::Domain::Model
                 );
             }
         }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = Self;
 
         *Result = Domain;
@@ -394,6 +422,13 @@ namespace Gs2::Guild::Domain::Model
                     ResultModel->GetItem()
                 );
             }
+        }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
         }
         auto Domain = Self;
         *Result = Domain;
@@ -479,6 +514,13 @@ namespace Gs2::Guild::Domain::Model
                 );
             }
         }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = Self;
 
         *Result = Domain;
@@ -528,6 +570,13 @@ namespace Gs2::Guild::Domain::Model
         Future->EnsureCompletion();
         if (ResultModel != nullptr) {
             
+        }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
         }
         const auto Domain = Self;
         *Result = Domain;
@@ -605,6 +654,13 @@ namespace Gs2::Guild::Domain::Model
                     ResultModel->GetGuild()
                 );
             }
+        }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
         }
         auto Domain = MakeShared<Gs2::Guild::Domain::Model::FIgnoreUserAccessTokenDomain>(
             Self->Gs2,
@@ -690,6 +746,13 @@ namespace Gs2::Guild::Domain::Model
                 );
             }
         }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         *Result = ResultModel->GetItem();
         return nullptr;
     }
@@ -765,6 +828,13 @@ namespace Gs2::Guild::Domain::Model
                     ResultModel->GetGuild()
                 );
             }
+        }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
         }
         auto Domain = MakeShared<Gs2::Guild::Domain::Model::FLastGuildMasterActivityAccessTokenDomain>(
             Self->Gs2,

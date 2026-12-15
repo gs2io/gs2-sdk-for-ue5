@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Showcase.h"
 
 namespace Gs2::Showcase::Result
@@ -24,6 +25,7 @@ namespace Gs2::Showcase::Result
     class GS2SHOWCASE_API FDescribeShowcasesResult final : public TSharedFromThis<FDescribeShowcasesResult>
     {
         TSharedPtr<TArray<TSharedPtr<Model::FShowcase>>> ItemsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Showcase::Result
         ~FDescribeShowcasesResult() = default;
 
         TSharedPtr<FDescribeShowcasesResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FShowcase>>> Items);
+        TSharedPtr<FDescribeShowcasesResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FShowcase>>> GetItems() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeShowcasesResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

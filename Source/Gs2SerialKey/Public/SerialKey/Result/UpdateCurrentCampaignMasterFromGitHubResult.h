@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/CurrentCampaignMaster.h"
 
 namespace Gs2::SerialKey::Result
@@ -24,6 +25,7 @@ namespace Gs2::SerialKey::Result
     class GS2SERIALKEY_API FUpdateCurrentCampaignMasterFromGitHubResult final : public TSharedFromThis<FUpdateCurrentCampaignMasterFromGitHubResult>
     {
         TSharedPtr<Model::FCurrentCampaignMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::SerialKey::Result
         ~FUpdateCurrentCampaignMasterFromGitHubResult() = default;
 
         TSharedPtr<FUpdateCurrentCampaignMasterFromGitHubResult> WithItem(const TSharedPtr<Model::FCurrentCampaignMaster> Item);
+        TSharedPtr<FUpdateCurrentCampaignMasterFromGitHubResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FCurrentCampaignMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FUpdateCurrentCampaignMasterFromGitHubResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

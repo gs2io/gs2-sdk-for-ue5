@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/DailyTransactionHistory.h"
 
 namespace Gs2::Money2::Result
@@ -24,6 +25,7 @@ namespace Gs2::Money2::Result
     class GS2MONEY2_API FGetDailyTransactionHistoryResult final : public TSharedFromThis<FGetDailyTransactionHistoryResult>
     {
         TSharedPtr<Model::FDailyTransactionHistory> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Money2::Result
         ~FGetDailyTransactionHistoryResult() = default;
 
         TSharedPtr<FGetDailyTransactionHistoryResult> WithItem(const TSharedPtr<Model::FDailyTransactionHistory> Item);
+        TSharedPtr<FGetDailyTransactionHistoryResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FDailyTransactionHistory> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetDailyTransactionHistoryResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

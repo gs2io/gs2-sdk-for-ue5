@@ -20,7 +20,8 @@ namespace Gs2::Idle::Result
 {
     FPredictionByUserIdResult::FPredictionByUserIdResult():
         ItemsValue(nullptr),
-        StatusValue(nullptr)
+        StatusValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Idle::Result
         const FPredictionByUserIdResult& From
     ):
         ItemsValue(From.ItemsValue),
-        StatusValue(From.StatusValue)
+        StatusValue(From.StatusValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Idle::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FPredictionByUserIdResult> FPredictionByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> FPredictionByUserIdResult::GetItems() const
     {
         if (!ItemsValue.IsValid())
@@ -64,6 +74,11 @@ namespace Gs2::Idle::Result
             return nullptr;
         }
         return StatusValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FPredictionByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FPredictionByUserIdResult> FPredictionByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -92,7 +107,10 @@ namespace Gs2::Idle::Result
                         return nullptr;
                     }
                     return Model::FStatus::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("status")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FPredictionByUserIdResult::ToJson() const
@@ -110,6 +128,10 @@ namespace Gs2::Idle::Result
         if (StatusValue != nullptr && StatusValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("status"), StatusValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

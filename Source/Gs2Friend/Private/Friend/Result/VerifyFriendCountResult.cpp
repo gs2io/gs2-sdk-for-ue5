@@ -18,14 +18,29 @@
 
 namespace Gs2::Friend::Result
 {
-    FVerifyFriendCountResult::FVerifyFriendCountResult()
+    FVerifyFriendCountResult::FVerifyFriendCountResult():
+        MetadataValue(nullptr)
     {
     }
 
     FVerifyFriendCountResult::FVerifyFriendCountResult(
         const FVerifyFriendCountResult& From
+    ):
+        MetadataValue(From.MetadataValue)
+    {
+    }
+
+    TSharedPtr<FVerifyFriendCountResult> FVerifyFriendCountResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
     )
     {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FVerifyFriendCountResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FVerifyFriendCountResult> FVerifyFriendCountResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -33,12 +48,19 @@ namespace Gs2::Friend::Result
         if (Data == nullptr) {
             return nullptr;
         }
-        return MakeShared<FVerifyFriendCountResult>();
+        return MakeShared<FVerifyFriendCountResult>()
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FVerifyFriendCountResult::ToJson() const
     {
         const TSharedPtr<FJsonObject> JsonRootObject = MakeShared<FJsonObject>();
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
+        }
         return JsonRootObject;
     }
 }

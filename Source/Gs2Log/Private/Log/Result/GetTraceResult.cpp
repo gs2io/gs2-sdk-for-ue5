@@ -21,7 +21,8 @@ namespace Gs2::Log::Result
     FGetTraceResult::FGetTraceResult():
         TraceValue(nullptr),
         ParallelsValue(nullptr),
-        ParallelTruncatedValue(TOptional<bool>())
+        ParallelTruncatedValue(TOptional<bool>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::Log::Result
     ):
         TraceValue(From.TraceValue),
         ParallelsValue(From.ParallelsValue),
-        ParallelTruncatedValue(From.ParallelTruncatedValue)
+        ParallelTruncatedValue(From.ParallelTruncatedValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -55,6 +57,14 @@ namespace Gs2::Log::Result
     )
     {
         this->ParallelTruncatedValue = ParallelTruncated;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FGetTraceResult> FGetTraceResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -88,6 +98,11 @@ namespace Gs2::Log::Result
             return FString("null");
         }
         return FString(ParallelTruncatedValue.GetValue() ? "true" : "false");
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FGetTraceResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FGetTraceResult> FGetTraceResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -125,7 +140,10 @@ namespace Gs2::Log::Result
                         return TOptional(v);
                     }
                     return TOptional<bool>();
-                }() : TOptional<bool>());
+                }() : TOptional<bool>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FGetTraceResult::ToJson() const
@@ -147,6 +165,10 @@ namespace Gs2::Log::Result
         if (ParallelTruncatedValue.IsSet())
         {
             JsonRootObject->SetBoolField(TEXT("parallelTruncated"), ParallelTruncatedValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

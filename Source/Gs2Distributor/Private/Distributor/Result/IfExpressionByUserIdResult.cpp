@@ -21,7 +21,8 @@ namespace Gs2::Distributor::Result
     FIfExpressionByUserIdResult::FIfExpressionByUserIdResult():
         ItemValue(nullptr),
         ExpressionResultValue(TOptional<bool>()),
-        RevertAcquireActionsValue(nullptr)
+        RevertAcquireActionsValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::Distributor::Result
     ):
         ItemValue(From.ItemValue),
         ExpressionResultValue(From.ExpressionResultValue),
-        RevertAcquireActionsValue(From.RevertAcquireActionsValue)
+        RevertAcquireActionsValue(From.RevertAcquireActionsValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -55,6 +57,14 @@ namespace Gs2::Distributor::Result
     )
     {
         this->RevertAcquireActionsValue = RevertAcquireActions;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FIfExpressionByUserIdResult> FIfExpressionByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -88,6 +98,11 @@ namespace Gs2::Distributor::Result
             return nullptr;
         }
         return RevertAcquireActionsValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FIfExpressionByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FIfExpressionByUserIdResult> FIfExpressionByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -125,7 +140,10 @@ namespace Gs2::Distributor::Result
                         v->Add(Model::FAcquireAction::FromJson(JsonObjectValue->AsObject()));
                     }
                     return v;
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FIfExpressionByUserIdResult::ToJson() const
@@ -147,6 +165,10 @@ namespace Gs2::Distributor::Result
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("revertAcquireActions"), v);
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Status.h"
 
 namespace Gs2::SkillTree::Result
@@ -24,6 +25,7 @@ namespace Gs2::SkillTree::Result
     class GS2SKILLTREE_API FVerifyStatusResult final : public TSharedFromThis<FVerifyStatusResult>
     {
         TSharedPtr<Model::FStatus> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::SkillTree::Result
         ~FVerifyStatusResult() = default;
 
         TSharedPtr<FVerifyStatusResult> WithItem(const TSharedPtr<Model::FStatus> Item);
+        TSharedPtr<FVerifyStatusResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FStatus> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FVerifyStatusResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

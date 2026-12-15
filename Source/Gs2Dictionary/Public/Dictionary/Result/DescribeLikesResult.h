@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Like.h"
 
 namespace Gs2::Dictionary::Result
@@ -25,6 +26,7 @@ namespace Gs2::Dictionary::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FLike>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Dictionary::Result
 
         TSharedPtr<FDescribeLikesResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FLike>>> Items);
         TSharedPtr<FDescribeLikesResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeLikesResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FLike>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeLikesResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

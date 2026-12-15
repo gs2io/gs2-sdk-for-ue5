@@ -19,14 +19,16 @@
 namespace Gs2::Ranking2::Result
 {
     FVerifySubscribeRankingScoreByUserIdResult::FVerifySubscribeRankingScoreByUserIdResult():
-        ItemValue(nullptr)
+        ItemValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
     FVerifySubscribeRankingScoreByUserIdResult::FVerifySubscribeRankingScoreByUserIdResult(
         const FVerifySubscribeRankingScoreByUserIdResult& From
     ):
-        ItemValue(From.ItemValue)
+        ItemValue(From.ItemValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -38,6 +40,14 @@ namespace Gs2::Ranking2::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FVerifySubscribeRankingScoreByUserIdResult> FVerifySubscribeRankingScoreByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FSubscribeRankingScore> FVerifySubscribeRankingScoreByUserIdResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -45,6 +55,11 @@ namespace Gs2::Ranking2::Result
             return nullptr;
         }
         return ItemValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FVerifySubscribeRankingScoreByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FVerifySubscribeRankingScoreByUserIdResult> FVerifySubscribeRankingScoreByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -60,7 +75,10 @@ namespace Gs2::Ranking2::Result
                         return nullptr;
                     }
                     return Model::FSubscribeRankingScore::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("item")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FVerifySubscribeRankingScoreByUserIdResult::ToJson() const
@@ -69,6 +87,10 @@ namespace Gs2::Ranking2::Result
         if (ItemValue != nullptr && ItemValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("item"), ItemValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

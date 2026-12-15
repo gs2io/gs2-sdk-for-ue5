@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/ResourceFlowNode.h"
 #include "../Model/ResourceFlowLink.h"
 #include "../Model/ResourceFlowTrigger.h"
@@ -31,6 +32,7 @@ namespace Gs2::Log::Result
         TOptional<double> AcquiredValue;
         TOptional<double> ConsumedValue;
         TOptional<int64> UnitsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -46,6 +48,7 @@ namespace Gs2::Log::Result
         TSharedPtr<FQueryResourceFlowResult> WithAcquired(const TOptional<double> Acquired);
         TSharedPtr<FQueryResourceFlowResult> WithConsumed(const TOptional<double> Consumed);
         TSharedPtr<FQueryResourceFlowResult> WithUnits(const TOptional<int64> Units);
+        TSharedPtr<FQueryResourceFlowResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FResourceFlowNode>>> GetNodes() const;
         TSharedPtr<TArray<TSharedPtr<Model::FResourceFlowLink>>> GetLinks() const;
@@ -56,6 +59,7 @@ namespace Gs2::Log::Result
         FString GetConsumedString() const;
         TOptional<int64> GetUnits() const;
         FString GetUnitsString() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FQueryResourceFlowResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

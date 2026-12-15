@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/IssueStampSheetLog.h"
 
 namespace Gs2::Log::Result
@@ -27,6 +28,7 @@ namespace Gs2::Log::Result
         TOptional<FString> NextPageTokenValue;
         TOptional<int64> TotalCountValue;
         TOptional<int64> ScanSizeValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -40,6 +42,7 @@ namespace Gs2::Log::Result
         TSharedPtr<FQueryIssueStampSheetLogResult> WithNextPageToken(const TOptional<FString> NextPageToken);
         TSharedPtr<FQueryIssueStampSheetLogResult> WithTotalCount(const TOptional<int64> TotalCount);
         TSharedPtr<FQueryIssueStampSheetLogResult> WithScanSize(const TOptional<int64> ScanSize);
+        TSharedPtr<FQueryIssueStampSheetLogResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FIssueStampSheetLog>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
@@ -47,6 +50,7 @@ namespace Gs2::Log::Result
         FString GetTotalCountString() const;
         TOptional<int64> GetScanSize() const;
         FString GetScanSizeString() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FQueryIssueStampSheetLogResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

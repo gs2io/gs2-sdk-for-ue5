@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/DataObjectHistory.h"
 
 namespace Gs2::Datastore::Result
@@ -25,6 +26,7 @@ namespace Gs2::Datastore::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FDataObjectHistory>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Datastore::Result
 
         TSharedPtr<FDescribeDataObjectHistoriesByUserIdResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FDataObjectHistory>>> Items);
         TSharedPtr<FDescribeDataObjectHistoriesByUserIdResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeDataObjectHistoriesByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FDataObjectHistory>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeDataObjectHistoriesByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

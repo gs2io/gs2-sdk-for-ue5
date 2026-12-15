@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/StateMachineMaster.h"
 
 namespace Gs2::StateMachine::Result
@@ -24,6 +25,7 @@ namespace Gs2::StateMachine::Result
     class GS2STATEMACHINE_API FGetStateMachineMasterResult final : public TSharedFromThis<FGetStateMachineMasterResult>
     {
         TSharedPtr<Model::FStateMachineMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::StateMachine::Result
         ~FGetStateMachineMasterResult() = default;
 
         TSharedPtr<FGetStateMachineMasterResult> WithItem(const TSharedPtr<Model::FStateMachineMaster> Item);
+        TSharedPtr<FGetStateMachineMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FStateMachineMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetStateMachineMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

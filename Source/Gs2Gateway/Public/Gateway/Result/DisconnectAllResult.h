@@ -17,11 +17,13 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Gateway::Result
 {
     class GS2GATEWAY_API FDisconnectAllResult final : public TSharedFromThis<FDisconnectAllResult>
     {
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -31,7 +33,9 @@ namespace Gs2::Gateway::Result
         );
         ~FDisconnectAllResult() = default;
 
+        TSharedPtr<FDisconnectAllResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDisconnectAllResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

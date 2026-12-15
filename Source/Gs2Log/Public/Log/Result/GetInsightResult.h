@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Insight.h"
 
 namespace Gs2::Log::Result
@@ -24,6 +25,7 @@ namespace Gs2::Log::Result
     class GS2LOG_API FGetInsightResult final : public TSharedFromThis<FGetInsightResult>
     {
         TSharedPtr<Model::FInsight> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Log::Result
         ~FGetInsightResult() = default;
 
         TSharedPtr<FGetInsightResult> WithItem(const TSharedPtr<Model::FInsight> Item);
+        TSharedPtr<FGetInsightResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FInsight> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetInsightResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

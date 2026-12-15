@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/RateModel.h"
 
 namespace Gs2::Exchange::Result
@@ -24,6 +25,7 @@ namespace Gs2::Exchange::Result
     class GS2EXCHANGE_API FDescribeRateModelsResult final : public TSharedFromThis<FDescribeRateModelsResult>
     {
         TSharedPtr<TArray<TSharedPtr<Model::FRateModel>>> ItemsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Exchange::Result
         ~FDescribeRateModelsResult() = default;
 
         TSharedPtr<FDescribeRateModelsResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FRateModel>>> Items);
+        TSharedPtr<FDescribeRateModelsResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FRateModel>>> GetItems() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeRateModelsResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

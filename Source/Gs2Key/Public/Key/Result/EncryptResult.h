@@ -17,12 +17,14 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Key::Result
 {
     class GS2KEY_API FEncryptResult final : public TSharedFromThis<FEncryptResult>
     {
         TOptional<FString> DataValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -33,8 +35,10 @@ namespace Gs2::Key::Result
         ~FEncryptResult() = default;
 
         TSharedPtr<FEncryptResult> WithData(const TOptional<FString> Data);
+        TSharedPtr<FEncryptResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<FString> GetData() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FEncryptResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

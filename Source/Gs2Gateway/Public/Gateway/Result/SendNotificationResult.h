@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Gateway::Result
 {
@@ -24,6 +25,7 @@ namespace Gs2::Gateway::Result
     {
         TOptional<FString> ProtocolValue;
         TSharedPtr<TArray<FString>> SendConnectionIdsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -35,9 +37,11 @@ namespace Gs2::Gateway::Result
 
         TSharedPtr<FSendNotificationResult> WithProtocol(const TOptional<FString> Protocol);
         TSharedPtr<FSendNotificationResult> WithSendConnectionIds(const TSharedPtr<TArray<FString>> SendConnectionIds);
+        TSharedPtr<FSendNotificationResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<FString> GetProtocol() const;
         TSharedPtr<TArray<FString>> GetSendConnectionIds() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FSendNotificationResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

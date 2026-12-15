@@ -19,14 +19,16 @@
 namespace Gs2::Inbox::Result
 {
     FUpdateCurrentMessageMasterFromGitHubResult::FUpdateCurrentMessageMasterFromGitHubResult():
-        ItemValue(nullptr)
+        ItemValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
     FUpdateCurrentMessageMasterFromGitHubResult::FUpdateCurrentMessageMasterFromGitHubResult(
         const FUpdateCurrentMessageMasterFromGitHubResult& From
     ):
-        ItemValue(From.ItemValue)
+        ItemValue(From.ItemValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -38,6 +40,14 @@ namespace Gs2::Inbox::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FUpdateCurrentMessageMasterFromGitHubResult> FUpdateCurrentMessageMasterFromGitHubResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FCurrentMessageMaster> FUpdateCurrentMessageMasterFromGitHubResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -45,6 +55,11 @@ namespace Gs2::Inbox::Result
             return nullptr;
         }
         return ItemValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FUpdateCurrentMessageMasterFromGitHubResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FUpdateCurrentMessageMasterFromGitHubResult> FUpdateCurrentMessageMasterFromGitHubResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -60,7 +75,10 @@ namespace Gs2::Inbox::Result
                         return nullptr;
                     }
                     return Model::FCurrentMessageMaster::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("item")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FUpdateCurrentMessageMasterFromGitHubResult::ToJson() const
@@ -69,6 +87,10 @@ namespace Gs2::Inbox::Result
         if (ItemValue != nullptr && ItemValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("item"), ItemValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

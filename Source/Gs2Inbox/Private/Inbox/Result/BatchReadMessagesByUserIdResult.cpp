@@ -26,7 +26,8 @@ namespace Gs2::Inbox::Result
         AutoRunStampSheetValue(TOptional<bool>()),
         AtomicCommitValue(TOptional<bool>()),
         TransactionValue(TOptional<FString>()),
-        TransactionResultValue(nullptr)
+        TransactionResultValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -40,7 +41,8 @@ namespace Gs2::Inbox::Result
         AutoRunStampSheetValue(From.AutoRunStampSheetValue),
         AtomicCommitValue(From.AtomicCommitValue),
         TransactionValue(From.TransactionValue),
-        TransactionResultValue(From.TransactionResultValue)
+        TransactionResultValue(From.TransactionResultValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -108,6 +110,14 @@ namespace Gs2::Inbox::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FBatchReadMessagesByUserIdResult> FBatchReadMessagesByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<TArray<TSharedPtr<Model::FMessage>>> FBatchReadMessagesByUserIdResult::GetItems() const
     {
         if (!ItemsValue.IsValid())
@@ -172,6 +182,11 @@ namespace Gs2::Inbox::Result
             return nullptr;
         }
         return TransactionResultValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FBatchReadMessagesByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FBatchReadMessagesByUserIdResult> FBatchReadMessagesByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -254,7 +269,10 @@ namespace Gs2::Inbox::Result
                         return nullptr;
                     }
                     return Gs2::Core::Model::FTransactionResult::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("transactionResult")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FBatchReadMessagesByUserIdResult::ToJson() const
@@ -296,6 +314,10 @@ namespace Gs2::Inbox::Result
         if (TransactionResultValue != nullptr && TransactionResultValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("transactionResult"), TransactionResultValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

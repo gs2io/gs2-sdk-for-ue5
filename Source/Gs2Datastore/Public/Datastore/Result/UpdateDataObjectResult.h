@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/DataObject.h"
 
 namespace Gs2::Datastore::Result
@@ -24,6 +25,7 @@ namespace Gs2::Datastore::Result
     class GS2DATASTORE_API FUpdateDataObjectResult final : public TSharedFromThis<FUpdateDataObjectResult>
     {
         TSharedPtr<Model::FDataObject> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Datastore::Result
         ~FUpdateDataObjectResult() = default;
 
         TSharedPtr<FUpdateDataObjectResult> WithItem(const TSharedPtr<Model::FDataObject> Item);
+        TSharedPtr<FUpdateDataObjectResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FDataObject> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FUpdateDataObjectResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

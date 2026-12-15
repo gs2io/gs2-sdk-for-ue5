@@ -20,7 +20,8 @@ namespace Gs2::Guild::Result
 {
     FWithdrawalResult::FWithdrawalResult():
         ItemValue(nullptr),
-        GuildValue(nullptr)
+        GuildValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Guild::Result
         const FWithdrawalResult& From
     ):
         ItemValue(From.ItemValue),
-        GuildValue(From.GuildValue)
+        GuildValue(From.GuildValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Guild::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FWithdrawalResult> FWithdrawalResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FJoinedGuild> FWithdrawalResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -64,6 +74,11 @@ namespace Gs2::Guild::Result
             return nullptr;
         }
         return GuildValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FWithdrawalResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FWithdrawalResult> FWithdrawalResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -87,7 +102,10 @@ namespace Gs2::Guild::Result
                         return nullptr;
                     }
                     return Model::FGuild::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("guild")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FWithdrawalResult::ToJson() const
@@ -100,6 +118,10 @@ namespace Gs2::Guild::Result
         if (GuildValue != nullptr && GuildValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("guild"), GuildValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

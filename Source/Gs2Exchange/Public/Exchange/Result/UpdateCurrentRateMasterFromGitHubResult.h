@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/CurrentRateMaster.h"
 
 namespace Gs2::Exchange::Result
@@ -24,6 +25,7 @@ namespace Gs2::Exchange::Result
     class GS2EXCHANGE_API FUpdateCurrentRateMasterFromGitHubResult final : public TSharedFromThis<FUpdateCurrentRateMasterFromGitHubResult>
     {
         TSharedPtr<Model::FCurrentRateMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Exchange::Result
         ~FUpdateCurrentRateMasterFromGitHubResult() = default;
 
         TSharedPtr<FUpdateCurrentRateMasterFromGitHubResult> WithItem(const TSharedPtr<Model::FCurrentRateMaster> Item);
+        TSharedPtr<FUpdateCurrentRateMasterFromGitHubResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FCurrentRateMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FUpdateCurrentRateMasterFromGitHubResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

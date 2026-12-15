@@ -18,14 +18,29 @@
 
 namespace Gs2::Lottery::Result
 {
-    FResetPrizeLimitResult::FResetPrizeLimitResult()
+    FResetPrizeLimitResult::FResetPrizeLimitResult():
+        MetadataValue(nullptr)
     {
     }
 
     FResetPrizeLimitResult::FResetPrizeLimitResult(
         const FResetPrizeLimitResult& From
+    ):
+        MetadataValue(From.MetadataValue)
+    {
+    }
+
+    TSharedPtr<FResetPrizeLimitResult> FResetPrizeLimitResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
     )
     {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FResetPrizeLimitResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FResetPrizeLimitResult> FResetPrizeLimitResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -33,12 +48,19 @@ namespace Gs2::Lottery::Result
         if (Data == nullptr) {
             return nullptr;
         }
-        return MakeShared<FResetPrizeLimitResult>();
+        return MakeShared<FResetPrizeLimitResult>()
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FResetPrizeLimitResult::ToJson() const
     {
         const TSharedPtr<FJsonObject> JsonRootObject = MakeShared<FJsonObject>();
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
+        }
         return JsonRootObject;
     }
 }

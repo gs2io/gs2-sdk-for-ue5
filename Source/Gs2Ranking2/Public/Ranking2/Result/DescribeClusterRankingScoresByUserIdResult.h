@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/ClusterRankingScore.h"
 
 namespace Gs2::Ranking2::Result
@@ -25,6 +26,7 @@ namespace Gs2::Ranking2::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FClusterRankingScore>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Ranking2::Result
 
         TSharedPtr<FDescribeClusterRankingScoresByUserIdResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FClusterRankingScore>>> Items);
         TSharedPtr<FDescribeClusterRankingScoresByUserIdResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeClusterRankingScoresByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FClusterRankingScore>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeClusterRankingScoresByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

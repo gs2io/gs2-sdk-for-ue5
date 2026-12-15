@@ -20,7 +20,8 @@ namespace Gs2::Dictionary::Result
 {
     FDeleteEntriesByUserIdResult::FDeleteEntriesByUserIdResult():
         ItemsValue(nullptr),
-        RevertAcquireActionsValue(nullptr)
+        RevertAcquireActionsValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Dictionary::Result
         const FDeleteEntriesByUserIdResult& From
     ):
         ItemsValue(From.ItemsValue),
-        RevertAcquireActionsValue(From.RevertAcquireActionsValue)
+        RevertAcquireActionsValue(From.RevertAcquireActionsValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Dictionary::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FDeleteEntriesByUserIdResult> FDeleteEntriesByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<TArray<TSharedPtr<Model::FEntry>>> FDeleteEntriesByUserIdResult::GetItems() const
     {
         if (!ItemsValue.IsValid())
@@ -64,6 +74,11 @@ namespace Gs2::Dictionary::Result
             return nullptr;
         }
         return RevertAcquireActionsValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FDeleteEntriesByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FDeleteEntriesByUserIdResult> FDeleteEntriesByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -97,7 +112,10 @@ namespace Gs2::Dictionary::Result
                         v->Add(Model::FAcquireAction::FromJson(JsonObjectValue->AsObject()));
                     }
                     return v;
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FDeleteEntriesByUserIdResult::ToJson() const
@@ -120,6 +138,10 @@ namespace Gs2::Dictionary::Result
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("revertAcquireActions"), v);
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

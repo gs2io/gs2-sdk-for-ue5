@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/RarityParameterModelMaster.h"
 
 namespace Gs2::Enchant::Result
@@ -25,6 +26,7 @@ namespace Gs2::Enchant::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FRarityParameterModelMaster>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Enchant::Result
 
         TSharedPtr<FDescribeRarityParameterModelMastersResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FRarityParameterModelMaster>>> Items);
         TSharedPtr<FDescribeRarityParameterModelMastersResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeRarityParameterModelMastersResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FRarityParameterModelMaster>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeRarityParameterModelMastersResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

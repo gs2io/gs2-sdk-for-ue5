@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/ExperienceModel.h"
 
 namespace Gs2::Experience::Result
@@ -24,6 +25,7 @@ namespace Gs2::Experience::Result
     class GS2EXPERIENCE_API FDescribeExperienceModelsResult final : public TSharedFromThis<FDescribeExperienceModelsResult>
     {
         TSharedPtr<TArray<TSharedPtr<Model::FExperienceModel>>> ItemsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Experience::Result
         ~FDescribeExperienceModelsResult() = default;
 
         TSharedPtr<FDescribeExperienceModelsResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FExperienceModel>>> Items);
+        TSharedPtr<FDescribeExperienceModelsResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FExperienceModel>>> GetItems() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeExperienceModelsResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/StoreSubscriptionContentModel.h"
 
 namespace Gs2::Money2::Result
@@ -24,6 +25,7 @@ namespace Gs2::Money2::Result
     class GS2MONEY2_API FGetStoreSubscriptionContentModelResult final : public TSharedFromThis<FGetStoreSubscriptionContentModelResult>
     {
         TSharedPtr<Model::FStoreSubscriptionContentModel> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Money2::Result
         ~FGetStoreSubscriptionContentModelResult() = default;
 
         TSharedPtr<FGetStoreSubscriptionContentModelResult> WithItem(const TSharedPtr<Model::FStoreSubscriptionContentModel> Item);
+        TSharedPtr<FGetStoreSubscriptionContentModelResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FStoreSubscriptionContentModel> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetStoreSubscriptionContentModelResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

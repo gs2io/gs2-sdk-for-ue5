@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/ClusterRankingScore.h"
 
 namespace Gs2::Ranking2::Result
@@ -25,6 +26,7 @@ namespace Gs2::Ranking2::Result
     {
         TSharedPtr<Model::FClusterRankingScore> ItemValue;
         TOptional<FString> NewContextStackValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Ranking2::Result
 
         TSharedPtr<FVerifyClusterRankingScoreByStampTaskResult> WithItem(const TSharedPtr<Model::FClusterRankingScore> Item);
         TSharedPtr<FVerifyClusterRankingScoreByStampTaskResult> WithNewContextStack(const TOptional<FString> NewContextStack);
+        TSharedPtr<FVerifyClusterRankingScoreByStampTaskResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FClusterRankingScore> GetItem() const;
         TOptional<FString> GetNewContextStack() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FVerifyClusterRankingScoreByStampTaskResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

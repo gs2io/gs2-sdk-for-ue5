@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/CurrentShowcaseMaster.h"
 
 namespace Gs2::Showcase::Result
@@ -24,6 +25,7 @@ namespace Gs2::Showcase::Result
     class GS2SHOWCASE_API FUpdateCurrentShowcaseMasterResult final : public TSharedFromThis<FUpdateCurrentShowcaseMasterResult>
     {
         TSharedPtr<Model::FCurrentShowcaseMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Showcase::Result
         ~FUpdateCurrentShowcaseMasterResult() = default;
 
         TSharedPtr<FUpdateCurrentShowcaseMasterResult> WithItem(const TSharedPtr<Model::FCurrentShowcaseMaster> Item);
+        TSharedPtr<FUpdateCurrentShowcaseMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FCurrentShowcaseMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FUpdateCurrentShowcaseMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

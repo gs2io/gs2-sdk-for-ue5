@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Entry.h"
 
 namespace Gs2::Dictionary::Result
@@ -26,6 +27,7 @@ namespace Gs2::Dictionary::Result
         TSharedPtr<Model::FEntry> ItemValue;
         TOptional<FString> BodyValue;
         TOptional<FString> SignatureValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -38,10 +40,12 @@ namespace Gs2::Dictionary::Result
         TSharedPtr<FGetEntryWithSignatureByUserIdResult> WithItem(const TSharedPtr<Model::FEntry> Item);
         TSharedPtr<FGetEntryWithSignatureByUserIdResult> WithBody(const TOptional<FString> Body);
         TSharedPtr<FGetEntryWithSignatureByUserIdResult> WithSignature(const TOptional<FString> Signature);
+        TSharedPtr<FGetEntryWithSignatureByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FEntry> GetItem() const;
         TOptional<FString> GetBody() const;
         TOptional<FString> GetSignature() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetEntryWithSignatureByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

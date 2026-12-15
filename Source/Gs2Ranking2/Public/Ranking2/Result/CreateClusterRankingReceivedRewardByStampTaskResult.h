@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/ClusterRankingReceivedReward.h"
 
 namespace Gs2::Ranking2::Result
@@ -25,6 +26,7 @@ namespace Gs2::Ranking2::Result
     {
         TSharedPtr<Model::FClusterRankingReceivedReward> ItemValue;
         TOptional<FString> NewContextStackValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Ranking2::Result
 
         TSharedPtr<FCreateClusterRankingReceivedRewardByStampTaskResult> WithItem(const TSharedPtr<Model::FClusterRankingReceivedReward> Item);
         TSharedPtr<FCreateClusterRankingReceivedRewardByStampTaskResult> WithNewContextStack(const TOptional<FString> NewContextStack);
+        TSharedPtr<FCreateClusterRankingReceivedRewardByStampTaskResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FClusterRankingReceivedReward> GetItem() const;
         TOptional<FString> GetNewContextStack() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FCreateClusterRankingReceivedRewardByStampTaskResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

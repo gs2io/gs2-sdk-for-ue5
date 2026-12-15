@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Entry.h"
 
 namespace Gs2::Dictionary::Result
@@ -24,6 +25,7 @@ namespace Gs2::Dictionary::Result
     class GS2DICTIONARY_API FGetEntryResult final : public TSharedFromThis<FGetEntryResult>
     {
         TSharedPtr<Model::FEntry> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Dictionary::Result
         ~FGetEntryResult() = default;
 
         TSharedPtr<FGetEntryResult> WithItem(const TSharedPtr<Model::FEntry> Item);
+        TSharedPtr<FGetEntryResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FEntry> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetEntryResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

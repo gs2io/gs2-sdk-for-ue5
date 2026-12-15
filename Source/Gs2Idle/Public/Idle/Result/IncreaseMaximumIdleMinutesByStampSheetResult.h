@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Status.h"
 
 namespace Gs2::Idle::Result
@@ -24,6 +25,7 @@ namespace Gs2::Idle::Result
     class GS2IDLE_API FIncreaseMaximumIdleMinutesByStampSheetResult final : public TSharedFromThis<FIncreaseMaximumIdleMinutesByStampSheetResult>
     {
         TSharedPtr<Model::FStatus> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Idle::Result
         ~FIncreaseMaximumIdleMinutesByStampSheetResult() = default;
 
         TSharedPtr<FIncreaseMaximumIdleMinutesByStampSheetResult> WithItem(const TSharedPtr<Model::FStatus> Item);
+        TSharedPtr<FIncreaseMaximumIdleMinutesByStampSheetResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FStatus> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FIncreaseMaximumIdleMinutesByStampSheetResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

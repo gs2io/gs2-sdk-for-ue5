@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Script.h"
 
 namespace Gs2::Script::Result
@@ -24,6 +25,7 @@ namespace Gs2::Script::Result
     class GS2SCRIPT_API FUpdateScriptFromGitHubResult final : public TSharedFromThis<FUpdateScriptFromGitHubResult>
     {
         TSharedPtr<Model::FScript> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Script::Result
         ~FUpdateScriptFromGitHubResult() = default;
 
         TSharedPtr<FUpdateScriptFromGitHubResult> WithItem(const TSharedPtr<Model::FScript> Item);
+        TSharedPtr<FUpdateScriptFromGitHubResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FScript> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FUpdateScriptFromGitHubResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

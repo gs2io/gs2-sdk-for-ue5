@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Stage.h"
 
 namespace Gs2::Freeze::Result
@@ -24,6 +25,7 @@ namespace Gs2::Freeze::Result
     class GS2FREEZE_API FRollbackStageResult final : public TSharedFromThis<FRollbackStageResult>
     {
         TSharedPtr<Model::FStage> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Freeze::Result
         ~FRollbackStageResult() = default;
 
         TSharedPtr<FRollbackStageResult> WithItem(const TSharedPtr<Model::FStage> Item);
+        TSharedPtr<FRollbackStageResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FStage> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FRollbackStageResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

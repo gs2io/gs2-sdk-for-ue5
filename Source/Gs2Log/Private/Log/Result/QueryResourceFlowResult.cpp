@@ -24,7 +24,8 @@ namespace Gs2::Log::Result
         TriggersValue(nullptr),
         AcquiredValue(TOptional<double>()),
         ConsumedValue(TOptional<double>()),
-        UnitsValue(TOptional<int64>())
+        UnitsValue(TOptional<int64>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -36,7 +37,8 @@ namespace Gs2::Log::Result
         TriggersValue(From.TriggersValue),
         AcquiredValue(From.AcquiredValue),
         ConsumedValue(From.ConsumedValue),
-        UnitsValue(From.UnitsValue)
+        UnitsValue(From.UnitsValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -85,6 +87,14 @@ namespace Gs2::Log::Result
     )
     {
         this->UnitsValue = Units;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FQueryResourceFlowResult> FQueryResourceFlowResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -155,6 +165,11 @@ namespace Gs2::Log::Result
             return FString("null");
         }
         return FString::Printf(TEXT("%lld"), UnitsValue.GetValue());
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FQueryResourceFlowResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FQueryResourceFlowResult> FQueryResourceFlowResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -228,7 +243,10 @@ namespace Gs2::Log::Result
                         return TOptional(v);
                     }
                     return TOptional<int64>();
-                }() : TOptional<int64>());
+                }() : TOptional<int64>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FQueryResourceFlowResult::ToJson() const
@@ -272,6 +290,10 @@ namespace Gs2::Log::Result
         if (UnitsValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("units"), FString::Printf(TEXT("%lld"), UnitsValue.GetValue()));
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

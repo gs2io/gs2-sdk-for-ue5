@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Key.h"
 
 namespace Gs2::Key::Result
@@ -24,6 +25,7 @@ namespace Gs2::Key::Result
     class GS2KEY_API FDeleteKeyResult final : public TSharedFromThis<FDeleteKeyResult>
     {
         TSharedPtr<Model::FKey> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Key::Result
         ~FDeleteKeyResult() = default;
 
         TSharedPtr<FDeleteKeyResult> WithItem(const TSharedPtr<Model::FKey> Item);
+        TSharedPtr<FDeleteKeyResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FKey> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDeleteKeyResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

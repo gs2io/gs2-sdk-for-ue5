@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Stamina.h"
 #include "../Model/StaminaModel.h"
 
@@ -27,6 +28,7 @@ namespace Gs2::Stamina::Result
         TSharedPtr<Model::FStamina> ItemValue;
         TSharedPtr<Model::FStamina> OldValue;
         TSharedPtr<Model::FStaminaModel> StaminaModelValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -39,10 +41,12 @@ namespace Gs2::Stamina::Result
         TSharedPtr<FSetRecoverIntervalByStampSheetResult> WithItem(const TSharedPtr<Model::FStamina> Item);
         TSharedPtr<FSetRecoverIntervalByStampSheetResult> WithOld(const TSharedPtr<Model::FStamina> Old);
         TSharedPtr<FSetRecoverIntervalByStampSheetResult> WithStaminaModel(const TSharedPtr<Model::FStaminaModel> StaminaModel);
+        TSharedPtr<FSetRecoverIntervalByStampSheetResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FStamina> GetItem() const;
         TSharedPtr<Model::FStamina> GetOld() const;
         TSharedPtr<Model::FStaminaModel> GetStaminaModel() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FSetRecoverIntervalByStampSheetResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/PostBan.h"
 
 namespace Gs2::Chat::Result
@@ -24,6 +25,7 @@ namespace Gs2::Chat::Result
     class GS2CHAT_API FAddPostBanByUserIdResult final : public TSharedFromThis<FAddPostBanByUserIdResult>
     {
         TSharedPtr<Model::FPostBan> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Chat::Result
         ~FAddPostBanByUserIdResult() = default;
 
         TSharedPtr<FAddPostBanByUserIdResult> WithItem(const TSharedPtr<Model::FPostBan> Item);
+        TSharedPtr<FAddPostBanByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FPostBan> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FAddPostBanByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

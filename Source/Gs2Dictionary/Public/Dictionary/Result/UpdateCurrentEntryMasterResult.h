@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/CurrentEntryMaster.h"
 
 namespace Gs2::Dictionary::Result
@@ -24,6 +25,7 @@ namespace Gs2::Dictionary::Result
     class GS2DICTIONARY_API FUpdateCurrentEntryMasterResult final : public TSharedFromThis<FUpdateCurrentEntryMasterResult>
     {
         TSharedPtr<Model::FCurrentEntryMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Dictionary::Result
         ~FUpdateCurrentEntryMasterResult() = default;
 
         TSharedPtr<FUpdateCurrentEntryMasterResult> WithItem(const TSharedPtr<Model::FCurrentEntryMaster> Item);
+        TSharedPtr<FUpdateCurrentEntryMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FCurrentEntryMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FUpdateCurrentEntryMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

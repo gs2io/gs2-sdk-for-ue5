@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Mold.h"
 #include "../Model/MoldModel.h"
 #include "../Model/AcquireAction.h"
@@ -28,6 +29,7 @@ namespace Gs2::Formation::Result
         TSharedPtr<Model::FMold> ItemValue;
         TSharedPtr<Model::FMoldModel> MoldModelValue;
         TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -40,10 +42,12 @@ namespace Gs2::Formation::Result
         TSharedPtr<FSubMoldCapacityByUserIdResult> WithItem(const TSharedPtr<Model::FMold> Item);
         TSharedPtr<FSubMoldCapacityByUserIdResult> WithMoldModel(const TSharedPtr<Model::FMoldModel> MoldModel);
         TSharedPtr<FSubMoldCapacityByUserIdResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
+        TSharedPtr<FSubMoldCapacityByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FMold> GetItem() const;
         TSharedPtr<Model::FMoldModel> GetMoldModel() const;
         TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FSubMoldCapacityByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

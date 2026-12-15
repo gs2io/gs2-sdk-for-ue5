@@ -22,7 +22,8 @@ namespace Gs2::Log::Result
         ItemsValue(nullptr),
         NextPageTokenValue(TOptional<FString>()),
         TotalCountValue(TOptional<int64>()),
-        ScanSizeValue(TOptional<int64>())
+        ScanSizeValue(TOptional<int64>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -32,7 +33,8 @@ namespace Gs2::Log::Result
         ItemsValue(From.ItemsValue),
         NextPageTokenValue(From.NextPageTokenValue),
         TotalCountValue(From.TotalCountValue),
-        ScanSizeValue(From.ScanSizeValue)
+        ScanSizeValue(From.ScanSizeValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -65,6 +67,14 @@ namespace Gs2::Log::Result
     )
     {
         this->ScanSizeValue = ScanSize;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FCountExecuteStampSheetLogResult> FCountExecuteStampSheetLogResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -108,6 +118,11 @@ namespace Gs2::Log::Result
             return FString("null");
         }
         return FString::Printf(TEXT("%lld"), ScanSizeValue.GetValue());
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FCountExecuteStampSheetLogResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FCountExecuteStampSheetLogResult> FCountExecuteStampSheetLogResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -155,7 +170,10 @@ namespace Gs2::Log::Result
                         return TOptional(v);
                     }
                     return TOptional<int64>();
-                }() : TOptional<int64>());
+                }() : TOptional<int64>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FCountExecuteStampSheetLogResult::ToJson() const
@@ -181,6 +199,10 @@ namespace Gs2::Log::Result
         if (ScanSizeValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("scanSize"), FString::Printf(TEXT("%lld"), ScanSizeValue.GetValue()));
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

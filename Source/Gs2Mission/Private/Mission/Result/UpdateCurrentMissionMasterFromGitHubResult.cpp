@@ -19,14 +19,16 @@
 namespace Gs2::Mission::Result
 {
     FUpdateCurrentMissionMasterFromGitHubResult::FUpdateCurrentMissionMasterFromGitHubResult():
-        ItemValue(nullptr)
+        ItemValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
     FUpdateCurrentMissionMasterFromGitHubResult::FUpdateCurrentMissionMasterFromGitHubResult(
         const FUpdateCurrentMissionMasterFromGitHubResult& From
     ):
-        ItemValue(From.ItemValue)
+        ItemValue(From.ItemValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -38,6 +40,14 @@ namespace Gs2::Mission::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FUpdateCurrentMissionMasterFromGitHubResult> FUpdateCurrentMissionMasterFromGitHubResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FCurrentMissionMaster> FUpdateCurrentMissionMasterFromGitHubResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -45,6 +55,11 @@ namespace Gs2::Mission::Result
             return nullptr;
         }
         return ItemValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FUpdateCurrentMissionMasterFromGitHubResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FUpdateCurrentMissionMasterFromGitHubResult> FUpdateCurrentMissionMasterFromGitHubResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -60,7 +75,10 @@ namespace Gs2::Mission::Result
                         return nullptr;
                     }
                     return Model::FCurrentMissionMaster::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("item")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FUpdateCurrentMissionMasterFromGitHubResult::ToJson() const
@@ -69,6 +87,10 @@ namespace Gs2::Mission::Result
         if (ItemValue != nullptr && ItemValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("item"), ItemValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

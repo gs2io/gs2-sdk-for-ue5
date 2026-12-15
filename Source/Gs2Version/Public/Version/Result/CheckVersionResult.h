@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Status.h"
 
 namespace Gs2::Version::Result
@@ -26,6 +27,7 @@ namespace Gs2::Version::Result
         TOptional<FString> ProjectTokenValue;
         TSharedPtr<TArray<TSharedPtr<Model::FStatus>>> WarningsValue;
         TSharedPtr<TArray<TSharedPtr<Model::FStatus>>> ErrorsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -38,10 +40,12 @@ namespace Gs2::Version::Result
         TSharedPtr<FCheckVersionResult> WithProjectToken(const TOptional<FString> ProjectToken);
         TSharedPtr<FCheckVersionResult> WithWarnings(const TSharedPtr<TArray<TSharedPtr<Model::FStatus>>> Warnings);
         TSharedPtr<FCheckVersionResult> WithErrors(const TSharedPtr<TArray<TSharedPtr<Model::FStatus>>> Errors);
+        TSharedPtr<FCheckVersionResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<FString> GetProjectToken() const;
         TSharedPtr<TArray<TSharedPtr<Model::FStatus>>> GetWarnings() const;
         TSharedPtr<TArray<TSharedPtr<Model::FStatus>>> GetErrors() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FCheckVersionResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

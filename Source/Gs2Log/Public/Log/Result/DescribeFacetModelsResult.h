@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/FacetModel.h"
 
 namespace Gs2::Log::Result
@@ -25,6 +26,7 @@ namespace Gs2::Log::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FFacetModel>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Log::Result
 
         TSharedPtr<FDescribeFacetModelsResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FFacetModel>>> Items);
         TSharedPtr<FDescribeFacetModelsResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeFacetModelsResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FFacetModel>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeFacetModelsResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

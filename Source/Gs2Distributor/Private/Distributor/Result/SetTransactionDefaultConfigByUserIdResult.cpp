@@ -19,14 +19,16 @@
 namespace Gs2::Distributor::Result
 {
     FSetTransactionDefaultConfigByUserIdResult::FSetTransactionDefaultConfigByUserIdResult():
-        NewContextStackValue(TOptional<FString>())
+        NewContextStackValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
     FSetTransactionDefaultConfigByUserIdResult::FSetTransactionDefaultConfigByUserIdResult(
         const FSetTransactionDefaultConfigByUserIdResult& From
     ):
-        NewContextStackValue(From.NewContextStackValue)
+        NewContextStackValue(From.NewContextStackValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -38,9 +40,22 @@ namespace Gs2::Distributor::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FSetTransactionDefaultConfigByUserIdResult> FSetTransactionDefaultConfigByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TOptional<FString> FSetTransactionDefaultConfigByUserIdResult::GetNewContextStack() const
     {
         return NewContextStackValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FSetTransactionDefaultConfigByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FSetTransactionDefaultConfigByUserIdResult> FSetTransactionDefaultConfigByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -57,7 +72,10 @@ namespace Gs2::Distributor::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FSetTransactionDefaultConfigByUserIdResult::ToJson() const
@@ -66,6 +84,10 @@ namespace Gs2::Distributor::Result
         if (NewContextStackValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("newContextStack"), NewContextStackValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

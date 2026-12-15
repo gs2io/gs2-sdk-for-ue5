@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Account.h"
 #include "../Model/BanStatus.h"
 
@@ -28,6 +29,7 @@ namespace Gs2::Account::Result
         TSharedPtr<TArray<TSharedPtr<Model::FBanStatus>>> BanStatusesValue;
         TOptional<FString> TokenValue;
         TOptional<int64> ExpireValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -41,12 +43,14 @@ namespace Gs2::Account::Result
         TSharedPtr<FPreviewTakeOverResult> WithBanStatuses(const TSharedPtr<TArray<TSharedPtr<Model::FBanStatus>>> BanStatuses);
         TSharedPtr<FPreviewTakeOverResult> WithToken(const TOptional<FString> Token);
         TSharedPtr<FPreviewTakeOverResult> WithExpire(const TOptional<int64> Expire);
+        TSharedPtr<FPreviewTakeOverResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FAccount> GetItem() const;
         TSharedPtr<TArray<TSharedPtr<Model::FBanStatus>>> GetBanStatuses() const;
         TOptional<FString> GetToken() const;
         TOptional<int64> GetExpire() const;
         FString GetExpireString() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FPreviewTakeOverResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Ballot.h"
 
 namespace Gs2::Matchmaking::Result
@@ -26,6 +27,7 @@ namespace Gs2::Matchmaking::Result
         TSharedPtr<Model::FBallot> ItemValue;
         TOptional<FString> BodyValue;
         TOptional<FString> SignatureValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -38,10 +40,12 @@ namespace Gs2::Matchmaking::Result
         TSharedPtr<FGetBallotByUserIdResult> WithItem(const TSharedPtr<Model::FBallot> Item);
         TSharedPtr<FGetBallotByUserIdResult> WithBody(const TOptional<FString> Body);
         TSharedPtr<FGetBallotByUserIdResult> WithSignature(const TOptional<FString> Signature);
+        TSharedPtr<FGetBallotByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FBallot> GetItem() const;
         TOptional<FString> GetBody() const;
         TOptional<FString> GetSignature() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetBallotByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

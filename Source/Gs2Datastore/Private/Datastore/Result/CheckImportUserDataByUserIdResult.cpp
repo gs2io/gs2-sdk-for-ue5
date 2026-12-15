@@ -19,14 +19,16 @@
 namespace Gs2::Datastore::Result
 {
     FCheckImportUserDataByUserIdResult::FCheckImportUserDataByUserIdResult():
-        UrlValue(TOptional<FString>())
+        UrlValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
     FCheckImportUserDataByUserIdResult::FCheckImportUserDataByUserIdResult(
         const FCheckImportUserDataByUserIdResult& From
     ):
-        UrlValue(From.UrlValue)
+        UrlValue(From.UrlValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -38,9 +40,22 @@ namespace Gs2::Datastore::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FCheckImportUserDataByUserIdResult> FCheckImportUserDataByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TOptional<FString> FCheckImportUserDataByUserIdResult::GetUrl() const
     {
         return UrlValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FCheckImportUserDataByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FCheckImportUserDataByUserIdResult> FCheckImportUserDataByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -57,7 +72,10 @@ namespace Gs2::Datastore::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FCheckImportUserDataByUserIdResult::ToJson() const
@@ -66,6 +84,10 @@ namespace Gs2::Datastore::Result
         if (UrlValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("url"), UrlValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

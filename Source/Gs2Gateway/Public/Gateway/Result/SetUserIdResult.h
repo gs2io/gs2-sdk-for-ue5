@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/WebSocketSession.h"
 
 namespace Gs2::Gateway::Result
@@ -24,6 +25,7 @@ namespace Gs2::Gateway::Result
     class GS2GATEWAY_API FSetUserIdResult final : public TSharedFromThis<FSetUserIdResult>
     {
         TSharedPtr<Model::FWebSocketSession> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Gateway::Result
         ~FSetUserIdResult() = default;
 
         TSharedPtr<FSetUserIdResult> WithItem(const TSharedPtr<Model::FWebSocketSession> Item);
+        TSharedPtr<FSetUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FWebSocketSession> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FSetUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

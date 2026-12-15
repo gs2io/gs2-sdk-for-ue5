@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Rating.h"
 
 namespace Gs2::Matchmaking::Result
@@ -25,6 +26,7 @@ namespace Gs2::Matchmaking::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FRating>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Matchmaking::Result
 
         TSharedPtr<FDescribeRatingsByUserIdResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FRating>>> Items);
         TSharedPtr<FDescribeRatingsByUserIdResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeRatingsByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FRating>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeRatingsByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -20,7 +20,8 @@ namespace Gs2::News::Result
 {
     FPrepareUpdateCurrentNewsMasterResult::FPrepareUpdateCurrentNewsMasterResult():
         UploadTokenValue(TOptional<FString>()),
-        TemplateUploadUrlValue(TOptional<FString>())
+        TemplateUploadUrlValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::News::Result
         const FPrepareUpdateCurrentNewsMasterResult& From
     ):
         UploadTokenValue(From.UploadTokenValue),
-        TemplateUploadUrlValue(From.TemplateUploadUrlValue)
+        TemplateUploadUrlValue(From.TemplateUploadUrlValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::News::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FPrepareUpdateCurrentNewsMasterResult> FPrepareUpdateCurrentNewsMasterResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TOptional<FString> FPrepareUpdateCurrentNewsMasterResult::GetUploadToken() const
     {
         return UploadTokenValue;
@@ -56,6 +66,11 @@ namespace Gs2::News::Result
     TOptional<FString> FPrepareUpdateCurrentNewsMasterResult::GetTemplateUploadUrl() const
     {
         return TemplateUploadUrlValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FPrepareUpdateCurrentNewsMasterResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FPrepareUpdateCurrentNewsMasterResult> FPrepareUpdateCurrentNewsMasterResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -81,7 +96,10 @@ namespace Gs2::News::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FPrepareUpdateCurrentNewsMasterResult::ToJson() const
@@ -94,6 +112,10 @@ namespace Gs2::News::Result
         if (TemplateUploadUrlValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("templateUploadUrl"), TemplateUploadUrlValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

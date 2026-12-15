@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/RecoverValueTableMaster.h"
 
 namespace Gs2::Stamina::Result
@@ -24,6 +25,7 @@ namespace Gs2::Stamina::Result
     class GS2STAMINA_API FDeleteRecoverValueTableMasterResult final : public TSharedFromThis<FDeleteRecoverValueTableMasterResult>
     {
         TSharedPtr<Model::FRecoverValueTableMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Stamina::Result
         ~FDeleteRecoverValueTableMasterResult() = default;
 
         TSharedPtr<FDeleteRecoverValueTableMasterResult> WithItem(const TSharedPtr<Model::FRecoverValueTableMaster> Item);
+        TSharedPtr<FDeleteRecoverValueTableMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FRecoverValueTableMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDeleteRecoverValueTableMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

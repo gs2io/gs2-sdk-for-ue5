@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Counter.h"
 
 namespace Gs2::Limit::Result
@@ -24,6 +25,7 @@ namespace Gs2::Limit::Result
     class GS2LIMIT_API FCountDownByUserIdResult final : public TSharedFromThis<FCountDownByUserIdResult>
     {
         TSharedPtr<Model::FCounter> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Limit::Result
         ~FCountDownByUserIdResult() = default;
 
         TSharedPtr<FCountDownByUserIdResult> WithItem(const TSharedPtr<Model::FCounter> Item);
+        TSharedPtr<FCountDownByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FCounter> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FCountDownByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

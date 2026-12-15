@@ -20,7 +20,8 @@ namespace Gs2::Showcase::Result
 {
     FIncrementPurchaseCountResult::FIncrementPurchaseCountResult():
         ItemValue(nullptr),
-        RevertAcquireActionsValue(nullptr)
+        RevertAcquireActionsValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Showcase::Result
         const FIncrementPurchaseCountResult& From
     ):
         ItemValue(From.ItemValue),
-        RevertAcquireActionsValue(From.RevertAcquireActionsValue)
+        RevertAcquireActionsValue(From.RevertAcquireActionsValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Showcase::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FIncrementPurchaseCountResult> FIncrementPurchaseCountResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FRandomDisplayItem> FIncrementPurchaseCountResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -64,6 +74,11 @@ namespace Gs2::Showcase::Result
             return nullptr;
         }
         return RevertAcquireActionsValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FIncrementPurchaseCountResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FIncrementPurchaseCountResult> FIncrementPurchaseCountResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -92,7 +107,10 @@ namespace Gs2::Showcase::Result
                         v->Add(Model::FAcquireAction::FromJson(JsonObjectValue->AsObject()));
                     }
                     return v;
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FIncrementPurchaseCountResult::ToJson() const
@@ -110,6 +128,10 @@ namespace Gs2::Showcase::Result
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("revertAcquireActions"), v);
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

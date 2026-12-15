@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/UnleashRateModelMaster.h"
 
 namespace Gs2::Enhance::Result
@@ -25,6 +26,7 @@ namespace Gs2::Enhance::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FUnleashRateModelMaster>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Enhance::Result
 
         TSharedPtr<FDescribeUnleashRateModelMastersResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FUnleashRateModelMaster>>> Items);
         TSharedPtr<FDescribeUnleashRateModelMastersResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeUnleashRateModelMastersResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FUnleashRateModelMaster>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeUnleashRateModelMastersResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

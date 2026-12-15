@@ -19,14 +19,16 @@
 namespace Gs2::Ranking::Result
 {
     FGetNamespaceStatusResult::FGetNamespaceStatusResult():
-        StatusValue(TOptional<FString>())
+        StatusValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
     FGetNamespaceStatusResult::FGetNamespaceStatusResult(
         const FGetNamespaceStatusResult& From
     ):
-        StatusValue(From.StatusValue)
+        StatusValue(From.StatusValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -38,9 +40,22 @@ namespace Gs2::Ranking::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FGetNamespaceStatusResult> FGetNamespaceStatusResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TOptional<FString> FGetNamespaceStatusResult::GetStatus() const
     {
         return StatusValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FGetNamespaceStatusResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FGetNamespaceStatusResult> FGetNamespaceStatusResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -57,7 +72,10 @@ namespace Gs2::Ranking::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FGetNamespaceStatusResult::ToJson() const
@@ -66,6 +84,10 @@ namespace Gs2::Ranking::Result
         if (StatusValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("status"), StatusValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

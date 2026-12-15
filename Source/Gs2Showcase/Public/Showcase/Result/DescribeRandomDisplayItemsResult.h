@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/RandomDisplayItem.h"
 
 namespace Gs2::Showcase::Result
@@ -24,6 +25,7 @@ namespace Gs2::Showcase::Result
     class GS2SHOWCASE_API FDescribeRandomDisplayItemsResult final : public TSharedFromThis<FDescribeRandomDisplayItemsResult>
     {
         TSharedPtr<TArray<TSharedPtr<Model::FRandomDisplayItem>>> ItemsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Showcase::Result
         ~FDescribeRandomDisplayItemsResult() = default;
 
         TSharedPtr<FDescribeRandomDisplayItemsResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FRandomDisplayItem>>> Items);
+        TSharedPtr<FDescribeRandomDisplayItemsResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FRandomDisplayItem>>> GetItems() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeRandomDisplayItemsResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

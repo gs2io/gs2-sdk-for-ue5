@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/RandomShowcaseMaster.h"
 
 namespace Gs2::Showcase::Result
@@ -25,6 +26,7 @@ namespace Gs2::Showcase::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FRandomShowcaseMaster>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Showcase::Result
 
         TSharedPtr<FDescribeRandomShowcaseMastersResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FRandomShowcaseMaster>>> Items);
         TSharedPtr<FDescribeRandomShowcaseMastersResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeRandomShowcaseMastersResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FRandomShowcaseMaster>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeRandomShowcaseMastersResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Mutex.h"
 
 namespace Gs2::Lock::Result
@@ -24,6 +25,7 @@ namespace Gs2::Lock::Result
     class GS2LOCK_API FDeleteMutexByUserIdResult final : public TSharedFromThis<FDeleteMutexByUserIdResult>
     {
         TSharedPtr<Model::FMutex> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Lock::Result
         ~FDeleteMutexByUserIdResult() = default;
 
         TSharedPtr<FDeleteMutexByUserIdResult> WithItem(const TSharedPtr<Model::FMutex> Item);
+        TSharedPtr<FDeleteMutexByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FMutex> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDeleteMutexByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

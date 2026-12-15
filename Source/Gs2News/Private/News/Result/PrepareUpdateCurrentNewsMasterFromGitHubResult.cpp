@@ -19,14 +19,16 @@
 namespace Gs2::News::Result
 {
     FPrepareUpdateCurrentNewsMasterFromGitHubResult::FPrepareUpdateCurrentNewsMasterFromGitHubResult():
-        UploadTokenValue(TOptional<FString>())
+        UploadTokenValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
     FPrepareUpdateCurrentNewsMasterFromGitHubResult::FPrepareUpdateCurrentNewsMasterFromGitHubResult(
         const FPrepareUpdateCurrentNewsMasterFromGitHubResult& From
     ):
-        UploadTokenValue(From.UploadTokenValue)
+        UploadTokenValue(From.UploadTokenValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -38,9 +40,22 @@ namespace Gs2::News::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FPrepareUpdateCurrentNewsMasterFromGitHubResult> FPrepareUpdateCurrentNewsMasterFromGitHubResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TOptional<FString> FPrepareUpdateCurrentNewsMasterFromGitHubResult::GetUploadToken() const
     {
         return UploadTokenValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FPrepareUpdateCurrentNewsMasterFromGitHubResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FPrepareUpdateCurrentNewsMasterFromGitHubResult> FPrepareUpdateCurrentNewsMasterFromGitHubResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -57,7 +72,10 @@ namespace Gs2::News::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FPrepareUpdateCurrentNewsMasterFromGitHubResult::ToJson() const
@@ -66,6 +84,10 @@ namespace Gs2::News::Result
         if (UploadTokenValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("uploadToken"), UploadTokenValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

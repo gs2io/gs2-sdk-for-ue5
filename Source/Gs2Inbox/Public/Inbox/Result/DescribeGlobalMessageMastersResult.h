@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/GlobalMessageMaster.h"
 
 namespace Gs2::Inbox::Result
@@ -25,6 +26,7 @@ namespace Gs2::Inbox::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FGlobalMessageMaster>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Inbox::Result
 
         TSharedPtr<FDescribeGlobalMessageMastersResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FGlobalMessageMaster>>> Items);
         TSharedPtr<FDescribeGlobalMessageMastersResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeGlobalMessageMastersResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FGlobalMessageMaster>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeGlobalMessageMastersResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

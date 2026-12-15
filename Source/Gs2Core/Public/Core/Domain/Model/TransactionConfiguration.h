@@ -18,6 +18,8 @@
 
 #include "CoreMinimal.h"
 #include "Core/Domain/CacheDatabase.h"
+#include "Core/Model/Gs2Error.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Core::Domain::Model
 {
@@ -49,6 +51,18 @@ namespace Gs2::Core::Domain::Model
         );
         FTransactionConfiguration(const FTransactionConfiguration& From);
         ~FTransactionConfiguration() = default;
+
+        // Hands the handlers what the transactions issued by scripts (and by GS2-StateMachine)
+        // during a call changed. They come back only in the metadata of the response.
+        //
+        // Returns the error of the first failed action. The server discards every write of
+        // the call when one of them failed, so none is applied unless all succeeded. The model
+        // the call returned has already been cached by then, and is left as it is.
+        Gs2::Core::Model::FGs2ErrorPtr ApplyScriptTransactionResults(
+            const Gs2::Core::Domain::FCacheDatabasePtr& Cache,
+            const TSharedPtr<Gs2::Core::Model::FResultMetadata>& Metadata,
+            const TOptional<int32> TimeOffset
+        ) const;
     };
     typedef TSharedPtr<FTransactionConfiguration> FTransactionConfigurationPtr;
 }

@@ -17,12 +17,14 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Account::Result
 {
     class GS2ACCOUNT_API FGetAuthorizationUrlResult final : public TSharedFromThis<FGetAuthorizationUrlResult>
     {
         TOptional<FString> AuthorizationUrlValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -33,8 +35,10 @@ namespace Gs2::Account::Result
         ~FGetAuthorizationUrlResult() = default;
 
         TSharedPtr<FGetAuthorizationUrlResult> WithAuthorizationUrl(const TOptional<FString> AuthorizationUrl);
+        TSharedPtr<FGetAuthorizationUrlResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<FString> GetAuthorizationUrl() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetAuthorizationUrlResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

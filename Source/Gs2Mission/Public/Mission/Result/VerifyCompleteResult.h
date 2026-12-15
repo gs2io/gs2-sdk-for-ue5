@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Complete.h"
 
 namespace Gs2::Mission::Result
@@ -24,6 +25,7 @@ namespace Gs2::Mission::Result
     class GS2MISSION_API FVerifyCompleteResult final : public TSharedFromThis<FVerifyCompleteResult>
     {
         TSharedPtr<Model::FComplete> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Mission::Result
         ~FVerifyCompleteResult() = default;
 
         TSharedPtr<FVerifyCompleteResult> WithItem(const TSharedPtr<Model::FComplete> Item);
+        TSharedPtr<FVerifyCompleteResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FComplete> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FVerifyCompleteResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/BalanceParameterStatus.h"
 
 namespace Gs2::Enchant::Result
@@ -25,6 +26,7 @@ namespace Gs2::Enchant::Result
     {
         TSharedPtr<Model::FBalanceParameterStatus> ItemValue;
         TOptional<FString> NewContextStackValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Enchant::Result
 
         TSharedPtr<FVerifyBalanceParameterStatusByStampTaskResult> WithItem(const TSharedPtr<Model::FBalanceParameterStatus> Item);
         TSharedPtr<FVerifyBalanceParameterStatusByStampTaskResult> WithNewContextStack(const TOptional<FString> NewContextStack);
+        TSharedPtr<FVerifyBalanceParameterStatusByStampTaskResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FBalanceParameterStatus> GetItem() const;
         TOptional<FString> GetNewContextStack() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FVerifyBalanceParameterStatusByStampTaskResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

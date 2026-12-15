@@ -21,7 +21,8 @@ namespace Gs2::Distributor::Result
     FIfExpressionByStampTaskResult::FIfExpressionByStampTaskResult():
         ItemValue(nullptr),
         ExpressionResultValue(TOptional<bool>()),
-        NewContextStackValue(TOptional<FString>())
+        NewContextStackValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::Distributor::Result
     ):
         ItemValue(From.ItemValue),
         ExpressionResultValue(From.ExpressionResultValue),
-        NewContextStackValue(From.NewContextStackValue)
+        NewContextStackValue(From.NewContextStackValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -55,6 +57,14 @@ namespace Gs2::Distributor::Result
     )
     {
         this->NewContextStackValue = NewContextStack;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FIfExpressionByStampTaskResult> FIfExpressionByStampTaskResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -84,6 +94,11 @@ namespace Gs2::Distributor::Result
     TOptional<FString> FIfExpressionByStampTaskResult::GetNewContextStack() const
     {
         return NewContextStackValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FIfExpressionByStampTaskResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FIfExpressionByStampTaskResult> FIfExpressionByStampTaskResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -117,7 +132,10 @@ namespace Gs2::Distributor::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FIfExpressionByStampTaskResult::ToJson() const
@@ -134,6 +152,10 @@ namespace Gs2::Distributor::Result
         if (NewContextStackValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("newContextStack"), NewContextStackValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

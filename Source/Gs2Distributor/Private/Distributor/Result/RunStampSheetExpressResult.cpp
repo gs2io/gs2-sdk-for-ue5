@@ -24,7 +24,8 @@ namespace Gs2::Distributor::Result
         TaskResultCodesValue(nullptr),
         TaskResultsValue(nullptr),
         SheetResultCodeValue(TOptional<int32>()),
-        SheetResultValue(TOptional<FString>())
+        SheetResultValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -36,7 +37,8 @@ namespace Gs2::Distributor::Result
         TaskResultCodesValue(From.TaskResultCodesValue),
         TaskResultsValue(From.TaskResultsValue),
         SheetResultCodeValue(From.SheetResultCodeValue),
-        SheetResultValue(From.SheetResultValue)
+        SheetResultValue(From.SheetResultValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -85,6 +87,14 @@ namespace Gs2::Distributor::Result
     )
     {
         this->SheetResultValue = SheetResult;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FRunStampSheetExpressResult> FRunStampSheetExpressResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -141,6 +151,11 @@ namespace Gs2::Distributor::Result
     TOptional<FString> FRunStampSheetExpressResult::GetSheetResult() const
     {
         return SheetResultValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FRunStampSheetExpressResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FRunStampSheetExpressResult> FRunStampSheetExpressResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -218,7 +233,10 @@ namespace Gs2::Distributor::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FRunStampSheetExpressResult::ToJson() const
@@ -267,6 +285,10 @@ namespace Gs2::Distributor::Result
         if (SheetResultValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("sheetResult"), SheetResultValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

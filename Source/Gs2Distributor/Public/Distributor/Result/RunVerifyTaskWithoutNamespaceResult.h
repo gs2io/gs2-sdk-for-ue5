@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Distributor::Result
 {
@@ -25,6 +26,7 @@ namespace Gs2::Distributor::Result
         TOptional<FString> ContextStackValue;
         TOptional<int32> StatusCodeValue;
         TOptional<FString> ResultValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -37,11 +39,13 @@ namespace Gs2::Distributor::Result
         TSharedPtr<FRunVerifyTaskWithoutNamespaceResult> WithContextStack(const TOptional<FString> ContextStack);
         TSharedPtr<FRunVerifyTaskWithoutNamespaceResult> WithStatusCode(const TOptional<int32> StatusCode);
         TSharedPtr<FRunVerifyTaskWithoutNamespaceResult> WithResult(const TOptional<FString> Result);
+        TSharedPtr<FRunVerifyTaskWithoutNamespaceResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<FString> GetContextStack() const;
         TOptional<int32> GetStatusCode() const;
         FString GetStatusCodeString() const;
         TOptional<FString> GetResult() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FRunVerifyTaskWithoutNamespaceResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

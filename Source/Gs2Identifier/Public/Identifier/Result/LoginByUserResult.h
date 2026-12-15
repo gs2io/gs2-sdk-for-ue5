@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/ProjectToken.h"
 
 namespace Gs2::Identifier::Result
@@ -24,6 +25,7 @@ namespace Gs2::Identifier::Result
     class GS2IDENTIFIER_API FLoginByUserResult final : public TSharedFromThis<FLoginByUserResult>
     {
         TSharedPtr<Model::FProjectToken> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Identifier::Result
         ~FLoginByUserResult() = default;
 
         TSharedPtr<FLoginByUserResult> WithItem(const TSharedPtr<Model::FProjectToken> Item);
+        TSharedPtr<FLoginByUserResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FProjectToken> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FLoginByUserResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

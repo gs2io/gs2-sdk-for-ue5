@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/GlobalRankingReceivedReward.h"
 
 namespace Gs2::Ranking2::Result
@@ -24,6 +25,7 @@ namespace Gs2::Ranking2::Result
     class GS2RANKING2_API FDeleteGlobalRankingReceivedRewardByStampSheetResult final : public TSharedFromThis<FDeleteGlobalRankingReceivedRewardByStampSheetResult>
     {
         TSharedPtr<Model::FGlobalRankingReceivedReward> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Ranking2::Result
         ~FDeleteGlobalRankingReceivedRewardByStampSheetResult() = default;
 
         TSharedPtr<FDeleteGlobalRankingReceivedRewardByStampSheetResult> WithItem(const TSharedPtr<Model::FGlobalRankingReceivedReward> Item);
+        TSharedPtr<FDeleteGlobalRankingReceivedRewardByStampSheetResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FGlobalRankingReceivedReward> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDeleteGlobalRankingReceivedRewardByStampSheetResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

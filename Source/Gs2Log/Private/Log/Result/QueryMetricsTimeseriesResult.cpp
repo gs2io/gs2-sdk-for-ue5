@@ -20,7 +20,8 @@ namespace Gs2::Log::Result
 {
     FQueryMetricsTimeseriesResult::FQueryMetricsTimeseriesResult():
         ItemsValue(nullptr),
-        TimeseriesMetadataValue(nullptr)
+        TimeseriesMetadataValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Log::Result
         const FQueryMetricsTimeseriesResult& From
     ):
         ItemsValue(From.ItemsValue),
-        TimeseriesMetadataValue(From.TimeseriesMetadataValue)
+        TimeseriesMetadataValue(From.TimeseriesMetadataValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Log::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FQueryMetricsTimeseriesResult> FQueryMetricsTimeseriesResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<TArray<TSharedPtr<Model::FTimeseriesPoint>>> FQueryMetricsTimeseriesResult::GetItems() const
     {
         if (!ItemsValue.IsValid())
@@ -64,6 +74,11 @@ namespace Gs2::Log::Result
             return nullptr;
         }
         return TimeseriesMetadataValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FQueryMetricsTimeseriesResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FQueryMetricsTimeseriesResult> FQueryMetricsTimeseriesResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -92,7 +107,10 @@ namespace Gs2::Log::Result
                         return nullptr;
                     }
                     return Model::FTimeseriesMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("timeseriesMetadata")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FQueryMetricsTimeseriesResult::ToJson() const
@@ -110,6 +128,10 @@ namespace Gs2::Log::Result
         if (TimeseriesMetadataValue != nullptr && TimeseriesMetadataValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("timeseriesMetadata"), TimeseriesMetadataValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

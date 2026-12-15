@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/ItemSet.h"
 #include "../Model/ItemModel.h"
 #include "../Model/Inventory.h"
@@ -29,6 +30,7 @@ namespace Gs2::Inventory::Result
         TSharedPtr<Model::FItemModel> ItemModelValue;
         TSharedPtr<Model::FInventory> InventoryValue;
         TOptional<int64> OverflowCountValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -42,12 +44,14 @@ namespace Gs2::Inventory::Result
         TSharedPtr<FAcquireItemSetByStampSheetResult> WithItemModel(const TSharedPtr<Model::FItemModel> ItemModel);
         TSharedPtr<FAcquireItemSetByStampSheetResult> WithInventory(const TSharedPtr<Model::FInventory> Inventory);
         TSharedPtr<FAcquireItemSetByStampSheetResult> WithOverflowCount(const TOptional<int64> OverflowCount);
+        TSharedPtr<FAcquireItemSetByStampSheetResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FItemSet>>> GetItems() const;
         TSharedPtr<Model::FItemModel> GetItemModel() const;
         TSharedPtr<Model::FInventory> GetInventory() const;
         TOptional<int64> GetOverflowCount() const;
         FString GetOverflowCountString() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FAcquireItemSetByStampSheetResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/ClusterRankingReceivedReward.h"
 #include "../Model/AcquireAction.h"
 
@@ -26,6 +27,7 @@ namespace Gs2::Ranking2::Result
     {
         TSharedPtr<Model::FClusterRankingReceivedReward> ItemValue;
         TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -37,9 +39,11 @@ namespace Gs2::Ranking2::Result
 
         TSharedPtr<FCreateClusterRankingReceivedRewardResult> WithItem(const TSharedPtr<Model::FClusterRankingReceivedReward> Item);
         TSharedPtr<FCreateClusterRankingReceivedRewardResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
+        TSharedPtr<FCreateClusterRankingReceivedRewardResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FClusterRankingReceivedReward> GetItem() const;
         TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FCreateClusterRankingReceivedRewardResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

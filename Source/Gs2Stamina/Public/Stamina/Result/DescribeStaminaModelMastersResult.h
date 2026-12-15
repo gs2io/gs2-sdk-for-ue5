@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/StaminaModelMaster.h"
 
 namespace Gs2::Stamina::Result
@@ -25,6 +26,7 @@ namespace Gs2::Stamina::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FStaminaModelMaster>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Stamina::Result
 
         TSharedPtr<FDescribeStaminaModelMastersResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FStaminaModelMaster>>> Items);
         TSharedPtr<FDescribeStaminaModelMastersResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeStaminaModelMastersResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FStaminaModelMaster>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeStaminaModelMastersResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

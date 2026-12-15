@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/CategoryModel.h"
 
 namespace Gs2::Chat::Result
@@ -24,6 +25,7 @@ namespace Gs2::Chat::Result
     class GS2CHAT_API FDescribeCategoryModelsResult final : public TSharedFromThis<FDescribeCategoryModelsResult>
     {
         TSharedPtr<TArray<TSharedPtr<Model::FCategoryModel>>> ItemsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Chat::Result
         ~FDescribeCategoryModelsResult() = default;
 
         TSharedPtr<FDescribeCategoryModelsResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FCategoryModel>>> Items);
+        TSharedPtr<FDescribeCategoryModelsResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FCategoryModel>>> GetItems() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeCategoryModelsResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

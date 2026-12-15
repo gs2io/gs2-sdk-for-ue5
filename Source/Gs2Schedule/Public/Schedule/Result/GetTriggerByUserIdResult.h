@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Trigger.h"
 
 namespace Gs2::Schedule::Result
@@ -24,6 +25,7 @@ namespace Gs2::Schedule::Result
     class GS2SCHEDULE_API FGetTriggerByUserIdResult final : public TSharedFromThis<FGetTriggerByUserIdResult>
     {
         TSharedPtr<Model::FTrigger> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Schedule::Result
         ~FGetTriggerByUserIdResult() = default;
 
         TSharedPtr<FGetTriggerByUserIdResult> WithItem(const TSharedPtr<Model::FTrigger> Item);
+        TSharedPtr<FGetTriggerByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FTrigger> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetTriggerByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

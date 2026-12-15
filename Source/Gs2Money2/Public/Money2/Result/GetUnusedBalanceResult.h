@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/UnusedBalance.h"
 
 namespace Gs2::Money2::Result
@@ -24,6 +25,7 @@ namespace Gs2::Money2::Result
     class GS2MONEY2_API FGetUnusedBalanceResult final : public TSharedFromThis<FGetUnusedBalanceResult>
     {
         TSharedPtr<Model::FUnusedBalance> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Money2::Result
         ~FGetUnusedBalanceResult() = default;
 
         TSharedPtr<FGetUnusedBalanceResult> WithItem(const TSharedPtr<Model::FUnusedBalance> Item);
+        TSharedPtr<FGetUnusedBalanceResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FUnusedBalance> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetUnusedBalanceResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

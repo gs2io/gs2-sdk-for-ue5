@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/AcquireAction.h"
 #include "../Model/Status.h"
 
@@ -26,6 +27,7 @@ namespace Gs2::Idle::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> ItemsValue;
         TSharedPtr<Model::FStatus> StatusValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -37,9 +39,11 @@ namespace Gs2::Idle::Result
 
         TSharedPtr<FPredictionByUserIdResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> Items);
         TSharedPtr<FPredictionByUserIdResult> WithStatus(const TSharedPtr<Model::FStatus> Status);
+        TSharedPtr<FPredictionByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetItems() const;
         TSharedPtr<Model::FStatus> GetStatus() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FPredictionByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

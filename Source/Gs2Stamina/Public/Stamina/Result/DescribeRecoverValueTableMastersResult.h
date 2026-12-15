@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/RecoverValueTableMaster.h"
 
 namespace Gs2::Stamina::Result
@@ -25,6 +26,7 @@ namespace Gs2::Stamina::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FRecoverValueTableMaster>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Stamina::Result
 
         TSharedPtr<FDescribeRecoverValueTableMastersResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FRecoverValueTableMaster>>> Items);
         TSharedPtr<FDescribeRecoverValueTableMastersResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeRecoverValueTableMastersResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FRecoverValueTableMaster>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeRecoverValueTableMastersResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

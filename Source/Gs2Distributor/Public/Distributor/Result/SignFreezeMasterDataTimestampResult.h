@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Distributor::Result
 {
@@ -24,6 +25,7 @@ namespace Gs2::Distributor::Result
     {
         TOptional<FString> BodyValue;
         TOptional<FString> SignatureValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -35,9 +37,11 @@ namespace Gs2::Distributor::Result
 
         TSharedPtr<FSignFreezeMasterDataTimestampResult> WithBody(const TOptional<FString> Body);
         TSharedPtr<FSignFreezeMasterDataTimestampResult> WithSignature(const TOptional<FString> Signature);
+        TSharedPtr<FSignFreezeMasterDataTimestampResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<FString> GetBody() const;
         TOptional<FString> GetSignature() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FSignFreezeMasterDataTimestampResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

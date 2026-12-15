@@ -17,11 +17,13 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Datastore::Result
 {
     class GS2DATASTORE_API FCheckCleanUserDataByUserIdResult final : public TSharedFromThis<FCheckCleanUserDataByUserIdResult>
     {
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -31,7 +33,9 @@ namespace Gs2::Datastore::Result
         );
         ~FCheckCleanUserDataByUserIdResult() = default;
 
+        TSharedPtr<FCheckCleanUserDataByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FCheckCleanUserDataByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

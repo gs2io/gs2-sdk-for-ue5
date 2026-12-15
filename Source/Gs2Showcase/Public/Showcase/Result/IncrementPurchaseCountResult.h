@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/RandomDisplayItem.h"
 #include "../Model/AcquireAction.h"
 
@@ -26,6 +27,7 @@ namespace Gs2::Showcase::Result
     {
         TSharedPtr<Model::FRandomDisplayItem> ItemValue;
         TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -37,9 +39,11 @@ namespace Gs2::Showcase::Result
 
         TSharedPtr<FIncrementPurchaseCountResult> WithItem(const TSharedPtr<Model::FRandomDisplayItem> Item);
         TSharedPtr<FIncrementPurchaseCountResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
+        TSharedPtr<FIncrementPurchaseCountResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FRandomDisplayItem> GetItem() const;
         TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FIncrementPurchaseCountResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

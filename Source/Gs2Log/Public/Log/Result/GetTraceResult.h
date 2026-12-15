@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Trace.h"
 
 namespace Gs2::Log::Result
@@ -26,6 +27,7 @@ namespace Gs2::Log::Result
         TSharedPtr<Model::FTrace> TraceValue;
         TSharedPtr<TArray<TSharedPtr<Model::FTrace>>> ParallelsValue;
         TOptional<bool> ParallelTruncatedValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -38,11 +40,13 @@ namespace Gs2::Log::Result
         TSharedPtr<FGetTraceResult> WithTrace(const TSharedPtr<Model::FTrace> Trace);
         TSharedPtr<FGetTraceResult> WithParallels(const TSharedPtr<TArray<TSharedPtr<Model::FTrace>>> Parallels);
         TSharedPtr<FGetTraceResult> WithParallelTruncated(const TOptional<bool> ParallelTruncated);
+        TSharedPtr<FGetTraceResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FTrace> GetTrace() const;
         TSharedPtr<TArray<TSharedPtr<Model::FTrace>>> GetParallels() const;
         TOptional<bool> GetParallelTruncated() const;
         FString GetParallelTruncatedString() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetTraceResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

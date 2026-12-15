@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Output.h"
 
 namespace Gs2::News::Result
@@ -24,6 +25,7 @@ namespace Gs2::News::Result
     class GS2NEWS_API FGetOutputResult final : public TSharedFromThis<FGetOutputResult>
     {
         TSharedPtr<Model::FOutput> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::News::Result
         ~FGetOutputResult() = default;
 
         TSharedPtr<FGetOutputResult> WithItem(const TSharedPtr<Model::FOutput> Item);
+        TSharedPtr<FGetOutputResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FOutput> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetOutputResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

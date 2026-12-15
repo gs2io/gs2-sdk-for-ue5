@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/GlobalMessageMaster.h"
 
 namespace Gs2::Inbox::Result
@@ -24,6 +25,7 @@ namespace Gs2::Inbox::Result
     class GS2INBOX_API FDeleteGlobalMessageMasterResult final : public TSharedFromThis<FDeleteGlobalMessageMasterResult>
     {
         TSharedPtr<Model::FGlobalMessageMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Inbox::Result
         ~FDeleteGlobalMessageMasterResult() = default;
 
         TSharedPtr<FDeleteGlobalMessageMasterResult> WithItem(const TSharedPtr<Model::FGlobalMessageMaster> Item);
+        TSharedPtr<FDeleteGlobalMessageMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FGlobalMessageMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDeleteGlobalMessageMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

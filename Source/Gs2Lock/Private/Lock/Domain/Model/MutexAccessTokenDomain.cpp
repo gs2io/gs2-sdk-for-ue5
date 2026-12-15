@@ -135,6 +135,13 @@ namespace Gs2::Lock::Domain::Model
             ResultModel->GetItem()
         );
             }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = Self;
 
         *Result = Domain;
@@ -202,6 +209,13 @@ namespace Gs2::Lock::Domain::Model
             ResultModel->GetItem()->GetPropertyId(),
             CacheOwnerSnapshotTimeOffset
         );
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = Self;
 
         *Result = Domain;
@@ -274,6 +288,13 @@ namespace Gs2::Lock::Domain::Model
             ResultModel->GetItem()
         );
             }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         *Result = ResultModel->GetItem();
         return nullptr;
     }

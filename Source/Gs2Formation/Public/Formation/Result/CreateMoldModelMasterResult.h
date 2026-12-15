@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/MoldModelMaster.h"
 
 namespace Gs2::Formation::Result
@@ -24,6 +25,7 @@ namespace Gs2::Formation::Result
     class GS2FORMATION_API FCreateMoldModelMasterResult final : public TSharedFromThis<FCreateMoldModelMasterResult>
     {
         TSharedPtr<Model::FMoldModelMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Formation::Result
         ~FCreateMoldModelMasterResult() = default;
 
         TSharedPtr<FCreateMoldModelMasterResult> WithItem(const TSharedPtr<Model::FMoldModelMaster> Item);
+        TSharedPtr<FCreateMoldModelMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FMoldModelMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FCreateMoldModelMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

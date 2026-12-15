@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/CurrentLimitMaster.h"
 
 namespace Gs2::Limit::Result
@@ -24,6 +25,7 @@ namespace Gs2::Limit::Result
     class GS2LIMIT_API FExportMasterResult final : public TSharedFromThis<FExportMasterResult>
     {
         TSharedPtr<Model::FCurrentLimitMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Limit::Result
         ~FExportMasterResult() = default;
 
         TSharedPtr<FExportMasterResult> WithItem(const TSharedPtr<Model::FCurrentLimitMaster> Item);
+        TSharedPtr<FExportMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FCurrentLimitMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FExportMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -20,7 +20,8 @@ namespace Gs2::Stamina::Result
 {
     FVerifyStaminaRecoverIntervalMinutesByStampTaskResult::FVerifyStaminaRecoverIntervalMinutesByStampTaskResult():
         ItemValue(nullptr),
-        NewContextStackValue(TOptional<FString>())
+        NewContextStackValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Stamina::Result
         const FVerifyStaminaRecoverIntervalMinutesByStampTaskResult& From
     ):
         ItemValue(From.ItemValue),
-        NewContextStackValue(From.NewContextStackValue)
+        NewContextStackValue(From.NewContextStackValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Stamina::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FVerifyStaminaRecoverIntervalMinutesByStampTaskResult> FVerifyStaminaRecoverIntervalMinutesByStampTaskResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FStamina> FVerifyStaminaRecoverIntervalMinutesByStampTaskResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -60,6 +70,11 @@ namespace Gs2::Stamina::Result
     TOptional<FString> FVerifyStaminaRecoverIntervalMinutesByStampTaskResult::GetNewContextStack() const
     {
         return NewContextStackValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FVerifyStaminaRecoverIntervalMinutesByStampTaskResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FVerifyStaminaRecoverIntervalMinutesByStampTaskResult> FVerifyStaminaRecoverIntervalMinutesByStampTaskResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -84,7 +99,10 @@ namespace Gs2::Stamina::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FVerifyStaminaRecoverIntervalMinutesByStampTaskResult::ToJson() const
@@ -97,6 +115,10 @@ namespace Gs2::Stamina::Result
         if (NewContextStackValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("newContextStack"), NewContextStackValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

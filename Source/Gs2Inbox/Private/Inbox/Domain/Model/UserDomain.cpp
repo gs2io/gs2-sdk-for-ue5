@@ -128,6 +128,13 @@ namespace Gs2::Inbox::Domain::Model
             ResultModel->GetItem()
         );
             }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = MakeShared<Gs2::Inbox::Domain::Model::FMessageDomain>(
             Self->Gs2,
             Self->Service,
@@ -197,6 +204,13 @@ namespace Gs2::Inbox::Domain::Model
             Request->GetUserId(),
             TOptional<int32>()
         );
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = MakeShared<TArray<TSharedPtr<Gs2::Inbox::Domain::Model::FMessageDomain>>>();
         if (ResultModel.IsValid() && ResultModel->GetItem().IsValid())
         {
@@ -284,6 +298,13 @@ namespace Gs2::Inbox::Domain::Model
         {
             return Future3->GetTask().Error();
         }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         *Result = Transaction;
         return nullptr;
     }
@@ -346,6 +367,13 @@ namespace Gs2::Inbox::Domain::Model
             ResultModel->GetItem()
         );
             }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = MakeShared<Gs2::Inbox::Domain::Model::FMessageDomain>(
             Self->Gs2,
             Self->Service,

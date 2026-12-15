@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/SeasonGathering.h"
 
 namespace Gs2::Matchmaking::Result
@@ -25,6 +26,7 @@ namespace Gs2::Matchmaking::Result
     {
         TSharedPtr<Model::FSeasonGathering> ItemValue;
         TOptional<FString> MatchmakingContextTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Matchmaking::Result
 
         TSharedPtr<FDoSeasonMatchmakingResult> WithItem(const TSharedPtr<Model::FSeasonGathering> Item);
         TSharedPtr<FDoSeasonMatchmakingResult> WithMatchmakingContextToken(const TOptional<FString> MatchmakingContextToken);
+        TSharedPtr<FDoSeasonMatchmakingResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FSeasonGathering> GetItem() const;
         TOptional<FString> GetMatchmakingContextToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDoSeasonMatchmakingResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

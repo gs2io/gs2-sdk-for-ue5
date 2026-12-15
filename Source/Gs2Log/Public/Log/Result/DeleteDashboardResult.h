@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Dashboard.h"
 
 namespace Gs2::Log::Result
@@ -24,6 +25,7 @@ namespace Gs2::Log::Result
     class GS2LOG_API FDeleteDashboardResult final : public TSharedFromThis<FDeleteDashboardResult>
     {
         TSharedPtr<Model::FDashboard> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Log::Result
         ~FDeleteDashboardResult() = default;
 
         TSharedPtr<FDeleteDashboardResult> WithItem(const TSharedPtr<Model::FDashboard> Item);
+        TSharedPtr<FDeleteDashboardResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FDashboard> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDeleteDashboardResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -21,7 +21,8 @@ namespace Gs2::SeasonRating::Result
     FGetBallotByUserIdResult::FGetBallotByUserIdResult():
         ItemValue(nullptr),
         BodyValue(TOptional<FString>()),
-        SignatureValue(TOptional<FString>())
+        SignatureValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::SeasonRating::Result
     ):
         ItemValue(From.ItemValue),
         BodyValue(From.BodyValue),
-        SignatureValue(From.SignatureValue)
+        SignatureValue(From.SignatureValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -58,6 +60,14 @@ namespace Gs2::SeasonRating::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FGetBallotByUserIdResult> FGetBallotByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FBallot> FGetBallotByUserIdResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -75,6 +85,11 @@ namespace Gs2::SeasonRating::Result
     TOptional<FString> FGetBallotByUserIdResult::GetSignature() const
     {
         return SignatureValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FGetBallotByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FGetBallotByUserIdResult> FGetBallotByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -108,7 +123,10 @@ namespace Gs2::SeasonRating::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FGetBallotByUserIdResult::ToJson() const
@@ -125,6 +143,10 @@ namespace Gs2::SeasonRating::Result
         if (SignatureValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("signature"), SignatureValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

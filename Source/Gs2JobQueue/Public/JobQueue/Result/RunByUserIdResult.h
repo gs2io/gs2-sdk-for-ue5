@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Job.h"
 #include "../Model/JobResultBody.h"
 
@@ -27,6 +28,7 @@ namespace Gs2::JobQueue::Result
         TSharedPtr<Model::FJob> ItemValue;
         TSharedPtr<Model::FJobResultBody> ResultValue;
         TOptional<bool> IsLastJobValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -39,11 +41,13 @@ namespace Gs2::JobQueue::Result
         TSharedPtr<FRunByUserIdResult> WithItem(const TSharedPtr<Model::FJob> Item);
         TSharedPtr<FRunByUserIdResult> WithResult(const TSharedPtr<Model::FJobResultBody> Result);
         TSharedPtr<FRunByUserIdResult> WithIsLastJob(const TOptional<bool> IsLastJob);
+        TSharedPtr<FRunByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FJob> GetItem() const;
         TSharedPtr<Model::FJobResultBody> GetResult() const;
         TOptional<bool> GetIsLastJob() const;
         FString GetIsLastJobString() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FRunByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

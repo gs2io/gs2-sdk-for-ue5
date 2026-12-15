@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/PlatformUser.h"
 
 namespace Gs2::Account::Result
@@ -24,6 +25,7 @@ namespace Gs2::Account::Result
     class GS2ACCOUNT_API FFindPlatformIdByUserIdResult final : public TSharedFromThis<FFindPlatformIdByUserIdResult>
     {
         TSharedPtr<Model::FPlatformUser> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Account::Result
         ~FFindPlatformIdByUserIdResult() = default;
 
         TSharedPtr<FFindPlatformIdByUserIdResult> WithItem(const TSharedPtr<Model::FPlatformUser> Item);
+        TSharedPtr<FFindPlatformIdByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FPlatformUser> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FFindPlatformIdByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

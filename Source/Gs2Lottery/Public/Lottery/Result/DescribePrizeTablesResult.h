@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/PrizeTable.h"
 
 namespace Gs2::Lottery::Result
@@ -24,6 +25,7 @@ namespace Gs2::Lottery::Result
     class GS2LOTTERY_API FDescribePrizeTablesResult final : public TSharedFromThis<FDescribePrizeTablesResult>
     {
         TSharedPtr<TArray<TSharedPtr<Model::FPrizeTable>>> ItemsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Lottery::Result
         ~FDescribePrizeTablesResult() = default;
 
         TSharedPtr<FDescribePrizeTablesResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FPrizeTable>>> Items);
+        TSharedPtr<FDescribePrizeTablesResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FPrizeTable>>> GetItems() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribePrizeTablesResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

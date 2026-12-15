@@ -20,7 +20,8 @@ namespace Gs2::Experience::Result
 {
     FSetLevelSyncByUserIdResult::FSetLevelSyncByUserIdResult():
         ItemValue(nullptr),
-        ExperienceModelValue(nullptr)
+        ExperienceModelValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Experience::Result
         const FSetLevelSyncByUserIdResult& From
     ):
         ItemValue(From.ItemValue),
-        ExperienceModelValue(From.ExperienceModelValue)
+        ExperienceModelValue(From.ExperienceModelValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Experience::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FSetLevelSyncByUserIdResult> FSetLevelSyncByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FLevelSync> FSetLevelSyncByUserIdResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -64,6 +74,11 @@ namespace Gs2::Experience::Result
             return nullptr;
         }
         return ExperienceModelValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FSetLevelSyncByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FSetLevelSyncByUserIdResult> FSetLevelSyncByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -87,7 +102,10 @@ namespace Gs2::Experience::Result
                         return nullptr;
                     }
                     return Model::FExperienceModel::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("experienceModel")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FSetLevelSyncByUserIdResult::ToJson() const
@@ -100,6 +118,10 @@ namespace Gs2::Experience::Result
         if (ExperienceModelValue != nullptr && ExperienceModelValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("experienceModel"), ExperienceModelValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/CurrentModelMaster.h"
 
 namespace Gs2::Matchmaking::Result
@@ -24,6 +25,7 @@ namespace Gs2::Matchmaking::Result
     class GS2MATCHMAKING_API FUpdateCurrentModelMasterFromGitHubResult final : public TSharedFromThis<FUpdateCurrentModelMasterFromGitHubResult>
     {
         TSharedPtr<Model::FCurrentModelMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Matchmaking::Result
         ~FUpdateCurrentModelMasterFromGitHubResult() = default;
 
         TSharedPtr<FUpdateCurrentModelMasterFromGitHubResult> WithItem(const TSharedPtr<Model::FCurrentModelMaster> Item);
+        TSharedPtr<FUpdateCurrentModelMasterFromGitHubResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FCurrentModelMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FUpdateCurrentModelMasterFromGitHubResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

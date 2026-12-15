@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/CurrentSeasonModelMaster.h"
 
 namespace Gs2::SeasonRating::Result
@@ -24,6 +25,7 @@ namespace Gs2::SeasonRating::Result
     class GS2SEASONRATING_API FUpdateCurrentSeasonModelMasterResult final : public TSharedFromThis<FUpdateCurrentSeasonModelMasterResult>
     {
         TSharedPtr<Model::FCurrentSeasonModelMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::SeasonRating::Result
         ~FUpdateCurrentSeasonModelMasterResult() = default;
 
         TSharedPtr<FUpdateCurrentSeasonModelMasterResult> WithItem(const TSharedPtr<Model::FCurrentSeasonModelMaster> Item);
+        TSharedPtr<FUpdateCurrentSeasonModelMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FCurrentSeasonModelMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FUpdateCurrentSeasonModelMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

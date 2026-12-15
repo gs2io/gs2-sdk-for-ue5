@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/SeasonModel.h"
 
 namespace Gs2::Matchmaking::Result
@@ -24,6 +25,7 @@ namespace Gs2::Matchmaking::Result
     class GS2MATCHMAKING_API FDescribeSeasonModelsResult final : public TSharedFromThis<FDescribeSeasonModelsResult>
     {
         TSharedPtr<TArray<TSharedPtr<Model::FSeasonModel>>> ItemsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Matchmaking::Result
         ~FDescribeSeasonModelsResult() = default;
 
         TSharedPtr<FDescribeSeasonModelsResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FSeasonModel>>> Items);
+        TSharedPtr<FDescribeSeasonModelsResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FSeasonModel>>> GetItems() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeSeasonModelsResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

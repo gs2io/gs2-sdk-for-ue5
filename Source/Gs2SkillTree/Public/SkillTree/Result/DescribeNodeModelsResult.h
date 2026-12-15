@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/NodeModel.h"
 
 namespace Gs2::SkillTree::Result
@@ -24,6 +25,7 @@ namespace Gs2::SkillTree::Result
     class GS2SKILLTREE_API FDescribeNodeModelsResult final : public TSharedFromThis<FDescribeNodeModelsResult>
     {
         TSharedPtr<TArray<TSharedPtr<Model::FNodeModel>>> ItemsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::SkillTree::Result
         ~FDescribeNodeModelsResult() = default;
 
         TSharedPtr<FDescribeNodeModelsResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FNodeModel>>> Items);
+        TSharedPtr<FDescribeNodeModelsResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FNodeModel>>> GetItems() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeNodeModelsResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

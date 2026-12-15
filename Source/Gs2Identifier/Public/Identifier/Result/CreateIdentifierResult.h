@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Identifier.h"
 
 namespace Gs2::Identifier::Result
@@ -25,6 +26,7 @@ namespace Gs2::Identifier::Result
     {
         TSharedPtr<Model::FIdentifier> ItemValue;
         TOptional<FString> ClientSecretValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Identifier::Result
 
         TSharedPtr<FCreateIdentifierResult> WithItem(const TSharedPtr<Model::FIdentifier> Item);
         TSharedPtr<FCreateIdentifierResult> WithClientSecret(const TOptional<FString> ClientSecret);
+        TSharedPtr<FCreateIdentifierResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FIdentifier> GetItem() const;
         TOptional<FString> GetClientSecret() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FCreateIdentifierResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

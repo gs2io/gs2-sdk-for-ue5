@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Guild.h"
 
 namespace Gs2::Guild::Result
@@ -25,6 +26,7 @@ namespace Gs2::Guild::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FGuild>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Guild::Result
 
         TSharedPtr<FSearchGuildsResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FGuild>>> Items);
         TSharedPtr<FSearchGuildsResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FSearchGuildsResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FGuild>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FSearchGuildsResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

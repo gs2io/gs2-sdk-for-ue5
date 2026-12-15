@@ -164,6 +164,34 @@ namespace Gs2::StateMachine::Domain::Model
 
 
 
+        class GS2STATEMACHINE_API FDeleteTask final :
+            public Gs2::Core::Util::TGs2Future<Gs2::StateMachine::Domain::Model::FStatusAccessTokenDomain>,
+            public TSharedFromThis<FDeleteTask>
+        {
+            const TSharedPtr<FStatusAccessTokenDomain> Self;
+            const Request::FDeleteStatusRequestPtr Request;
+        public:
+            explicit FDeleteTask(
+                const TSharedPtr<FStatusAccessTokenDomain>& Self,
+                const Request::FDeleteStatusRequestPtr Request
+            );
+
+            FDeleteTask(
+                const FDeleteTask& From
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::StateMachine::Domain::Model::FStatusAccessTokenDomain>> Result
+            ) override;
+        };
+        friend FDeleteTask;
+
+        TSharedPtr<FAsyncTask<FDeleteTask>> Delete(
+            Request::FDeleteStatusRequestPtr Request
+        );
+
+
+
         class GS2STATEMACHINE_API FExitStateMachineTask final :
             public Gs2::Core::Util::TGs2Future<Gs2::StateMachine::Domain::Model::FStatusAccessTokenDomain>,
             public TSharedFromThis<FExitStateMachineTask>

@@ -21,7 +21,8 @@ namespace Gs2::Version::Result
     FCheckVersionByUserIdResult::FCheckVersionByUserIdResult():
         ProjectTokenValue(TOptional<FString>()),
         WarningsValue(nullptr),
-        ErrorsValue(nullptr)
+        ErrorsValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::Version::Result
     ):
         ProjectTokenValue(From.ProjectTokenValue),
         WarningsValue(From.WarningsValue),
-        ErrorsValue(From.ErrorsValue)
+        ErrorsValue(From.ErrorsValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -58,6 +60,14 @@ namespace Gs2::Version::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FCheckVersionByUserIdResult> FCheckVersionByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TOptional<FString> FCheckVersionByUserIdResult::GetProjectToken() const
     {
         return ProjectTokenValue;
@@ -79,6 +89,11 @@ namespace Gs2::Version::Result
             return nullptr;
         }
         return ErrorsValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FCheckVersionByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FCheckVersionByUserIdResult> FCheckVersionByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -121,7 +136,10 @@ namespace Gs2::Version::Result
                         v->Add(Model::FStatus::FromJson(JsonObjectValue->AsObject()));
                     }
                     return v;
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FCheckVersionByUserIdResult::ToJson() const
@@ -148,6 +166,10 @@ namespace Gs2::Version::Result
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("errors"), v);
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

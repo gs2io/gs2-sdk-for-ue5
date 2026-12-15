@@ -74,6 +74,8 @@
 #include "Task/Rest/ReportTask.h"
 #include "Request/ReportByUserIdRequest.h"
 #include "Task/Rest/ReportByUserIdTask.h"
+#include "Request/DeleteStatusRequest.h"
+#include "Task/Rest/DeleteStatusTask.h"
 #include "Request/DeleteStatusByUserIdRequest.h"
 #include "Task/Rest/DeleteStatusByUserIdTask.h"
 #include "Request/ExitStateMachineRequest.h"
@@ -202,6 +204,10 @@ namespace Gs2::StateMachine
 
         TSharedPtr<FAsyncTask<Task::Rest::FReportByUserIdTask>> ReportByUserId(
             const Request::FReportByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FDeleteStatusTask>> DeleteStatus(
+            const Request::FDeleteStatusRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::Rest::FDeleteStatusByUserIdTask>> DeleteStatusByUserId(

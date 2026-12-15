@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Profile.h"
 
 namespace Gs2::Friend::Result
@@ -24,6 +25,7 @@ namespace Gs2::Friend::Result
     class GS2FRIEND_API FDeleteProfileByUserIdResult final : public TSharedFromThis<FDeleteProfileByUserIdResult>
     {
         TSharedPtr<Model::FProfile> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Friend::Result
         ~FDeleteProfileByUserIdResult() = default;
 
         TSharedPtr<FDeleteProfileByUserIdResult> WithItem(const TSharedPtr<Model::FProfile> Item);
+        TSharedPtr<FDeleteProfileByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FProfile> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDeleteProfileByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

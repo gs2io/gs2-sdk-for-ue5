@@ -19,14 +19,16 @@
 namespace Gs2::Deploy::Result
 {
     FGetStackStatusResult::FGetStackStatusResult():
-        StatusValue(TOptional<FString>())
+        StatusValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
     FGetStackStatusResult::FGetStackStatusResult(
         const FGetStackStatusResult& From
     ):
-        StatusValue(From.StatusValue)
+        StatusValue(From.StatusValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -38,9 +40,22 @@ namespace Gs2::Deploy::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FGetStackStatusResult> FGetStackStatusResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TOptional<FString> FGetStackStatusResult::GetStatus() const
     {
         return StatusValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FGetStackStatusResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FGetStackStatusResult> FGetStackStatusResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -57,7 +72,10 @@ namespace Gs2::Deploy::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FGetStackStatusResult::ToJson() const
@@ -66,6 +84,10 @@ namespace Gs2::Deploy::Result
         if (StatusValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("status"), StatusValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

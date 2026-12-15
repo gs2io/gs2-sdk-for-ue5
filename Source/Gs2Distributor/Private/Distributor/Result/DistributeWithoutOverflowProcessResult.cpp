@@ -20,7 +20,8 @@ namespace Gs2::Distributor::Result
 {
     FDistributeWithoutOverflowProcessResult::FDistributeWithoutOverflowProcessResult():
         DistributeResourceValue(nullptr),
-        ResultValue(TOptional<FString>())
+        ResultValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Distributor::Result
         const FDistributeWithoutOverflowProcessResult& From
     ):
         DistributeResourceValue(From.DistributeResourceValue),
-        ResultValue(From.ResultValue)
+        ResultValue(From.ResultValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Distributor::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FDistributeWithoutOverflowProcessResult> FDistributeWithoutOverflowProcessResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FDistributeResource> FDistributeWithoutOverflowProcessResult::GetDistributeResource() const
     {
         if (!DistributeResourceValue.IsValid())
@@ -60,6 +70,11 @@ namespace Gs2::Distributor::Result
     TOptional<FString> FDistributeWithoutOverflowProcessResult::GetResult() const
     {
         return ResultValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FDistributeWithoutOverflowProcessResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FDistributeWithoutOverflowProcessResult> FDistributeWithoutOverflowProcessResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -84,7 +99,10 @@ namespace Gs2::Distributor::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FDistributeWithoutOverflowProcessResult::ToJson() const
@@ -97,6 +115,10 @@ namespace Gs2::Distributor::Result
         if (ResultValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("result"), ResultValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

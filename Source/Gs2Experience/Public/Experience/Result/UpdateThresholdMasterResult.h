@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/ThresholdMaster.h"
 
 namespace Gs2::Experience::Result
@@ -24,6 +25,7 @@ namespace Gs2::Experience::Result
     class GS2EXPERIENCE_API FUpdateThresholdMasterResult final : public TSharedFromThis<FUpdateThresholdMasterResult>
     {
         TSharedPtr<Model::FThresholdMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Experience::Result
         ~FUpdateThresholdMasterResult() = default;
 
         TSharedPtr<FUpdateThresholdMasterResult> WithItem(const TSharedPtr<Model::FThresholdMaster> Item);
+        TSharedPtr<FUpdateThresholdMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FThresholdMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FUpdateThresholdMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

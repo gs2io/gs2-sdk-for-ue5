@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Status.h"
 
 namespace Gs2::Experience::Result
@@ -26,6 +27,7 @@ namespace Gs2::Experience::Result
         TSharedPtr<Model::FStatus> ItemValue;
         TOptional<FString> BodyValue;
         TOptional<FString> SignatureValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -38,10 +40,12 @@ namespace Gs2::Experience::Result
         TSharedPtr<FGetStatusWithSignatureResult> WithItem(const TSharedPtr<Model::FStatus> Item);
         TSharedPtr<FGetStatusWithSignatureResult> WithBody(const TOptional<FString> Body);
         TSharedPtr<FGetStatusWithSignatureResult> WithSignature(const TOptional<FString> Signature);
+        TSharedPtr<FGetStatusWithSignatureResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FStatus> GetItem() const;
         TOptional<FString> GetBody() const;
         TOptional<FString> GetSignature() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetStatusWithSignatureResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

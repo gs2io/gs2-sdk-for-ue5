@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Event.h"
 #include "../Model/RepeatSchedule.h"
 
@@ -30,6 +31,7 @@ namespace Gs2::Schedule::Result
         TOptional<int64> ScheduleEndAtValue;
         TSharedPtr<Model::FRepeatSchedule> RepeatScheduleValue;
         TOptional<bool> IsGlobalScheduleValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -45,6 +47,7 @@ namespace Gs2::Schedule::Result
         TSharedPtr<FGetEventResult> WithScheduleEndAt(const TOptional<int64> ScheduleEndAt);
         TSharedPtr<FGetEventResult> WithRepeatSchedule(const TSharedPtr<Model::FRepeatSchedule> RepeatSchedule);
         TSharedPtr<FGetEventResult> WithIsGlobalSchedule(const TOptional<bool> IsGlobalSchedule);
+        TSharedPtr<FGetEventResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FEvent> GetItem() const;
         TOptional<bool> GetInSchedule() const;
@@ -56,6 +59,7 @@ namespace Gs2::Schedule::Result
         TSharedPtr<Model::FRepeatSchedule> GetRepeatSchedule() const;
         TOptional<bool> GetIsGlobalSchedule() const;
         FString GetIsGlobalScheduleString() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetEventResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

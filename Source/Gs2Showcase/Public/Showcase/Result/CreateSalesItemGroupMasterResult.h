@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/SalesItemGroupMaster.h"
 
 namespace Gs2::Showcase::Result
@@ -24,6 +25,7 @@ namespace Gs2::Showcase::Result
     class GS2SHOWCASE_API FCreateSalesItemGroupMasterResult final : public TSharedFromThis<FCreateSalesItemGroupMasterResult>
     {
         TSharedPtr<Model::FSalesItemGroupMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Showcase::Result
         ~FCreateSalesItemGroupMasterResult() = default;
 
         TSharedPtr<FCreateSalesItemGroupMasterResult> WithItem(const TSharedPtr<Model::FSalesItemGroupMaster> Item);
+        TSharedPtr<FCreateSalesItemGroupMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FSalesItemGroupMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FCreateSalesItemGroupMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

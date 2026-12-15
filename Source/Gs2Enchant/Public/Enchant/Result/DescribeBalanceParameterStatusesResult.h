@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/BalanceParameterStatus.h"
 
 namespace Gs2::Enchant::Result
@@ -25,6 +26,7 @@ namespace Gs2::Enchant::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FBalanceParameterStatus>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Enchant::Result
 
         TSharedPtr<FDescribeBalanceParameterStatusesResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FBalanceParameterStatus>>> Items);
         TSharedPtr<FDescribeBalanceParameterStatusesResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeBalanceParameterStatusesResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FBalanceParameterStatus>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeBalanceParameterStatusesResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

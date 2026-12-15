@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/GitHubApiKey.h"
 
 namespace Gs2::Key::Result
@@ -24,6 +25,7 @@ namespace Gs2::Key::Result
     class GS2KEY_API FDeleteGitHubApiKeyResult final : public TSharedFromThis<FDeleteGitHubApiKeyResult>
     {
         TSharedPtr<Model::FGitHubApiKey> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Key::Result
         ~FDeleteGitHubApiKeyResult() = default;
 
         TSharedPtr<FDeleteGitHubApiKeyResult> WithItem(const TSharedPtr<Model::FGitHubApiKey> Item);
+        TSharedPtr<FDeleteGitHubApiKeyResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FGitHubApiKey> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDeleteGitHubApiKeyResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

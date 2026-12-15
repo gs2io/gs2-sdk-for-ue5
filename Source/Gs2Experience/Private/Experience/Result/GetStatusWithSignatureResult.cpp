@@ -21,7 +21,8 @@ namespace Gs2::Experience::Result
     FGetStatusWithSignatureResult::FGetStatusWithSignatureResult():
         ItemValue(nullptr),
         BodyValue(TOptional<FString>()),
-        SignatureValue(TOptional<FString>())
+        SignatureValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::Experience::Result
     ):
         ItemValue(From.ItemValue),
         BodyValue(From.BodyValue),
-        SignatureValue(From.SignatureValue)
+        SignatureValue(From.SignatureValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -58,6 +60,14 @@ namespace Gs2::Experience::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FGetStatusWithSignatureResult> FGetStatusWithSignatureResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FStatus> FGetStatusWithSignatureResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -75,6 +85,11 @@ namespace Gs2::Experience::Result
     TOptional<FString> FGetStatusWithSignatureResult::GetSignature() const
     {
         return SignatureValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FGetStatusWithSignatureResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FGetStatusWithSignatureResult> FGetStatusWithSignatureResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -108,7 +123,10 @@ namespace Gs2::Experience::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FGetStatusWithSignatureResult::ToJson() const
@@ -125,6 +143,10 @@ namespace Gs2::Experience::Result
         if (SignatureValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("signature"), SignatureValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

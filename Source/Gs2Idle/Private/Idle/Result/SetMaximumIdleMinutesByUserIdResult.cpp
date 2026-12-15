@@ -20,7 +20,8 @@ namespace Gs2::Idle::Result
 {
     FSetMaximumIdleMinutesByUserIdResult::FSetMaximumIdleMinutesByUserIdResult():
         ItemValue(nullptr),
-        OldValue(nullptr)
+        OldValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Idle::Result
         const FSetMaximumIdleMinutesByUserIdResult& From
     ):
         ItemValue(From.ItemValue),
-        OldValue(From.OldValue)
+        OldValue(From.OldValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Idle::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FSetMaximumIdleMinutesByUserIdResult> FSetMaximumIdleMinutesByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FStatus> FSetMaximumIdleMinutesByUserIdResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -64,6 +74,11 @@ namespace Gs2::Idle::Result
             return nullptr;
         }
         return OldValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FSetMaximumIdleMinutesByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FSetMaximumIdleMinutesByUserIdResult> FSetMaximumIdleMinutesByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -87,7 +102,10 @@ namespace Gs2::Idle::Result
                         return nullptr;
                     }
                     return Model::FStatus::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("old")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FSetMaximumIdleMinutesByUserIdResult::ToJson() const
@@ -100,6 +118,10 @@ namespace Gs2::Idle::Result
         if (OldValue != nullptr && OldValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("old"), OldValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

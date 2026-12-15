@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/GlobalRankingModel.h"
 #include "../Model/AcquireAction.h"
 #include "Gs2Core/Public/Core/Model/TransactionResult.h"
@@ -34,6 +35,7 @@ namespace Gs2::Ranking2::Result
         TOptional<bool> AtomicCommitValue;
         TOptional<FString> TransactionValue;
         TSharedPtr<Gs2::Core::Model::FTransactionResult> TransactionResultValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -52,6 +54,7 @@ namespace Gs2::Ranking2::Result
         TSharedPtr<FReceiveGlobalRankingReceivedRewardResult> WithAtomicCommit(const TOptional<bool> AtomicCommit);
         TSharedPtr<FReceiveGlobalRankingReceivedRewardResult> WithTransaction(const TOptional<FString> Transaction);
         TSharedPtr<FReceiveGlobalRankingReceivedRewardResult> WithTransactionResult(const TSharedPtr<Gs2::Core::Model::FTransactionResult> TransactionResult);
+        TSharedPtr<FReceiveGlobalRankingReceivedRewardResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FGlobalRankingModel> GetItem() const;
         TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetAcquireActions() const;
@@ -64,6 +67,7 @@ namespace Gs2::Ranking2::Result
         FString GetAtomicCommitString() const;
         TOptional<FString> GetTransaction() const;
         TSharedPtr<Gs2::Core::Model::FTransactionResult> GetTransactionResult() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FReceiveGlobalRankingReceivedRewardResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

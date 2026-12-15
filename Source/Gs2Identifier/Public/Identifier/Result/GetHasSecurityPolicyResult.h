@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/SecurityPolicy.h"
 
 namespace Gs2::Identifier::Result
@@ -24,6 +25,7 @@ namespace Gs2::Identifier::Result
     class GS2IDENTIFIER_API FGetHasSecurityPolicyResult final : public TSharedFromThis<FGetHasSecurityPolicyResult>
     {
         TSharedPtr<TArray<TSharedPtr<Model::FSecurityPolicy>>> ItemsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Identifier::Result
         ~FGetHasSecurityPolicyResult() = default;
 
         TSharedPtr<FGetHasSecurityPolicyResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FSecurityPolicy>>> Items);
+        TSharedPtr<FGetHasSecurityPolicyResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FSecurityPolicy>>> GetItems() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetHasSecurityPolicyResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

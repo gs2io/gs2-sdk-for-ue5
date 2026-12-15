@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/DistributeResource.h"
 
 namespace Gs2::Distributor::Result
@@ -25,6 +26,7 @@ namespace Gs2::Distributor::Result
     {
         TSharedPtr<Model::FDistributeResource> DistributeResourceValue;
         TOptional<FString> ResultValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Distributor::Result
 
         TSharedPtr<FDistributeWithoutOverflowProcessResult> WithDistributeResource(const TSharedPtr<Model::FDistributeResource> DistributeResource);
         TSharedPtr<FDistributeWithoutOverflowProcessResult> WithResult(const TOptional<FString> Result);
+        TSharedPtr<FDistributeWithoutOverflowProcessResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FDistributeResource> GetDistributeResource() const;
         TOptional<FString> GetResult() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDistributeWithoutOverflowProcessResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

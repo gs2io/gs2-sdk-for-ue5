@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/RandomDisplayItem.h"
 
 namespace Gs2::Showcase::Result
@@ -24,6 +25,7 @@ namespace Gs2::Showcase::Result
     class GS2SHOWCASE_API FDecrementPurchaseCountByStampSheetResult final : public TSharedFromThis<FDecrementPurchaseCountByStampSheetResult>
     {
         TSharedPtr<Model::FRandomDisplayItem> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Showcase::Result
         ~FDecrementPurchaseCountByStampSheetResult() = default;
 
         TSharedPtr<FDecrementPurchaseCountByStampSheetResult> WithItem(const TSharedPtr<Model::FRandomDisplayItem> Item);
+        TSharedPtr<FDecrementPurchaseCountByStampSheetResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FRandomDisplayItem> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDecrementPurchaseCountByStampSheetResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

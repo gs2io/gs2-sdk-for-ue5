@@ -26,7 +26,8 @@ namespace Gs2::SkillTree::Result
         AutoRunStampSheetValue(TOptional<bool>()),
         AtomicCommitValue(TOptional<bool>()),
         TransactionValue(TOptional<FString>()),
-        TransactionResultValue(nullptr)
+        TransactionResultValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -40,7 +41,8 @@ namespace Gs2::SkillTree::Result
         AutoRunStampSheetValue(From.AutoRunStampSheetValue),
         AtomicCommitValue(From.AtomicCommitValue),
         TransactionValue(From.TransactionValue),
-        TransactionResultValue(From.TransactionResultValue)
+        TransactionResultValue(From.TransactionResultValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -108,6 +110,14 @@ namespace Gs2::SkillTree::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FResetResult> FResetResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FStatus> FResetResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -172,6 +182,11 @@ namespace Gs2::SkillTree::Result
             return nullptr;
         }
         return TransactionResultValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FResetResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FResetResult> FResetResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -249,7 +264,10 @@ namespace Gs2::SkillTree::Result
                         return nullptr;
                     }
                     return Gs2::Core::Model::FTransactionResult::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("transactionResult")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FResetResult::ToJson() const
@@ -286,6 +304,10 @@ namespace Gs2::SkillTree::Result
         if (TransactionResultValue != nullptr && TransactionResultValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("transactionResult"), TransactionResultValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

@@ -17,12 +17,14 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Realtime::Result
 {
     class GS2REALTIME_API FNowResult final : public TSharedFromThis<FNowResult>
     {
         TOptional<int64> TimestampValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -33,9 +35,11 @@ namespace Gs2::Realtime::Result
         ~FNowResult() = default;
 
         TSharedPtr<FNowResult> WithTimestamp(const TOptional<int64> Timestamp);
+        TSharedPtr<FNowResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<int64> GetTimestamp() const;
         FString GetTimestampString() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FNowResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

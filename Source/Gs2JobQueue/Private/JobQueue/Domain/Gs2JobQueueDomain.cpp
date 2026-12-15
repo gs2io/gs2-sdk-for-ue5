@@ -118,6 +118,13 @@ namespace Gs2::JobQueue::Domain
             ResultModel->GetItem()
         );
             }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = MakeShared<Gs2::JobQueue::Domain::Model::FNamespaceDomain>(
             Self->Gs2,
             Self,
@@ -162,6 +169,13 @@ namespace Gs2::JobQueue::Domain
         const auto ResultModel = Future->GetTask().Result();
         Future->EnsureCompletion();
 
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         const auto Domain = Self;
         *Result = Domain;
         return nullptr;
@@ -202,6 +216,13 @@ namespace Gs2::JobQueue::Domain
         const auto ResultModel = Future->GetTask().Result();
         Future->EnsureCompletion();
 
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         const auto Domain = Self;
         if (ResultModel != nullptr)
         {
@@ -249,6 +270,13 @@ namespace Gs2::JobQueue::Domain
         const auto ResultModel = Future->GetTask().Result();
         Future->EnsureCompletion();
 
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         const auto Domain = Self;
         *Result = Domain;
         return nullptr;
@@ -289,6 +317,13 @@ namespace Gs2::JobQueue::Domain
         const auto ResultModel = Future->GetTask().Result();
         Future->EnsureCompletion();
 
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         const auto Domain = Self;
         *Result = Domain;
         return nullptr;
@@ -329,6 +364,13 @@ namespace Gs2::JobQueue::Domain
         const auto ResultModel = Future->GetTask().Result();
         Future->EnsureCompletion();
 
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         const auto Domain = Self;
         if (ResultModel != nullptr)
         {
@@ -380,6 +422,13 @@ namespace Gs2::JobQueue::Domain
         const auto ResultModel = Future->GetTask().Result();
         Future->EnsureCompletion();
 
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         const auto Domain = Self;
         *Result = Domain;
         return nullptr;
@@ -420,6 +469,13 @@ namespace Gs2::JobQueue::Domain
         const auto ResultModel = Future->GetTask().Result();
         Future->EnsureCompletion();
 
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         const auto Domain = Self;
         if (ResultModel != nullptr)
         {

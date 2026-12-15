@@ -18,14 +18,29 @@
 
 namespace Gs2::Grade::Result
 {
-    FVerifyGradeUpMaterialByUserIdResult::FVerifyGradeUpMaterialByUserIdResult()
+    FVerifyGradeUpMaterialByUserIdResult::FVerifyGradeUpMaterialByUserIdResult():
+        MetadataValue(nullptr)
     {
     }
 
     FVerifyGradeUpMaterialByUserIdResult::FVerifyGradeUpMaterialByUserIdResult(
         const FVerifyGradeUpMaterialByUserIdResult& From
+    ):
+        MetadataValue(From.MetadataValue)
+    {
+    }
+
+    TSharedPtr<FVerifyGradeUpMaterialByUserIdResult> FVerifyGradeUpMaterialByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
     )
     {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FVerifyGradeUpMaterialByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FVerifyGradeUpMaterialByUserIdResult> FVerifyGradeUpMaterialByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -33,12 +48,19 @@ namespace Gs2::Grade::Result
         if (Data == nullptr) {
             return nullptr;
         }
-        return MakeShared<FVerifyGradeUpMaterialByUserIdResult>();
+        return MakeShared<FVerifyGradeUpMaterialByUserIdResult>()
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FVerifyGradeUpMaterialByUserIdResult::ToJson() const
     {
         const TSharedPtr<FJsonObject> JsonRootObject = MakeShared<FJsonObject>();
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
+        }
         return JsonRootObject;
     }
 }

@@ -18,14 +18,29 @@
 
 namespace Gs2::Friend::Result
 {
-    FVerifyFollowResult::FVerifyFollowResult()
+    FVerifyFollowResult::FVerifyFollowResult():
+        MetadataValue(nullptr)
     {
     }
 
     FVerifyFollowResult::FVerifyFollowResult(
         const FVerifyFollowResult& From
+    ):
+        MetadataValue(From.MetadataValue)
+    {
+    }
+
+    TSharedPtr<FVerifyFollowResult> FVerifyFollowResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
     )
     {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FVerifyFollowResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FVerifyFollowResult> FVerifyFollowResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -33,12 +48,19 @@ namespace Gs2::Friend::Result
         if (Data == nullptr) {
             return nullptr;
         }
-        return MakeShared<FVerifyFollowResult>();
+        return MakeShared<FVerifyFollowResult>()
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FVerifyFollowResult::ToJson() const
     {
         const TSharedPtr<FJsonObject> JsonRootObject = MakeShared<FJsonObject>();
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
+        }
         return JsonRootObject;
     }
 }

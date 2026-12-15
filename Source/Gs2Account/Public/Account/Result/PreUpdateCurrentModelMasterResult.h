@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Account::Result
 {
@@ -24,6 +25,7 @@ namespace Gs2::Account::Result
     {
         TOptional<FString> UploadTokenValue;
         TOptional<FString> UploadUrlValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -35,9 +37,11 @@ namespace Gs2::Account::Result
 
         TSharedPtr<FPreUpdateCurrentModelMasterResult> WithUploadToken(const TOptional<FString> UploadToken);
         TSharedPtr<FPreUpdateCurrentModelMasterResult> WithUploadUrl(const TOptional<FString> UploadUrl);
+        TSharedPtr<FPreUpdateCurrentModelMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<FString> GetUploadToken() const;
         TOptional<FString> GetUploadUrl() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FPreUpdateCurrentModelMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

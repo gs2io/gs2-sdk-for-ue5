@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/RarityParameterModelMaster.h"
 
 namespace Gs2::Enchant::Result
@@ -24,6 +25,7 @@ namespace Gs2::Enchant::Result
     class GS2ENCHANT_API FUpdateRarityParameterModelMasterResult final : public TSharedFromThis<FUpdateRarityParameterModelMasterResult>
     {
         TSharedPtr<Model::FRarityParameterModelMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Enchant::Result
         ~FUpdateRarityParameterModelMasterResult() = default;
 
         TSharedPtr<FUpdateRarityParameterModelMasterResult> WithItem(const TSharedPtr<Model::FRarityParameterModelMaster> Item);
+        TSharedPtr<FUpdateRarityParameterModelMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FRarityParameterModelMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FUpdateRarityParameterModelMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

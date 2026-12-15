@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Guild.h"
 
 namespace Gs2::Guild::Result
@@ -24,6 +25,7 @@ namespace Gs2::Guild::Result
     class GS2GUILD_API FVerifyCurrentMaximumMemberCountResult final : public TSharedFromThis<FVerifyCurrentMaximumMemberCountResult>
     {
         TSharedPtr<Model::FGuild> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Guild::Result
         ~FVerifyCurrentMaximumMemberCountResult() = default;
 
         TSharedPtr<FVerifyCurrentMaximumMemberCountResult> WithItem(const TSharedPtr<Model::FGuild> Item);
+        TSharedPtr<FVerifyCurrentMaximumMemberCountResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FGuild> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FVerifyCurrentMaximumMemberCountResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/ReceiveStatus.h"
 #include "../Model/BonusModel.h"
 
@@ -26,6 +27,7 @@ namespace Gs2::LoginReward::Result
     {
         TSharedPtr<Model::FReceiveStatus> ItemValue;
         TSharedPtr<Model::FBonusModel> BonusModelValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -37,9 +39,11 @@ namespace Gs2::LoginReward::Result
 
         TSharedPtr<FGetReceiveStatusResult> WithItem(const TSharedPtr<Model::FReceiveStatus> Item);
         TSharedPtr<FGetReceiveStatusResult> WithBonusModel(const TSharedPtr<Model::FBonusModel> BonusModel);
+        TSharedPtr<FGetReceiveStatusResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FReceiveStatus> GetItem() const;
         TSharedPtr<Model::FBonusModel> GetBonusModel() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetReceiveStatusResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

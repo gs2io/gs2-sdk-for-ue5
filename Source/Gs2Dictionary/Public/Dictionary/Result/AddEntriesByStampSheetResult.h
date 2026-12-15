@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Entry.h"
 
 namespace Gs2::Dictionary::Result
@@ -24,6 +25,7 @@ namespace Gs2::Dictionary::Result
     class GS2DICTIONARY_API FAddEntriesByStampSheetResult final : public TSharedFromThis<FAddEntriesByStampSheetResult>
     {
         TSharedPtr<TArray<TSharedPtr<Model::FEntry>>> ItemsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Dictionary::Result
         ~FAddEntriesByStampSheetResult() = default;
 
         TSharedPtr<FAddEntriesByStampSheetResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FEntry>>> Items);
+        TSharedPtr<FAddEntriesByStampSheetResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FEntry>>> GetItems() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FAddEntriesByStampSheetResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

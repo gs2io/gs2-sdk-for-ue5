@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/QuestModelMaster.h"
 
 namespace Gs2::Quest::Result
@@ -24,6 +25,7 @@ namespace Gs2::Quest::Result
     class GS2QUEST_API FUpdateQuestModelMasterResult final : public TSharedFromThis<FUpdateQuestModelMasterResult>
     {
         TSharedPtr<Model::FQuestModelMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Quest::Result
         ~FUpdateQuestModelMasterResult() = default;
 
         TSharedPtr<FUpdateQuestModelMasterResult> WithItem(const TSharedPtr<Model::FQuestModelMaster> Item);
+        TSharedPtr<FUpdateQuestModelMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FQuestModelMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FUpdateQuestModelMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

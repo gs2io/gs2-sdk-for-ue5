@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/CurrentRankingMaster.h"
 
 namespace Gs2::Ranking2::Result
@@ -24,6 +25,7 @@ namespace Gs2::Ranking2::Result
     class GS2RANKING2_API FUpdateCurrentRankingMasterResult final : public TSharedFromThis<FUpdateCurrentRankingMasterResult>
     {
         TSharedPtr<Model::FCurrentRankingMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Ranking2::Result
         ~FUpdateCurrentRankingMasterResult() = default;
 
         TSharedPtr<FUpdateCurrentRankingMasterResult> WithItem(const TSharedPtr<Model::FCurrentRankingMaster> Item);
+        TSharedPtr<FUpdateCurrentRankingMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FCurrentRankingMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FUpdateCurrentRankingMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

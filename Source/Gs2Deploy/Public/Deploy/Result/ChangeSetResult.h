@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/ChangeSet.h"
 
 namespace Gs2::Deploy::Result
@@ -24,6 +25,7 @@ namespace Gs2::Deploy::Result
     class GS2DEPLOY_API FChangeSetResult final : public TSharedFromThis<FChangeSetResult>
     {
         TSharedPtr<TArray<TSharedPtr<Model::FChangeSet>>> ItemsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Deploy::Result
         ~FChangeSetResult() = default;
 
         TSharedPtr<FChangeSetResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FChangeSet>>> Items);
+        TSharedPtr<FChangeSetResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FChangeSet>>> GetItems() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FChangeSetResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

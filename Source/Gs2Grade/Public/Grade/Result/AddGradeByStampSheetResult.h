@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Status.h"
 #include "Gs2Experience/Public/Experience/Model/Status.h"
 
@@ -27,6 +28,7 @@ namespace Gs2::Grade::Result
         TSharedPtr<Model::FStatus> ItemValue;
         TOptional<FString> ExperienceNamespaceNameValue;
         TSharedPtr<Gs2::Experience::Model::FStatus> ExperienceStatusValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -39,10 +41,12 @@ namespace Gs2::Grade::Result
         TSharedPtr<FAddGradeByStampSheetResult> WithItem(const TSharedPtr<Model::FStatus> Item);
         TSharedPtr<FAddGradeByStampSheetResult> WithExperienceNamespaceName(const TOptional<FString> ExperienceNamespaceName);
         TSharedPtr<FAddGradeByStampSheetResult> WithExperienceStatus(const TSharedPtr<Gs2::Experience::Model::FStatus> ExperienceStatus);
+        TSharedPtr<FAddGradeByStampSheetResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FStatus> GetItem() const;
         TOptional<FString> GetExperienceNamespaceName() const;
         TSharedPtr<Gs2::Experience::Model::FStatus> GetExperienceStatus() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FAddGradeByStampSheetResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/FriendUser.h"
 
 namespace Gs2::Friend::Result
@@ -24,6 +25,7 @@ namespace Gs2::Friend::Result
     class GS2FRIEND_API FAddFriendByUserIdResult final : public TSharedFromThis<FAddFriendByUserIdResult>
     {
         TSharedPtr<Model::FFriendUser> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Friend::Result
         ~FAddFriendByUserIdResult() = default;
 
         TSharedPtr<FAddFriendByUserIdResult> WithItem(const TSharedPtr<Model::FFriendUser> Item);
+        TSharedPtr<FAddFriendByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FFriendUser> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FAddFriendByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -20,7 +20,8 @@ namespace Gs2::JobQueue::Result
 {
     FPushByUserIdResult::FPushByUserIdResult():
         ItemsValue(nullptr),
-        AutoRunValue(TOptional<bool>())
+        AutoRunValue(TOptional<bool>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::JobQueue::Result
         const FPushByUserIdResult& From
     ):
         ItemsValue(From.ItemsValue),
-        AutoRunValue(From.AutoRunValue)
+        AutoRunValue(From.AutoRunValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -45,6 +47,14 @@ namespace Gs2::JobQueue::Result
     )
     {
         this->AutoRunValue = AutoRun;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FPushByUserIdResult> FPushByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -69,6 +79,11 @@ namespace Gs2::JobQueue::Result
             return FString("null");
         }
         return FString(AutoRunValue.GetValue() ? "true" : "false");
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FPushByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FPushByUserIdResult> FPushByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -98,7 +113,10 @@ namespace Gs2::JobQueue::Result
                         return TOptional(v);
                     }
                     return TOptional<bool>();
-                }() : TOptional<bool>());
+                }() : TOptional<bool>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FPushByUserIdResult::ToJson() const
@@ -116,6 +134,10 @@ namespace Gs2::JobQueue::Result
         if (AutoRunValue.IsSet())
         {
             JsonRootObject->SetBoolField(TEXT("autoRun"), AutoRunValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

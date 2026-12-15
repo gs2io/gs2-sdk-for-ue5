@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/PropertyForm.h"
 #include "../Model/PropertyFormModel.h"
 
@@ -28,6 +29,7 @@ namespace Gs2::Formation::Result
         TOptional<FString> BodyValue;
         TOptional<FString> SignatureValue;
         TSharedPtr<Model::FPropertyFormModel> PropertyFormModelValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -41,11 +43,13 @@ namespace Gs2::Formation::Result
         TSharedPtr<FGetPropertyFormWithSignatureByUserIdResult> WithBody(const TOptional<FString> Body);
         TSharedPtr<FGetPropertyFormWithSignatureByUserIdResult> WithSignature(const TOptional<FString> Signature);
         TSharedPtr<FGetPropertyFormWithSignatureByUserIdResult> WithPropertyFormModel(const TSharedPtr<Model::FPropertyFormModel> PropertyFormModel);
+        TSharedPtr<FGetPropertyFormWithSignatureByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FPropertyForm> GetItem() const;
         TOptional<FString> GetBody() const;
         TOptional<FString> GetSignature() const;
         TSharedPtr<Model::FPropertyFormModel> GetPropertyFormModel() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetPropertyFormWithSignatureByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

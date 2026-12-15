@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/TransactionResult.h"
 
 namespace Gs2::Distributor::Result
@@ -24,6 +25,7 @@ namespace Gs2::Distributor::Result
     class GS2DISTRIBUTOR_API FRunTransactionResult final : public TSharedFromThis<FRunTransactionResult>
     {
         TSharedPtr<Model::FTransactionResult> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Distributor::Result
         ~FRunTransactionResult() = default;
 
         TSharedPtr<FRunTransactionResult> WithItem(const TSharedPtr<Model::FTransactionResult> Item);
+        TSharedPtr<FRunTransactionResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FTransactionResult> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FRunTransactionResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

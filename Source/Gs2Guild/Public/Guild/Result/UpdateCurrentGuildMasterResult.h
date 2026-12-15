@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/CurrentGuildMaster.h"
 
 namespace Gs2::Guild::Result
@@ -24,6 +25,7 @@ namespace Gs2::Guild::Result
     class GS2GUILD_API FUpdateCurrentGuildMasterResult final : public TSharedFromThis<FUpdateCurrentGuildMasterResult>
     {
         TSharedPtr<Model::FCurrentGuildMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Guild::Result
         ~FUpdateCurrentGuildMasterResult() = default;
 
         TSharedPtr<FUpdateCurrentGuildMasterResult> WithItem(const TSharedPtr<Model::FCurrentGuildMaster> Item);
+        TSharedPtr<FUpdateCurrentGuildMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FCurrentGuildMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FUpdateCurrentGuildMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Guild.h"
 
 namespace Gs2::Guild::Result
@@ -24,6 +25,7 @@ namespace Gs2::Guild::Result
     class GS2GUILD_API FBatchUpdateMemberRoleByGuildNameResult final : public TSharedFromThis<FBatchUpdateMemberRoleByGuildNameResult>
     {
         TSharedPtr<Model::FGuild> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Guild::Result
         ~FBatchUpdateMemberRoleByGuildNameResult() = default;
 
         TSharedPtr<FBatchUpdateMemberRoleByGuildNameResult> WithItem(const TSharedPtr<Model::FGuild> Item);
+        TSharedPtr<FBatchUpdateMemberRoleByGuildNameResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FGuild> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FBatchUpdateMemberRoleByGuildNameResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

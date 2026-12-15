@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/SerialKey.h"
 #include "../Model/CampaignModel.h"
 #include "../Model/AcquireAction.h"
@@ -28,6 +29,7 @@ namespace Gs2::SerialKey::Result
         TSharedPtr<Model::FSerialKey> ItemValue;
         TSharedPtr<Model::FCampaignModel> CampaignModelValue;
         TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -40,10 +42,12 @@ namespace Gs2::SerialKey::Result
         TSharedPtr<FUseResult> WithItem(const TSharedPtr<Model::FSerialKey> Item);
         TSharedPtr<FUseResult> WithCampaignModel(const TSharedPtr<Model::FCampaignModel> CampaignModel);
         TSharedPtr<FUseResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
+        TSharedPtr<FUseResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FSerialKey> GetItem() const;
         TSharedPtr<Model::FCampaignModel> GetCampaignModel() const;
         TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FUseResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

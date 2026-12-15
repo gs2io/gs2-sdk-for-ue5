@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/FirebaseToken.h"
 
 namespace Gs2::Gateway::Result
@@ -24,6 +25,7 @@ namespace Gs2::Gateway::Result
     class GS2GATEWAY_API FSetFirebaseTokenResult final : public TSharedFromThis<FSetFirebaseTokenResult>
     {
         TSharedPtr<Model::FFirebaseToken> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Gateway::Result
         ~FSetFirebaseTokenResult() = default;
 
         TSharedPtr<FSetFirebaseTokenResult> WithItem(const TSharedPtr<Model::FFirebaseToken> Item);
+        TSharedPtr<FSetFirebaseTokenResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FFirebaseToken> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FSetFirebaseTokenResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

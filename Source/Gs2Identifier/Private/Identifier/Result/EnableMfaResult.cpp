@@ -20,7 +20,8 @@ namespace Gs2::Identifier::Result
 {
     FEnableMfaResult::FEnableMfaResult():
         ItemValue(nullptr),
-        ChallengeTokenValue(TOptional<FString>())
+        ChallengeTokenValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Identifier::Result
         const FEnableMfaResult& From
     ):
         ItemValue(From.ItemValue),
-        ChallengeTokenValue(From.ChallengeTokenValue)
+        ChallengeTokenValue(From.ChallengeTokenValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Identifier::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FEnableMfaResult> FEnableMfaResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FPassword> FEnableMfaResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -60,6 +70,11 @@ namespace Gs2::Identifier::Result
     TOptional<FString> FEnableMfaResult::GetChallengeToken() const
     {
         return ChallengeTokenValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FEnableMfaResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FEnableMfaResult> FEnableMfaResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -84,7 +99,10 @@ namespace Gs2::Identifier::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FEnableMfaResult::ToJson() const
@@ -97,6 +115,10 @@ namespace Gs2::Identifier::Result
         if (ChallengeTokenValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("challengeToken"), ChallengeTokenValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

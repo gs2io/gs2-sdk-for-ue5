@@ -24,7 +24,8 @@ namespace Gs2::Schedule::Result
         ScheduleStartAtValue(TOptional<int64>()),
         ScheduleEndAtValue(TOptional<int64>()),
         RepeatScheduleValue(nullptr),
-        IsGlobalScheduleValue(TOptional<bool>())
+        IsGlobalScheduleValue(TOptional<bool>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -36,7 +37,8 @@ namespace Gs2::Schedule::Result
         ScheduleStartAtValue(From.ScheduleStartAtValue),
         ScheduleEndAtValue(From.ScheduleEndAtValue),
         RepeatScheduleValue(From.RepeatScheduleValue),
-        IsGlobalScheduleValue(From.IsGlobalScheduleValue)
+        IsGlobalScheduleValue(From.IsGlobalScheduleValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -85,6 +87,14 @@ namespace Gs2::Schedule::Result
     )
     {
         this->IsGlobalScheduleValue = IsGlobalSchedule;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FGetEventByUserIdResult> FGetEventByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -162,6 +172,11 @@ namespace Gs2::Schedule::Result
         return FString(IsGlobalScheduleValue.GetValue() ? "true" : "false");
     }
 
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FGetEventByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
+    }
+
     TSharedPtr<FGetEventByUserIdResult> FGetEventByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
     {
         if (Data == nullptr) {
@@ -219,7 +234,10 @@ namespace Gs2::Schedule::Result
                         return TOptional(v);
                     }
                     return TOptional<bool>();
-                }() : TOptional<bool>());
+                }() : TOptional<bool>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FGetEventByUserIdResult::ToJson() const
@@ -248,6 +266,10 @@ namespace Gs2::Schedule::Result
         if (IsGlobalScheduleValue.IsSet())
         {
             JsonRootObject->SetBoolField(TEXT("isGlobalSchedule"), IsGlobalScheduleValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

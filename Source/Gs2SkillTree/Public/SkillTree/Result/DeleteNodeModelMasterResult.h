@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/NodeModelMaster.h"
 
 namespace Gs2::SkillTree::Result
@@ -24,6 +25,7 @@ namespace Gs2::SkillTree::Result
     class GS2SKILLTREE_API FDeleteNodeModelMasterResult final : public TSharedFromThis<FDeleteNodeModelMasterResult>
     {
         TSharedPtr<Model::FNodeModelMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::SkillTree::Result
         ~FDeleteNodeModelMasterResult() = default;
 
         TSharedPtr<FDeleteNodeModelMasterResult> WithItem(const TSharedPtr<Model::FNodeModelMaster> Item);
+        TSharedPtr<FDeleteNodeModelMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FNodeModelMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDeleteNodeModelMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -131,6 +131,13 @@ namespace Gs2::Exchange::Domain::Model
             ResultModel->GetItem()
         );
             }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = MakeShared<Gs2::Exchange::Domain::Model::FAwaitDomain>(
             Self->Gs2,
             Self->Service,
@@ -201,6 +208,13 @@ namespace Gs2::Exchange::Domain::Model
             ResultModel->GetItem()
         );
             }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = MakeShared<Gs2::Exchange::Domain::Model::FAwaitDomain>(
             Self->Gs2,
             Self->Service,

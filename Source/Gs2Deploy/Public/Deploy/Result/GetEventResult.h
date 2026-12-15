@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Event.h"
 
 namespace Gs2::Deploy::Result
@@ -24,6 +25,7 @@ namespace Gs2::Deploy::Result
     class GS2DEPLOY_API FGetEventResult final : public TSharedFromThis<FGetEventResult>
     {
         TSharedPtr<Model::FEvent> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Deploy::Result
         ~FGetEventResult() = default;
 
         TSharedPtr<FGetEventResult> WithItem(const TSharedPtr<Model::FEvent> Item);
+        TSharedPtr<FGetEventResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FEvent> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetEventResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

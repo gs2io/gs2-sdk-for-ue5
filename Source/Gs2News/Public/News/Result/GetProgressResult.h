@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Progress.h"
 
 namespace Gs2::News::Result
@@ -24,6 +25,7 @@ namespace Gs2::News::Result
     class GS2NEWS_API FGetProgressResult final : public TSharedFromThis<FGetProgressResult>
     {
         TSharedPtr<Model::FProgress> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::News::Result
         ~FGetProgressResult() = default;
 
         TSharedPtr<FGetProgressResult> WithItem(const TSharedPtr<Model::FProgress> Item);
+        TSharedPtr<FGetProgressResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FProgress> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetProgressResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

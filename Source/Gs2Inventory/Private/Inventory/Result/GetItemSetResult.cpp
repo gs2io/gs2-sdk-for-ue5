@@ -21,7 +21,8 @@ namespace Gs2::Inventory::Result
     FGetItemSetResult::FGetItemSetResult():
         ItemsValue(nullptr),
         ItemModelValue(nullptr),
-        InventoryValue(nullptr)
+        InventoryValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::Inventory::Result
     ):
         ItemsValue(From.ItemsValue),
         ItemModelValue(From.ItemModelValue),
-        InventoryValue(From.InventoryValue)
+        InventoryValue(From.InventoryValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -55,6 +57,14 @@ namespace Gs2::Inventory::Result
     )
     {
         this->InventoryValue = Inventory;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FGetItemSetResult> FGetItemSetResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -83,6 +93,11 @@ namespace Gs2::Inventory::Result
             return nullptr;
         }
         return InventoryValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FGetItemSetResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FGetItemSetResult> FGetItemSetResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -119,7 +134,10 @@ namespace Gs2::Inventory::Result
                         return nullptr;
                     }
                     return Model::FInventory::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("inventory")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FGetItemSetResult::ToJson() const
@@ -141,6 +159,10 @@ namespace Gs2::Inventory::Result
         if (InventoryValue != nullptr && InventoryValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("inventory"), InventoryValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

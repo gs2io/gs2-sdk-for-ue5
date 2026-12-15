@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/LevelSync.h"
 #include "../Model/ExperienceModel.h"
 
@@ -27,6 +28,7 @@ namespace Gs2::Experience::Result
         TSharedPtr<Model::FLevelSync> ItemValue;
         TSharedPtr<Model::FLevelSync> OldValue;
         TSharedPtr<Model::FExperienceModel> ExperienceModelValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -39,10 +41,12 @@ namespace Gs2::Experience::Result
         TSharedPtr<FSetLevelSyncCapacityByUserIdResult> WithItem(const TSharedPtr<Model::FLevelSync> Item);
         TSharedPtr<FSetLevelSyncCapacityByUserIdResult> WithOld(const TSharedPtr<Model::FLevelSync> Old);
         TSharedPtr<FSetLevelSyncCapacityByUserIdResult> WithExperienceModel(const TSharedPtr<Model::FExperienceModel> ExperienceModel);
+        TSharedPtr<FSetLevelSyncCapacityByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FLevelSync> GetItem() const;
         TSharedPtr<Model::FLevelSync> GetOld() const;
         TSharedPtr<Model::FExperienceModel> GetExperienceModel() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FSetLevelSyncCapacityByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

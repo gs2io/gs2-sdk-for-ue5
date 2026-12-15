@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/MaxStaminaTableMaster.h"
 
 namespace Gs2::Stamina::Result
@@ -24,6 +25,7 @@ namespace Gs2::Stamina::Result
     class GS2STAMINA_API FGetMaxStaminaTableMasterResult final : public TSharedFromThis<FGetMaxStaminaTableMasterResult>
     {
         TSharedPtr<Model::FMaxStaminaTableMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Stamina::Result
         ~FGetMaxStaminaTableMasterResult() = default;
 
         TSharedPtr<FGetMaxStaminaTableMasterResult> WithItem(const TSharedPtr<Model::FMaxStaminaTableMaster> Item);
+        TSharedPtr<FGetMaxStaminaTableMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FMaxStaminaTableMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetMaxStaminaTableMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

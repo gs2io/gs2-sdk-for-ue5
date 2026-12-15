@@ -22,7 +22,8 @@ namespace Gs2::Mission::Result
         ItemValue(nullptr),
         ChangedCompletesValue(nullptr),
         NewlyCompletedMissionTasksValue(nullptr),
-        RevertAcquireActionsValue(nullptr)
+        RevertAcquireActionsValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -32,7 +33,8 @@ namespace Gs2::Mission::Result
         ItemValue(From.ItemValue),
         ChangedCompletesValue(From.ChangedCompletesValue),
         NewlyCompletedMissionTasksValue(From.NewlyCompletedMissionTasksValue),
-        RevertAcquireActionsValue(From.RevertAcquireActionsValue)
+        RevertAcquireActionsValue(From.RevertAcquireActionsValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -65,6 +67,14 @@ namespace Gs2::Mission::Result
     )
     {
         this->RevertAcquireActionsValue = RevertAcquireActions;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FDecreaseCounterByUserIdResult> FDecreaseCounterByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -102,6 +112,11 @@ namespace Gs2::Mission::Result
             return nullptr;
         }
         return RevertAcquireActionsValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FDecreaseCounterByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FDecreaseCounterByUserIdResult> FDecreaseCounterByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -156,7 +171,10 @@ namespace Gs2::Mission::Result
                         v->Add(Model::FAcquireAction::FromJson(JsonObjectValue->AsObject()));
                     }
                     return v;
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FDecreaseCounterByUserIdResult::ToJson() const
@@ -192,6 +210,10 @@ namespace Gs2::Mission::Result
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("revertAcquireActions"), v);
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

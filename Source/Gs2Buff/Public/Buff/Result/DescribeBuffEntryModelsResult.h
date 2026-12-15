@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/BuffEntryModel.h"
 
 namespace Gs2::Buff::Result
@@ -24,6 +25,7 @@ namespace Gs2::Buff::Result
     class GS2BUFF_API FDescribeBuffEntryModelsResult final : public TSharedFromThis<FDescribeBuffEntryModelsResult>
     {
         TSharedPtr<TArray<TSharedPtr<Model::FBuffEntryModel>>> ItemsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Buff::Result
         ~FDescribeBuffEntryModelsResult() = default;
 
         TSharedPtr<FDescribeBuffEntryModelsResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FBuffEntryModel>>> Items);
+        TSharedPtr<FDescribeBuffEntryModelsResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FBuffEntryModel>>> GetItems() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeBuffEntryModelsResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

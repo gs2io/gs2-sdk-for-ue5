@@ -27,7 +27,8 @@ namespace Gs2::Ranking2::Result
         AutoRunStampSheetValue(TOptional<bool>()),
         AtomicCommitValue(TOptional<bool>()),
         TransactionValue(TOptional<FString>()),
-        TransactionResultValue(nullptr)
+        TransactionResultValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -42,7 +43,8 @@ namespace Gs2::Ranking2::Result
         AutoRunStampSheetValue(From.AutoRunStampSheetValue),
         AtomicCommitValue(From.AtomicCommitValue),
         TransactionValue(From.TransactionValue),
-        TransactionResultValue(From.TransactionResultValue)
+        TransactionResultValue(From.TransactionResultValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -115,6 +117,14 @@ namespace Gs2::Ranking2::Result
     )
     {
         this->TransactionResultValue = TransactionResult;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FReceiveClusterRankingReceivedRewardResult> FReceiveClusterRankingReceivedRewardResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -191,6 +201,11 @@ namespace Gs2::Ranking2::Result
             return nullptr;
         }
         return TransactionResultValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FReceiveClusterRankingReceivedRewardResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FReceiveClusterRankingReceivedRewardResult> FReceiveClusterRankingReceivedRewardResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -281,7 +296,10 @@ namespace Gs2::Ranking2::Result
                         return nullptr;
                     }
                     return Gs2::Core::Model::FTransactionResult::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("transactionResult")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FReceiveClusterRankingReceivedRewardResult::ToJson() const
@@ -327,6 +345,10 @@ namespace Gs2::Ranking2::Result
         if (TransactionResultValue != nullptr && TransactionResultValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("transactionResult"), TransactionResultValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

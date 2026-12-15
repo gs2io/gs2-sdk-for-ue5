@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/UserDataEntry.h"
 
 namespace Gs2::Distributor::Result
@@ -25,6 +26,7 @@ namespace Gs2::Distributor::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FUserDataEntry>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Distributor::Result
 
         TSharedPtr<FDescribeUserDataByUserIdResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FUserDataEntry>>> Items);
         TSharedPtr<FDescribeUserDataByUserIdResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeUserDataByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FUserDataEntry>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeUserDataByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

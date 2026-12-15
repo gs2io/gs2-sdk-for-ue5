@@ -21,7 +21,8 @@ namespace Gs2::Experience::Result
     FSetLevelSyncCapacityByStampSheetResult::FSetLevelSyncCapacityByStampSheetResult():
         ItemValue(nullptr),
         OldValue(nullptr),
-        ExperienceModelValue(nullptr)
+        ExperienceModelValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::Experience::Result
     ):
         ItemValue(From.ItemValue),
         OldValue(From.OldValue),
-        ExperienceModelValue(From.ExperienceModelValue)
+        ExperienceModelValue(From.ExperienceModelValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -55,6 +57,14 @@ namespace Gs2::Experience::Result
     )
     {
         this->ExperienceModelValue = ExperienceModel;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FSetLevelSyncCapacityByStampSheetResult> FSetLevelSyncCapacityByStampSheetResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -83,6 +93,11 @@ namespace Gs2::Experience::Result
             return nullptr;
         }
         return ExperienceModelValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FSetLevelSyncCapacityByStampSheetResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FSetLevelSyncCapacityByStampSheetResult> FSetLevelSyncCapacityByStampSheetResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -114,7 +129,10 @@ namespace Gs2::Experience::Result
                         return nullptr;
                     }
                     return Model::FExperienceModel::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("experienceModel")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FSetLevelSyncCapacityByStampSheetResult::ToJson() const
@@ -131,6 +149,10 @@ namespace Gs2::Experience::Result
         if (ExperienceModelValue != nullptr && ExperienceModelValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("experienceModel"), ExperienceModelValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

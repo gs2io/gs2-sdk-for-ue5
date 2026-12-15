@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/ThresholdMaster.h"
 
 namespace Gs2::Experience::Result
@@ -25,6 +26,7 @@ namespace Gs2::Experience::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FThresholdMaster>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Experience::Result
 
         TSharedPtr<FDescribeThresholdMastersResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FThresholdMaster>>> Items);
         TSharedPtr<FDescribeThresholdMastersResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeThresholdMastersResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FThresholdMaster>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeThresholdMastersResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

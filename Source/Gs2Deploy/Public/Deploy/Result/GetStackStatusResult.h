@@ -17,12 +17,14 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Deploy::Result
 {
     class GS2DEPLOY_API FGetStackStatusResult final : public TSharedFromThis<FGetStackStatusResult>
     {
         TOptional<FString> StatusValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -33,8 +35,10 @@ namespace Gs2::Deploy::Result
         ~FGetStackStatusResult() = default;
 
         TSharedPtr<FGetStackStatusResult> WithStatus(const TOptional<FString> Status);
+        TSharedPtr<FGetStackStatusResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<FString> GetStatus() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetStackStatusResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

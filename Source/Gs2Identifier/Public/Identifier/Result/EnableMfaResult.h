@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Password.h"
 
 namespace Gs2::Identifier::Result
@@ -25,6 +26,7 @@ namespace Gs2::Identifier::Result
     {
         TSharedPtr<Model::FPassword> ItemValue;
         TOptional<FString> ChallengeTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Identifier::Result
 
         TSharedPtr<FEnableMfaResult> WithItem(const TSharedPtr<Model::FPassword> Item);
         TSharedPtr<FEnableMfaResult> WithChallengeToken(const TOptional<FString> ChallengeToken);
+        TSharedPtr<FEnableMfaResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FPassword> GetItem() const;
         TOptional<FString> GetChallengeToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FEnableMfaResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

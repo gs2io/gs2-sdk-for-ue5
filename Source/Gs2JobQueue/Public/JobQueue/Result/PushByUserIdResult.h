@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Job.h"
 
 namespace Gs2::JobQueue::Result
@@ -25,6 +26,7 @@ namespace Gs2::JobQueue::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FJob>>> ItemsValue;
         TOptional<bool> AutoRunValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,10 +38,12 @@ namespace Gs2::JobQueue::Result
 
         TSharedPtr<FPushByUserIdResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FJob>>> Items);
         TSharedPtr<FPushByUserIdResult> WithAutoRun(const TOptional<bool> AutoRun);
+        TSharedPtr<FPushByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FJob>>> GetItems() const;
         TOptional<bool> GetAutoRun() const;
         FString GetAutoRunString() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FPushByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

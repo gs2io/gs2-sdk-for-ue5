@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Form.h"
 #include "../Model/Mold.h"
 #include "../Model/MoldModel.h"
@@ -30,6 +31,7 @@ namespace Gs2::Formation::Result
         TSharedPtr<Model::FMold> MoldValue;
         TSharedPtr<Model::FMoldModel> MoldModelValue;
         TSharedPtr<Model::FFormModel> FormModelValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -43,11 +45,13 @@ namespace Gs2::Formation::Result
         TSharedPtr<FSetFormWithSignatureResult> WithMold(const TSharedPtr<Model::FMold> Mold);
         TSharedPtr<FSetFormWithSignatureResult> WithMoldModel(const TSharedPtr<Model::FMoldModel> MoldModel);
         TSharedPtr<FSetFormWithSignatureResult> WithFormModel(const TSharedPtr<Model::FFormModel> FormModel);
+        TSharedPtr<FSetFormWithSignatureResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FForm> GetItem() const;
         TSharedPtr<Model::FMold> GetMold() const;
         TSharedPtr<Model::FMoldModel> GetMoldModel() const;
         TSharedPtr<Model::FFormModel> GetFormModel() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FSetFormWithSignatureResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

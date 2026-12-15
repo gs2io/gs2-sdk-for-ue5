@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/ReceiveStatus.h"
 #include "../Model/BonusModel.h"
 
@@ -27,6 +28,7 @@ namespace Gs2::LoginReward::Result
         TSharedPtr<Model::FReceiveStatus> ItemValue;
         TSharedPtr<Model::FBonusModel> BonusModelValue;
         TOptional<FString> NewContextStackValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -39,10 +41,12 @@ namespace Gs2::LoginReward::Result
         TSharedPtr<FMarkReceivedByStampTaskResult> WithItem(const TSharedPtr<Model::FReceiveStatus> Item);
         TSharedPtr<FMarkReceivedByStampTaskResult> WithBonusModel(const TSharedPtr<Model::FBonusModel> BonusModel);
         TSharedPtr<FMarkReceivedByStampTaskResult> WithNewContextStack(const TOptional<FString> NewContextStack);
+        TSharedPtr<FMarkReceivedByStampTaskResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FReceiveStatus> GetItem() const;
         TSharedPtr<Model::FBonusModel> GetBonusModel() const;
         TOptional<FString> GetNewContextStack() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FMarkReceivedByStampTaskResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

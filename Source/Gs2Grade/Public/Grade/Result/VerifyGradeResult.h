@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Status.h"
 
 namespace Gs2::Grade::Result
@@ -24,6 +25,7 @@ namespace Gs2::Grade::Result
     class GS2GRADE_API FVerifyGradeResult final : public TSharedFromThis<FVerifyGradeResult>
     {
         TSharedPtr<Model::FStatus> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Grade::Result
         ~FVerifyGradeResult() = default;
 
         TSharedPtr<FVerifyGradeResult> WithItem(const TSharedPtr<Model::FStatus> Item);
+        TSharedPtr<FVerifyGradeResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FStatus> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FVerifyGradeResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

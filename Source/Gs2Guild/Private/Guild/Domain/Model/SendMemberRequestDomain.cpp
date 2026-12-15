@@ -133,6 +133,13 @@ namespace Gs2::Guild::Domain::Model
                 Request->GetTargetGuildName(), TOptional<int32>(), ResultModel->GetItem()
             );
         }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         *Result = ResultModel.IsValid() ? ResultModel->GetItem() : nullptr;
 
         return nullptr;

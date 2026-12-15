@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/IgnoreUser.h"
 
 namespace Gs2::Guild::Result
@@ -25,6 +26,7 @@ namespace Gs2::Guild::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FIgnoreUser>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Guild::Result
 
         TSharedPtr<FDescribeIgnoreUsersResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FIgnoreUser>>> Items);
         TSharedPtr<FDescribeIgnoreUsersResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeIgnoreUsersResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FIgnoreUser>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeIgnoreUsersResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -22,7 +22,8 @@ namespace Gs2::Inventory::Result
         ItemsValue(nullptr),
         ItemModelValue(nullptr),
         InventoryValue(nullptr),
-        OverflowCountValue(TOptional<int64>())
+        OverflowCountValue(TOptional<int64>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -32,7 +33,8 @@ namespace Gs2::Inventory::Result
         ItemsValue(From.ItemsValue),
         ItemModelValue(From.ItemModelValue),
         InventoryValue(From.InventoryValue),
-        OverflowCountValue(From.OverflowCountValue)
+        OverflowCountValue(From.OverflowCountValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -65,6 +67,14 @@ namespace Gs2::Inventory::Result
     )
     {
         this->OverflowCountValue = OverflowCount;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FAcquireItemSetByStampSheetResult> FAcquireItemSetByStampSheetResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -107,6 +117,11 @@ namespace Gs2::Inventory::Result
             return FString("null");
         }
         return FString::Printf(TEXT("%lld"), OverflowCountValue.GetValue());
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FAcquireItemSetByStampSheetResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FAcquireItemSetByStampSheetResult> FAcquireItemSetByStampSheetResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -152,7 +167,10 @@ namespace Gs2::Inventory::Result
                         return TOptional(v);
                     }
                     return TOptional<int64>();
-                }() : TOptional<int64>());
+                }() : TOptional<int64>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FAcquireItemSetByStampSheetResult::ToJson() const
@@ -178,6 +196,10 @@ namespace Gs2::Inventory::Result
         if (OverflowCountValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("overflowCount"), FString::Printf(TEXT("%lld"), OverflowCountValue.GetValue()));
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

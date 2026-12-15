@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/JobResult.h"
 
 namespace Gs2::JobQueue::Result
@@ -24,6 +25,7 @@ namespace Gs2::JobQueue::Result
     class GS2JOBQUEUE_API FGetJobResultByUserIdResult final : public TSharedFromThis<FGetJobResultByUserIdResult>
     {
         TSharedPtr<Model::FJobResult> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::JobQueue::Result
         ~FGetJobResultByUserIdResult() = default;
 
         TSharedPtr<FGetJobResultByUserIdResult> WithItem(const TSharedPtr<Model::FJobResult> Item);
+        TSharedPtr<FGetJobResultByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FJobResult> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetJobResultByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

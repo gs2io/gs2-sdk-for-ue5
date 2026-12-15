@@ -24,7 +24,8 @@ namespace Gs2::Formation::Result
         SignatureValue(TOptional<FString>()),
         MoldValue(nullptr),
         MoldModelValue(nullptr),
-        FormModelValue(nullptr)
+        FormModelValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -36,7 +37,8 @@ namespace Gs2::Formation::Result
         SignatureValue(From.SignatureValue),
         MoldValue(From.MoldValue),
         MoldModelValue(From.MoldModelValue),
-        FormModelValue(From.FormModelValue)
+        FormModelValue(From.FormModelValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -88,6 +90,14 @@ namespace Gs2::Formation::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FGetFormWithSignatureResult> FGetFormWithSignatureResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FForm> FGetFormWithSignatureResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -132,6 +142,11 @@ namespace Gs2::Formation::Result
             return nullptr;
         }
         return FormModelValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FGetFormWithSignatureResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FGetFormWithSignatureResult> FGetFormWithSignatureResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -189,7 +204,10 @@ namespace Gs2::Formation::Result
                         return nullptr;
                     }
                     return Model::FFormModel::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("formModel")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FGetFormWithSignatureResult::ToJson() const
@@ -218,6 +236,10 @@ namespace Gs2::Formation::Result
         if (FormModelValue != nullptr && FormModelValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("formModel"), FormModelValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

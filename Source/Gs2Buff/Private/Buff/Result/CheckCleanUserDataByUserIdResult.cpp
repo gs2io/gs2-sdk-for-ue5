@@ -18,14 +18,29 @@
 
 namespace Gs2::Buff::Result
 {
-    FCheckCleanUserDataByUserIdResult::FCheckCleanUserDataByUserIdResult()
+    FCheckCleanUserDataByUserIdResult::FCheckCleanUserDataByUserIdResult():
+        MetadataValue(nullptr)
     {
     }
 
     FCheckCleanUserDataByUserIdResult::FCheckCleanUserDataByUserIdResult(
         const FCheckCleanUserDataByUserIdResult& From
+    ):
+        MetadataValue(From.MetadataValue)
+    {
+    }
+
+    TSharedPtr<FCheckCleanUserDataByUserIdResult> FCheckCleanUserDataByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
     )
     {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FCheckCleanUserDataByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FCheckCleanUserDataByUserIdResult> FCheckCleanUserDataByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -33,12 +48,19 @@ namespace Gs2::Buff::Result
         if (Data == nullptr) {
             return nullptr;
         }
-        return MakeShared<FCheckCleanUserDataByUserIdResult>();
+        return MakeShared<FCheckCleanUserDataByUserIdResult>()
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FCheckCleanUserDataByUserIdResult::ToJson() const
     {
         const TSharedPtr<FJsonObject> JsonRootObject = MakeShared<FJsonObject>();
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
+        }
         return JsonRootObject;
     }
 }

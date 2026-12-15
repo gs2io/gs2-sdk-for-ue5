@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/ResourceFlowPivot.h"
 
 namespace Gs2::Log::Result
@@ -24,6 +25,7 @@ namespace Gs2::Log::Result
     class GS2LOG_API FDescribeResourceFlowPivotsResult final : public TSharedFromThis<FDescribeResourceFlowPivotsResult>
     {
         TSharedPtr<TArray<TSharedPtr<Model::FResourceFlowPivot>>> ItemsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Log::Result
         ~FDescribeResourceFlowPivotsResult() = default;
 
         TSharedPtr<FDescribeResourceFlowPivotsResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FResourceFlowPivot>>> Items);
+        TSharedPtr<FDescribeResourceFlowPivotsResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FResourceFlowPivot>>> GetItems() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeResourceFlowPivotsResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

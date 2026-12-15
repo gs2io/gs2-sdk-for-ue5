@@ -20,7 +20,8 @@ namespace Gs2::Enchant::Result
 {
     FAddRarityParameterStatusByStampSheetResult::FAddRarityParameterStatusByStampSheetResult():
         ItemValue(nullptr),
-        OldValue(nullptr)
+        OldValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Enchant::Result
         const FAddRarityParameterStatusByStampSheetResult& From
     ):
         ItemValue(From.ItemValue),
-        OldValue(From.OldValue)
+        OldValue(From.OldValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Enchant::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FAddRarityParameterStatusByStampSheetResult> FAddRarityParameterStatusByStampSheetResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FRarityParameterStatus> FAddRarityParameterStatusByStampSheetResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -64,6 +74,11 @@ namespace Gs2::Enchant::Result
             return nullptr;
         }
         return OldValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FAddRarityParameterStatusByStampSheetResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FAddRarityParameterStatusByStampSheetResult> FAddRarityParameterStatusByStampSheetResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -87,7 +102,10 @@ namespace Gs2::Enchant::Result
                         return nullptr;
                     }
                     return Model::FRarityParameterStatus::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("old")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FAddRarityParameterStatusByStampSheetResult::ToJson() const
@@ -100,6 +118,10 @@ namespace Gs2::Enchant::Result
         if (OldValue != nullptr && OldValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("old"), OldValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

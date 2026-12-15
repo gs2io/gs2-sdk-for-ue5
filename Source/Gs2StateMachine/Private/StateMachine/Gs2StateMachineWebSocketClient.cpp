@@ -271,6 +271,15 @@ namespace Gs2::StateMachine
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteStatusTask>> FGs2StateMachineWebSocketClient::DeleteStatus(
+        const Request::FDeleteStatusRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FDeleteStatusTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteStatusByUserIdTask>> FGs2StateMachineWebSocketClient::DeleteStatusByUserId(
         const Request::FDeleteStatusByUserIdRequestPtr Request) const
     {

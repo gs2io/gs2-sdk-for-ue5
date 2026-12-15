@@ -21,7 +21,8 @@ namespace Gs2::Log::Result
     FQueryTimeseriesResult::FQueryTimeseriesResult():
         ItemsValue(nullptr),
         TimeseriesMetadataValue(nullptr),
-        NextPageTokenValue(TOptional<FString>())
+        NextPageTokenValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::Log::Result
     ):
         ItemsValue(From.ItemsValue),
         TimeseriesMetadataValue(From.TimeseriesMetadataValue),
-        NextPageTokenValue(From.NextPageTokenValue)
+        NextPageTokenValue(From.NextPageTokenValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -58,6 +60,14 @@ namespace Gs2::Log::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FQueryTimeseriesResult> FQueryTimeseriesResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<TArray<TSharedPtr<Model::FTimeseriesPoint>>> FQueryTimeseriesResult::GetItems() const
     {
         if (!ItemsValue.IsValid())
@@ -79,6 +89,11 @@ namespace Gs2::Log::Result
     TOptional<FString> FQueryTimeseriesResult::GetNextPageToken() const
     {
         return NextPageTokenValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FQueryTimeseriesResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FQueryTimeseriesResult> FQueryTimeseriesResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -116,7 +131,10 @@ namespace Gs2::Log::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FQueryTimeseriesResult::ToJson() const
@@ -138,6 +156,10 @@ namespace Gs2::Log::Result
         if (NextPageTokenValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("nextPageToken"), NextPageTokenValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

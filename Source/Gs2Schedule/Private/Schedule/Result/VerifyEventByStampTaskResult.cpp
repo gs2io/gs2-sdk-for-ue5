@@ -25,7 +25,8 @@ namespace Gs2::Schedule::Result
         ScheduleEndAtValue(TOptional<int64>()),
         RepeatScheduleValue(nullptr),
         IsGlobalScheduleValue(TOptional<bool>()),
-        NewContextStackValue(TOptional<FString>())
+        NewContextStackValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -38,7 +39,8 @@ namespace Gs2::Schedule::Result
         ScheduleEndAtValue(From.ScheduleEndAtValue),
         RepeatScheduleValue(From.RepeatScheduleValue),
         IsGlobalScheduleValue(From.IsGlobalScheduleValue),
-        NewContextStackValue(From.NewContextStackValue)
+        NewContextStackValue(From.NewContextStackValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -95,6 +97,14 @@ namespace Gs2::Schedule::Result
     )
     {
         this->NewContextStackValue = NewContextStack;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FVerifyEventByStampTaskResult> FVerifyEventByStampTaskResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -177,6 +187,11 @@ namespace Gs2::Schedule::Result
         return NewContextStackValue;
     }
 
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FVerifyEventByStampTaskResult::GetMetadata() const
+    {
+        return MetadataValue;
+    }
+
     TSharedPtr<FVerifyEventByStampTaskResult> FVerifyEventByStampTaskResult::FromJson(const TSharedPtr<FJsonObject> Data)
     {
         if (Data == nullptr) {
@@ -243,7 +258,10 @@ namespace Gs2::Schedule::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FVerifyEventByStampTaskResult::ToJson() const
@@ -276,6 +294,10 @@ namespace Gs2::Schedule::Result
         if (NewContextStackValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("newContextStack"), NewContextStackValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

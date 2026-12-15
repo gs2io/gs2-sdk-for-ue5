@@ -22,7 +22,8 @@ namespace Gs2::Mission::Result
         ItemValue(nullptr),
         ChangedCompletesValue(nullptr),
         NewlyCompletedMissionTasksValue(nullptr),
-        NewContextStackValue(TOptional<FString>())
+        NewContextStackValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -32,7 +33,8 @@ namespace Gs2::Mission::Result
         ItemValue(From.ItemValue),
         ChangedCompletesValue(From.ChangedCompletesValue),
         NewlyCompletedMissionTasksValue(From.NewlyCompletedMissionTasksValue),
-        NewContextStackValue(From.NewContextStackValue)
+        NewContextStackValue(From.NewContextStackValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -68,6 +70,14 @@ namespace Gs2::Mission::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FDecreaseByStampTaskResult> FDecreaseByStampTaskResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FCounter> FDecreaseByStampTaskResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -98,6 +108,11 @@ namespace Gs2::Mission::Result
     TOptional<FString> FDecreaseByStampTaskResult::GetNewContextStack() const
     {
         return NewContextStackValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FDecreaseByStampTaskResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FDecreaseByStampTaskResult> FDecreaseByStampTaskResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -148,7 +163,10 @@ namespace Gs2::Mission::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FDecreaseByStampTaskResult::ToJson() const
@@ -179,6 +197,10 @@ namespace Gs2::Mission::Result
         if (NewContextStackValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("newContextStack"), NewContextStackValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Status.h"
 
 namespace Gs2::StateMachine::Result
@@ -24,6 +25,7 @@ namespace Gs2::StateMachine::Result
     class GS2STATEMACHINE_API FReportResult final : public TSharedFromThis<FReportResult>
     {
         TSharedPtr<Model::FStatus> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::StateMachine::Result
         ~FReportResult() = default;
 
         TSharedPtr<FReportResult> WithItem(const TSharedPtr<Model::FStatus> Item);
+        TSharedPtr<FReportResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FStatus> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FReportResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -21,7 +21,8 @@ namespace Gs2::Datastore::Result
     FPrepareDownloadOwnDataResult::FPrepareDownloadOwnDataResult():
         ItemValue(nullptr),
         FileUrlValue(TOptional<FString>()),
-        ContentLengthValue(TOptional<int64>())
+        ContentLengthValue(TOptional<int64>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::Datastore::Result
     ):
         ItemValue(From.ItemValue),
         FileUrlValue(From.FileUrlValue),
-        ContentLengthValue(From.ContentLengthValue)
+        ContentLengthValue(From.ContentLengthValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -55,6 +57,14 @@ namespace Gs2::Datastore::Result
     )
     {
         this->ContentLengthValue = ContentLength;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FPrepareDownloadOwnDataResult> FPrepareDownloadOwnDataResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -84,6 +94,11 @@ namespace Gs2::Datastore::Result
             return FString("null");
         }
         return FString::Printf(TEXT("%lld"), ContentLengthValue.GetValue());
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FPrepareDownloadOwnDataResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FPrepareDownloadOwnDataResult> FPrepareDownloadOwnDataResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -117,7 +132,10 @@ namespace Gs2::Datastore::Result
                         return TOptional(v);
                     }
                     return TOptional<int64>();
-                }() : TOptional<int64>());
+                }() : TOptional<int64>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FPrepareDownloadOwnDataResult::ToJson() const
@@ -134,6 +152,10 @@ namespace Gs2::Datastore::Result
         if (ContentLengthValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("contentLength"), FString::Printf(TEXT("%lld"), ContentLengthValue.GetValue()));
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

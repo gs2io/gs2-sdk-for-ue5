@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/CompletedQuestList.h"
 
 namespace Gs2::Quest::Result
@@ -24,6 +25,7 @@ namespace Gs2::Quest::Result
     class GS2QUEST_API FDeleteCompletedQuestListByUserIdResult final : public TSharedFromThis<FDeleteCompletedQuestListByUserIdResult>
     {
         TSharedPtr<Model::FCompletedQuestList> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Quest::Result
         ~FDeleteCompletedQuestListByUserIdResult() = default;
 
         TSharedPtr<FDeleteCompletedQuestListByUserIdResult> WithItem(const TSharedPtr<Model::FCompletedQuestList> Item);
+        TSharedPtr<FDeleteCompletedQuestListByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FCompletedQuestList> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDeleteCompletedQuestListByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

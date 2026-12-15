@@ -174,6 +174,13 @@ namespace Gs2::LoginReward::Domain::Model
         {
             return Future3->GetTask().Error();
         }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         *Result = Transaction;
         return nullptr;
     }
@@ -278,6 +285,13 @@ namespace Gs2::LoginReward::Domain::Model
         if (Future3->GetTask().IsError())
         {
             return Future3->GetTask().Error();
+        }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
         }
         *Result = Transaction;
         return nullptr;

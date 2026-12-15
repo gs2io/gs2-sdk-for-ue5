@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/SimpleInventoryModelMaster.h"
 
 namespace Gs2::Inventory::Result
@@ -24,6 +25,7 @@ namespace Gs2::Inventory::Result
     class GS2INVENTORY_API FDeleteSimpleInventoryModelMasterResult final : public TSharedFromThis<FDeleteSimpleInventoryModelMasterResult>
     {
         TSharedPtr<Model::FSimpleInventoryModelMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Inventory::Result
         ~FDeleteSimpleInventoryModelMasterResult() = default;
 
         TSharedPtr<FDeleteSimpleInventoryModelMasterResult> WithItem(const TSharedPtr<Model::FSimpleInventoryModelMaster> Item);
+        TSharedPtr<FDeleteSimpleInventoryModelMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FSimpleInventoryModelMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDeleteSimpleInventoryModelMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

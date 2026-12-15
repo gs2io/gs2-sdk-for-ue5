@@ -20,7 +20,8 @@ namespace Gs2::Stamina::Result
 {
     FRaiseMaxValueByUserIdResult::FRaiseMaxValueByUserIdResult():
         ItemValue(nullptr),
-        StaminaModelValue(nullptr)
+        StaminaModelValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Stamina::Result
         const FRaiseMaxValueByUserIdResult& From
     ):
         ItemValue(From.ItemValue),
-        StaminaModelValue(From.StaminaModelValue)
+        StaminaModelValue(From.StaminaModelValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Stamina::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FRaiseMaxValueByUserIdResult> FRaiseMaxValueByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FStamina> FRaiseMaxValueByUserIdResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -64,6 +74,11 @@ namespace Gs2::Stamina::Result
             return nullptr;
         }
         return StaminaModelValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FRaiseMaxValueByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FRaiseMaxValueByUserIdResult> FRaiseMaxValueByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -87,7 +102,10 @@ namespace Gs2::Stamina::Result
                         return nullptr;
                     }
                     return Model::FStaminaModel::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("staminaModel")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FRaiseMaxValueByUserIdResult::ToJson() const
@@ -100,6 +118,10 @@ namespace Gs2::Stamina::Result
         if (StaminaModelValue != nullptr && StaminaModelValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("staminaModel"), StaminaModelValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

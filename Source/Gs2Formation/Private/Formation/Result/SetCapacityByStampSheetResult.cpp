@@ -21,7 +21,8 @@ namespace Gs2::Formation::Result
     FSetCapacityByStampSheetResult::FSetCapacityByStampSheetResult():
         ItemValue(nullptr),
         OldValue(nullptr),
-        MoldModelValue(nullptr)
+        MoldModelValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::Formation::Result
     ):
         ItemValue(From.ItemValue),
         OldValue(From.OldValue),
-        MoldModelValue(From.MoldModelValue)
+        MoldModelValue(From.MoldModelValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -55,6 +57,14 @@ namespace Gs2::Formation::Result
     )
     {
         this->MoldModelValue = MoldModel;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FSetCapacityByStampSheetResult> FSetCapacityByStampSheetResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -83,6 +93,11 @@ namespace Gs2::Formation::Result
             return nullptr;
         }
         return MoldModelValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FSetCapacityByStampSheetResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FSetCapacityByStampSheetResult> FSetCapacityByStampSheetResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -114,7 +129,10 @@ namespace Gs2::Formation::Result
                         return nullptr;
                     }
                     return Model::FMoldModel::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("moldModel")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FSetCapacityByStampSheetResult::ToJson() const
@@ -131,6 +149,10 @@ namespace Gs2::Formation::Result
         if (MoldModelValue != nullptr && MoldModelValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("moldModel"), MoldModelValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

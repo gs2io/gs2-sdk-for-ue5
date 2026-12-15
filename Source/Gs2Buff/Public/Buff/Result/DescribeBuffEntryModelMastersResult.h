@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/BuffEntryModelMaster.h"
 
 namespace Gs2::Buff::Result
@@ -25,6 +26,7 @@ namespace Gs2::Buff::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FBuffEntryModelMaster>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Buff::Result
 
         TSharedPtr<FDescribeBuffEntryModelMastersResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FBuffEntryModelMaster>>> Items);
         TSharedPtr<FDescribeBuffEntryModelMastersResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeBuffEntryModelMastersResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FBuffEntryModelMaster>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeBuffEntryModelMastersResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -305,6 +305,13 @@ namespace Gs2::Inventory::Domain::Model
                 }
             }
         }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         *Result = ResultModel.IsValid() ? ResultModel->GetItems() : nullptr;
         return nullptr;
     }
@@ -535,6 +542,13 @@ namespace Gs2::Inventory::Domain::Model
                 Self->Signature = Domain->Signature = ResultModel->GetSignature();
             }
         }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         *Result = Domain;
         return nullptr;
     }
@@ -747,6 +761,13 @@ namespace Gs2::Inventory::Domain::Model
             {
                 Self->OverflowCount = ResultModel->GetOverflowCount();
             }
+        }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
         }
         *Result = Domain;
         return nullptr;
@@ -967,6 +988,13 @@ namespace Gs2::Inventory::Domain::Model
         } else {
             Domain = Self;
         }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         *Result = Domain;
         return nullptr;
     }
@@ -1142,6 +1170,13 @@ namespace Gs2::Inventory::Domain::Model
         } else {
             Domain = Self;
         }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         *Result = Domain;
         return nullptr;
     }
@@ -1215,6 +1250,13 @@ namespace Gs2::Inventory::Domain::Model
         }
         if (ResultModel != nullptr) {
             
+        }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
         }
         const auto Domain = Self;
         *Result = Domain;
@@ -1314,6 +1356,13 @@ namespace Gs2::Inventory::Domain::Model
                     ResultModel->GetInventory()->GetInventoryName()
                 );
             }
+        }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
         }
         const auto Domain = MakeShared<Gs2::Inventory::Domain::Model::FReferenceOfDomain>(
             Self->Gs2,

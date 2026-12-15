@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/DataObjectHistory.h"
 
 namespace Gs2::Datastore::Result
@@ -24,6 +25,7 @@ namespace Gs2::Datastore::Result
     class GS2DATASTORE_API FGetDataObjectHistoryByUserIdResult final : public TSharedFromThis<FGetDataObjectHistoryByUserIdResult>
     {
         TSharedPtr<Model::FDataObjectHistory> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Datastore::Result
         ~FGetDataObjectHistoryByUserIdResult() = default;
 
         TSharedPtr<FGetDataObjectHistoryByUserIdResult> WithItem(const TSharedPtr<Model::FDataObjectHistory> Item);
+        TSharedPtr<FGetDataObjectHistoryByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FDataObjectHistory> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetDataObjectHistoryByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

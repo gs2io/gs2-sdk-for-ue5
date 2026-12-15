@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/BlackList.h"
 
 namespace Gs2::Friend::Result
@@ -25,6 +26,7 @@ namespace Gs2::Friend::Result
     {
         TSharedPtr<Model::FBlackList> ItemValue;
         TOptional<FString> NewContextStackValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Friend::Result
 
         TSharedPtr<FRegisterBlackListByUserIdResult> WithItem(const TSharedPtr<Model::FBlackList> Item);
         TSharedPtr<FRegisterBlackListByUserIdResult> WithNewContextStack(const TOptional<FString> NewContextStack);
+        TSharedPtr<FRegisterBlackListByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FBlackList> GetItem() const;
         TOptional<FString> GetNewContextStack() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FRegisterBlackListByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

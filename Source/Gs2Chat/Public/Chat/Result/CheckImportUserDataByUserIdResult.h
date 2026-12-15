@@ -17,12 +17,14 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Chat::Result
 {
     class GS2CHAT_API FCheckImportUserDataByUserIdResult final : public TSharedFromThis<FCheckImportUserDataByUserIdResult>
     {
         TOptional<FString> UrlValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -33,8 +35,10 @@ namespace Gs2::Chat::Result
         ~FCheckImportUserDataByUserIdResult() = default;
 
         TSharedPtr<FCheckImportUserDataByUserIdResult> WithUrl(const TOptional<FString> Url);
+        TSharedPtr<FCheckImportUserDataByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<FString> GetUrl() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FCheckImportUserDataByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

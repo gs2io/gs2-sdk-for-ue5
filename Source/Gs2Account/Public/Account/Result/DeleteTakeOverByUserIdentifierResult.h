@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/TakeOver.h"
 
 namespace Gs2::Account::Result
@@ -24,6 +25,7 @@ namespace Gs2::Account::Result
     class GS2ACCOUNT_API FDeleteTakeOverByUserIdentifierResult final : public TSharedFromThis<FDeleteTakeOverByUserIdentifierResult>
     {
         TSharedPtr<Model::FTakeOver> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Account::Result
         ~FDeleteTakeOverByUserIdentifierResult() = default;
 
         TSharedPtr<FDeleteTakeOverByUserIdentifierResult> WithItem(const TSharedPtr<Model::FTakeOver> Item);
+        TSharedPtr<FDeleteTakeOverByUserIdentifierResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FTakeOver> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDeleteTakeOverByUserIdentifierResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

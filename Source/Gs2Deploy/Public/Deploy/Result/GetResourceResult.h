@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Resource.h"
 
 namespace Gs2::Deploy::Result
@@ -24,6 +25,7 @@ namespace Gs2::Deploy::Result
     class GS2DEPLOY_API FGetResourceResult final : public TSharedFromThis<FGetResourceResult>
     {
         TSharedPtr<Model::FResource> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Deploy::Result
         ~FGetResourceResult() = default;
 
         TSharedPtr<FGetResourceResult> WithItem(const TSharedPtr<Model::FResource> Item);
+        TSharedPtr<FGetResourceResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FResource> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetResourceResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

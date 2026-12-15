@@ -17,12 +17,14 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Distributor::Result
 {
     class GS2DISTRIBUTOR_API FFreezeMasterDataBySignedTimestampResult final : public TSharedFromThis<FFreezeMasterDataBySignedTimestampResult>
     {
         TOptional<FString> NewContextStackValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -33,8 +35,10 @@ namespace Gs2::Distributor::Result
         ~FFreezeMasterDataBySignedTimestampResult() = default;
 
         TSharedPtr<FFreezeMasterDataBySignedTimestampResult> WithNewContextStack(const TOptional<FString> NewContextStack);
+        TSharedPtr<FFreezeMasterDataBySignedTimestampResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<FString> GetNewContextStack() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FFreezeMasterDataBySignedTimestampResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

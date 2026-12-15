@@ -204,6 +204,12 @@
 #include "Task/Rest/ReportByUserIdTask.h"
 #include "Task/WebSocket/ReportByUserIdTask.h"
 
+// DeleteStatus
+#include "Request/DeleteStatusRequest.h"
+#include "Result/DeleteStatusResult.h"
+#include "Task/Rest/DeleteStatusTask.h"
+#include "Task/WebSocket/DeleteStatusTask.h"
+
 // DeleteStatusByUserId
 #include "Request/DeleteStatusByUserIdRequest.h"
 #include "Result/DeleteStatusByUserIdResult.h"

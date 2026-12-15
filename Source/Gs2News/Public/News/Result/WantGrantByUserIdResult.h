@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/SetCookieRequestEntry.h"
 
 namespace Gs2::News::Result
@@ -26,6 +27,7 @@ namespace Gs2::News::Result
         TSharedPtr<TArray<TSharedPtr<Model::FSetCookieRequestEntry>>> ItemsValue;
         TOptional<FString> BrowserUrlValue;
         TOptional<FString> ZipUrlValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -38,10 +40,12 @@ namespace Gs2::News::Result
         TSharedPtr<FWantGrantByUserIdResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FSetCookieRequestEntry>>> Items);
         TSharedPtr<FWantGrantByUserIdResult> WithBrowserUrl(const TOptional<FString> BrowserUrl);
         TSharedPtr<FWantGrantByUserIdResult> WithZipUrl(const TOptional<FString> ZipUrl);
+        TSharedPtr<FWantGrantByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FSetCookieRequestEntry>>> GetItems() const;
         TOptional<FString> GetBrowserUrl() const;
         TOptional<FString> GetZipUrl() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FWantGrantByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

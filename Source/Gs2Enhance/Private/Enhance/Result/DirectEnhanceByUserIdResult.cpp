@@ -28,7 +28,8 @@ namespace Gs2::Enhance::Result
         TransactionValue(TOptional<FString>()),
         TransactionResultValue(nullptr),
         AcquireExperienceValue(TOptional<int64>()),
-        BonusRateValue(TOptional<float>())
+        BonusRateValue(TOptional<float>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -44,7 +45,8 @@ namespace Gs2::Enhance::Result
         TransactionValue(From.TransactionValue),
         TransactionResultValue(From.TransactionResultValue),
         AcquireExperienceValue(From.AcquireExperienceValue),
-        BonusRateValue(From.BonusRateValue)
+        BonusRateValue(From.BonusRateValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -125,6 +127,14 @@ namespace Gs2::Enhance::Result
     )
     {
         this->BonusRateValue = BonusRate;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FDirectEnhanceByUserIdResult> FDirectEnhanceByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -222,6 +232,11 @@ namespace Gs2::Enhance::Result
         return FString::Printf(TEXT("%f"), BonusRateValue.GetValue());
     }
 
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FDirectEnhanceByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
+    }
+
     TSharedPtr<FDirectEnhanceByUserIdResult> FDirectEnhanceByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
     {
         if (Data == nullptr) {
@@ -315,7 +330,10 @@ namespace Gs2::Enhance::Result
                         return TOptional(v);
                     }
                     return TOptional<float>();
-                }() : TOptional<float>());
+                }() : TOptional<float>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FDirectEnhanceByUserIdResult::ToJson() const
@@ -360,6 +378,10 @@ namespace Gs2::Enhance::Result
         if (BonusRateValue.IsSet())
         {
             JsonRootObject->SetNumberField(TEXT("bonusRate"), BonusRateValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

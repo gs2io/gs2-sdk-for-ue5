@@ -144,6 +144,13 @@ namespace Gs2::Friend::Domain::Model
         // 新しいコンテキストスタックと、一緒に返ってきたブラックリストを覚えておく（Ez はこれらを新しい Gs2 に入れて返す）
         Self->NewContextStack = ResultModel.IsValid() && ResultModel->GetNewContextStack().IsSet() ? *ResultModel->GetNewContextStack() : FString();
         Self->NewBlackList = ResultModel.IsValid() ? ResultModel->GetItem() : nullptr;
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = Self;
 
         *Result = Domain;
@@ -210,6 +217,13 @@ namespace Gs2::Friend::Domain::Model
         // 新しいコンテキストスタックと、一緒に返ってきたブラックリストを覚えておく（Ez はこれらを新しい Gs2 に入れて返す）
         Self->NewContextStack = ResultModel.IsValid() && ResultModel->GetNewContextStack().IsSet() ? *ResultModel->GetNewContextStack() : FString();
         Self->NewBlackList = ResultModel.IsValid() ? ResultModel->GetItem() : nullptr;
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = Self;
 
         *Result = Domain;
@@ -276,6 +290,13 @@ namespace Gs2::Friend::Domain::Model
         // 新しいコンテキストスタックと、一緒に返ってきたブラックリストを覚えておく（Ez はこれらを新しい Gs2 に入れて返す）
         Self->NewContextStack = ResultModel.IsValid() && ResultModel->GetNewContextStack().IsSet() ? *ResultModel->GetNewContextStack() : FString();
         Self->NewBlackList = ResultModel.IsValid() ? ResultModel->GetItem() : nullptr;
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = Self;
 
         *Result = Domain;

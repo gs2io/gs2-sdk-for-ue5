@@ -22,7 +22,8 @@ namespace Gs2::Formation::Result
         ItemValue(nullptr),
         BodyValue(TOptional<FString>()),
         SignatureValue(TOptional<FString>()),
-        PropertyFormModelValue(nullptr)
+        PropertyFormModelValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -32,7 +33,8 @@ namespace Gs2::Formation::Result
         ItemValue(From.ItemValue),
         BodyValue(From.BodyValue),
         SignatureValue(From.SignatureValue),
-        PropertyFormModelValue(From.PropertyFormModelValue)
+        PropertyFormModelValue(From.PropertyFormModelValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -68,6 +70,14 @@ namespace Gs2::Formation::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FGetPropertyFormWithSignatureResult> FGetPropertyFormWithSignatureResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FPropertyForm> FGetPropertyFormWithSignatureResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -94,6 +104,11 @@ namespace Gs2::Formation::Result
             return nullptr;
         }
         return PropertyFormModelValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FGetPropertyFormWithSignatureResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FGetPropertyFormWithSignatureResult> FGetPropertyFormWithSignatureResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -135,7 +150,10 @@ namespace Gs2::Formation::Result
                         return nullptr;
                     }
                     return Model::FPropertyFormModel::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("propertyFormModel")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FGetPropertyFormWithSignatureResult::ToJson() const
@@ -156,6 +174,10 @@ namespace Gs2::Formation::Result
         if (PropertyFormModelValue != nullptr && PropertyFormModelValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("propertyFormModel"), PropertyFormModelValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

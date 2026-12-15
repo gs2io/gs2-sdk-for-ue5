@@ -21,7 +21,8 @@ namespace Gs2::Auth::Result
     FLoginBySignatureResult::FLoginBySignatureResult():
         TokenValue(TOptional<FString>()),
         UserIdValue(TOptional<FString>()),
-        ExpireValue(TOptional<int64>())
+        ExpireValue(TOptional<int64>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::Auth::Result
     ):
         TokenValue(From.TokenValue),
         UserIdValue(From.UserIdValue),
-        ExpireValue(From.ExpireValue)
+        ExpireValue(From.ExpireValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -58,6 +60,14 @@ namespace Gs2::Auth::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FLoginBySignatureResult> FLoginBySignatureResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TOptional<FString> FLoginBySignatureResult::GetToken() const
     {
         return TokenValue;
@@ -80,6 +90,11 @@ namespace Gs2::Auth::Result
             return FString("null");
         }
         return FString::Printf(TEXT("%lld"), ExpireValue.GetValue());
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FLoginBySignatureResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FLoginBySignatureResult> FLoginBySignatureResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -114,7 +129,10 @@ namespace Gs2::Auth::Result
                         return TOptional(v);
                     }
                     return TOptional<int64>();
-                }() : TOptional<int64>());
+                }() : TOptional<int64>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FLoginBySignatureResult::ToJson() const
@@ -131,6 +149,10 @@ namespace Gs2::Auth::Result
         if (ExpireValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("expire"), FString::Printf(TEXT("%lld"), ExpireValue.GetValue()));
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/CurrentTreeMaster.h"
 
 namespace Gs2::SkillTree::Result
@@ -24,6 +25,7 @@ namespace Gs2::SkillTree::Result
     class GS2SKILLTREE_API FUpdateCurrentTreeMasterResult final : public TSharedFromThis<FUpdateCurrentTreeMasterResult>
     {
         TSharedPtr<Model::FCurrentTreeMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::SkillTree::Result
         ~FUpdateCurrentTreeMasterResult() = default;
 
         TSharedPtr<FUpdateCurrentTreeMasterResult> WithItem(const TSharedPtr<Model::FCurrentTreeMaster> Item);
+        TSharedPtr<FUpdateCurrentTreeMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FCurrentTreeMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FUpdateCurrentTreeMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/TakeOverTypeModelMaster.h"
 
 namespace Gs2::Account::Result
@@ -25,6 +26,7 @@ namespace Gs2::Account::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FTakeOverTypeModelMaster>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Account::Result
 
         TSharedPtr<FDescribeTakeOverTypeModelMastersResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FTakeOverTypeModelMaster>>> Items);
         TSharedPtr<FDescribeTakeOverTypeModelMastersResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeTakeOverTypeModelMastersResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FTakeOverTypeModelMaster>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeTakeOverTypeModelMastersResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -21,7 +21,8 @@ namespace Gs2::JobQueue::Result
     FRunByUserIdResult::FRunByUserIdResult():
         ItemValue(nullptr),
         ResultValue(nullptr),
-        IsLastJobValue(TOptional<bool>())
+        IsLastJobValue(TOptional<bool>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::JobQueue::Result
     ):
         ItemValue(From.ItemValue),
         ResultValue(From.ResultValue),
-        IsLastJobValue(From.IsLastJobValue)
+        IsLastJobValue(From.IsLastJobValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -55,6 +57,14 @@ namespace Gs2::JobQueue::Result
     )
     {
         this->IsLastJobValue = IsLastJob;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FRunByUserIdResult> FRunByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -90,6 +100,11 @@ namespace Gs2::JobQueue::Result
         return FString(IsLastJobValue.GetValue() ? "true" : "false");
     }
 
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FRunByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
+    }
+
     TSharedPtr<FRunByUserIdResult> FRunByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
     {
         if (Data == nullptr) {
@@ -120,7 +135,10 @@ namespace Gs2::JobQueue::Result
                         return TOptional(v);
                     }
                     return TOptional<bool>();
-                }() : TOptional<bool>());
+                }() : TOptional<bool>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FRunByUserIdResult::ToJson() const
@@ -137,6 +155,10 @@ namespace Gs2::JobQueue::Result
         if (IsLastJobValue.IsSet())
         {
             JsonRootObject->SetBoolField(TEXT("isLastJob"), IsLastJobValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

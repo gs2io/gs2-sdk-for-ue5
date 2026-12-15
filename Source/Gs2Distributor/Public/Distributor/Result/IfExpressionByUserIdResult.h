@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/TransactionResult.h"
 #include "../Model/AcquireAction.h"
 
@@ -27,6 +28,7 @@ namespace Gs2::Distributor::Result
         TSharedPtr<Model::FTransactionResult> ItemValue;
         TOptional<bool> ExpressionResultValue;
         TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -39,11 +41,13 @@ namespace Gs2::Distributor::Result
         TSharedPtr<FIfExpressionByUserIdResult> WithItem(const TSharedPtr<Model::FTransactionResult> Item);
         TSharedPtr<FIfExpressionByUserIdResult> WithExpressionResult(const TOptional<bool> ExpressionResult);
         TSharedPtr<FIfExpressionByUserIdResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
+        TSharedPtr<FIfExpressionByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FTransactionResult> GetItem() const;
         TOptional<bool> GetExpressionResult() const;
         FString GetExpressionResultString() const;
         TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FIfExpressionByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

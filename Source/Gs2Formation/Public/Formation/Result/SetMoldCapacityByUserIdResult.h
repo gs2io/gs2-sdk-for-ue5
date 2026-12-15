@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Mold.h"
 #include "../Model/MoldModel.h"
 
@@ -27,6 +28,7 @@ namespace Gs2::Formation::Result
         TSharedPtr<Model::FMold> ItemValue;
         TSharedPtr<Model::FMold> OldValue;
         TSharedPtr<Model::FMoldModel> MoldModelValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -39,10 +41,12 @@ namespace Gs2::Formation::Result
         TSharedPtr<FSetMoldCapacityByUserIdResult> WithItem(const TSharedPtr<Model::FMold> Item);
         TSharedPtr<FSetMoldCapacityByUserIdResult> WithOld(const TSharedPtr<Model::FMold> Old);
         TSharedPtr<FSetMoldCapacityByUserIdResult> WithMoldModel(const TSharedPtr<Model::FMoldModel> MoldModel);
+        TSharedPtr<FSetMoldCapacityByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FMold> GetItem() const;
         TSharedPtr<Model::FMold> GetOld() const;
         TSharedPtr<Model::FMoldModel> GetMoldModel() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FSetMoldCapacityByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Stamina.h"
 
 namespace Gs2::Stamina::Result
@@ -24,6 +25,7 @@ namespace Gs2::Stamina::Result
     class GS2STAMINA_API FVerifyStaminaRecoverIntervalMinutesByUserIdResult final : public TSharedFromThis<FVerifyStaminaRecoverIntervalMinutesByUserIdResult>
     {
         TSharedPtr<Model::FStamina> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Stamina::Result
         ~FVerifyStaminaRecoverIntervalMinutesByUserIdResult() = default;
 
         TSharedPtr<FVerifyStaminaRecoverIntervalMinutesByUserIdResult> WithItem(const TSharedPtr<Model::FStamina> Item);
+        TSharedPtr<FVerifyStaminaRecoverIntervalMinutesByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FStamina> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FVerifyStaminaRecoverIntervalMinutesByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

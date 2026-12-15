@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/PostBan.h"
 
 namespace Gs2::Chat::Result
@@ -25,6 +26,7 @@ namespace Gs2::Chat::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FPostBan>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Chat::Result
 
         TSharedPtr<FDescribePostBansResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FPostBan>>> Items);
         TSharedPtr<FDescribePostBansResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribePostBansResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FPostBan>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribePostBansResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

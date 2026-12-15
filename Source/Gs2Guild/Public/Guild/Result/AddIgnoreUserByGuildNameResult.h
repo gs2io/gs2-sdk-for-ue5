@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/IgnoreUser.h"
 #include "../Model/Guild.h"
 
@@ -26,6 +27,7 @@ namespace Gs2::Guild::Result
     {
         TSharedPtr<Model::FIgnoreUser> ItemValue;
         TSharedPtr<Model::FGuild> GuildValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -37,9 +39,11 @@ namespace Gs2::Guild::Result
 
         TSharedPtr<FAddIgnoreUserByGuildNameResult> WithItem(const TSharedPtr<Model::FIgnoreUser> Item);
         TSharedPtr<FAddIgnoreUserByGuildNameResult> WithGuild(const TSharedPtr<Model::FGuild> Guild);
+        TSharedPtr<FAddIgnoreUserByGuildNameResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FIgnoreUser> GetItem() const;
         TSharedPtr<Model::FGuild> GetGuild() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FAddIgnoreUserByGuildNameResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

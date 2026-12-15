@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/RandomDisplayItem.h"
 #include "Gs2Core/Public/Core/Model/TransactionResult.h"
 
@@ -32,6 +33,7 @@ namespace Gs2::Showcase::Result
         TOptional<bool> AtomicCommitValue;
         TOptional<FString> TransactionValue;
         TSharedPtr<Gs2::Core::Model::FTransactionResult> TransactionResultValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -49,6 +51,7 @@ namespace Gs2::Showcase::Result
         TSharedPtr<FRandomShowcaseBuyResult> WithAtomicCommit(const TOptional<bool> AtomicCommit);
         TSharedPtr<FRandomShowcaseBuyResult> WithTransaction(const TOptional<FString> Transaction);
         TSharedPtr<FRandomShowcaseBuyResult> WithTransactionResult(const TSharedPtr<Gs2::Core::Model::FTransactionResult> TransactionResult);
+        TSharedPtr<FRandomShowcaseBuyResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FRandomDisplayItem> GetItem() const;
         TOptional<FString> GetTransactionId() const;
@@ -60,6 +63,7 @@ namespace Gs2::Showcase::Result
         FString GetAtomicCommitString() const;
         TOptional<FString> GetTransaction() const;
         TSharedPtr<Gs2::Core::Model::FTransactionResult> GetTransactionResult() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FRandomShowcaseBuyResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

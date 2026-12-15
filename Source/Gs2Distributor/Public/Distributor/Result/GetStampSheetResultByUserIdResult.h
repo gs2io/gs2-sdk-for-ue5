@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/StampSheetResult.h"
 
 namespace Gs2::Distributor::Result
@@ -24,6 +25,7 @@ namespace Gs2::Distributor::Result
     class GS2DISTRIBUTOR_API FGetStampSheetResultByUserIdResult final : public TSharedFromThis<FGetStampSheetResultByUserIdResult>
     {
         TSharedPtr<Model::FStampSheetResult> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Distributor::Result
         ~FGetStampSheetResultByUserIdResult() = default;
 
         TSharedPtr<FGetStampSheetResultByUserIdResult> WithItem(const TSharedPtr<Model::FStampSheetResult> Item);
+        TSharedPtr<FGetStampSheetResultByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FStampSheetResult> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetStampSheetResultByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

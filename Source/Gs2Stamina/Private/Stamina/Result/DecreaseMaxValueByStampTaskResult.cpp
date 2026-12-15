@@ -21,7 +21,8 @@ namespace Gs2::Stamina::Result
     FDecreaseMaxValueByStampTaskResult::FDecreaseMaxValueByStampTaskResult():
         ItemValue(nullptr),
         StaminaModelValue(nullptr),
-        NewContextStackValue(TOptional<FString>())
+        NewContextStackValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::Stamina::Result
     ):
         ItemValue(From.ItemValue),
         StaminaModelValue(From.StaminaModelValue),
-        NewContextStackValue(From.NewContextStackValue)
+        NewContextStackValue(From.NewContextStackValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -58,6 +60,14 @@ namespace Gs2::Stamina::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FDecreaseMaxValueByStampTaskResult> FDecreaseMaxValueByStampTaskResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FStamina> FDecreaseMaxValueByStampTaskResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -79,6 +89,11 @@ namespace Gs2::Stamina::Result
     TOptional<FString> FDecreaseMaxValueByStampTaskResult::GetNewContextStack() const
     {
         return NewContextStackValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FDecreaseMaxValueByStampTaskResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FDecreaseMaxValueByStampTaskResult> FDecreaseMaxValueByStampTaskResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -111,7 +126,10 @@ namespace Gs2::Stamina::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FDecreaseMaxValueByStampTaskResult::ToJson() const
@@ -128,6 +146,10 @@ namespace Gs2::Stamina::Result
         if (NewContextStackValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("newContextStack"), NewContextStackValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

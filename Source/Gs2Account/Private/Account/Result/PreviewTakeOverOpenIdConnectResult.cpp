@@ -22,7 +22,8 @@ namespace Gs2::Account::Result
         ItemValue(nullptr),
         BanStatusesValue(nullptr),
         TokenValue(TOptional<FString>()),
-        ExpireValue(TOptional<int64>())
+        ExpireValue(TOptional<int64>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -32,7 +33,8 @@ namespace Gs2::Account::Result
         ItemValue(From.ItemValue),
         BanStatusesValue(From.BanStatusesValue),
         TokenValue(From.TokenValue),
-        ExpireValue(From.ExpireValue)
+        ExpireValue(From.ExpireValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -65,6 +67,14 @@ namespace Gs2::Account::Result
     )
     {
         this->ExpireValue = Expire;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FPreviewTakeOverOpenIdConnectResult> FPreviewTakeOverOpenIdConnectResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -103,6 +113,11 @@ namespace Gs2::Account::Result
             return FString("null");
         }
         return FString::Printf(TEXT("%lld"), ExpireValue.GetValue());
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FPreviewTakeOverOpenIdConnectResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FPreviewTakeOverOpenIdConnectResult> FPreviewTakeOverOpenIdConnectResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -149,7 +164,10 @@ namespace Gs2::Account::Result
                         return TOptional(v);
                     }
                     return TOptional<int64>();
-                }() : TOptional<int64>());
+                }() : TOptional<int64>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FPreviewTakeOverOpenIdConnectResult::ToJson() const
@@ -175,6 +193,10 @@ namespace Gs2::Account::Result
         if (ExpireValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("expire"), FString::Printf(TEXT("%lld"), ExpireValue.GetValue()));
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Stage.h"
 #include "../Model/Microservice.h"
 
@@ -27,6 +28,7 @@ namespace Gs2::Freeze::Result
         TSharedPtr<Model::FStage> ItemValue;
         TSharedPtr<TArray<TSharedPtr<Model::FMicroservice>>> SourceValue;
         TSharedPtr<TArray<TSharedPtr<Model::FMicroservice>>> CurrentValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -39,10 +41,12 @@ namespace Gs2::Freeze::Result
         TSharedPtr<FGetStageResult> WithItem(const TSharedPtr<Model::FStage> Item);
         TSharedPtr<FGetStageResult> WithSource(const TSharedPtr<TArray<TSharedPtr<Model::FMicroservice>>> Source);
         TSharedPtr<FGetStageResult> WithCurrent(const TSharedPtr<TArray<TSharedPtr<Model::FMicroservice>>> Current);
+        TSharedPtr<FGetStageResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FStage> GetItem() const;
         TSharedPtr<TArray<TSharedPtr<Model::FMicroservice>>> GetSource() const;
         TSharedPtr<TArray<TSharedPtr<Model::FMicroservice>>> GetCurrent() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetStageResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

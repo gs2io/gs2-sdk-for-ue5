@@ -23,7 +23,8 @@ namespace Gs2::Inventory::Result
         ItemModelValue(nullptr),
         InventoryValue(nullptr),
         BodyValue(TOptional<FString>()),
-        SignatureValue(TOptional<FString>())
+        SignatureValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -34,7 +35,8 @@ namespace Gs2::Inventory::Result
         ItemModelValue(From.ItemModelValue),
         InventoryValue(From.InventoryValue),
         BodyValue(From.BodyValue),
-        SignatureValue(From.SignatureValue)
+        SignatureValue(From.SignatureValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -78,6 +80,14 @@ namespace Gs2::Inventory::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FGetItemWithSignatureResult> FGetItemWithSignatureResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<TArray<TSharedPtr<Model::FItemSet>>> FGetItemWithSignatureResult::GetItems() const
     {
         if (!ItemsValue.IsValid())
@@ -113,6 +123,11 @@ namespace Gs2::Inventory::Result
     TOptional<FString> FGetItemWithSignatureResult::GetSignature() const
     {
         return SignatureValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FGetItemWithSignatureResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FGetItemWithSignatureResult> FGetItemWithSignatureResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -167,7 +182,10 @@ namespace Gs2::Inventory::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FGetItemWithSignatureResult::ToJson() const
@@ -197,6 +215,10 @@ namespace Gs2::Inventory::Result
         if (SignatureValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("signature"), SignatureValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

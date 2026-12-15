@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/MatchSession.h"
 
 namespace Gs2::SeasonRating::Result
@@ -24,6 +25,7 @@ namespace Gs2::SeasonRating::Result
     class GS2SEASONRATING_API FDeleteMatchSessionResult final : public TSharedFromThis<FDeleteMatchSessionResult>
     {
         TSharedPtr<Model::FMatchSession> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::SeasonRating::Result
         ~FDeleteMatchSessionResult() = default;
 
         TSharedPtr<FDeleteMatchSessionResult> WithItem(const TSharedPtr<Model::FMatchSession> Item);
+        TSharedPtr<FDeleteMatchSessionResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FMatchSession> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDeleteMatchSessionResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

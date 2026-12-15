@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/ReceiveMemberRequest.h"
 
 namespace Gs2::Guild::Result
@@ -24,6 +25,7 @@ namespace Gs2::Guild::Result
     class GS2GUILD_API FGetReceiveRequestResult final : public TSharedFromThis<FGetReceiveRequestResult>
     {
         TSharedPtr<Model::FReceiveMemberRequest> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Guild::Result
         ~FGetReceiveRequestResult() = default;
 
         TSharedPtr<FGetReceiveRequestResult> WithItem(const TSharedPtr<Model::FReceiveMemberRequest> Item);
+        TSharedPtr<FGetReceiveRequestResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FReceiveMemberRequest> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetReceiveRequestResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

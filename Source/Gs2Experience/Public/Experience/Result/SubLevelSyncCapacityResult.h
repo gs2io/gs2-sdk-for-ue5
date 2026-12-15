@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/LevelSync.h"
 #include "../Model/ExperienceModel.h"
 #include "../Model/AcquireAction.h"
@@ -28,6 +29,7 @@ namespace Gs2::Experience::Result
         TSharedPtr<Model::FLevelSync> ItemValue;
         TSharedPtr<Model::FExperienceModel> ExperienceModelValue;
         TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -40,10 +42,12 @@ namespace Gs2::Experience::Result
         TSharedPtr<FSubLevelSyncCapacityResult> WithItem(const TSharedPtr<Model::FLevelSync> Item);
         TSharedPtr<FSubLevelSyncCapacityResult> WithExperienceModel(const TSharedPtr<Model::FExperienceModel> ExperienceModel);
         TSharedPtr<FSubLevelSyncCapacityResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
+        TSharedPtr<FSubLevelSyncCapacityResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FLevelSync> GetItem() const;
         TSharedPtr<Model::FExperienceModel> GetExperienceModel() const;
         TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FSubLevelSyncCapacityResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

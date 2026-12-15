@@ -106,6 +106,26 @@ namespace Gs2::UE5::StateMachine::Domain::Model
             TOptional<TArray<TSharedPtr<Gs2::UE5::StateMachine::Model::FEzEvent>>> Events = TOptional<TArray<TSharedPtr<Gs2::UE5::StateMachine::Model::FEzEvent>>>()
         );
 
+        class EZGS2_API FDeleteTask :
+            public Gs2::Core::Util::TGs2Future<Gs2::UE5::StateMachine::Domain::Model::FEzStatusGameSessionDomain>,
+            public TSharedFromThis<FDeleteTask>
+        {
+            TSharedPtr<FEzStatusGameSessionDomain> Self;
+
+        public:
+            explicit FDeleteTask(
+                TSharedPtr<FEzStatusGameSessionDomain> Self
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::UE5::StateMachine::Domain::Model::FEzStatusGameSessionDomain>> Result
+            ) override;
+        };
+        friend FDeleteTask;
+
+        TSharedPtr<FAsyncTask<FDeleteTask>> Delete(
+        );
+
         class EZGS2_API FExitTask :
             public Gs2::Core::Util::TGs2Future<Gs2::UE5::StateMachine::Domain::Model::FEzStatusGameSessionDomain>,
             public TSharedFromThis<FExitTask>

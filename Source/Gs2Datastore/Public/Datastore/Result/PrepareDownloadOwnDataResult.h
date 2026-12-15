@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/DataObject.h"
 
 namespace Gs2::Datastore::Result
@@ -26,6 +27,7 @@ namespace Gs2::Datastore::Result
         TSharedPtr<Model::FDataObject> ItemValue;
         TOptional<FString> FileUrlValue;
         TOptional<int64> ContentLengthValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -38,11 +40,13 @@ namespace Gs2::Datastore::Result
         TSharedPtr<FPrepareDownloadOwnDataResult> WithItem(const TSharedPtr<Model::FDataObject> Item);
         TSharedPtr<FPrepareDownloadOwnDataResult> WithFileUrl(const TOptional<FString> FileUrl);
         TSharedPtr<FPrepareDownloadOwnDataResult> WithContentLength(const TOptional<int64> ContentLength);
+        TSharedPtr<FPrepareDownloadOwnDataResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FDataObject> GetItem() const;
         TOptional<FString> GetFileUrl() const;
         TOptional<int64> GetContentLength() const;
         FString GetContentLengthString() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FPrepareDownloadOwnDataResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

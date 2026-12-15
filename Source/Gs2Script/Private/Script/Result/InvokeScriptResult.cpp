@@ -27,7 +27,8 @@ namespace Gs2::Script::Result
         TransactionResultValue(nullptr),
         ExecuteTimeValue(TOptional<int32>()),
         ChargedValue(TOptional<int32>()),
-        OutputValue(nullptr)
+        OutputValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -42,7 +43,8 @@ namespace Gs2::Script::Result
         TransactionResultValue(From.TransactionResultValue),
         ExecuteTimeValue(From.ExecuteTimeValue),
         ChargedValue(From.ChargedValue),
-        OutputValue(From.OutputValue)
+        OutputValue(From.OutputValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -115,6 +117,14 @@ namespace Gs2::Script::Result
     )
     {
         this->OutputValue = Output;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FInvokeScriptResult> FInvokeScriptResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -215,6 +225,11 @@ namespace Gs2::Script::Result
         return OutputValue;
     }
 
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FInvokeScriptResult::GetMetadata() const
+    {
+        return MetadataValue;
+    }
+
     TSharedPtr<FInvokeScriptResult> FInvokeScriptResult::FromJson(const TSharedPtr<FJsonObject> Data)
     {
         if (Data == nullptr) {
@@ -302,7 +317,10 @@ namespace Gs2::Script::Result
                         v->Add(JsonObjectValue->AsString());
                     }
                     return v;
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FInvokeScriptResult::ToJson() const
@@ -348,6 +366,10 @@ namespace Gs2::Script::Result
                 v.Add(MakeShared<FJsonValueString>(JsonObjectValue));
             }
             JsonRootObject->SetArrayField(TEXT("output"), v);
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

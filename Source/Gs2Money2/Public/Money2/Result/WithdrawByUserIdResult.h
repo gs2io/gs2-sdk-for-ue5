@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Wallet.h"
 #include "../Model/DepositTransaction.h"
 #include "../Model/AcquireAction.h"
@@ -28,6 +29,7 @@ namespace Gs2::Money2::Result
         TSharedPtr<Model::FWallet> ItemValue;
         TSharedPtr<TArray<TSharedPtr<Model::FDepositTransaction>>> WithdrawTransactionsValue;
         TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -40,10 +42,12 @@ namespace Gs2::Money2::Result
         TSharedPtr<FWithdrawByUserIdResult> WithItem(const TSharedPtr<Model::FWallet> Item);
         TSharedPtr<FWithdrawByUserIdResult> WithWithdrawTransactions(const TSharedPtr<TArray<TSharedPtr<Model::FDepositTransaction>>> WithdrawTransactions);
         TSharedPtr<FWithdrawByUserIdResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
+        TSharedPtr<FWithdrawByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FWallet> GetItem() const;
         TSharedPtr<TArray<TSharedPtr<Model::FDepositTransaction>>> GetWithdrawTransactions() const;
         TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FWithdrawByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

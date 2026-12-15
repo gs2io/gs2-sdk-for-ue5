@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/SimpleItem.h"
 #include "../Model/SimpleItemModel.h"
 
@@ -28,6 +29,7 @@ namespace Gs2::Inventory::Result
         TSharedPtr<Model::FSimpleItemModel> SimpleItemModelValue;
         TOptional<FString> BodyValue;
         TOptional<FString> SignatureValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -41,11 +43,13 @@ namespace Gs2::Inventory::Result
         TSharedPtr<FGetSimpleItemWithSignatureResult> WithSimpleItemModel(const TSharedPtr<Model::FSimpleItemModel> SimpleItemModel);
         TSharedPtr<FGetSimpleItemWithSignatureResult> WithBody(const TOptional<FString> Body);
         TSharedPtr<FGetSimpleItemWithSignatureResult> WithSignature(const TOptional<FString> Signature);
+        TSharedPtr<FGetSimpleItemWithSignatureResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FSimpleItem> GetItem() const;
         TSharedPtr<Model::FSimpleItemModel> GetSimpleItemModel() const;
         TOptional<FString> GetBody() const;
         TOptional<FString> GetSignature() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetSimpleItemWithSignatureResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

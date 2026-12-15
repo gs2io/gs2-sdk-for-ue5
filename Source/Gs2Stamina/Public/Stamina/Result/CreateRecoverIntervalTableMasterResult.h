@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/RecoverIntervalTableMaster.h"
 
 namespace Gs2::Stamina::Result
@@ -24,6 +25,7 @@ namespace Gs2::Stamina::Result
     class GS2STAMINA_API FCreateRecoverIntervalTableMasterResult final : public TSharedFromThis<FCreateRecoverIntervalTableMasterResult>
     {
         TSharedPtr<Model::FRecoverIntervalTableMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Stamina::Result
         ~FCreateRecoverIntervalTableMasterResult() = default;
 
         TSharedPtr<FCreateRecoverIntervalTableMasterResult> WithItem(const TSharedPtr<Model::FRecoverIntervalTableMaster> Item);
+        TSharedPtr<FCreateRecoverIntervalTableMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FRecoverIntervalTableMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FCreateRecoverIntervalTableMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

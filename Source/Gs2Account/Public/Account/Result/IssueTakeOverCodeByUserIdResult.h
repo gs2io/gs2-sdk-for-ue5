@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/TakeOver.h"
 
 namespace Gs2::Account::Result
@@ -25,6 +26,7 @@ namespace Gs2::Account::Result
     {
         TSharedPtr<Model::FTakeOver> ItemValue;
         TOptional<FString> PasswordValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Account::Result
 
         TSharedPtr<FIssueTakeOverCodeByUserIdResult> WithItem(const TSharedPtr<Model::FTakeOver> Item);
         TSharedPtr<FIssueTakeOverCodeByUserIdResult> WithPassword(const TOptional<FString> Password);
+        TSharedPtr<FIssueTakeOverCodeByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FTakeOver> GetItem() const;
         TOptional<FString> GetPassword() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FIssueTakeOverCodeByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

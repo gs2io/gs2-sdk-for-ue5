@@ -19,14 +19,16 @@
 namespace Gs2::Realtime::Result
 {
     FNowResult::FNowResult():
-        TimestampValue(TOptional<int64>())
+        TimestampValue(TOptional<int64>()),
+        MetadataValue(nullptr)
     {
     }
 
     FNowResult::FNowResult(
         const FNowResult& From
     ):
-        TimestampValue(From.TimestampValue)
+        TimestampValue(From.TimestampValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -35,6 +37,14 @@ namespace Gs2::Realtime::Result
     )
     {
         this->TimestampValue = Timestamp;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FNowResult> FNowResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -52,6 +62,11 @@ namespace Gs2::Realtime::Result
         return FString::Printf(TEXT("%lld"), TimestampValue.GetValue());
     }
 
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FNowResult::GetMetadata() const
+    {
+        return MetadataValue;
+    }
+
     TSharedPtr<FNowResult> FNowResult::FromJson(const TSharedPtr<FJsonObject> Data)
     {
         if (Data == nullptr) {
@@ -66,7 +81,10 @@ namespace Gs2::Realtime::Result
                         return TOptional(v);
                     }
                     return TOptional<int64>();
-                }() : TOptional<int64>());
+                }() : TOptional<int64>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FNowResult::ToJson() const
@@ -75,6 +93,10 @@ namespace Gs2::Realtime::Result
         if (TimestampValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("timestamp"), FString::Printf(TEXT("%lld"), TimestampValue.GetValue()));
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

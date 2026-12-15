@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/LevelSync.h"
 #include "../Model/ExperienceModel.h"
 
@@ -26,6 +27,7 @@ namespace Gs2::Experience::Result
     {
         TSharedPtr<Model::FLevelSync> ItemValue;
         TSharedPtr<Model::FExperienceModel> ExperienceModelValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -37,9 +39,11 @@ namespace Gs2::Experience::Result
 
         TSharedPtr<FGetLevelSyncResult> WithItem(const TSharedPtr<Model::FLevelSync> Item);
         TSharedPtr<FGetLevelSyncResult> WithExperienceModel(const TSharedPtr<Model::FExperienceModel> ExperienceModel);
+        TSharedPtr<FGetLevelSyncResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FLevelSync> GetItem() const;
         TSharedPtr<Model::FExperienceModel> GetExperienceModel() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetLevelSyncResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

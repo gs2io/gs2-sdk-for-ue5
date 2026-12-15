@@ -17,12 +17,14 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::SerialKey::Result
 {
     class GS2SERIALKEY_API FDownloadSerialCodesResult final : public TSharedFromThis<FDownloadSerialCodesResult>
     {
         TOptional<FString> UrlValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -33,8 +35,10 @@ namespace Gs2::SerialKey::Result
         ~FDownloadSerialCodesResult() = default;
 
         TSharedPtr<FDownloadSerialCodesResult> WithUrl(const TOptional<FString> Url);
+        TSharedPtr<FDownloadSerialCodesResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<FString> GetUrl() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDownloadSerialCodesResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

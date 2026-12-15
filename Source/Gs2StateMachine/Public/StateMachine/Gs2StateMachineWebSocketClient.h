@@ -74,6 +74,8 @@
 #include "Task/WebSocket/ReportTask.h"
 #include "Request/ReportByUserIdRequest.h"
 #include "Task/WebSocket/ReportByUserIdTask.h"
+#include "Request/DeleteStatusRequest.h"
+#include "Task/WebSocket/DeleteStatusTask.h"
 #include "Request/DeleteStatusByUserIdRequest.h"
 #include "Task/WebSocket/DeleteStatusByUserIdTask.h"
 #include "Request/ExitStateMachineRequest.h"
@@ -202,6 +204,10 @@ namespace Gs2::StateMachine
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FReportByUserIdTask>> ReportByUserId(
             const Request::FReportByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteStatusTask>> DeleteStatus(
+            const Request::FDeleteStatusRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteStatusByUserIdTask>> DeleteStatusByUserId(

@@ -17,12 +17,14 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Inventory::Result
 {
     class GS2INVENTORY_API FGetServiceVersionResult final : public TSharedFromThis<FGetServiceVersionResult>
     {
         TOptional<FString> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -33,8 +35,10 @@ namespace Gs2::Inventory::Result
         ~FGetServiceVersionResult() = default;
 
         TSharedPtr<FGetServiceVersionResult> WithItem(const TOptional<FString> Item);
+        TSharedPtr<FGetServiceVersionResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<FString> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetServiceVersionResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

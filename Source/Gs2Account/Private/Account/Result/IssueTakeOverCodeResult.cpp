@@ -20,7 +20,8 @@ namespace Gs2::Account::Result
 {
     FIssueTakeOverCodeResult::FIssueTakeOverCodeResult():
         ItemValue(nullptr),
-        PasswordValue(TOptional<FString>())
+        PasswordValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Account::Result
         const FIssueTakeOverCodeResult& From
     ):
         ItemValue(From.ItemValue),
-        PasswordValue(From.PasswordValue)
+        PasswordValue(From.PasswordValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Account::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FIssueTakeOverCodeResult> FIssueTakeOverCodeResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FTakeOver> FIssueTakeOverCodeResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -60,6 +70,11 @@ namespace Gs2::Account::Result
     TOptional<FString> FIssueTakeOverCodeResult::GetPassword() const
     {
         return PasswordValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FIssueTakeOverCodeResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FIssueTakeOverCodeResult> FIssueTakeOverCodeResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -84,7 +99,10 @@ namespace Gs2::Account::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FIssueTakeOverCodeResult::ToJson() const
@@ -97,6 +115,10 @@ namespace Gs2::Account::Result
         if (PasswordValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("password"), PasswordValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

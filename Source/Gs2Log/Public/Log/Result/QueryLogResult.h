@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/LogEntry.h"
 
 namespace Gs2::Log::Result
@@ -26,6 +27,7 @@ namespace Gs2::Log::Result
         TSharedPtr<TArray<TSharedPtr<Model::FLogEntry>>> ItemsValue;
         TOptional<int32> TotalEntryCountValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -38,11 +40,13 @@ namespace Gs2::Log::Result
         TSharedPtr<FQueryLogResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FLogEntry>>> Items);
         TSharedPtr<FQueryLogResult> WithTotalEntryCount(const TOptional<int32> TotalEntryCount);
         TSharedPtr<FQueryLogResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FQueryLogResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FLogEntry>>> GetItems() const;
         TOptional<int32> GetTotalEntryCount() const;
         FString GetTotalEntryCountString() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FQueryLogResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

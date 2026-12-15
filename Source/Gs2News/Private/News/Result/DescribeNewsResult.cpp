@@ -21,7 +21,8 @@ namespace Gs2::News::Result
     FDescribeNewsResult::FDescribeNewsResult():
         ItemsValue(nullptr),
         ContentHashValue(TOptional<FString>()),
-        TemplateHashValue(TOptional<FString>())
+        TemplateHashValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::News::Result
     ):
         ItemsValue(From.ItemsValue),
         ContentHashValue(From.ContentHashValue),
-        TemplateHashValue(From.TemplateHashValue)
+        TemplateHashValue(From.TemplateHashValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -58,6 +60,14 @@ namespace Gs2::News::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FDescribeNewsResult> FDescribeNewsResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<TArray<TSharedPtr<Model::FNews>>> FDescribeNewsResult::GetItems() const
     {
         if (!ItemsValue.IsValid())
@@ -75,6 +85,11 @@ namespace Gs2::News::Result
     TOptional<FString> FDescribeNewsResult::GetTemplateHash() const
     {
         return TemplateHashValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FDescribeNewsResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FDescribeNewsResult> FDescribeNewsResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -113,7 +128,10 @@ namespace Gs2::News::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FDescribeNewsResult::ToJson() const
@@ -135,6 +153,10 @@ namespace Gs2::News::Result
         if (TemplateHashValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("templateHash"), TemplateHashValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

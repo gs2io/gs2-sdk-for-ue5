@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/CurrentMessageMaster.h"
 
 namespace Gs2::Inbox::Result
@@ -24,6 +25,7 @@ namespace Gs2::Inbox::Result
     class GS2INBOX_API FUpdateCurrentMessageMasterFromGitHubResult final : public TSharedFromThis<FUpdateCurrentMessageMasterFromGitHubResult>
     {
         TSharedPtr<Model::FCurrentMessageMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Inbox::Result
         ~FUpdateCurrentMessageMasterFromGitHubResult() = default;
 
         TSharedPtr<FUpdateCurrentMessageMasterFromGitHubResult> WithItem(const TSharedPtr<Model::FCurrentMessageMaster> Item);
+        TSharedPtr<FUpdateCurrentMessageMasterFromGitHubResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FCurrentMessageMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FUpdateCurrentMessageMasterFromGitHubResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

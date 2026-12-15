@@ -37,6 +37,7 @@ namespace Gs2::StateMachine::Model
         TSharedPtr<FScriptSetting> PassScriptValue;
         TSharedPtr<FScriptSetting> ErrorScriptValue;
         TOptional<int64> LowestStateMachineVersionValue;
+        TOptional<bool> AllowDeleteStatusValue;
         TSharedPtr<FLogSetting> LogSettingValue;
         TOptional<int64> CreatedAtValue;
         TOptional<int64> UpdatedAtValue;
@@ -59,6 +60,7 @@ namespace Gs2::StateMachine::Model
         TSharedPtr<FNamespace> WithPassScript(const TSharedPtr<FScriptSetting> PassScript);
         TSharedPtr<FNamespace> WithErrorScript(const TSharedPtr<FScriptSetting> ErrorScript);
         TSharedPtr<FNamespace> WithLowestStateMachineVersion(const TOptional<int64> LowestStateMachineVersion);
+        TSharedPtr<FNamespace> WithAllowDeleteStatus(const TOptional<bool> AllowDeleteStatus);
         TSharedPtr<FNamespace> WithLogSetting(const TSharedPtr<FLogSetting> LogSetting);
         TSharedPtr<FNamespace> WithCreatedAt(const TOptional<int64> CreatedAt);
         TSharedPtr<FNamespace> WithUpdatedAt(const TOptional<int64> UpdatedAt);
@@ -75,6 +77,8 @@ namespace Gs2::StateMachine::Model
         TSharedPtr<FScriptSetting> GetErrorScript() const;
         TOptional<int64> GetLowestStateMachineVersion() const;
         FString GetLowestStateMachineVersionString() const;
+        TOptional<bool> GetAllowDeleteStatus() const;
+        FString GetAllowDeleteStatusString() const;
         TSharedPtr<FLogSetting> GetLogSetting() const;
         TOptional<int64> GetCreatedAt() const;
         FString GetCreatedAtString() const;

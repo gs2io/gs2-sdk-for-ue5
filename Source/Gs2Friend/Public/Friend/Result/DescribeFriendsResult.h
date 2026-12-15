@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/FriendUser.h"
 
 namespace Gs2::Friend::Result
@@ -25,6 +26,7 @@ namespace Gs2::Friend::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FFriendUser>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Friend::Result
 
         TSharedPtr<FDescribeFriendsResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FFriendUser>>> Items);
         TSharedPtr<FDescribeFriendsResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeFriendsResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FFriendUser>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeFriendsResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

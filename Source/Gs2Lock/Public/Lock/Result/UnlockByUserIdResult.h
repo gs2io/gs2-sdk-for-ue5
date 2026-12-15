@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Mutex.h"
 
 namespace Gs2::Lock::Result
@@ -24,6 +25,7 @@ namespace Gs2::Lock::Result
     class GS2LOCK_API FUnlockByUserIdResult final : public TSharedFromThis<FUnlockByUserIdResult>
     {
         TSharedPtr<Model::FMutex> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Lock::Result
         ~FUnlockByUserIdResult() = default;
 
         TSharedPtr<FUnlockByUserIdResult> WithItem(const TSharedPtr<Model::FMutex> Item);
+        TSharedPtr<FUnlockByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FMutex> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FUnlockByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

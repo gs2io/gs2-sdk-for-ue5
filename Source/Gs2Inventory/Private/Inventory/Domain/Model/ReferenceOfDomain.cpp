@@ -210,6 +210,13 @@ namespace Gs2::Inventory::Domain::Model
                 );
             }
         }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         *Result = nullptr;
         if (ResultModel.IsValid() && ResultModel->GetItem().IsSet())
         {
@@ -331,6 +338,13 @@ namespace Gs2::Inventory::Domain::Model
             TOptional<int32>(),
             MakeShared<Gs2::Inventory::Model::FReferenceOf>()->WithName(Request->GetReferenceOf())
         );
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
         auto Domain = MakeShared<FReferenceOfDomain>(
             Self->Gs2,
             Self->Service,
@@ -429,6 +443,13 @@ namespace Gs2::Inventory::Domain::Model
                 );
                 Self->Gs2->Cache->Delete(Gs2::Inventory::Model::FInventory::TypeName, ParentKey, Key);
             }
+        }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
         }
         auto Domain = MakeShared<FReferenceOfDomain>(
             Self->Gs2,

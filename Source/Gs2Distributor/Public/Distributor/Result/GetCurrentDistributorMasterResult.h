@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/CurrentDistributorMaster.h"
 
 namespace Gs2::Distributor::Result
@@ -24,6 +25,7 @@ namespace Gs2::Distributor::Result
     class GS2DISTRIBUTOR_API FGetCurrentDistributorMasterResult final : public TSharedFromThis<FGetCurrentDistributorMasterResult>
     {
         TSharedPtr<Model::FCurrentDistributorMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Distributor::Result
         ~FGetCurrentDistributorMasterResult() = default;
 
         TSharedPtr<FGetCurrentDistributorMasterResult> WithItem(const TSharedPtr<Model::FCurrentDistributorMaster> Item);
+        TSharedPtr<FGetCurrentDistributorMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FCurrentDistributorMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetCurrentDistributorMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

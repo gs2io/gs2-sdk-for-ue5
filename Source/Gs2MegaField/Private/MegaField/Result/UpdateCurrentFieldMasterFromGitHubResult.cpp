@@ -19,14 +19,16 @@
 namespace Gs2::MegaField::Result
 {
     FUpdateCurrentFieldMasterFromGitHubResult::FUpdateCurrentFieldMasterFromGitHubResult():
-        ItemValue(nullptr)
+        ItemValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
     FUpdateCurrentFieldMasterFromGitHubResult::FUpdateCurrentFieldMasterFromGitHubResult(
         const FUpdateCurrentFieldMasterFromGitHubResult& From
     ):
-        ItemValue(From.ItemValue)
+        ItemValue(From.ItemValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -38,6 +40,14 @@ namespace Gs2::MegaField::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FUpdateCurrentFieldMasterFromGitHubResult> FUpdateCurrentFieldMasterFromGitHubResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FCurrentFieldMaster> FUpdateCurrentFieldMasterFromGitHubResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -45,6 +55,11 @@ namespace Gs2::MegaField::Result
             return nullptr;
         }
         return ItemValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FUpdateCurrentFieldMasterFromGitHubResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FUpdateCurrentFieldMasterFromGitHubResult> FUpdateCurrentFieldMasterFromGitHubResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -60,7 +75,10 @@ namespace Gs2::MegaField::Result
                         return nullptr;
                     }
                     return Model::FCurrentFieldMaster::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("item")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FUpdateCurrentFieldMasterFromGitHubResult::ToJson() const
@@ -69,6 +87,10 @@ namespace Gs2::MegaField::Result
         if (ItemValue != nullptr && ItemValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("item"), ItemValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

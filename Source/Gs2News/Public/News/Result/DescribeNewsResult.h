@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/News.h"
 
 namespace Gs2::News::Result
@@ -26,6 +27,7 @@ namespace Gs2::News::Result
         TSharedPtr<TArray<TSharedPtr<Model::FNews>>> ItemsValue;
         TOptional<FString> ContentHashValue;
         TOptional<FString> TemplateHashValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -38,10 +40,12 @@ namespace Gs2::News::Result
         TSharedPtr<FDescribeNewsResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FNews>>> Items);
         TSharedPtr<FDescribeNewsResult> WithContentHash(const TOptional<FString> ContentHash);
         TSharedPtr<FDescribeNewsResult> WithTemplateHash(const TOptional<FString> TemplateHash);
+        TSharedPtr<FDescribeNewsResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FNews>>> GetItems() const;
         TOptional<FString> GetContentHash() const;
         TOptional<FString> GetTemplateHash() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeNewsResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

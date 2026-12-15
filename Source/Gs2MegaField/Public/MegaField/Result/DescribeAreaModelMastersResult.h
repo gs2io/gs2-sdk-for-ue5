@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/AreaModelMaster.h"
 
 namespace Gs2::MegaField::Result
@@ -25,6 +26,7 @@ namespace Gs2::MegaField::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FAreaModelMaster>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::MegaField::Result
 
         TSharedPtr<FDescribeAreaModelMastersResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FAreaModelMaster>>> Items);
         TSharedPtr<FDescribeAreaModelMastersResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeAreaModelMastersResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FAreaModelMaster>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeAreaModelMastersResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

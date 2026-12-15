@@ -20,7 +20,8 @@ namespace Gs2::Formation::Result
 {
     FGetPropertyFormByUserIdResult::FGetPropertyFormByUserIdResult():
         ItemValue(nullptr),
-        PropertyFormModelValue(nullptr)
+        PropertyFormModelValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Formation::Result
         const FGetPropertyFormByUserIdResult& From
     ):
         ItemValue(From.ItemValue),
-        PropertyFormModelValue(From.PropertyFormModelValue)
+        PropertyFormModelValue(From.PropertyFormModelValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Formation::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FGetPropertyFormByUserIdResult> FGetPropertyFormByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FPropertyForm> FGetPropertyFormByUserIdResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -64,6 +74,11 @@ namespace Gs2::Formation::Result
             return nullptr;
         }
         return PropertyFormModelValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FGetPropertyFormByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FGetPropertyFormByUserIdResult> FGetPropertyFormByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -87,7 +102,10 @@ namespace Gs2::Formation::Result
                         return nullptr;
                     }
                     return Model::FPropertyFormModel::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("propertyFormModel")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FGetPropertyFormByUserIdResult::ToJson() const
@@ -100,6 +118,10 @@ namespace Gs2::Formation::Result
         if (PropertyFormModelValue != nullptr && PropertyFormModelValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("propertyFormModel"), PropertyFormModelValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

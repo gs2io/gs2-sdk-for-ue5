@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Stack.h"
 
 namespace Gs2::Deploy::Result
@@ -24,6 +25,7 @@ namespace Gs2::Deploy::Result
     class GS2DEPLOY_API FCreateStackFromGitHubResult final : public TSharedFromThis<FCreateStackFromGitHubResult>
     {
         TSharedPtr<Model::FStack> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Deploy::Result
         ~FCreateStackFromGitHubResult() = default;
 
         TSharedPtr<FCreateStackFromGitHubResult> WithItem(const TSharedPtr<Model::FStack> Item);
+        TSharedPtr<FCreateStackFromGitHubResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FStack> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FCreateStackFromGitHubResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

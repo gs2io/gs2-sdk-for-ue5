@@ -20,7 +20,8 @@ namespace Gs2::Mission::Result
 {
     FEvaluateCompleteByUserIdResult::FEvaluateCompleteByUserIdResult():
         ItemValue(nullptr),
-        NewlyCompletedMissionTasksValue(nullptr)
+        NewlyCompletedMissionTasksValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Mission::Result
         const FEvaluateCompleteByUserIdResult& From
     ):
         ItemValue(From.ItemValue),
-        NewlyCompletedMissionTasksValue(From.NewlyCompletedMissionTasksValue)
+        NewlyCompletedMissionTasksValue(From.NewlyCompletedMissionTasksValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Mission::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FEvaluateCompleteByUserIdResult> FEvaluateCompleteByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FComplete> FEvaluateCompleteByUserIdResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -64,6 +74,11 @@ namespace Gs2::Mission::Result
             return nullptr;
         }
         return NewlyCompletedMissionTasksValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FEvaluateCompleteByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FEvaluateCompleteByUserIdResult> FEvaluateCompleteByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -92,7 +107,10 @@ namespace Gs2::Mission::Result
                         v->Add(Model::FCompletedMissionTask::FromJson(JsonObjectValue->AsObject()));
                     }
                     return v;
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FEvaluateCompleteByUserIdResult::ToJson() const
@@ -110,6 +128,10 @@ namespace Gs2::Mission::Result
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("newlyCompletedMissionTasks"), v);
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Wallet.h"
 #include "../Model/DepositTransaction.h"
 
@@ -27,6 +28,7 @@ namespace Gs2::Money2::Result
         TSharedPtr<Model::FWallet> ItemValue;
         TSharedPtr<TArray<TSharedPtr<Model::FDepositTransaction>>> WithdrawTransactionsValue;
         TOptional<FString> NewContextStackValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -39,10 +41,12 @@ namespace Gs2::Money2::Result
         TSharedPtr<FWithdrawByStampTaskResult> WithItem(const TSharedPtr<Model::FWallet> Item);
         TSharedPtr<FWithdrawByStampTaskResult> WithWithdrawTransactions(const TSharedPtr<TArray<TSharedPtr<Model::FDepositTransaction>>> WithdrawTransactions);
         TSharedPtr<FWithdrawByStampTaskResult> WithNewContextStack(const TOptional<FString> NewContextStack);
+        TSharedPtr<FWithdrawByStampTaskResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FWallet> GetItem() const;
         TSharedPtr<TArray<TSharedPtr<Model::FDepositTransaction>>> GetWithdrawTransactions() const;
         TOptional<FString> GetNewContextStack() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FWithdrawByStampTaskResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

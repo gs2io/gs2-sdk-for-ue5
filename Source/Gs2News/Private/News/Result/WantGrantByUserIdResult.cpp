@@ -21,7 +21,8 @@ namespace Gs2::News::Result
     FWantGrantByUserIdResult::FWantGrantByUserIdResult():
         ItemsValue(nullptr),
         BrowserUrlValue(TOptional<FString>()),
-        ZipUrlValue(TOptional<FString>())
+        ZipUrlValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::News::Result
     ):
         ItemsValue(From.ItemsValue),
         BrowserUrlValue(From.BrowserUrlValue),
-        ZipUrlValue(From.ZipUrlValue)
+        ZipUrlValue(From.ZipUrlValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -58,6 +60,14 @@ namespace Gs2::News::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FWantGrantByUserIdResult> FWantGrantByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<TArray<TSharedPtr<Model::FSetCookieRequestEntry>>> FWantGrantByUserIdResult::GetItems() const
     {
         if (!ItemsValue.IsValid())
@@ -75,6 +85,11 @@ namespace Gs2::News::Result
     TOptional<FString> FWantGrantByUserIdResult::GetZipUrl() const
     {
         return ZipUrlValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FWantGrantByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FWantGrantByUserIdResult> FWantGrantByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -113,7 +128,10 @@ namespace Gs2::News::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FWantGrantByUserIdResult::ToJson() const
@@ -135,6 +153,10 @@ namespace Gs2::News::Result
         if (ZipUrlValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("zipUrl"), ZipUrlValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

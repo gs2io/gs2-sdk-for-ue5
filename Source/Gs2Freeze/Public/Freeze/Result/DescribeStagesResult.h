@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Stage.h"
 
 namespace Gs2::Freeze::Result
@@ -24,6 +25,7 @@ namespace Gs2::Freeze::Result
     class GS2FREEZE_API FDescribeStagesResult final : public TSharedFromThis<FDescribeStagesResult>
     {
         TSharedPtr<TArray<TSharedPtr<Model::FStage>>> ItemsValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Freeze::Result
         ~FDescribeStagesResult() = default;
 
         TSharedPtr<FDescribeStagesResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FStage>>> Items);
+        TSharedPtr<FDescribeStagesResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FStage>>> GetItems() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeStagesResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

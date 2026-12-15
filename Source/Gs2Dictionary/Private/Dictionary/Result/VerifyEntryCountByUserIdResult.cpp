@@ -18,14 +18,29 @@
 
 namespace Gs2::Dictionary::Result
 {
-    FVerifyEntryCountByUserIdResult::FVerifyEntryCountByUserIdResult()
+    FVerifyEntryCountByUserIdResult::FVerifyEntryCountByUserIdResult():
+        MetadataValue(nullptr)
     {
     }
 
     FVerifyEntryCountByUserIdResult::FVerifyEntryCountByUserIdResult(
         const FVerifyEntryCountByUserIdResult& From
+    ):
+        MetadataValue(From.MetadataValue)
+    {
+    }
+
+    TSharedPtr<FVerifyEntryCountByUserIdResult> FVerifyEntryCountByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
     )
     {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FVerifyEntryCountByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FVerifyEntryCountByUserIdResult> FVerifyEntryCountByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -33,12 +48,19 @@ namespace Gs2::Dictionary::Result
         if (Data == nullptr) {
             return nullptr;
         }
-        return MakeShared<FVerifyEntryCountByUserIdResult>();
+        return MakeShared<FVerifyEntryCountByUserIdResult>()
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FVerifyEntryCountByUserIdResult::ToJson() const
     {
         const TSharedPtr<FJsonObject> JsonRootObject = MakeShared<FJsonObject>();
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
+        }
         return JsonRootObject;
     }
 }

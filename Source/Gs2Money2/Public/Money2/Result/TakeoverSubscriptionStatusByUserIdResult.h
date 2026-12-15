@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/SubscriptionStatus.h"
 
 namespace Gs2::Money2::Result
@@ -24,6 +25,7 @@ namespace Gs2::Money2::Result
     class GS2MONEY2_API FTakeoverSubscriptionStatusByUserIdResult final : public TSharedFromThis<FTakeoverSubscriptionStatusByUserIdResult>
     {
         TSharedPtr<Model::FSubscriptionStatus> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Money2::Result
         ~FTakeoverSubscriptionStatusByUserIdResult() = default;
 
         TSharedPtr<FTakeoverSubscriptionStatusByUserIdResult> WithItem(const TSharedPtr<Model::FSubscriptionStatus> Item);
+        TSharedPtr<FTakeoverSubscriptionStatusByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FSubscriptionStatus> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FTakeoverSubscriptionStatusByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

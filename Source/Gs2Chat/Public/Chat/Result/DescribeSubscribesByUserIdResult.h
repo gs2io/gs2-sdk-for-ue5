@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Subscribe.h"
 
 namespace Gs2::Chat::Result
@@ -25,6 +26,7 @@ namespace Gs2::Chat::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FSubscribe>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Chat::Result
 
         TSharedPtr<FDescribeSubscribesByUserIdResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FSubscribe>>> Items);
         TSharedPtr<FDescribeSubscribesByUserIdResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeSubscribesByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FSubscribe>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeSubscribesByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

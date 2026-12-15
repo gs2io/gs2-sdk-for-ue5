@@ -39,6 +39,7 @@ namespace Gs2::StateMachine::Request
         TSharedPtr<Model::FScriptSetting> PassScriptValue;
         TSharedPtr<Model::FScriptSetting> ErrorScriptValue;
         TOptional<int64> LowestStateMachineVersionValue;
+        TOptional<bool> AllowDeleteStatusValue;
         TSharedPtr<Model::FLogSetting> LogSettingValue;
         
     public:
@@ -59,6 +60,7 @@ namespace Gs2::StateMachine::Request
         TSharedPtr<FCreateNamespaceRequest> WithPassScript(const TSharedPtr<Model::FScriptSetting> PassScript);
         TSharedPtr<FCreateNamespaceRequest> WithErrorScript(const TSharedPtr<Model::FScriptSetting> ErrorScript);
         TSharedPtr<FCreateNamespaceRequest> WithLowestStateMachineVersion(const TOptional<int64> LowestStateMachineVersion);
+        TSharedPtr<FCreateNamespaceRequest> WithAllowDeleteStatus(const TOptional<bool> AllowDeleteStatus);
         TSharedPtr<FCreateNamespaceRequest> WithLogSetting(const TSharedPtr<Model::FLogSetting> LogSetting);
 
         TOptional<FString> GetContextStack() const;
@@ -72,6 +74,8 @@ namespace Gs2::StateMachine::Request
         TSharedPtr<Model::FScriptSetting> GetErrorScript() const;
         TOptional<int64> GetLowestStateMachineVersion() const;
         FString GetLowestStateMachineVersionString() const;
+        TOptional<bool> GetAllowDeleteStatus() const;
+        FString GetAllowDeleteStatusString() const;
         TSharedPtr<Model::FLogSetting> GetLogSetting() const;
 
         static TSharedPtr<FCreateNamespaceRequest> FromJson(const TSharedPtr<FJsonObject> Data);

@@ -22,7 +22,8 @@ namespace Gs2::Inventory::Result
         ItemsValue(nullptr),
         ItemModelValue(nullptr),
         InventoryValue(nullptr),
-        NewContextStackValue(TOptional<FString>())
+        NewContextStackValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -32,7 +33,8 @@ namespace Gs2::Inventory::Result
         ItemsValue(From.ItemsValue),
         ItemModelValue(From.ItemModelValue),
         InventoryValue(From.InventoryValue),
-        NewContextStackValue(From.NewContextStackValue)
+        NewContextStackValue(From.NewContextStackValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -68,6 +70,14 @@ namespace Gs2::Inventory::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FConsumeItemSetByStampTaskResult> FConsumeItemSetByStampTaskResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<TArray<TSharedPtr<Model::FItemSet>>> FConsumeItemSetByStampTaskResult::GetItems() const
     {
         if (!ItemsValue.IsValid())
@@ -98,6 +108,11 @@ namespace Gs2::Inventory::Result
     TOptional<FString> FConsumeItemSetByStampTaskResult::GetNewContextStack() const
     {
         return NewContextStackValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FConsumeItemSetByStampTaskResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FConsumeItemSetByStampTaskResult> FConsumeItemSetByStampTaskResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -143,7 +158,10 @@ namespace Gs2::Inventory::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FConsumeItemSetByStampTaskResult::ToJson() const
@@ -169,6 +187,10 @@ namespace Gs2::Inventory::Result
         if (NewContextStackValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("newContextStack"), NewContextStackValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

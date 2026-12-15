@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Progress.h"
 #include "../Model/QuestGroupModel.h"
 #include "../Model/QuestModel.h"
@@ -28,6 +29,7 @@ namespace Gs2::Quest::Result
         TSharedPtr<Model::FProgress> ItemValue;
         TSharedPtr<Model::FQuestGroupModel> QuestGroupValue;
         TSharedPtr<Model::FQuestModel> QuestValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -40,10 +42,12 @@ namespace Gs2::Quest::Result
         TSharedPtr<FGetProgressResult> WithItem(const TSharedPtr<Model::FProgress> Item);
         TSharedPtr<FGetProgressResult> WithQuestGroup(const TSharedPtr<Model::FQuestGroupModel> QuestGroup);
         TSharedPtr<FGetProgressResult> WithQuest(const TSharedPtr<Model::FQuestModel> Quest);
+        TSharedPtr<FGetProgressResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FProgress> GetItem() const;
         TSharedPtr<Model::FQuestGroupModel> GetQuestGroup() const;
         TSharedPtr<Model::FQuestModel> GetQuest() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetProgressResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

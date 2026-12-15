@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Trigger.h"
 
 namespace Gs2::Schedule::Result
@@ -25,6 +26,7 @@ namespace Gs2::Schedule::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FTrigger>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Schedule::Result
 
         TSharedPtr<FDescribeTriggersResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FTrigger>>> Items);
         TSharedPtr<FDescribeTriggersResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeTriggersResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FTrigger>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeTriggersResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

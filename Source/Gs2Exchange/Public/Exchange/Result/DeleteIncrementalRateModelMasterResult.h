@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/IncrementalRateModelMaster.h"
 
 namespace Gs2::Exchange::Result
@@ -24,6 +25,7 @@ namespace Gs2::Exchange::Result
     class GS2EXCHANGE_API FDeleteIncrementalRateModelMasterResult final : public TSharedFromThis<FDeleteIncrementalRateModelMasterResult>
     {
         TSharedPtr<Model::FIncrementalRateModelMaster> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Exchange::Result
         ~FDeleteIncrementalRateModelMasterResult() = default;
 
         TSharedPtr<FDeleteIncrementalRateModelMasterResult> WithItem(const TSharedPtr<Model::FIncrementalRateModelMaster> Item);
+        TSharedPtr<FDeleteIncrementalRateModelMasterResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FIncrementalRateModelMaster> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDeleteIncrementalRateModelMasterResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

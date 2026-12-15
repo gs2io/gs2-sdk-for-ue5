@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Key.h"
 
 namespace Gs2::Key::Result
@@ -25,6 +26,7 @@ namespace Gs2::Key::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FKey>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Key::Result
 
         TSharedPtr<FDescribeKeysResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FKey>>> Items);
         TSharedPtr<FDescribeKeysResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeKeysResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FKey>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeKeysResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

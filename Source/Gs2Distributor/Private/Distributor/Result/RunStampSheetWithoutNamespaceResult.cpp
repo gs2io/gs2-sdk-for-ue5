@@ -20,7 +20,8 @@ namespace Gs2::Distributor::Result
 {
     FRunStampSheetWithoutNamespaceResult::FRunStampSheetWithoutNamespaceResult():
         StatusCodeValue(TOptional<int32>()),
-        ResultValue(TOptional<FString>())
+        ResultValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Distributor::Result
         const FRunStampSheetWithoutNamespaceResult& From
     ):
         StatusCodeValue(From.StatusCodeValue),
-        ResultValue(From.ResultValue)
+        ResultValue(From.ResultValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -45,6 +47,14 @@ namespace Gs2::Distributor::Result
     )
     {
         this->ResultValue = Result;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FRunStampSheetWithoutNamespaceResult> FRunStampSheetWithoutNamespaceResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
         return SharedThis(this);
     }
 
@@ -65,6 +75,11 @@ namespace Gs2::Distributor::Result
     TOptional<FString> FRunStampSheetWithoutNamespaceResult::GetResult() const
     {
         return ResultValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FRunStampSheetWithoutNamespaceResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FRunStampSheetWithoutNamespaceResult> FRunStampSheetWithoutNamespaceResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -90,7 +105,10 @@ namespace Gs2::Distributor::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FRunStampSheetWithoutNamespaceResult::ToJson() const
@@ -103,6 +121,10 @@ namespace Gs2::Distributor::Result
         if (ResultValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("result"), ResultValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

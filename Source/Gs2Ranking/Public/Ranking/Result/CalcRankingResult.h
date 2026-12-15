@@ -17,12 +17,14 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Ranking::Result
 {
     class GS2RANKING_API FCalcRankingResult final : public TSharedFromThis<FCalcRankingResult>
     {
         TOptional<bool> ProcessingValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -33,9 +35,11 @@ namespace Gs2::Ranking::Result
         ~FCalcRankingResult() = default;
 
         TSharedPtr<FCalcRankingResult> WithProcessing(const TOptional<bool> Processing);
+        TSharedPtr<FCalcRankingResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<bool> GetProcessing() const;
         FString GetProcessingString() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FCalcRankingResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

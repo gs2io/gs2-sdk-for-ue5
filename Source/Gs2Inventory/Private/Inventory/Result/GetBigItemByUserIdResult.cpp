@@ -20,7 +20,8 @@ namespace Gs2::Inventory::Result
 {
     FGetBigItemByUserIdResult::FGetBigItemByUserIdResult():
         ItemValue(nullptr),
-        ItemModelValue(nullptr)
+        ItemModelValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Inventory::Result
         const FGetBigItemByUserIdResult& From
     ):
         ItemValue(From.ItemValue),
-        ItemModelValue(From.ItemModelValue)
+        ItemModelValue(From.ItemModelValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Inventory::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FGetBigItemByUserIdResult> FGetBigItemByUserIdResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FBigItem> FGetBigItemByUserIdResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -64,6 +74,11 @@ namespace Gs2::Inventory::Result
             return nullptr;
         }
         return ItemModelValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FGetBigItemByUserIdResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FGetBigItemByUserIdResult> FGetBigItemByUserIdResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -87,7 +102,10 @@ namespace Gs2::Inventory::Result
                         return nullptr;
                     }
                     return Model::FBigItemModel::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("itemModel")));
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FGetBigItemByUserIdResult::ToJson() const
@@ -100,6 +118,10 @@ namespace Gs2::Inventory::Result
         if (ItemModelValue != nullptr && ItemModelValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("itemModel"), ItemModelValue->ToJson());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

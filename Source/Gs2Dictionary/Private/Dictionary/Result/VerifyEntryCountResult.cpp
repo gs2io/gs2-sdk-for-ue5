@@ -18,14 +18,29 @@
 
 namespace Gs2::Dictionary::Result
 {
-    FVerifyEntryCountResult::FVerifyEntryCountResult()
+    FVerifyEntryCountResult::FVerifyEntryCountResult():
+        MetadataValue(nullptr)
     {
     }
 
     FVerifyEntryCountResult::FVerifyEntryCountResult(
         const FVerifyEntryCountResult& From
+    ):
+        MetadataValue(From.MetadataValue)
+    {
+    }
+
+    TSharedPtr<FVerifyEntryCountResult> FVerifyEntryCountResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
     )
     {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FVerifyEntryCountResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FVerifyEntryCountResult> FVerifyEntryCountResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -33,12 +48,19 @@ namespace Gs2::Dictionary::Result
         if (Data == nullptr) {
             return nullptr;
         }
-        return MakeShared<FVerifyEntryCountResult>();
+        return MakeShared<FVerifyEntryCountResult>()
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FVerifyEntryCountResult::ToJson() const
     {
         const TSharedPtr<FJsonObject> JsonRootObject = MakeShared<FJsonObject>();
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
+        }
         return JsonRootObject;
     }
 }

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/ReceiveStatus.h"
 
 namespace Gs2::LoginReward::Result
@@ -25,6 +26,7 @@ namespace Gs2::LoginReward::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FReceiveStatus>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::LoginReward::Result
 
         TSharedPtr<FDescribeReceiveStatusesResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FReceiveStatus>>> Items);
         TSharedPtr<FDescribeReceiveStatusesResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeReceiveStatusesResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FReceiveStatus>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeReceiveStatusesResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

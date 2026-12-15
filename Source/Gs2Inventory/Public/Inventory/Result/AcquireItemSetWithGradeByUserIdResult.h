@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/ItemSet.h"
 #include "Gs2Grade/Public/Grade/Model/Status.h"
 #include "../Model/ItemModel.h"
@@ -31,6 +32,7 @@ namespace Gs2::Inventory::Result
         TSharedPtr<Model::FItemModel> ItemModelValue;
         TSharedPtr<Model::FInventory> InventoryValue;
         TOptional<int64> OverflowCountValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -45,6 +47,7 @@ namespace Gs2::Inventory::Result
         TSharedPtr<FAcquireItemSetWithGradeByUserIdResult> WithItemModel(const TSharedPtr<Model::FItemModel> ItemModel);
         TSharedPtr<FAcquireItemSetWithGradeByUserIdResult> WithInventory(const TSharedPtr<Model::FInventory> Inventory);
         TSharedPtr<FAcquireItemSetWithGradeByUserIdResult> WithOverflowCount(const TOptional<int64> OverflowCount);
+        TSharedPtr<FAcquireItemSetWithGradeByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FItemSet> GetItem() const;
         TSharedPtr<Gs2::Grade::Model::FStatus> GetStatus() const;
@@ -52,6 +55,7 @@ namespace Gs2::Inventory::Result
         TSharedPtr<Model::FInventory> GetInventory() const;
         TOptional<int64> GetOverflowCount() const;
         FString GetOverflowCountString() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FAcquireItemSetWithGradeByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

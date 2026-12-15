@@ -17,12 +17,14 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Account::Result
 {
     class GS2ACCOUNT_API FGetNamespaceStatusResult final : public TSharedFromThis<FGetNamespaceStatusResult>
     {
         TOptional<FString> StatusValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -33,8 +35,10 @@ namespace Gs2::Account::Result
         ~FGetNamespaceStatusResult() = default;
 
         TSharedPtr<FGetNamespaceStatusResult> WithStatus(const TOptional<FString> Status);
+        TSharedPtr<FGetNamespaceStatusResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<FString> GetStatus() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetNamespaceStatusResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

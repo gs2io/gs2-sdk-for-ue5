@@ -17,12 +17,14 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 
 namespace Gs2::Stamina::Result
 {
     class GS2STAMINA_API FCheckDumpUserDataByUserIdResult final : public TSharedFromThis<FCheckDumpUserDataByUserIdResult>
     {
         TOptional<FString> UrlValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -33,8 +35,10 @@ namespace Gs2::Stamina::Result
         ~FCheckDumpUserDataByUserIdResult() = default;
 
         TSharedPtr<FCheckDumpUserDataByUserIdResult> WithUrl(const TOptional<FString> Url);
+        TSharedPtr<FCheckDumpUserDataByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<FString> GetUrl() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FCheckDumpUserDataByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

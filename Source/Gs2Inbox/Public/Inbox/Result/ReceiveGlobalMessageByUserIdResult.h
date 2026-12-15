@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Message.h"
 
 namespace Gs2::Inbox::Result
@@ -24,6 +25,7 @@ namespace Gs2::Inbox::Result
     class GS2INBOX_API FReceiveGlobalMessageByUserIdResult final : public TSharedFromThis<FReceiveGlobalMessageByUserIdResult>
     {
         TSharedPtr<TArray<TSharedPtr<Model::FMessage>>> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Inbox::Result
         ~FReceiveGlobalMessageByUserIdResult() = default;
 
         TSharedPtr<FReceiveGlobalMessageByUserIdResult> WithItem(const TSharedPtr<TArray<TSharedPtr<Model::FMessage>>> Item);
+        TSharedPtr<FReceiveGlobalMessageByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FMessage>>> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FReceiveGlobalMessageByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/ClusterRankingReceivedReward.h"
 
 namespace Gs2::Ranking2::Result
@@ -24,6 +25,7 @@ namespace Gs2::Ranking2::Result
     class GS2RANKING2_API FGetClusterRankingReceivedRewardResult final : public TSharedFromThis<FGetClusterRankingReceivedRewardResult>
     {
         TSharedPtr<Model::FClusterRankingReceivedReward> ItemValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -34,8 +36,10 @@ namespace Gs2::Ranking2::Result
         ~FGetClusterRankingReceivedRewardResult() = default;
 
         TSharedPtr<FGetClusterRankingReceivedRewardResult> WithItem(const TSharedPtr<Model::FClusterRankingReceivedReward> Item);
+        TSharedPtr<FGetClusterRankingReceivedRewardResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FClusterRankingReceivedReward> GetItem() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FGetClusterRankingReceivedRewardResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

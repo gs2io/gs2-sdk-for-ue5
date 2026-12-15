@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/AcquireAction.h"
 #include "../Model/Status.h"
 #include "Gs2Core/Public/Core/Model/TransactionResult.h"
@@ -34,6 +35,7 @@ namespace Gs2::Idle::Result
         TOptional<bool> AtomicCommitValue;
         TOptional<FString> TransactionValue;
         TSharedPtr<Gs2::Core::Model::FTransactionResult> TransactionResultValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -52,6 +54,7 @@ namespace Gs2::Idle::Result
         TSharedPtr<FReceiveResult> WithAtomicCommit(const TOptional<bool> AtomicCommit);
         TSharedPtr<FReceiveResult> WithTransaction(const TOptional<FString> Transaction);
         TSharedPtr<FReceiveResult> WithTransactionResult(const TSharedPtr<Gs2::Core::Model::FTransactionResult> TransactionResult);
+        TSharedPtr<FReceiveResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetItems() const;
         TSharedPtr<Model::FStatus> GetStatus() const;
@@ -64,6 +67,7 @@ namespace Gs2::Idle::Result
         FString GetAtomicCommitString() const;
         TOptional<FString> GetTransaction() const;
         TSharedPtr<Gs2::Core::Model::FTransactionResult> GetTransactionResult() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FReceiveResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

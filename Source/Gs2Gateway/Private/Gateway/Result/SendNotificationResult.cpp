@@ -20,7 +20,8 @@ namespace Gs2::Gateway::Result
 {
     FSendNotificationResult::FSendNotificationResult():
         ProtocolValue(TOptional<FString>()),
-        SendConnectionIdsValue(nullptr)
+        SendConnectionIdsValue(nullptr),
+        MetadataValue(nullptr)
     {
     }
 
@@ -28,7 +29,8 @@ namespace Gs2::Gateway::Result
         const FSendNotificationResult& From
     ):
         ProtocolValue(From.ProtocolValue),
-        SendConnectionIdsValue(From.SendConnectionIdsValue)
+        SendConnectionIdsValue(From.SendConnectionIdsValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -48,6 +50,14 @@ namespace Gs2::Gateway::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FSendNotificationResult> FSendNotificationResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TOptional<FString> FSendNotificationResult::GetProtocol() const
     {
         return ProtocolValue;
@@ -60,6 +70,11 @@ namespace Gs2::Gateway::Result
             return nullptr;
         }
         return SendConnectionIdsValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FSendNotificationResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FSendNotificationResult> FSendNotificationResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -89,7 +104,10 @@ namespace Gs2::Gateway::Result
                         v->Add(JsonObjectValue->AsString());
                     }
                     return v;
-                 }() : nullptr);
+                 }() : nullptr)
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FSendNotificationResult::ToJson() const
@@ -107,6 +125,10 @@ namespace Gs2::Gateway::Result
                 v.Add(MakeShared<FJsonValueString>(JsonObjectValue));
             }
             JsonRootObject->SetArrayField(TEXT("sendConnectionIds"), v);
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

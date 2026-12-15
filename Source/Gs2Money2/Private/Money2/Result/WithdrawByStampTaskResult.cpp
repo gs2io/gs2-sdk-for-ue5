@@ -21,7 +21,8 @@ namespace Gs2::Money2::Result
     FWithdrawByStampTaskResult::FWithdrawByStampTaskResult():
         ItemValue(nullptr),
         WithdrawTransactionsValue(nullptr),
-        NewContextStackValue(TOptional<FString>())
+        NewContextStackValue(TOptional<FString>()),
+        MetadataValue(nullptr)
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::Money2::Result
     ):
         ItemValue(From.ItemValue),
         WithdrawTransactionsValue(From.WithdrawTransactionsValue),
-        NewContextStackValue(From.NewContextStackValue)
+        NewContextStackValue(From.NewContextStackValue),
+        MetadataValue(From.MetadataValue)
     {
     }
 
@@ -58,6 +60,14 @@ namespace Gs2::Money2::Result
         return SharedThis(this);
     }
 
+    TSharedPtr<FWithdrawByStampTaskResult> FWithdrawByStampTaskResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
+    )
+    {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
     TSharedPtr<Model::FWallet> FWithdrawByStampTaskResult::GetItem() const
     {
         if (!ItemValue.IsValid())
@@ -79,6 +89,11 @@ namespace Gs2::Money2::Result
     TOptional<FString> FWithdrawByStampTaskResult::GetNewContextStack() const
     {
         return NewContextStackValue;
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FWithdrawByStampTaskResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FWithdrawByStampTaskResult> FWithdrawByStampTaskResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -116,7 +131,10 @@ namespace Gs2::Money2::Result
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FWithdrawByStampTaskResult::ToJson() const
@@ -138,6 +156,10 @@ namespace Gs2::Money2::Result
         if (NewContextStackValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("newContextStack"), NewContextStackValue.GetValue());
+        }
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
         }
         return JsonRootObject;
     }

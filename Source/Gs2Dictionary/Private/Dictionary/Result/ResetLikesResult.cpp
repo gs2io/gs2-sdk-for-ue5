@@ -18,14 +18,29 @@
 
 namespace Gs2::Dictionary::Result
 {
-    FResetLikesResult::FResetLikesResult()
+    FResetLikesResult::FResetLikesResult():
+        MetadataValue(nullptr)
     {
     }
 
     FResetLikesResult::FResetLikesResult(
         const FResetLikesResult& From
+    ):
+        MetadataValue(From.MetadataValue)
+    {
+    }
+
+    TSharedPtr<FResetLikesResult> FResetLikesResult::WithMetadata(
+        const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata
     )
     {
+        this->MetadataValue = Metadata;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<Gs2::Core::Model::FResultMetadata> FResetLikesResult::GetMetadata() const
+    {
+        return MetadataValue;
     }
 
     TSharedPtr<FResetLikesResult> FResetLikesResult::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -33,12 +48,19 @@ namespace Gs2::Dictionary::Result
         if (Data == nullptr) {
             return nullptr;
         }
-        return MakeShared<FResetLikesResult>();
+        return MakeShared<FResetLikesResult>()
+            ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
+                ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
+                : nullptr);
     }
 
     TSharedPtr<FJsonObject> FResetLikesResult::ToJson() const
     {
         const TSharedPtr<FJsonObject> JsonRootObject = MakeShared<FJsonObject>();
+        if (MetadataValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("metadata"), MetadataValue->ToJson());
+        }
         return JsonRootObject;
     }
 }

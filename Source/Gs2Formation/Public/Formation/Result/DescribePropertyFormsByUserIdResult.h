@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/PropertyForm.h"
 
 namespace Gs2::Formation::Result
@@ -25,6 +26,7 @@ namespace Gs2::Formation::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FPropertyForm>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Formation::Result
 
         TSharedPtr<FDescribePropertyFormsByUserIdResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FPropertyForm>>> Items);
         TSharedPtr<FDescribePropertyFormsByUserIdResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribePropertyFormsByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FPropertyForm>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribePropertyFormsByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

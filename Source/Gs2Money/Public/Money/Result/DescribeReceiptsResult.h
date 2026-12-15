@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/Receipt.h"
 
 namespace Gs2::Money::Result
@@ -25,6 +26,7 @@ namespace Gs2::Money::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FReceipt>>> ItemsValue;
         TOptional<FString> NextPageTokenValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -36,9 +38,11 @@ namespace Gs2::Money::Result
 
         TSharedPtr<FDescribeReceiptsResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FReceipt>>> Items);
         TSharedPtr<FDescribeReceiptsResult> WithNextPageToken(const TOptional<FString> NextPageToken);
+        TSharedPtr<FDescribeReceiptsResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FReceipt>>> GetItems() const;
         TOptional<FString> GetNextPageToken() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDescribeReceiptsResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

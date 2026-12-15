@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Core/Model/ResultMetadata.h"
 #include "../Model/TimeseriesPoint.h"
 #include "../Model/TimeseriesMetadata.h"
 
@@ -26,6 +27,7 @@ namespace Gs2::Log::Result
     {
         TSharedPtr<TArray<TSharedPtr<Model::FTimeseriesPoint>>> ItemsValue;
         TSharedPtr<Model::FTimeseriesMetadata> TimeseriesMetadataValue;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
         
@@ -37,9 +39,11 @@ namespace Gs2::Log::Result
 
         TSharedPtr<FQueryMetricsTimeseriesResult> WithItems(const TSharedPtr<TArray<TSharedPtr<Model::FTimeseriesPoint>>> Items);
         TSharedPtr<FQueryMetricsTimeseriesResult> WithTimeseriesMetadata(const TSharedPtr<Model::FTimeseriesMetadata> TimeseriesMetadata);
+        TSharedPtr<FQueryMetricsTimeseriesResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<TArray<TSharedPtr<Model::FTimeseriesPoint>>> GetItems() const;
         TSharedPtr<Model::FTimeseriesMetadata> GetTimeseriesMetadata() const;
+        TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FQueryMetricsTimeseriesResult> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;
