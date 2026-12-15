@@ -374,6 +374,12 @@
 #include "Task/Rest/SetRankCapByStampSheetTask.h"
 #include "Task/WebSocket/SetRankCapByStampSheetTask.h"
 
+// DeleteStatusByStampTask
+#include "Request/DeleteStatusByStampTaskRequest.h"
+#include "Result/DeleteStatusByStampTaskResult.h"
+#include "Task/Rest/DeleteStatusByStampTaskTask.h"
+#include "Task/WebSocket/DeleteStatusByStampTaskTask.h"
+
 // MultiplyAcquireActionsByUserId
 #include "Request/MultiplyAcquireActionsByUserIdRequest.h"
 #include "Result/MultiplyAcquireActionsByUserIdResult.h"

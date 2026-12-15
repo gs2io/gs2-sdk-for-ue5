@@ -25,6 +25,7 @@
 #include "Experience/Domain/SpeculativeExecutor/Consume/ConsumeActionSpeculativeExecutorIndex.h"
 #include "Experience/Domain/SpeculativeExecutor/Consume/SubExperienceByUserIdSpeculativeExecutor.h"
 #include "Experience/Domain/SpeculativeExecutor/Consume/SubRankCapByUserIdSpeculativeExecutor.h"
+#include "Experience/Domain/SpeculativeExecutor/Consume/DeleteStatusByUserIdSpeculativeExecutor.h"
 #include "Experience/Domain/SpeculativeExecutor/Consume/SubLevelSyncCapacityByUserIdSpeculativeExecutor.h"
 
 #include "Core/Domain/Gs2.h"
@@ -99,6 +100,28 @@ namespace Gs2::Experience::Domain::SpeculativeExecutor
             auto Request = Request::FSubRankCapByUserIdRequest::FromJson(RequestModelJson);
             Request = FSubRankCapByUserIdSpeculativeExecutor::Rate(Request, Rate);
             auto Future = FSubRankCapByUserIdSpeculativeExecutor::Execute(
+                Domain,
+                Service,
+                AccessToken,
+                Request
+            );
+            Future->StartSynchronousTask();
+            if (Future->GetTask().IsError())
+            {
+                return Future->GetTask().Error();
+            }
+            *Result = Future->GetTask().Result();
+        }
+        if (FDeleteStatusByUserIdSpeculativeExecutor::Action() == NewConsumeAction->GetAction()) {
+            TSharedPtr<FJsonObject> RequestModelJson;
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(NewConsumeAction->GetRequest().IsSet() ? *NewConsumeAction->GetRequest() : "{}");
+                !FJsonSerializer::Deserialize(JsonReader, RequestModelJson))
+            {
+                return nullptr;
+            }
+            auto Request = Request::FDeleteStatusByUserIdRequest::FromJson(RequestModelJson);
+            Request = FDeleteStatusByUserIdSpeculativeExecutor::Rate(Request, Rate);
+            auto Future = FDeleteStatusByUserIdSpeculativeExecutor::Execute(
                 Domain,
                 Service,
                 AccessToken,

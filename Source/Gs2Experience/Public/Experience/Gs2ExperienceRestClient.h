@@ -130,6 +130,8 @@
 #include "Task/Rest/SubRankCapByStampTaskTask.h"
 #include "Request/SetRankCapByStampSheetRequest.h"
 #include "Task/Rest/SetRankCapByStampSheetTask.h"
+#include "Request/DeleteStatusByStampTaskRequest.h"
+#include "Task/Rest/DeleteStatusByStampTaskTask.h"
 #include "Request/MultiplyAcquireActionsByUserIdRequest.h"
 #include "Task/Rest/MultiplyAcquireActionsByUserIdTask.h"
 #include "Request/MultiplyAcquireActionsByStampSheetRequest.h"
@@ -396,6 +398,10 @@ namespace Gs2::Experience
 
         TSharedPtr<FAsyncTask<Task::Rest::FSetRankCapByStampSheetTask>> SetRankCapByStampSheet(
             const Request::FSetRankCapByStampSheetRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FDeleteStatusByStampTaskTask>> DeleteStatusByStampTask(
+            const Request::FDeleteStatusByStampTaskRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::Rest::FMultiplyAcquireActionsByUserIdTask>> MultiplyAcquireActionsByUserId(

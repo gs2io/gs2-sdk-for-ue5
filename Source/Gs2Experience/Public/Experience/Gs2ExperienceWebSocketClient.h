@@ -130,6 +130,8 @@
 #include "Task/WebSocket/SubRankCapByStampTaskTask.h"
 #include "Request/SetRankCapByStampSheetRequest.h"
 #include "Task/WebSocket/SetRankCapByStampSheetTask.h"
+#include "Request/DeleteStatusByStampTaskRequest.h"
+#include "Task/WebSocket/DeleteStatusByStampTaskTask.h"
 #include "Request/MultiplyAcquireActionsByUserIdRequest.h"
 #include "Task/WebSocket/MultiplyAcquireActionsByUserIdTask.h"
 #include "Request/MultiplyAcquireActionsByStampSheetRequest.h"
@@ -396,6 +398,10 @@ namespace Gs2::Experience
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FSetRankCapByStampSheetTask>> SetRankCapByStampSheet(
             const Request::FSetRankCapByStampSheetRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteStatusByStampTaskTask>> DeleteStatusByStampTask(
+            const Request::FDeleteStatusByStampTaskRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FMultiplyAcquireActionsByUserIdTask>> MultiplyAcquireActionsByUserId(

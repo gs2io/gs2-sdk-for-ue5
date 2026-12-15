@@ -523,6 +523,15 @@ namespace Gs2::Experience
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteStatusByStampTaskTask>> FGs2ExperienceWebSocketClient::DeleteStatusByStampTask(
+        const Request::FDeleteStatusByStampTaskRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FDeleteStatusByStampTaskTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::WebSocket::FMultiplyAcquireActionsByUserIdTask>> FGs2ExperienceWebSocketClient::MultiplyAcquireActionsByUserId(
         const Request::FMultiplyAcquireActionsByUserIdRequestPtr Request) const
     {

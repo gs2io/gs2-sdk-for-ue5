@@ -1050,6 +1050,40 @@ namespace Gs2::Experience::Domain
                     }
 
         }
+        if (Method == "DeleteStatusByUserId") {
+            TSharedPtr<FJsonObject> RequestModelJson;
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(Request);
+                !FJsonSerializer::Deserialize(JsonReader, RequestModelJson))
+            {
+                return;
+            }
+            TSharedPtr<FJsonObject> ResultModelJson;
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(Result);
+                !FJsonSerializer::Deserialize(JsonReader, ResultModelJson))
+            {
+                return;
+            }
+            const auto RequestModel = Gs2::Experience::Request::FDeleteStatusByUserIdRequest::FromJson(RequestModelJson);
+            const auto ResultModel = Gs2::Experience::Result::FDeleteStatusByUserIdResult::FromJson(ResultModelJson);
+
+                      if (!ResultModel.IsValid() || !ResultModel->GetItem().IsValid())
+                          {
+                            return;
+                            }if (!ResultModel.IsValid() || !((ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>())).IsSet())
+                          {
+                            return;
+                            }
+                      Gs2::Experience::Model::Cache::FStatusCache::Delete(
+                    Gs2->Cache,
+
+                    RequestModel->GetNamespaceName(),
+                    (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
+                    ResultModel->GetItem()->GetExperienceName(),
+                    ResultModel->GetItem()->GetPropertyId(),
+                    TimeOffset
+                );
+
+        }
         if (Method == "SubLevelSyncCapacityByUserId") {
             TSharedPtr<FJsonObject> RequestModelJson;
             if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(Request);

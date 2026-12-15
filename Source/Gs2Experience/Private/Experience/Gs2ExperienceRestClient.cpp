@@ -523,6 +523,15 @@ namespace Gs2::Experience
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::Rest::FDeleteStatusByStampTaskTask>> FGs2ExperienceRestClient::DeleteStatusByStampTask(
+        const Request::FDeleteStatusByStampTaskRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FDeleteStatusByStampTaskTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::Rest::FMultiplyAcquireActionsByUserIdTask>> FGs2ExperienceRestClient::MultiplyAcquireActionsByUserId(
         const Request::FMultiplyAcquireActionsByUserIdRequestPtr Request) const
     {
