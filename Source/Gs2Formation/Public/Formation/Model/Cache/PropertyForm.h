@@ -12,11 +12,11 @@ namespace Gs2::Formation::Model::Cache
         static FString CreateCacheParentKey(
             TOptional<FString> CacheOwnerArgumentNamespaceName,
             TOptional<FString> CacheOwnerArgumentUserId,
+            TOptional<FString> CacheOwnerArgumentPropertyFormModelName,
             TOptional<int32> CacheOwnerArgumentTimeOffset = TOptional<int32>()
         );
 
         static FString CreateCacheKey(
-            TOptional<FString> CacheOwnerArgumentPropertyFormModelName,
             TOptional<FString> CacheOwnerArgumentPropertyId
         );
 
@@ -72,6 +72,7 @@ namespace Gs2::Formation::Model::Cache
             const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
             TOptional<FString> CacheOwnerArgumentNamespaceName,
             TOptional<FString> CacheOwnerArgumentUserId,
+            TOptional<FString> CacheOwnerArgumentPropertyFormModelName,
             TOptional<int32> CacheOwnerArgumentTimeOffset,
             TFunction<void(TArray<Gs2::Formation::Model::FPropertyFormPtr>)> CacheOwnerArgumentCallback
         );
@@ -80,6 +81,7 @@ namespace Gs2::Formation::Model::Cache
             const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
             TOptional<FString> CacheOwnerArgumentNamespaceName,
             TOptional<FString> CacheOwnerArgumentUserId,
+            TOptional<FString> CacheOwnerArgumentPropertyFormModelName,
             TOptional<int32> CacheOwnerArgumentTimeOffset,
             Gs2::Core::Domain::CallbackID CacheOwnerArgumentCallbackID
         );

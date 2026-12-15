@@ -103,6 +103,7 @@ namespace Gs2::Formation::Domain::Iterator
             const auto ListParentKey = Gs2::Formation::Model::Cache::FPropertyFormCache::CreateCacheParentKey(
                 Self->NamespaceName,
                 Self->AccessToken.IsValid() ? Self->AccessToken->GetUserId() : TOptional<FString>(),
+                Self->PropertyFormModelName,
                 Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
             );
             if (!RangeIteratorOpt)
@@ -173,6 +174,7 @@ namespace Gs2::Formation::Domain::Iterator
                     Gs2::Formation::Model::Cache::FPropertyFormCache::CreateCacheParentKey(
                         Self->NamespaceName,
                         Self->AccessToken.IsValid() ? Self->AccessToken->GetUserId() : TOptional<FString>(),
+                        Self->PropertyFormModelName,
                         Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
                     )
                 );

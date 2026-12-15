@@ -369,23 +369,23 @@ namespace Gs2::Formation::Model::Cache
     FString FPropertyFormCache::CreateCacheParentKey(
         TOptional<FString> CacheOwnerArgumentNamespaceName,
         TOptional<FString> CacheOwnerArgumentUserId,
+        TOptional<FString> CacheOwnerArgumentPropertyFormModelName,
         TOptional<int32> CacheOwnerArgumentTimeOffset
     )
     {
         return FString("formation:")
             + CacheOwnerArgumentNamespaceName.Get(FString()) + FString(":")
             + CacheOwnerArgumentUserId.Get(FString()) + FString(":")
+            + CacheOwnerArgumentPropertyFormModelName.Get(FString()) + FString(":")
             + FString::FromInt(CacheOwnerArgumentTimeOffset.Get(0)) + FString(":PropertyForm");
     }
 
     FString FPropertyFormCache::CreateCacheKey(
-        TOptional<FString> CacheOwnerArgumentPropertyFormModelName,
         TOptional<FString> CacheOwnerArgumentPropertyId
     )
     {
         return
             FString()
-            + CacheOwnerArgumentPropertyFormModelName.Get(FString()) + FString(":")
             + CacheOwnerArgumentPropertyId.Get(FString())
             ;
     }
@@ -413,10 +413,10 @@ namespace Gs2::Formation::Model::Cache
             CreateCacheParentKey(
                 CacheOwnerArgumentNamespaceName,
                 CacheOwnerArgumentUserId,
+                CacheOwnerArgumentPropertyFormModelName,
                 CacheOwnerArgumentTimeOffset
             ),
             CreateCacheKey(
-                CacheOwnerArgumentPropertyFormModelName,
                 CacheOwnerArgumentPropertyId
             ),
             &CacheOwnerValue
@@ -441,10 +441,10 @@ namespace Gs2::Formation::Model::Cache
         const auto CacheOwnerParentKey = CreateCacheParentKey(
             CacheOwnerArgumentNamespaceName,
             CacheOwnerArgumentUserId,
+            CacheOwnerArgumentPropertyFormModelName,
             CacheOwnerArgumentTimeOffset
         );
         const auto CacheOwnerKey = CreateCacheKey(
-            CacheOwnerArgumentPropertyFormModelName,
             CacheOwnerArgumentPropertyId
         );
         auto CacheOwnerValue = CacheOwnerArgumentItem;
@@ -492,6 +492,7 @@ namespace Gs2::Formation::Model::Cache
         return CreateCacheParentKey(
             NamespaceName,
             UserId,
+            Item->GetName(),
             TimeOffset
         );
     }
@@ -511,9 +512,9 @@ namespace Gs2::Formation::Model::Cache
         CacheSnapshot->Delete(Gs2::Formation::Model::FPropertyForm::TypeName, CreateCacheParentKey(
             CacheOwnerArgumentNamespaceName,
             CacheOwnerArgumentUserId,
+            CacheOwnerArgumentPropertyFormModelName,
             CacheOwnerArgumentTimeOffset
         ), CreateCacheKey(
-            CacheOwnerArgumentPropertyFormModelName,
             CacheOwnerArgumentPropertyId
         ));
     }
@@ -590,6 +591,7 @@ namespace Gs2::Formation::Model::Cache
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,
         TOptional<FString> CacheOwnerArgumentUserId,
+        TOptional<FString> CacheOwnerArgumentPropertyFormModelName,
         TOptional<int32> CacheOwnerArgumentTimeOffset,
         TFunction<void(TArray<Gs2::Formation::Model::FPropertyFormPtr>)> CacheOwnerArgumentCallback
     )
@@ -599,6 +601,7 @@ namespace Gs2::Formation::Model::Cache
         return CacheSnapshot->ListSubscribeTyped(Gs2::Formation::Model::FPropertyForm::TypeName, CreateCacheParentKey(
             CacheOwnerArgumentNamespaceName,
             CacheOwnerArgumentUserId,
+            CacheOwnerArgumentPropertyFormModelName,
             CacheOwnerArgumentTimeOffset
         ), [CacheOwnerArgumentCallback](const TArray<FGs2ObjectPtr>& CacheOwnerValues)
         {
@@ -612,6 +615,7 @@ namespace Gs2::Formation::Model::Cache
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,
         TOptional<FString> CacheOwnerArgumentUserId,
+        TOptional<FString> CacheOwnerArgumentPropertyFormModelName,
         TOptional<int32> CacheOwnerArgumentTimeOffset,
         Gs2::Core::Domain::CallbackID CacheOwnerArgumentCallbackID
     )
@@ -621,6 +625,7 @@ namespace Gs2::Formation::Model::Cache
         CacheSnapshot->ListUnsubscribe(Gs2::Formation::Model::FPropertyForm::TypeName, CreateCacheParentKey(
             CacheOwnerArgumentNamespaceName,
             CacheOwnerArgumentUserId,
+            CacheOwnerArgumentPropertyFormModelName,
             CacheOwnerArgumentTimeOffset
         ), CacheOwnerArgumentCallbackID);
     }
