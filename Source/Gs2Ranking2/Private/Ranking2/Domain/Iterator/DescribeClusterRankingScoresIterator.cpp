@@ -102,7 +102,8 @@ namespace Gs2::Ranking2::Domain::Iterator
 
         if (RangeIteratorOpt) ++*RangeIteratorOpt;
 
-        if (!RangeIteratorOpt || (!*RangeIteratorOpt && !bLast))
+        // 0 件のページ（手元で絞った・サーバーが返した）は読み飛ばす
+        while (!RangeIteratorOpt || (!*RangeIteratorOpt && !bLast))
         {
             const auto bUseCache = Self->Season.IsSet();
             const auto ListParentKey = Gs2::Ranking2::Model::Cache::FClusterRankingScoreCache::CreateCacheParentKey(
@@ -114,10 +115,18 @@ namespace Gs2::Ranking2::Domain::Iterator
 
             if (!RangeIteratorOpt && bUseCache)
             {
+                Self->Gs2->Cache->MarkListCachedIfUserDataLoaded(
+                    Gs2::Ranking2::Model::FClusterRankingScore::TypeName,
+                    ListParentKey,
+                    Self->AccessToken.IsValid() ? Self->AccessToken->GetUserId() : TOptional<FString>(),
+                    Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
+                );
                 Range = Self->Gs2->Cache->TryGetList<Gs2::Ranking2::Model::FClusterRankingScore>(ListParentKey);
 
                 if (Range)
                 {
+                    Range->RemoveAll([this](const Gs2::Ranking2::Model::FClusterRankingScorePtr& Item) { return Self->ClusterName.IsSet() && Item->GetClusterName() != Self->Gs2->RestSession->NormalizeGrn(Self->ClusterName); });
+                    Range->RemoveAll([this](const Gs2::Ranking2::Model::FClusterRankingScorePtr& Item) { return Self->Season && Item->GetSeason() != Self->Season; });
                     bLast = true;
                     RangeIteratorOpt = Range->CreateIterator();
                     PageToken = TOptional<FString>();
@@ -132,8 +141,6 @@ namespace Gs2::Ranking2::Domain::Iterator
                     ->WithNamespaceName(Self->NamespaceName)
                     ->WithAccessToken(Self->AccessToken == nullptr ? TOptional<FString>() : Self->AccessToken->GetToken())
                     ->WithRankingName(Self->RankingName)
-                    ->WithClusterName(Self->ClusterName)
-                    ->WithSeason(Self->Season)
                     ->WithPageToken(PageToken)
                     ->WithLimit(FetchSize)
             );
@@ -177,6 +184,8 @@ namespace Gs2::Ranking2::Domain::Iterator
             }
             if (Range)
             {
+                Range->RemoveAll([this](const Gs2::Ranking2::Model::FClusterRankingScorePtr& Item) { return Self->ClusterName.IsSet() && Item->GetClusterName() != Self->Gs2->RestSession->NormalizeGrn(Self->ClusterName); });
+                Range->RemoveAll([this](const Gs2::Ranking2::Model::FClusterRankingScorePtr& Item) { return Self->Season && Item->GetSeason() != Self->Season; });
             }
             RangeIteratorOpt = Range->CreateIterator();
             PageToken = R->GetNextPageToken();

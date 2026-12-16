@@ -33,6 +33,8 @@ namespace Gs2::Version::Model
         TSharedPtr<FTransactionSetting> TransactionSettingValue;
         TSharedPtr<FTransactionSettingV2> TransactionSettingV2Value;
         TOptional<FString> AssumeUserIdValue;
+        TOptional<bool> EnforceOnAllRequestsValue;
+        TOptional<FString> EnforcementExemptSecurityPolicyIdValue;
         TSharedPtr<FScriptSetting> AcceptVersionScriptValue;
         TOptional<FString> CheckVersionTriggerScriptIdValue;
         TSharedPtr<FLogSetting> LogSettingValue;
@@ -53,6 +55,8 @@ namespace Gs2::Version::Model
         TSharedPtr<FNamespace> WithTransactionSetting(const TSharedPtr<FTransactionSetting> TransactionSetting);
         TSharedPtr<FNamespace> WithTransactionSettingV2(const TSharedPtr<FTransactionSettingV2> TransactionSettingV2);
         TSharedPtr<FNamespace> WithAssumeUserId(const TOptional<FString> AssumeUserId);
+        TSharedPtr<FNamespace> WithEnforceOnAllRequests(const TOptional<bool> EnforceOnAllRequests);
+        TSharedPtr<FNamespace> WithEnforcementExemptSecurityPolicyId(const TOptional<FString> EnforcementExemptSecurityPolicyId);
         TSharedPtr<FNamespace> WithAcceptVersionScript(const TSharedPtr<FScriptSetting> AcceptVersionScript);
         TSharedPtr<FNamespace> WithCheckVersionTriggerScriptId(const TOptional<FString> CheckVersionTriggerScriptId);
         TSharedPtr<FNamespace> WithLogSetting(const TSharedPtr<FLogSetting> LogSetting);
@@ -66,6 +70,9 @@ namespace Gs2::Version::Model
         TSharedPtr<FTransactionSetting> GetTransactionSetting() const;
         TSharedPtr<FTransactionSettingV2> GetTransactionSettingV2() const;
         TOptional<FString> GetAssumeUserId() const;
+        TOptional<bool> GetEnforceOnAllRequests() const;
+        FString GetEnforceOnAllRequestsString() const;
+        TOptional<FString> GetEnforcementExemptSecurityPolicyId() const;
         TSharedPtr<FScriptSetting> GetAcceptVersionScript() const;
         TOptional<FString> GetCheckVersionTriggerScriptId() const;
         TSharedPtr<FLogSetting> GetLogSetting() const;

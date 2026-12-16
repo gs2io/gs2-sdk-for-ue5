@@ -108,6 +108,7 @@ namespace Gs2::Chat::Domain::Iterator
         // カテゴリで絞ったページを載せるとそちらの列挙が欠ける。
         // 空のページでも NextPageToken が続くことがある（サーバーが期限切れのメッセージを除いてから返す）ので、
         // 空のページで列挙を打ち切らずに次のページを読む。
+        // 0 件のページ（手元で絞った・サーバーが返した）は読み飛ばす
         while (!RangeIteratorOpt || (!*RangeIteratorOpt && !bLast))
         {
             // Keep the previous page alive until its iterator has been replaced.

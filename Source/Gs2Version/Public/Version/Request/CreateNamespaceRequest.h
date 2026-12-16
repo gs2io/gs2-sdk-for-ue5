@@ -35,6 +35,8 @@ namespace Gs2::Version::Request
         TSharedPtr<Model::FTransactionSetting> TransactionSettingValue;
         TSharedPtr<Model::FTransactionSettingV2> TransactionSettingV2Value;
         TOptional<FString> AssumeUserIdValue;
+        TOptional<bool> EnforceOnAllRequestsValue;
+        TOptional<FString> EnforcementExemptSecurityPolicyIdValue;
         TSharedPtr<Model::FScriptSetting> AcceptVersionScriptValue;
         TOptional<FString> CheckVersionTriggerScriptIdValue;
         TSharedPtr<Model::FLogSetting> LogSettingValue;
@@ -53,6 +55,8 @@ namespace Gs2::Version::Request
         TSharedPtr<FCreateNamespaceRequest> WithTransactionSetting(const TSharedPtr<Model::FTransactionSetting> TransactionSetting);
         TSharedPtr<FCreateNamespaceRequest> WithTransactionSettingV2(const TSharedPtr<Model::FTransactionSettingV2> TransactionSettingV2);
         TSharedPtr<FCreateNamespaceRequest> WithAssumeUserId(const TOptional<FString> AssumeUserId);
+        TSharedPtr<FCreateNamespaceRequest> WithEnforceOnAllRequests(const TOptional<bool> EnforceOnAllRequests);
+        TSharedPtr<FCreateNamespaceRequest> WithEnforcementExemptSecurityPolicyId(const TOptional<FString> EnforcementExemptSecurityPolicyId);
         TSharedPtr<FCreateNamespaceRequest> WithAcceptVersionScript(const TSharedPtr<Model::FScriptSetting> AcceptVersionScript);
         TSharedPtr<FCreateNamespaceRequest> WithCheckVersionTriggerScriptId(const TOptional<FString> CheckVersionTriggerScriptId);
         TSharedPtr<FCreateNamespaceRequest> WithLogSetting(const TSharedPtr<Model::FLogSetting> LogSetting);
@@ -63,6 +67,9 @@ namespace Gs2::Version::Request
         TSharedPtr<Model::FTransactionSetting> GetTransactionSetting() const;
         TSharedPtr<Model::FTransactionSettingV2> GetTransactionSettingV2() const;
         TOptional<FString> GetAssumeUserId() const;
+        TOptional<bool> GetEnforceOnAllRequests() const;
+        FString GetEnforceOnAllRequestsString() const;
+        TOptional<FString> GetEnforcementExemptSecurityPolicyId() const;
         TSharedPtr<Model::FScriptSetting> GetAcceptVersionScript() const;
         TOptional<FString> GetCheckVersionTriggerScriptId() const;
         TSharedPtr<Model::FLogSetting> GetLogSetting() const;

@@ -368,7 +368,7 @@ namespace Gs2::Schedule::Model::Cache
         if (CacheOwnerArgumentOutItem) *CacheOwnerArgumentOutItem = nullptr;
         if (!CacheOwnerArgumentUserId.IsSet()) return false;
         Gs2::Schedule::Model::FTriggerPtr CacheOwnerValue;
-        const bool CacheOwnerFound = CacheSnapshot->TryGet<Gs2::Schedule::Model::FTrigger>(
+        const bool CacheOwnerFound = CacheSnapshot->TryGetOrKnownAbsent<Gs2::Schedule::Model::FTrigger>(
             CreateCacheParentKey(
                 CacheOwnerArgumentNamespaceName,
                 CacheOwnerArgumentUserId,
@@ -377,6 +377,8 @@ namespace Gs2::Schedule::Model::Cache
             CreateCacheKey(
                 CacheOwnerArgumentTriggerName
             ),
+            CacheOwnerArgumentUserId,
+            CacheOwnerArgumentTimeOffset,
             &CacheOwnerValue
         );
         if (CacheOwnerArgumentOutItem) *CacheOwnerArgumentOutItem = CacheOwnerFound ? CacheOwnerValue : nullptr;

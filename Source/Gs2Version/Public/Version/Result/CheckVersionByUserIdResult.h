@@ -27,6 +27,7 @@ namespace Gs2::Version::Result
         TOptional<FString> ProjectTokenValue;
         TSharedPtr<TArray<TSharedPtr<Model::FStatus>>> WarningsValue;
         TSharedPtr<TArray<TSharedPtr<Model::FStatus>>> ErrorsValue;
+        TOptional<FString> NewContextStackValue;
         TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
@@ -40,11 +41,13 @@ namespace Gs2::Version::Result
         TSharedPtr<FCheckVersionByUserIdResult> WithProjectToken(const TOptional<FString> ProjectToken);
         TSharedPtr<FCheckVersionByUserIdResult> WithWarnings(const TSharedPtr<TArray<TSharedPtr<Model::FStatus>>> Warnings);
         TSharedPtr<FCheckVersionByUserIdResult> WithErrors(const TSharedPtr<TArray<TSharedPtr<Model::FStatus>>> Errors);
+        TSharedPtr<FCheckVersionByUserIdResult> WithNewContextStack(const TOptional<FString> NewContextStack);
         TSharedPtr<FCheckVersionByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<FString> GetProjectToken() const;
         TSharedPtr<TArray<TSharedPtr<Model::FStatus>>> GetWarnings() const;
         TSharedPtr<TArray<TSharedPtr<Model::FStatus>>> GetErrors() const;
+        TOptional<FString> GetNewContextStack() const;
         TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FCheckVersionByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);

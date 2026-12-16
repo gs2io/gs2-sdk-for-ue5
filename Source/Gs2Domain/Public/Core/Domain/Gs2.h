@@ -331,6 +331,39 @@ namespace Gs2::Version::Domain
 
 namespace Gs2::Core::Domain
 {
+    // FGs2::DefaultContextStack, the context stack domain requests send. Reads as the FGs2's own (set when a buff is
+    // applied, for example) or, while it has none, as the session's, where the account authenticator puts the
+    // GS2-Version proof. Reads and assigns like the TOptional<FString> it replaces, so the generated domains are
+    // unchanged. Inline: the service modules do not link Gs2Domain.
+    class FGs2DefaultContextStack
+    {
+        TOptional<FString> Own;
+        Gs2::Core::Net::Rest::FGs2RestSessionPtr Session;
+
+    public:
+        explicit FGs2DefaultContextStack(Gs2::Core::Net::Rest::FGs2RestSessionPtr Session): Session(Session) {}
+
+        FGs2DefaultContextStack& operator=(const TOptional<FString>& Value)
+        {
+            Own = Value;
+            return *this;
+        }
+
+        operator TOptional<FString>() const
+        {
+            if (Own.IsSet() && !Own->IsEmpty())
+            {
+                return Own;
+            }
+            return Session.IsValid() ? Session->DefaultContextStack() : TOptional<FString>();
+        }
+
+        void Reset()
+        {
+            Own.Reset();
+        }
+    };
+
     class GS2DOMAIN_API FGs2 :
         public TSharedFromThis<FGs2>
     {
@@ -397,7 +430,7 @@ namespace Gs2::Core::Domain
         Gs2::StateMachine::Domain::FGs2StateMachineDomainPtr StateMachine;
         Gs2::Version::Domain::FGs2VersionDomainPtr Version;
 
-        TOptional<FString> DefaultContextStack;
+        FGs2DefaultContextStack DefaultContextStack;
 
         bool Disposed;
 

@@ -60,6 +60,17 @@ namespace Gs2::Core::Domain
         TMap<FTypeName, TMap<FParentCacheKey, TMap<CallbackID, FListSubscription>>> ListCacheUpdateCallback;
         TMap<FTypeName, TSet<FParentCacheKey>> ListCacheUpdateRequired;
         TMap<FTypeName, TMap<FParentCacheKey, FGs2ObjectPtr>> ListUpdateContexts;
+
+        // 一括取得を最後まで読んだ記録
+        struct FUserDataLoaded
+        {
+            int64 Until = 0;
+            TMap<FTypeName, TSet<FParentCacheKey>> Cleared;
+        };
+
+        TMap<FTypeName, TMap<FParentCacheKey, int64>> ListCachedUntil;
+        TMap<FTypeName, TMap<FParentCacheKey, TSet<FCacheKey>>> DeletedFromListCache;
+        TMap<FString, FUserDataLoaded> UserDataLoaded;
         TSharedPtr<FLockRegistry> LockRegistry;
 
         void DispatchNotification(TFunction<void()> Notification);
@@ -74,6 +85,10 @@ namespace Gs2::Core::Domain
         TArray<TFunction<void()>> GetItemRefetchCallbacksLocked(FTypeName Kind, FParentCacheKey ParentKey, FCacheKey Key) const;
         bool TryGetListSnapshot(FTypeName Kind, FParentCacheKey ParentKey, TArray<FGs2ObjectPtr>& Objects, FGs2ObjectPtr* OutUpdateContext, TArray<TFunction<void()>>& RefetchCallbacks);
         void ClearListCacheLocked(FTypeName Kind, FParentCacheKey ParentKey, TArray<TFunction<void()>>& RefetchCallbacks);
+        void MarkListCachedIfUserDataLoadedLocked(const FTypeName& Kind, const FParentCacheKey& ParentKey, const TOptional<FString>& UserId, const TOptional<int32>& TimeOffset);
+        bool IsListCompleteLocked(const FTypeName& Kind, const FParentCacheKey& ParentKey, const TOptional<FString>& UserId, const TOptional<int32>& TimeOffset, int64* OutUntil = nullptr);
+        bool IsKnownAbsentLocked(const FTypeName& Kind, const FParentCacheKey& ParentKey, const FCacheKey& Key, const TOptional<FString>& UserId, const TOptional<int32>& TimeOffset, int64* OutUntil = nullptr);
+        bool PutInternal(FTypeName Kind, FParentCacheKey ParentKey, FCacheKey Key, FGs2ObjectPtr Obj, int64 Until, const TFunction<bool(int64*)>& PreconditionLocked);
 
     public:
         FCacheDatabase();
@@ -121,6 +136,48 @@ namespace Gs2::Core::Domain
             FGs2ObjectPtr UpdateContext = nullptr
         );
         
+        // 一括取得を最後まで読んだあとに呼ぶ。届かなかった種類を「持っていない」と分かるようにする
+        void SetUserDataLoaded(
+            const TOptional<FString>& UserId,
+            const TOptional<int32>& TimeOffset
+        );
+
+        // 一括取得で 1 件も届かなかった一覧に、取得済みの印を付ける。
+        // 以下の UserId は、一括取得に入らない一覧のときは未設定にする
+        void MarkListCachedIfUserDataLoaded(
+            const FTypeName& Kind,
+            const FParentCacheKey& ParentKey,
+            const TOptional<FString>& UserId,
+            const TOptional<int32>& TimeOffset
+        );
+
+        // KeyPrefix で始まるキーが 1 件も無いと分かっているか
+        bool IsKnownAbsentByPrefix(
+            const FTypeName& Kind,
+            const FParentCacheKey& ParentKey,
+            const FString& KeyPrefix,
+            const TOptional<FString>& UserId,
+            const TOptional<int32>& TimeOffset
+        );
+
+        // 無いと分かっているときだけ入れる。期限は一覧に合わせる
+        bool PutIfKnownAbsent(
+            const FTypeName& Kind,
+            const FParentCacheKey& ParentKey,
+            const FCacheKey& Key,
+            const FGs2ObjectPtr& Obj,
+            const TOptional<FString>& UserId,
+            const TOptional<int32>& TimeOffset
+        );
+
+        bool IsKnownAbsent(
+            const FTypeName& Kind,
+            const FParentCacheKey& ParentKey,
+            const FCacheKey& Key,
+            const TOptional<FString>& UserId,
+            const TOptional<int32>& TimeOffset
+        );
+
         void SetListCacheUpdateRequired(
             FTypeName Kind,
             FParentCacheKey ParentKey
@@ -201,6 +258,21 @@ namespace Gs2::Core::Domain
             auto Result = TryGet(TKind::TypeName, ParentKey, Key, &Out);
             *OutObject = StaticCastSharedPtr<TKind>(Out);
             return Result;
+        }
+
+        // 無いと分かっていれば、NotFound を覚えているときと同じく nullptr を入れて true を返す
+        template<class TKind>
+        bool TryGetOrKnownAbsent(
+            FParentCacheKey ParentKey,
+            FCacheKey Key,
+            const TOptional<FString>& UserId,
+            const TOptional<int32>& TimeOffset,
+            TSharedPtr<TKind>* OutObject,
+            const bool bKeyComplete = true
+        )
+        {
+            return TryGet<TKind>(ParentKey, Key, OutObject)
+                || (bKeyComplete && IsKnownAbsent(TKind::TypeName, ParentKey, Key, UserId, TimeOffset));
         }
 
         template<class TKind>

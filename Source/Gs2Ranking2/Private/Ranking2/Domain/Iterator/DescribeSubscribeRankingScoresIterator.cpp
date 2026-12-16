@@ -99,7 +99,8 @@ namespace Gs2::Ranking2::Domain::Iterator
 
         if (RangeIteratorOpt) ++*RangeIteratorOpt;
 
-        if (!RangeIteratorOpt || (!*RangeIteratorOpt && !bLast))
+        // 0 件のページ（手元で絞った・サーバーが返した）は読み飛ばす
+        while (!RangeIteratorOpt || (!*RangeIteratorOpt && !bLast))
         {
             const auto ListParentKey = Gs2::Ranking2::Domain::Model::FSubscribeRankingSeasonDomain::CreateCacheParentKey(
                 Self->NamespaceName,
@@ -109,6 +110,12 @@ namespace Gs2::Ranking2::Domain::Iterator
             );
             if (!RangeIteratorOpt)
             {
+                Self->Gs2->Cache->MarkListCachedIfUserDataLoaded(
+                    Gs2::Ranking2::Model::FSubscribeRankingScore::TypeName,
+                    ListParentKey,
+                    Self->AccessToken.IsValid() ? Self->AccessToken->GetUserId() : TOptional<FString>(),
+                    Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
+                );
                 Range = Self->Gs2->Cache->TryGetList<Gs2::Ranking2::Model::FSubscribeRankingScore>(ListParentKey);
 
                 if (Range)

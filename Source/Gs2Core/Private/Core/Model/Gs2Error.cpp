@@ -281,6 +281,9 @@ namespace Gs2::Core::Model
         case 409: 
             Error = MakeShared<FConflictError>(Errors);
             break;
+        case 426:
+            Error = MakeShared<FUpgradeRequiredError>(Errors);
+            break;
         case 500: 
             Error = MakeShared<FInternalServerError>(Errors);
             break;

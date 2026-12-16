@@ -22,6 +22,7 @@ namespace Gs2::Version::Result
         ProjectTokenValue(TOptional<FString>()),
         WarningsValue(nullptr),
         ErrorsValue(nullptr),
+        NewContextStackValue(TOptional<FString>()),
         MetadataValue(nullptr)
     {
     }
@@ -32,6 +33,7 @@ namespace Gs2::Version::Result
         ProjectTokenValue(From.ProjectTokenValue),
         WarningsValue(From.WarningsValue),
         ErrorsValue(From.ErrorsValue),
+        NewContextStackValue(From.NewContextStackValue),
         MetadataValue(From.MetadataValue)
     {
     }
@@ -57,6 +59,14 @@ namespace Gs2::Version::Result
     )
     {
         this->ErrorsValue = Errors;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FCheckVersionResult> FCheckVersionResult::WithNewContextStack(
+        const TOptional<FString> NewContextStack
+    )
+    {
+        this->NewContextStackValue = NewContextStack;
         return SharedThis(this);
     }
 
@@ -89,6 +99,11 @@ namespace Gs2::Version::Result
             return nullptr;
         }
         return ErrorsValue;
+    }
+
+    TOptional<FString> FCheckVersionResult::GetNewContextStack() const
+    {
+        return NewContextStackValue;
     }
 
     TSharedPtr<Gs2::Core::Model::FResultMetadata> FCheckVersionResult::GetMetadata() const
@@ -137,6 +152,15 @@ namespace Gs2::Version::Result
                     }
                     return v;
                  }() : nullptr)
+            ->WithNewContextStack(Data->HasField(ANSI_TO_TCHAR("newContextStack")) ? [Data]() -> TOptional<FString>
+                {
+                    FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("newContextStack"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<FString>();
+                }() : TOptional<FString>())
             ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
                 ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
                 : nullptr);
@@ -166,6 +190,10 @@ namespace Gs2::Version::Result
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("errors"), v);
+        }
+        if (NewContextStackValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("newContextStack"), NewContextStackValue.GetValue());
         }
         if (MetadataValue.IsValid())
         {

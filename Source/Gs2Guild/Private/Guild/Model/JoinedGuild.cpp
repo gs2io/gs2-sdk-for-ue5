@@ -337,7 +337,7 @@ namespace Gs2::Guild::Model::Cache
         if (CacheOwnerArgumentOutItem) *CacheOwnerArgumentOutItem = nullptr;
         if (!CacheOwnerArgumentUserId.IsSet()) return false;
         Gs2::Guild::Model::FJoinedGuildPtr CacheOwnerValue;
-        const bool CacheOwnerFound = CacheSnapshot->TryGet<Gs2::Guild::Model::FJoinedGuild>(
+        const bool CacheOwnerFound = CacheSnapshot->TryGetOrKnownAbsent<Gs2::Guild::Model::FJoinedGuild>(
             CreateCacheParentKey(
                 CacheOwnerArgumentNamespaceName,
                 CacheOwnerArgumentUserId,
@@ -347,6 +347,8 @@ namespace Gs2::Guild::Model::Cache
                 CacheOwnerArgumentGuildModelName,
                 CacheOwnerArgumentGuildName
             ),
+            CacheOwnerArgumentUserId,
+            CacheOwnerArgumentTimeOffset,
             &CacheOwnerValue
         );
         if (CacheOwnerArgumentOutItem) *CacheOwnerArgumentOutItem = CacheOwnerFound ? CacheOwnerValue : nullptr;

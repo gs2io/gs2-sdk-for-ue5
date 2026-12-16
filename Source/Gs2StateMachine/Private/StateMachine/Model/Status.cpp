@@ -574,7 +574,7 @@ namespace Gs2::StateMachine::Model::Cache
         if (CacheOwnerArgumentOutItem) *CacheOwnerArgumentOutItem = nullptr;
         if (!CacheOwnerArgumentUserId.IsSet()) return false;
         Gs2::StateMachine::Model::FStatusPtr CacheOwnerValue;
-        const bool CacheOwnerFound = CacheSnapshot->TryGet<Gs2::StateMachine::Model::FStatus>(
+        const bool CacheOwnerFound = CacheSnapshot->TryGetOrKnownAbsent<Gs2::StateMachine::Model::FStatus>(
             CreateCacheParentKey(
                 CacheOwnerArgumentNamespaceName,
                 CacheOwnerArgumentUserId,
@@ -583,6 +583,8 @@ namespace Gs2::StateMachine::Model::Cache
             CreateCacheKey(
                 CacheOwnerArgumentStatusName
             ),
+            CacheOwnerArgumentUserId,
+            CacheOwnerArgumentTimeOffset,
             &CacheOwnerValue
         );
         if (CacheOwnerArgumentOutItem) *CacheOwnerArgumentOutItem = CacheOwnerFound ? CacheOwnerValue : nullptr;

@@ -98,7 +98,8 @@ namespace Gs2::Inventory::Domain::Iterator
 
         // Keep the previous page alive until its iterator has been replaced.
         const auto PreviousRange = Range;
-        if (!RangeIteratorOpt || (!*RangeIteratorOpt && !bLast))
+        // 0 件のページ（手元で絞った・サーバーが返した）は読み飛ばす
+        while (!RangeIteratorOpt || (!*RangeIteratorOpt && !bLast))
         {
             const auto ListParentKey = Gs2::Inventory::Model::Cache::FInventoryCache::CreateCacheParentKey(
                 Self->NamespaceName,
@@ -107,6 +108,12 @@ namespace Gs2::Inventory::Domain::Iterator
             );
             if (!RangeIteratorOpt)
             {
+                Self->Gs2->Cache->MarkListCachedIfUserDataLoaded(
+                    Gs2::Inventory::Model::FInventory::TypeName,
+                    ListParentKey,
+                    Self->UserId,
+                    TOptional<int32>()
+                );
                 Range = Self->Gs2->Cache->TryGetList<Gs2::Inventory::Model::FInventory>(ListParentKey);
 
                 if (Range)

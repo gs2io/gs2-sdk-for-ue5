@@ -114,6 +114,9 @@ FCacheDatabase::FCacheDatabase(
     ListCacheUpdateCallback = From.ListCacheUpdateCallback;
     ListCacheUpdateRequired = From.ListCacheUpdateRequired;
     ListUpdateContexts = From.ListUpdateContexts;
+    ListCachedUntil = From.ListCachedUntil;
+    DeletedFromListCache = From.DeletedFromListCache;
+    UserDataLoaded = From.UserDataLoaded;
 }
 
 TSharedPtr<FCriticalSection> FCacheDatabase::GetLockObject(
@@ -171,6 +174,9 @@ FCacheDatabase& FCacheDatabase::operator=(const FCacheDatabase& From)
     decltype(ListCacheUpdateCallback) NewListCacheUpdateCallback;
     decltype(ListCacheUpdateRequired) NewListCacheUpdateRequired;
     decltype(ListUpdateContexts) NewListUpdateContexts;
+    decltype(ListCachedUntil) NewListCachedUntil;
+    decltype(DeletedFromListCache) NewDeletedFromListCache;
+    decltype(UserDataLoaded) NewUserDataLoaded;
     {
         FScopeLock Lock(&From.Mutex);
         NewCache = From.Cache;
@@ -179,6 +185,9 @@ FCacheDatabase& FCacheDatabase::operator=(const FCacheDatabase& From)
         NewListCacheUpdateCallback = From.ListCacheUpdateCallback;
         NewListCacheUpdateRequired = From.ListCacheUpdateRequired;
         NewListUpdateContexts = From.ListUpdateContexts;
+        NewListCachedUntil = From.ListCachedUntil;
+        NewDeletedFromListCache = From.DeletedFromListCache;
+        NewUserDataLoaded = From.UserDataLoaded;
     }
     {
         FScopeLock Lock(&Mutex);
@@ -188,6 +197,9 @@ FCacheDatabase& FCacheDatabase::operator=(const FCacheDatabase& From)
         ListCacheUpdateCallback = MoveTemp(NewListCacheUpdateCallback);
         ListCacheUpdateRequired = MoveTemp(NewListCacheUpdateRequired);
         ListUpdateContexts = MoveTemp(NewListUpdateContexts);
+        ListCachedUntil = MoveTemp(NewListCachedUntil);
+        DeletedFromListCache = MoveTemp(NewDeletedFromListCache);
+        UserDataLoaded = MoveTemp(NewUserDataLoaded);
     }
     return *this;
 }
@@ -245,6 +257,7 @@ void FCacheDatabase::Clear()
                 for (const auto& Entry : Parent.Value)
                     if (Entry.Value.Refetch) Refetch.Add(Entry.Value.Refetch);
         Cache.Reset(); ListCached.Reset(); ListCacheUpdateRequired.Reset(); ListUpdateContexts.Reset();
+    ListCachedUntil.Reset(); DeletedFromListCache.Reset(); UserDataLoaded.Reset();
     }
     DispatchNotifications(MoveTemp(Refetch));
 }
@@ -254,6 +267,95 @@ void FCacheDatabase::ClearAndAllUnsubscribe()
     FScopeLock Lock(&Mutex);
     Cache.Reset(); CacheUpdateCallback.Reset(); ListCached.Reset();
     ListCacheUpdateCallback.Reset(); ListCacheUpdateRequired.Reset(); ListUpdateContexts.Reset();
+    ListCachedUntil.Reset(); DeletedFromListCache.Reset(); UserDataLoaded.Reset();
+}
+
+static int64 NewCacheExpiry()
+{
+    return (FDateTime::Now() + FTimespan::FromMinutes(DefaultCacheMinutes)).ToUnixTimestamp();
+}
+
+static FString UserDataKey(const FString& UserId, const TOptional<int32>& TimeOffset)
+{
+    return UserId + TEXT(":") + FString::FromInt(TimeOffset.Get(0));
+}
+
+void FCacheDatabase::SetUserDataLoaded(const TOptional<FString>& UserId, const TOptional<int32>& TimeOffset)
+{
+    if (!UserId.IsSet()) return;
+    FScopeLock Lock(&Mutex);
+    FUserDataLoaded Loaded;
+    Loaded.Until = NewCacheExpiry();
+    UserDataLoaded.Add(UserDataKey(*UserId, TimeOffset), MoveTemp(Loaded));
+}
+
+void FCacheDatabase::MarkListCachedIfUserDataLoadedLocked(const FTypeName& Kind, const FParentCacheKey& ParentKey, const TOptional<FString>& UserId, const TOptional<int32>& TimeOffset)
+{
+    if (!UserId.IsSet()) return;
+    if (const auto* Cached = ListCached.Find(Kind); Cached && Cached->Contains(ParentKey)) return;
+    const auto* Loaded = UserDataLoaded.Find(UserDataKey(*UserId, TimeOffset));
+    if (!Loaded || Loaded->Until < FDateTime::Now().ToUnixTimestamp()) return;
+    if (const auto* Cleared = Loaded->Cleared.Find(Kind); Cleared && Cleared->Contains(ParentKey)) return;
+    ListCached.FindOrAdd(Kind).Add(ParentKey);
+    ListCachedUntil.FindOrAdd(Kind).Add(ParentKey, Loaded->Until);
+}
+
+void FCacheDatabase::MarkListCachedIfUserDataLoaded(const FTypeName& Kind, const FParentCacheKey& ParentKey, const TOptional<FString>& UserId, const TOptional<int32>& TimeOffset)
+{
+    FScopeLock Lock(&Mutex);
+    MarkListCachedIfUserDataLoadedLocked(Kind, ParentKey, UserId, TimeOffset);
+}
+
+bool FCacheDatabase::IsListCompleteLocked(const FTypeName& Kind, const FParentCacheKey& ParentKey, const TOptional<FString>& UserId, const TOptional<int32>& TimeOffset, int64* OutUntil)
+{
+    MarkListCachedIfUserDataLoadedLocked(Kind, ParentKey, UserId, TimeOffset);
+    const auto* Cached = ListCached.Find(Kind);
+    if (!Cached || !Cached->Contains(ParentKey)) return false;
+    if (const auto* Required = ListCacheUpdateRequired.Find(Kind); Required && Required->Contains(ParentKey)) return false;
+    const auto* Untils = ListCachedUntil.Find(Kind);
+    const auto* Until = Untils ? Untils->Find(ParentKey) : nullptr;
+    if (!Until || *Until < FDateTime::Now().ToUnixTimestamp()) return false;
+    if (OutUntil) *OutUntil = *Until;
+    return true;
+}
+
+bool FCacheDatabase::IsKnownAbsentLocked(const FTypeName& Kind, const FParentCacheKey& ParentKey, const FCacheKey& Key, const TOptional<FString>& UserId, const TOptional<int32>& TimeOffset, int64* OutUntil)
+{
+    if (!IsListCompleteLocked(Kind, ParentKey, UserId, TimeOffset, OutUntil)) return false;
+    if (const auto* Parents = DeletedFromListCache.Find(Kind))
+        if (const auto* Keys = Parents->Find(ParentKey); Keys && Keys->Contains(Key)) return false;
+    if (const auto* Parents = Cache.Find(Kind))
+        if (const auto* Entries = Parents->Find(ParentKey); Entries && Entries->Contains(Key)) return false;
+    return true;
+}
+
+bool FCacheDatabase::IsKnownAbsent(const FTypeName& Kind, const FParentCacheKey& ParentKey, const FCacheKey& Key, const TOptional<FString>& UserId, const TOptional<int32>& TimeOffset)
+{
+    FScopeLock Lock(&Mutex);
+    return IsKnownAbsentLocked(Kind, ParentKey, Key, UserId, TimeOffset);
+}
+
+bool FCacheDatabase::IsKnownAbsentByPrefix(const FTypeName& Kind, const FParentCacheKey& ParentKey, const FString& KeyPrefix, const TOptional<FString>& UserId, const TOptional<int32>& TimeOffset)
+{
+    FScopeLock Lock(&Mutex);
+    if (!IsListCompleteLocked(Kind, ParentKey, UserId, TimeOffset)) return false;
+    if (const auto* Parents = DeletedFromListCache.Find(Kind))
+        if (const auto* Keys = Parents->Find(ParentKey))
+            for (const auto& Key : *Keys)
+                if (Key.StartsWith(KeyPrefix, ESearchCase::CaseSensitive)) return false;
+    if (const auto* Parents = Cache.Find(Kind))
+        if (const auto* Entries = Parents->Find(ParentKey))
+            for (const auto& Entry : *Entries)
+                if (Entry.Key.StartsWith(KeyPrefix, ESearchCase::CaseSensitive)) return false;
+    return true;
+}
+
+bool FCacheDatabase::PutIfKnownAbsent(const FTypeName& Kind, const FParentCacheKey& ParentKey, const FCacheKey& Key, const FGs2ObjectPtr& Obj, const TOptional<FString>& UserId, const TOptional<int32>& TimeOffset)
+{
+    return PutInternal(Kind, ParentKey, Key, Obj, 0, [&](int64* OutUntil)
+    {
+        return IsKnownAbsentLocked(Kind, ParentKey, Key, UserId, TimeOffset, OutUntil);
+    });
 }
 
 void FCacheDatabase::SetListCached(
@@ -266,6 +368,8 @@ void FCacheDatabase::SetListCached(
     {
         FScopeLock Lock(&Mutex);
         Ensure(ListCached, Kind).Add(ParentKey);
+        ListCachedUntil.FindOrAdd(Kind).Add(ParentKey, NewCacheExpiry());
+        if (auto* Deleted = DeletedFromListCache.Find(Kind)) Deleted->Remove(ParentKey);
         if (auto* Required = ListCacheUpdateRequired.Find(Kind)) Required->Remove(ParentKey);
 
         if (UpdateContext)
@@ -319,20 +423,33 @@ void FCacheDatabase::Put(
     FDateTime Ttl
 )
 {
+    if (Ttl.ToUnixTimestamp() < 0)
+    {
+        UE_LOG(Gs2Log, Error, TEXT("invalid ttl"))
+    }
+    PutInternal(Kind, ParentKey, Key, Obj, Ttl.ToUnixTimestamp(), TFunction<bool(int64*)>());
+}
+
+bool FCacheDatabase::PutInternal(
+    FTypeName Kind,
+    FParentCacheKey ParentKey,
+    FCacheKey Key,
+    FGs2ObjectPtr Obj,
+    int64 Until,
+    const TFunction<bool(int64*)>& PreconditionLocked
+)
+{
     TArray<TFunction<void(FGs2ObjectPtr)>> ItemCallbacks;
     TArray<TFunction<void()>> ListCallbacks;
     {
         FScopeLock Lock(&Mutex);
-        if (Ttl.ToUnixTimestamp() < 0)
-        {
-            UE_LOG(Gs2Log, Error, TEXT("invalid ttl"))
-        }
+        if (PreconditionLocked && !PreconditionLocked(&Until)) return false;
 
         UE_LOG(Gs2Log, VeryVerbose, TEXT("[%s][%s][%s]: Put %p"), ToCStr(Kind), ToCStr(ParentKey), ToCStr(Key), &Obj);
         auto& Parent = Ensure(Ensure(Cache, Kind), ParentKey);
         const auto* Existing = Parent.Find(Key);
         const bool Changed = Existing == nullptr || !Existing->Key.IsValid() || Existing->Key != Obj;
-        Parent.Add(Key, TTuple<FGs2ObjectPtr, int64>(Obj, Ttl.ToUnixTimestamp()));
+        Parent.Add(Key, TTuple<FGs2ObjectPtr, int64>(Obj, Until));
 
         if (Changed)
         {
@@ -349,6 +466,7 @@ void FCacheDatabase::Put(
         DispatchNotification([Callback, Obj] { Callback(Obj); });
     }
     DispatchNotifications(MoveTemp(ListCallbacks));
+    return true;
 }
 
 void FCacheDatabase::Delete(
@@ -370,6 +488,11 @@ void FCacheDatabase::Delete(
                 if (Cache1->Num() == 0) Cache0->Remove(ParentKey);
             }
             if (Cache0->Num() == 0) Cache.Remove(Kind);
+        }
+        const auto* Cached = ListCached.Find(Kind);
+        if (UserDataLoaded.Num() > 0 || (Cached && Cached->Contains(ParentKey)))
+        {
+            DeletedFromListCache.FindOrAdd(Kind).FindOrAdd(ParentKey).Add(Key);
         }
         ListCallbacks = GetListCallbacksLocked(Kind, ParentKey);
         ItemRefetchCallbacks = GetItemRefetchCallbacksLocked(Kind, ParentKey, Key);
@@ -544,6 +667,9 @@ void FCacheDatabase::ClearListCacheLocked(FTypeName Kind, FParentCacheKey Parent
         Contexts->Remove(ParentKey);
         if (Contexts->Num() == 0) ListUpdateContexts.Remove(Kind);
     }
+    if (auto* Untils = ListCachedUntil.Find(Kind)) Untils->Remove(ParentKey);
+    if (auto* Deleted = DeletedFromListCache.Find(Kind)) Deleted->Remove(ParentKey);
+    for (auto& Loaded : UserDataLoaded) Loaded.Value.Cleared.FindOrAdd(Kind).Add(ParentKey);
     RefetchCallbacks = GetListRefetchCallbacksLocked(Kind, ParentKey);
 }
 
@@ -567,11 +693,18 @@ bool FCacheDatabase::TryGetListSnapshot(
             if (auto* Contexts = ListUpdateContexts.Find(Kind))
                 if (auto* Context = Contexts->Find(ParentKey)) *OutUpdateContext = *Context;
     }
-    auto* Parents = Cache.Find(Kind);
-    if (Parents == nullptr) return true;
-    auto* Entries = Parents->Find(ParentKey);
-    if (Entries == nullptr) return true;
     const auto Now = FDateTime::Now().ToUnixTimestamp();
+    auto* Parents = Cache.Find(Kind);
+    auto* Entries = Parents ? Parents->Find(ParentKey) : nullptr;
+    if (Entries == nullptr)
+    {
+        const auto* Untils = ListCachedUntil.Find(Kind);
+        const auto* Until = Untils ? Untils->Find(ParentKey) : nullptr;
+        if (!Until || *Until >= Now) return true;
+        if (OutUpdateContext) *OutUpdateContext = nullptr;
+        ClearListCacheLocked(Kind, ParentKey, RefetchCallbacks);
+        return false;
+    }
     for (const auto& Entry : *Entries)
     {
         if (Entry.Value.Value < Now)

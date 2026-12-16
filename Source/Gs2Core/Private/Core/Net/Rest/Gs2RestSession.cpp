@@ -138,7 +138,8 @@ namespace Gs2::Core::Net::Rest
 
     FGs2RestSession::FGs2RestSession(
         const FGs2RestSession& From
-    ): CredentialValue(From.CredentialValue), RegionValue(From.RegionValue), OwnerIdValue(""), SteadyEndpointValue(From.SteadyEndpointValue)
+    ): CredentialValue(From.CredentialValue), RegionValue(From.RegionValue), OwnerIdValue(""), SteadyEndpointValue(From.SteadyEndpointValue),
+       DefaultContextStackValue(From.DefaultContextStack())
     {
     }
 
@@ -169,6 +170,18 @@ namespace Gs2::Core::Net::Rest
     {
         SteadyEndpointValue = FGs2Steady::NormalizeEndpoint(SteadyEndpoint);
         FGs2Constant::ApplySteadyEndpointHost(SteadyEndpointValue);
+    }
+
+    void FGs2RestSession::SetDefaultContextStack(const TOptional<FString>& ContextStack)
+    {
+        FScopeLock Lock(&DefaultContextStackLock);
+        DefaultContextStackValue = ContextStack;
+    }
+
+    TOptional<FString> FGs2RestSession::DefaultContextStack() const
+    {
+        FScopeLock Lock(&DefaultContextStackLock);
+        return DefaultContextStackValue;
     }
 
     FString FGs2RestSession::SteadyEndpoint() const
@@ -230,6 +243,12 @@ namespace Gs2::Core::Net::Rest
     Model::FGs2CredentialPtr FGs2RestSession::Credential() const
     {
         return CredentialValue;
+    }
+
+    TOptional<FString> FGs2RestSession::NormalizeGrn(const TOptional<FString>& Grn) const
+    {
+        if (!Grn.IsSet()) return Grn;
+        return Grn->Replace(TEXT("{region}"), *RegionName()).Replace(TEXT("{ownerId}"), *OwnerId());
     }
 
     FString FGs2RestSession::RegionName() const

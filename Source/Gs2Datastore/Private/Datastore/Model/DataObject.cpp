@@ -476,7 +476,7 @@ namespace Gs2::Datastore::Model::Cache
         if (CacheOwnerArgumentOutItem) *CacheOwnerArgumentOutItem = nullptr;
         if (!CacheOwnerArgumentUserId.IsSet()) return false;
         Gs2::Datastore::Model::FDataObjectPtr CacheOwnerValue;
-        const bool CacheOwnerFound = CacheSnapshot->TryGet<Gs2::Datastore::Model::FDataObject>(
+        const bool CacheOwnerFound = CacheSnapshot->TryGetOrKnownAbsent<Gs2::Datastore::Model::FDataObject>(
             CreateCacheParentKey(
                 CacheOwnerArgumentNamespaceName,
                 CacheOwnerArgumentUserId,
@@ -485,6 +485,8 @@ namespace Gs2::Datastore::Model::Cache
             CreateCacheKey(
                 CacheOwnerArgumentDataObjectName
             ),
+            CacheOwnerArgumentUserId,
+            CacheOwnerArgumentTimeOffset,
             &CacheOwnerValue
         );
         if (CacheOwnerArgumentOutItem) *CacheOwnerArgumentOutItem = CacheOwnerFound ? CacheOwnerValue : nullptr;

@@ -97,7 +97,8 @@ namespace Gs2::Friend::Domain::Iterator
 
         // Keep the previous page alive until its iterator has been replaced.
         const auto PreviousRange = Range;
-        if (!RangeIteratorOpt || (!*RangeIteratorOpt && !bLast))
+        // 0 件のページ（手元で絞った・サーバーが返した）は読み飛ばす
+        while (!RangeIteratorOpt || (!*RangeIteratorOpt && !bLast))
         {
             const auto ListParentKey = Gs2::Friend::Model::Cache::FFollowUserCache::CreateCacheParentKey(
                 Self->NamespaceName,
@@ -107,6 +108,12 @@ namespace Gs2::Friend::Domain::Iterator
             );
             if (!RangeIteratorOpt)
             {
+                Self->Gs2->Cache->MarkListCachedIfUserDataLoaded(
+                    Gs2::Friend::Model::FFollowUser::TypeName,
+                    ListParentKey,
+                    Self->WithProfile == TOptional<bool>(false) ? (Self->AccessToken.IsValid() ? Self->AccessToken->GetUserId() : TOptional<FString>()) : TOptional<FString>(),
+                    Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
+                );
                 Range = Self->Gs2->Cache->TryGetList<Gs2::Friend::Model::FFollowUser>(ListParentKey);
 
                 if (Range)

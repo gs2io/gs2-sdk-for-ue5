@@ -102,7 +102,8 @@ namespace Gs2::Ranking2::Domain::Iterator
 
         if (RangeIteratorOpt) ++*RangeIteratorOpt;
 
-        if (!RangeIteratorOpt || (!*RangeIteratorOpt && !bLast))
+        // 0 件のページ（手元で絞った・サーバーが返した）は読み飛ばす
+        while (!RangeIteratorOpt || (!*RangeIteratorOpt && !bLast))
         {
             const auto bUseCache = Self->Season.IsSet();
             const auto ListParentKey = Gs2::Ranking2::Model::Cache::FClusterRankingDataCache::CreateCacheParentKey(

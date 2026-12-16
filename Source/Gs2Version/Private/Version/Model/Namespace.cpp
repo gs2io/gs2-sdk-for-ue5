@@ -25,6 +25,8 @@ namespace Gs2::Version::Model
         TransactionSettingValue(nullptr),
         TransactionSettingV2Value(nullptr),
         AssumeUserIdValue(TOptional<FString>()),
+        EnforceOnAllRequestsValue(TOptional<bool>()),
+        EnforcementExemptSecurityPolicyIdValue(TOptional<FString>()),
         AcceptVersionScriptValue(nullptr),
         CheckVersionTriggerScriptIdValue(TOptional<FString>()),
         LogSettingValue(nullptr),
@@ -43,6 +45,8 @@ namespace Gs2::Version::Model
         TransactionSettingValue(From.TransactionSettingValue),
         TransactionSettingV2Value(From.TransactionSettingV2Value),
         AssumeUserIdValue(From.AssumeUserIdValue),
+        EnforceOnAllRequestsValue(From.EnforceOnAllRequestsValue),
+        EnforcementExemptSecurityPolicyIdValue(From.EnforcementExemptSecurityPolicyIdValue),
         AcceptVersionScriptValue(From.AcceptVersionScriptValue),
         CheckVersionTriggerScriptIdValue(From.CheckVersionTriggerScriptIdValue),
         LogSettingValue(From.LogSettingValue),
@@ -97,6 +101,22 @@ namespace Gs2::Version::Model
     )
     {
         this->AssumeUserIdValue = AssumeUserId;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FNamespace> FNamespace::WithEnforceOnAllRequests(
+        const TOptional<bool> EnforceOnAllRequests
+    )
+    {
+        this->EnforceOnAllRequestsValue = EnforceOnAllRequests;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FNamespace> FNamespace::WithEnforcementExemptSecurityPolicyId(
+        const TOptional<FString> EnforcementExemptSecurityPolicyId
+    )
+    {
+        this->EnforcementExemptSecurityPolicyIdValue = EnforcementExemptSecurityPolicyId;
         return SharedThis(this);
     }
 
@@ -170,6 +190,23 @@ namespace Gs2::Version::Model
     TOptional<FString> FNamespace::GetAssumeUserId() const
     {
         return AssumeUserIdValue;
+    }
+    TOptional<bool> FNamespace::GetEnforceOnAllRequests() const
+    {
+        return EnforceOnAllRequestsValue;
+    }
+
+    FString FNamespace::GetEnforceOnAllRequestsString() const
+    {
+        if (!EnforceOnAllRequestsValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString(EnforceOnAllRequestsValue.GetValue() ? "true" : "false");
+    }
+    TOptional<FString> FNamespace::GetEnforcementExemptSecurityPolicyId() const
+    {
+        return EnforcementExemptSecurityPolicyIdValue;
     }
     TSharedPtr<FScriptSetting> FNamespace::GetAcceptVersionScript() const
     {
@@ -314,6 +351,24 @@ namespace Gs2::Version::Model
                     }
                     return TOptional<FString>();
                 }() : TOptional<FString>())
+            ->WithEnforceOnAllRequests(Data->HasField(ANSI_TO_TCHAR("enforceOnAllRequests")) ? [Data]() -> TOptional<bool>
+                {
+                    bool v;
+                    if (Data->TryGetBoolField(ANSI_TO_TCHAR("enforceOnAllRequests"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<bool>();
+                }() : TOptional<bool>())
+            ->WithEnforcementExemptSecurityPolicyId(Data->HasField(ANSI_TO_TCHAR("enforcementExemptSecurityPolicyId")) ? [Data]() -> TOptional<FString>
+                {
+                    FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("enforcementExemptSecurityPolicyId"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<FString>();
+                }() : TOptional<FString>())
             ->WithAcceptVersionScript(Data->HasField(ANSI_TO_TCHAR("acceptVersionScript")) ? [Data]() -> Model::FScriptSettingPtr
                 {
                     if (Data->HasTypedField<EJson::Null>(ANSI_TO_TCHAR("acceptVersionScript")))
@@ -394,6 +449,14 @@ namespace Gs2::Version::Model
         if (AssumeUserIdValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("assumeUserId"), AssumeUserIdValue.GetValue());
+        }
+        if (EnforceOnAllRequestsValue.IsSet())
+        {
+            JsonRootObject->SetBoolField(TEXT("enforceOnAllRequests"), EnforceOnAllRequestsValue.GetValue());
+        }
+        if (EnforcementExemptSecurityPolicyIdValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("enforcementExemptSecurityPolicyId"), EnforcementExemptSecurityPolicyIdValue.GetValue());
         }
         if (AcceptVersionScriptValue != nullptr && AcceptVersionScriptValue.IsValid())
         {

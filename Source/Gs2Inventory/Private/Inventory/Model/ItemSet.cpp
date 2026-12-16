@@ -639,6 +639,22 @@ namespace Gs2::Inventory::Model::Cache
             &CacheOwnerObject
         );
         const auto CacheOwnerValue = StaticCastSharedPtr<FItemSetAggregateCacheValue>(CacheOwnerObject);
+        if (!CacheOwnerFound && CacheSnapshot->IsKnownAbsentByPrefix(
+            Gs2::Inventory::Model::FItemSet::TypeName,
+            CreateCacheParentKey(
+                CacheOwnerArgumentNamespaceName,
+                CacheOwnerArgumentUserId,
+                CacheOwnerArgumentInventoryName,
+                CacheOwnerArgumentTimeOffset
+            ),
+            CacheOwnerArgumentItemName.Get(FString()) + TEXT(":"),
+            CacheOwnerArgumentUserId,
+            CacheOwnerArgumentTimeOffset
+        ))
+        {
+            if (CacheOwnerArgumentOutItems) *CacheOwnerArgumentOutItems = MakeShared<TArray<Gs2::Inventory::Model::FItemSetPtr>>();
+            return true;
+        }
         if (CacheOwnerArgumentOutItems && CacheOwnerFound && CacheOwnerValue.IsValid())
         {
             *CacheOwnerArgumentOutItems = MakeShared<TArray<Gs2::Inventory::Model::FItemSetPtr>>(CacheOwnerValue->Value);
@@ -779,6 +795,17 @@ namespace Gs2::Inventory::Model::Cache
                 CacheOwnerArgumentTimeOffset
             ),
             CreateCacheKey(CacheOwnerArgumentItemName)
+        );
+        // 一覧から「持っていない」と分かっていても、次は問い合わせる（TryGet）
+        CacheSnapshot->Delete(
+            Gs2::Inventory::Model::FItemSet::TypeName,
+            CreateCacheParentKey(
+                CacheOwnerArgumentNamespaceName,
+                CacheOwnerArgumentUserId,
+                CacheOwnerArgumentInventoryName,
+                CacheOwnerArgumentTimeOffset
+            ),
+            CreateCacheKey(CacheOwnerArgumentItemName, TOptional<FString>())
         );
     }
 

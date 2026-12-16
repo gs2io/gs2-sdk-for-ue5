@@ -225,6 +225,7 @@ namespace Gs2::Core::Domain
         Stamina(nullptr),
         StateMachine(nullptr),
         Version(nullptr),
+        DefaultContextStack(RestSession),
         Disposed(false)
     {
         if (WebSocketSession.IsValid())
@@ -508,6 +509,8 @@ namespace Gs2::Core::Domain
         Stamina(From.Stamina),
         StateMachine(From.StateMachine),
         Version(From.Version),
+        // A copy starts without a default of its own, as before; it still falls back to the session's.
+        DefaultContextStack(From.RestSession),
         Disposed(From.Disposed),
         NotificationHandle()
     {

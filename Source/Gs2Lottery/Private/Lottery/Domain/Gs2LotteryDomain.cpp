@@ -659,10 +659,6 @@ namespace Gs2::Lottery::Domain
         const FString Kind,
         const FString ParentKey
     ) {
-        if (Kind == "boxItems") {
-            Gs2->Cache->SetListCached(Gs2::Lottery::Model::FBoxItems::TypeName, ParentKey);
-            return true;
-        }
         return false;
     }
     /* diff +++ end */

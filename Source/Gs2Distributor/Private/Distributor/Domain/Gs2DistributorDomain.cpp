@@ -481,6 +481,7 @@ namespace Gs2::Distributor::Domain
         {
             Self->SetListCachedFunc(Item.Get<0>(), AccessToken->GetTimeOffset(), Item.Get<1>(), Item.Get<2>());
         }
+        Self->Gs2->Cache->SetUserDataLoaded(AccessToken->GetUserId(), AccessToken->GetTimeOffset());
         *Result = MakeShared<int32>(Loaded);
         return nullptr;
     }

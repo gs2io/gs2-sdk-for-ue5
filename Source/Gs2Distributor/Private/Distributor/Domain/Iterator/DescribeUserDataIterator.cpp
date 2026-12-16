@@ -87,7 +87,8 @@ namespace Gs2::Distributor::Domain::Iterator
 
         if (RangeIteratorOpt) ++*RangeIteratorOpt;
 
-        if (!RangeIteratorOpt || (!*RangeIteratorOpt && !bLast))
+        // 0 件のページ（手元で絞った・サーバーが返した）は読み飛ばす
+        while (!RangeIteratorOpt || (!*RangeIteratorOpt && !bLast))
         {
             const auto Future = Self->Client->DescribeUserData(
                 MakeShared<Gs2::Distributor::Request::FDescribeUserDataRequest>()
@@ -141,6 +142,7 @@ namespace Gs2::Distributor::Domain::Iterator
                 {
                     Self->Gs2->Distributor->SetListCached(Item.Get<0>(), Self->AccessToken->GetTimeOffset(), Item.Get<1>(), Item.Get<2>());
                 }
+                Self->Gs2->Cache->SetUserDataLoaded(Self->UserId(), Self->AccessToken->GetTimeOffset());
                 Self->ListCached.Reset();
                 Self->ListCachedKeys.Reset();
             }

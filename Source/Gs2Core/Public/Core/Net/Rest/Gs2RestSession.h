@@ -40,6 +40,8 @@ namespace Gs2::Core::Net::Rest
         Model::ERegion RegionValue;
         FString OwnerIdValue;
         FString SteadyEndpointValue;
+        mutable FCriticalSection DefaultContextStackLock;
+        TOptional<FString> DefaultContextStackValue;
 
     public:
         explicit FGs2RestSession(
@@ -62,6 +64,13 @@ namespace Gs2::Core::Net::Rest
         FString SteadyEndpoint() const;
         bool HasSteadyEndpoint() const;
 
+        // The context stack domain requests send when their FGs2 has no default context stack of its own.
+        // The account authenticator runs GS2-Version's CheckVersion outside the domains (on every authentication)
+        // and puts the version proof it returns here, so a project that enforces the version check on all APIs
+        // lets the player through.
+        void SetDefaultContextStack(const TOptional<FString>& ContextStack);
+        TOptional<FString> DefaultContextStack() const;
+
         FString EndpointHost(const FString& Service) const;
 
         FRestSessionResponse Send(const FRestSessionRequest& Request) const;
@@ -70,6 +79,8 @@ namespace Gs2::Core::Net::Rest
         virtual void SetOwnerId(FString OwnerId);
         virtual Model::ERegion Region() const override;
         virtual FString RegionName() const override;
+        // サーバーと同じく、GRN の {region} と {ownerId} を置き換える
+        TOptional<FString> NormalizeGrn(const TOptional<FString>& Grn) const;
         virtual Model::FGs2CredentialPtr Credential() const override;
     };
 	typedef TSharedPtr<FGs2RestSession, ESPMode::ThreadSafe> FGs2RestSessionPtr;

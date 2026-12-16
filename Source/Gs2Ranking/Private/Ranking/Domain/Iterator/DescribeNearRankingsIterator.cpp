@@ -98,7 +98,8 @@ namespace Gs2::Ranking::Domain::Iterator
 
         if (RangeIteratorOpt) ++*RangeIteratorOpt;
 
-        if (!RangeIteratorOpt || (!*RangeIteratorOpt && !bLast))
+        // 0 件のページ（手元で絞った・サーバーが返した）は読み飛ばす
+        while (!RangeIteratorOpt || (!*RangeIteratorOpt && !bLast))
         {
             const auto ListParentKey = Gs2::Ranking::Model::Cache::FRankingCache::CreateCacheParentKey(
                 Self->NamespaceName,

@@ -193,6 +193,32 @@ namespace Gs2::Core::Model
         }
     };
     
+    // The client version is too old (status 426), when the project enforces GS2-Version's version check on all
+    // APIs. The reason in the error details: "required" means the version check must be run again (no valid proof,
+    // for example after it expired); "outdated" means the app must be updated. Retrying does not help.
+    class GS2CORE_API FUpgradeRequiredError : public FGs2Error
+    {
+    public:
+        inline static const FGs2ErrorType TypeString = "FUpgradeRequiredError";
+        inline static const FGs2ErrorType Class = TypeString;
+        
+        explicit FUpgradeRequiredError(TSharedPtr<TArray<TSharedPtr<FGs2ErrorDetail>>> Details): FGs2Error(Details) {}
+        FUpgradeRequiredError(
+            const FUpgradeRequiredError& From
+        ): FGs2Error(From) {}
+        virtual ~FUpgradeRequiredError() override = default;
+        
+        virtual FGs2ErrorType Type() const override
+        {
+            return TypeString;
+        }
+
+        virtual FGs2ErrorType SuperType() const override
+        {
+            return Core::Model::FGs2Error::TypeString + ":" + TypeString;
+        }
+    };
+    
     class GS2CORE_API FInternalServerError : public FGs2Error
     {
     public:

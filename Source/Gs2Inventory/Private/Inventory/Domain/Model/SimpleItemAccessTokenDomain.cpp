@@ -452,7 +452,7 @@ namespace Gs2::Inventory::Domain::Model
             Gs2::Inventory::Model::FSimpleItem::TypeName,
             CacheParentKey,
             CacheKey,
-            [Self = Self, Result]() -> Gs2::Core::Model::FGs2ErrorPtr
+            [Self = Self, Result, CacheParentKey, CacheKey]() -> Gs2::Core::Model::FGs2ErrorPtr
             {
                 Gs2::Inventory::Model::FSimpleItemPtr Value;
                 const auto CacheHit = Gs2::Inventory::Model::Cache::FSimpleItemCache::TryGet(
@@ -469,6 +469,31 @@ namespace Gs2::Inventory::Domain::Model
                 {
                     *Result = Value;
                     return nullptr;
+                }
+                // 一覧に無いと分かっていれば、GetSimpleItem と同じ 0 個の値をキャッシュに入れて返す
+                if (const auto Session = Self->Gs2->RestSession; Session.IsValid() && !Session->OwnerId().IsEmpty() && Self->AccessToken.IsValid() && Self->UserId().IsSet() && Self->ItemName.IsSet())
+                {
+                    const auto KnownZero = MakeShared<Gs2::Inventory::Model::FSimpleItem>()
+                        ->WithItemId(FString::Printf(
+                            TEXT("grn:gs2:%s:%s:inventory:%s:user:%s:simple:inventory:%s:item:%s"),
+                            *Session->RegionName(),
+                            *Session->OwnerId(),
+                            *Self->NamespaceName.Get(FString()),
+                            **Self->UserId(),
+                            *Self->InventoryName.Get(FString()),
+                            **Self->ItemName
+                        ))
+                        ->WithUserId(Self->UserId())
+                        ->WithItemName(Self->ItemName)
+                        ->WithCount(0)
+                        ->WithRevision(0);
+                    if (Self->Gs2->Cache->PutIfKnownAbsent(
+                        Gs2::Inventory::Model::FSimpleItem::TypeName, CacheParentKey, CacheKey, KnownZero, Self->UserId(), Self->AccessToken->GetTimeOffset()
+                    ))
+                    {
+                        *Result = KnownZero;
+                        return nullptr;
+                    }
                 }
                 const auto Error = Gs2::Inventory::Model::Cache::FSimpleItemCache::Fetch(
                     Self->Gs2->Cache,

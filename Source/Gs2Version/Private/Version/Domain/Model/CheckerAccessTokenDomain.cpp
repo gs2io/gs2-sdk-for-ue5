@@ -12,6 +12,8 @@
  * on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
  * express or implied. See the License for the specific language governing
  * permissions and limitations under the License.
+ *
+ * deny overwrite
  */
 
 #if defined(_MSC_VER)
@@ -125,6 +127,14 @@ namespace Gs2::Version::Domain::Model
             }
             Self->Warnings = Domain->Warnings = ResultModel->GetWarnings();
             Self->Errors = Domain->Errors = ResultModel->GetErrors();
+/* diff +++ start */
+            // When the namespace enforces the version check on all APIs, the result carries the proof in its
+            // context stack. Make it the default so every later request carries it.
+            if (ResultModel->GetNewContextStack().IsSet() && !ResultModel->GetNewContextStack()->IsEmpty())
+            {
+                Self->Gs2->DefaultContextStack = ResultModel->GetNewContextStack();
+            }
+/* diff +++ end */
         }
         *Result = Domain;
         return nullptr;

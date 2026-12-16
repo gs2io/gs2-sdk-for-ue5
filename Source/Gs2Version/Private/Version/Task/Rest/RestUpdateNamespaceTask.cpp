@@ -100,6 +100,14 @@ namespace Gs2::Version::Task::Rest
             {
                 JsonRootObject->SetStringField(TEXT("assumeUserId"), this->Request->GetAssumeUserId().GetValue());
             }
+            if (this->Request->GetEnforceOnAllRequests().IsSet())
+            {
+                JsonRootObject->SetBoolField(TEXT("enforceOnAllRequests"), this->Request->GetEnforceOnAllRequests().GetValue());
+            }
+            if (this->Request->GetEnforcementExemptSecurityPolicyId().IsSet())
+            {
+                JsonRootObject->SetStringField(TEXT("enforcementExemptSecurityPolicyId"), this->Request->GetEnforcementExemptSecurityPolicyId().GetValue());
+            }
             if (this->Request->GetAcceptVersionScript() != nullptr && this->Request->GetAcceptVersionScript().IsValid())
             {
                 JsonRootObject->SetObjectField(TEXT("acceptVersionScript"), this->Request->GetAcceptVersionScript()->ToJson());

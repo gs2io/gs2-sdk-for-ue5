@@ -155,10 +155,17 @@ namespace Gs2::UE5::Util
                 Future->EnsureCompletion();
                 return Future->GetTask().Error();
             }
-            if (!Future->GetTask().Result()->GetProjectToken().IsSet())
+            if (Future->GetTask().Result()->GetProjectToken().IsSet())
             {
                 Connection->RestSession()->Credential()->UpdateProjectToken(*Future->GetTask().Result()->GetProjectToken());
                 Connection->WebSocketSession()->Credential()->UpdateProjectToken(*Future->GetTask().Result()->GetProjectToken());
+            }
+            // The version proof, when the namespace enforces the version check on all APIs. The check runs outside
+            // the domains, so it goes to the session the domains share (they send it while they have no default of
+            // their own).
+            if (const auto NewContextStack = Future->GetTask().Result()->GetNewContextStack(); NewContextStack.IsSet() && !NewContextStack->IsEmpty())
+            {
+                Connection->RestSession()->SetDefaultContextStack(NewContextStack);
             }
             if (Future->GetTask().Result()->GetErrors()->Num() > 0)
             {

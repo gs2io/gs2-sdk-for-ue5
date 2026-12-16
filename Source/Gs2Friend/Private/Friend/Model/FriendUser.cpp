@@ -174,7 +174,7 @@ namespace Gs2::Friend::Model::Cache
         if (CacheOwnerArgumentOutItem) *CacheOwnerArgumentOutItem = nullptr;
         if (!CacheOwnerArgumentUserId.IsSet()) return false;
         Gs2::Friend::Model::FFriendUserPtr CacheOwnerValue;
-        const bool CacheOwnerFound = CacheSnapshot->TryGet<Gs2::Friend::Model::FFriendUser>(
+        const bool CacheOwnerFound = CacheSnapshot->TryGetOrKnownAbsent<Gs2::Friend::Model::FFriendUser>(
             CreateCacheParentKey(
                 CacheOwnerArgumentNamespaceName,
                 CacheOwnerArgumentUserId,
@@ -184,6 +184,8 @@ namespace Gs2::Friend::Model::Cache
             CreateCacheKey(
                 CacheOwnerArgumentTargetUserId
             ),
+            CacheOwnerArgumentWithProfile == TOptional<bool>(false) ? CacheOwnerArgumentUserId : TOptional<FString>(),
+            CacheOwnerArgumentTimeOffset,
             &CacheOwnerValue
         );
         if (CacheOwnerArgumentOutItem) *CacheOwnerArgumentOutItem = CacheOwnerFound ? CacheOwnerValue : nullptr;
@@ -328,7 +330,7 @@ namespace Gs2::Friend::Model::Cache
         );
         if (CacheOwnerArgumentOutItem) *CacheOwnerArgumentOutItem = nullptr;
         const auto CacheOwnerDetails = CacheOwnerError->GetErrors();
-        if (CacheOwnerDetails.IsValid() && CacheOwnerDetails->Num() > 0 && (*CacheOwnerDetails)[0].IsValid() && (*CacheOwnerDetails)[0]->GetComponent() == TEXT("friendUser"))
+        if (CacheOwnerDetails.IsValid() && CacheOwnerDetails->Num() > 0 && (*CacheOwnerDetails)[0].IsValid() && ((*CacheOwnerDetails)[0]->GetComponent() == TEXT("friendUser") || (*CacheOwnerDetails)[0]->GetComponent() == TEXT("targetUserId")))
         {
             return nullptr;
         }

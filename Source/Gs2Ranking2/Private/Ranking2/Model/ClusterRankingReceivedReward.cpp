@@ -389,7 +389,7 @@ namespace Gs2::Ranking2::Model::Cache
         if (CacheOwnerArgumentOutItem) *CacheOwnerArgumentOutItem = nullptr;
         if (!CacheOwnerArgumentUserId.IsSet()) return false;
         Gs2::Ranking2::Model::FClusterRankingReceivedRewardPtr CacheOwnerValue;
-        const bool CacheOwnerFound = CacheSnapshot->TryGet<Gs2::Ranking2::Model::FClusterRankingReceivedReward>(
+        const bool CacheOwnerFound = CacheSnapshot->TryGetOrKnownAbsent<Gs2::Ranking2::Model::FClusterRankingReceivedReward>(
             CreateCacheParentKey(
                 CacheOwnerArgumentNamespaceName,
                 CacheOwnerArgumentUserId,
@@ -401,7 +401,10 @@ namespace Gs2::Ranking2::Model::Cache
                 CacheOwnerArgumentSeason,
                 CacheOwnerArgumentUserId
             ),
-            &CacheOwnerValue
+            CacheOwnerArgumentUserId,
+            CacheOwnerArgumentTimeOffset,
+            &CacheOwnerValue,
+            CacheOwnerArgumentSeason.IsSet() && !CacheOwnerArgumentClusterName.Get(FString()).Contains(TEXT("{"))
         );
         if (CacheOwnerArgumentOutItem) *CacheOwnerArgumentOutItem = CacheOwnerFound ? CacheOwnerValue : nullptr;
         return CacheOwnerFound;
