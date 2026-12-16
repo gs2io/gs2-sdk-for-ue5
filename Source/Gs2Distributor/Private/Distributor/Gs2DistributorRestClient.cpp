@@ -442,6 +442,15 @@ namespace Gs2::Distributor
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::Rest::FDescribeMasterDataTask>> FGs2DistributorRestClient::DescribeMasterData(
+        const Request::FDescribeMasterDataRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FDescribeMasterDataTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::Rest::FRunTransactionTask>> FGs2DistributorRestClient::RunTransaction(
         const Request::FRunTransactionRequestPtr Request) const
     {

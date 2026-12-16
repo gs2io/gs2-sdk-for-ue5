@@ -442,6 +442,15 @@ namespace Gs2::Distributor
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeMasterDataTask>> FGs2DistributorWebSocketClient::DescribeMasterData(
+        const Request::FDescribeMasterDataRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FDescribeMasterDataTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::WebSocket::FRunTransactionTask>> FGs2DistributorWebSocketClient::RunTransaction(
         const Request::FRunTransactionRequestPtr Request) const
     {

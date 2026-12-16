@@ -25,6 +25,8 @@
 #include "Model/BatchRequestPayload.h"
 #include "Model/BatchResultPayload.h"
 #include "Model/UserDataEntry.h"
+#include "Model/MasterDataEntry.h"
+#include "Model/MasterDataTarget.h"
 #include "Model/AcquireAction.h"
 #include "Model/ConsumeAction.h"
 #include "Model/VerifyAction.h"
@@ -322,6 +324,12 @@
 #include "Result/DescribeUserDataByUserIdResult.h"
 #include "Task/Rest/DescribeUserDataByUserIdTask.h"
 #include "Task/WebSocket/DescribeUserDataByUserIdTask.h"
+
+// DescribeMasterData
+#include "Request/DescribeMasterDataRequest.h"
+#include "Result/DescribeMasterDataResult.h"
+#include "Task/Rest/DescribeMasterDataTask.h"
+#include "Task/WebSocket/DescribeMasterDataTask.h"
 
 // RunTransaction
 #include "Request/RunTransactionRequest.h"

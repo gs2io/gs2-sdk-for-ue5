@@ -112,6 +112,8 @@
 #include "Task/Rest/DescribeUserDataTask.h"
 #include "Request/DescribeUserDataByUserIdRequest.h"
 #include "Task/Rest/DescribeUserDataByUserIdTask.h"
+#include "Request/DescribeMasterDataRequest.h"
+#include "Task/Rest/DescribeMasterDataTask.h"
 #include "Request/RunTransactionRequest.h"
 #include "Task/Rest/RunTransactionTask.h"
 #include "Request/GetTransactionResultRequest.h"
@@ -316,6 +318,10 @@ namespace Gs2::Distributor
 
         TSharedPtr<FAsyncTask<Task::Rest::FDescribeUserDataByUserIdTask>> DescribeUserDataByUserId(
             const Request::FDescribeUserDataByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FDescribeMasterDataTask>> DescribeMasterData(
+            const Request::FDescribeMasterDataRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::Rest::FRunTransactionTask>> RunTransaction(

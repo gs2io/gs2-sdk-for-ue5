@@ -112,6 +112,8 @@
 #include "Task/WebSocket/DescribeUserDataTask.h"
 #include "Request/DescribeUserDataByUserIdRequest.h"
 #include "Task/WebSocket/DescribeUserDataByUserIdTask.h"
+#include "Request/DescribeMasterDataRequest.h"
+#include "Task/WebSocket/DescribeMasterDataTask.h"
 #include "Request/RunTransactionRequest.h"
 #include "Task/WebSocket/RunTransactionTask.h"
 #include "Request/GetTransactionResultRequest.h"
@@ -316,6 +318,10 @@ namespace Gs2::Distributor
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeUserDataByUserIdTask>> DescribeUserDataByUserId(
             const Request::FDescribeUserDataByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeMasterDataTask>> DescribeMasterData(
+            const Request::FDescribeMasterDataRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FRunTransactionTask>> RunTransaction(

@@ -28,7 +28,7 @@ typedef FString FCacheKey;
 namespace Gs2::Core::Domain
 {
 
-int32 DefaultCacheMinutes = 15;
+int32 DefaultCacheMinutes = 60;
 
 FDateTime ToCacheExpiry(const int64 UnixTimeMillis)
 {
