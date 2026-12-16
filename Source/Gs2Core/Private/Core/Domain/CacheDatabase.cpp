@@ -242,6 +242,12 @@ Gs2::Core::Model::FGs2ErrorPtr FCacheDatabase::ExecuteWithKeyLock(
     return Error;
 }
 
+void FCacheDatabase::ExecuteWithDeferredNotifications(const TFunction<void()>& Action)
+{
+    FNotificationBatch Batch(this);
+    Action();
+}
+
 void FCacheDatabase::Clear()
 {
     TArray<TFunction<void()>> Refetch;
@@ -268,6 +274,79 @@ void FCacheDatabase::ClearAndAllUnsubscribe()
     Cache.Reset(); CacheUpdateCallback.Reset(); ListCached.Reset();
     ListCacheUpdateCallback.Reset(); ListCacheUpdateRequired.Reset(); ListUpdateContexts.Reset();
     ListCachedUntil.Reset(); DeletedFromListCache.Reset(); UserDataLoaded.Reset();
+}
+
+// ReplaceLists で入れた一覧の期限。期限では消えない
+static constexpr int64 PinnedUntil = MAX_int64;
+
+// ReplaceLists で入れた一覧か。全件がそろっていて期限も無いので、ほかの応答に付いてきたモデルや、
+// 先に始まっていた一覧の取得では書き換えない
+bool FCacheDatabase::IsListPinnedLocked(const FTypeName& Kind, const FParentCacheKey& ParentKey) const
+{
+    const auto* Untils = ListCachedUntil.Find(Kind);
+    const auto* Until = Untils ? Untils->Find(ParentKey) : nullptr;
+    return Until && *Until == PinnedUntil;
+}
+
+int32 FCacheDatabase::ReplaceLists(const FTypeName& Kind, const FString& ParentKeyPrefix, const TArray<FListItem>& Items)
+{
+    int32 Count = 0;
+    TArray<TFunction<void()>> Notifications;
+    {
+        FScopeLock Lock(&Mutex);
+        TMap<FParentCacheKey, TMap<FCacheKey, TTuple<FGs2ObjectPtr, int64>>> Lists;
+        for (const auto& Item : Items)
+        {
+            Lists.FindOrAdd(Item.ParentKey).Add(Item.Key, TTuple<FGs2ObjectPtr, int64>(Item.Obj, PinnedUntil));
+        }
+
+        TSet<FParentCacheKey> Missing;
+        const auto AddMissing = [&](const FParentCacheKey& ParentKey)
+        {
+            if (ParentKey.StartsWith(ParentKeyPrefix, ESearchCase::CaseSensitive) && !Lists.Contains(ParentKey)) Missing.Add(ParentKey);
+        };
+        if (const auto* Parents = Cache.Find(Kind)) for (const auto& Parent : *Parents) AddMissing(Parent.Key);
+        if (const auto* Parents = ListCached.Find(Kind)) for (const auto& ParentKey : *Parents) AddMissing(ParentKey);
+        if (const auto* Parents = ListCacheUpdateCallback.Find(Kind)) for (const auto& Parent : *Parents) AddMissing(Parent.Key);
+        for (const auto& ParentKey : Missing)
+        {
+            if (const auto* Parents = Cache.Find(Kind))
+                if (const auto* Entries = Parents->Find(ParentKey))
+                    for (const auto& Entry : *Entries) Notifications.Append(GetItemRefetchCallbacksLocked(Kind, ParentKey, Entry.Key));
+            TArray<TFunction<void()>> Refetch;
+            ClearListCacheLocked(Kind, ParentKey, Refetch);
+            Notifications.Append(MoveTemp(Refetch));
+        }
+
+        for (auto& List : Lists)
+        {
+            const auto& ParentKey = List.Key;
+            TMap<FCacheKey, TTuple<FGs2ObjectPtr, int64>> Before;
+            if (auto* Parents = Cache.Find(Kind)) Parents->RemoveAndCopyValue(ParentKey, Before);
+            const auto* Parents = CacheUpdateCallback.Find(Kind);
+            const auto* Callbacks = Parents ? Parents->Find(ParentKey) : nullptr;
+            for (const auto& Entry : List.Value)
+            {
+                Before.Remove(Entry.Key);
+                const auto* Subscriptions = Callbacks ? Callbacks->Find(Entry.Key) : nullptr;
+                if (!Subscriptions) continue;
+                for (const auto& Subscription : *Subscriptions)
+                    if (Subscription.Value.Update)
+                        Notifications.Add([Update = Subscription.Value.Update, Obj = Entry.Value.Key] { Update(Obj); });
+            }
+            for (const auto& Entry : Before) Notifications.Append(GetItemRefetchCallbacksLocked(Kind, ParentKey, Entry.Key));
+
+            Count += List.Value.Num();
+            Cache.FindOrAdd(Kind).Add(ParentKey, MoveTemp(List.Value));
+            ListCached.FindOrAdd(Kind).Add(ParentKey);
+            ListCachedUntil.FindOrAdd(Kind).Add(ParentKey, PinnedUntil);
+            if (auto* Deleted = DeletedFromListCache.Find(Kind)) Deleted->Remove(ParentKey);
+            if (auto* Required = ListCacheUpdateRequired.Find(Kind)) Required->Remove(ParentKey);
+            Notifications.Append(GetListCallbacksLocked(Kind, ParentKey));
+        }
+    }
+    DispatchNotifications(MoveTemp(Notifications));
+    return Count;
 }
 
 static int64 NewCacheExpiry()
@@ -367,6 +446,7 @@ void FCacheDatabase::SetListCached(
     TArray<TFunction<void()>> Callbacks;
     {
         FScopeLock Lock(&Mutex);
+        if (IsListPinnedLocked(Kind, ParentKey)) return;
         Ensure(ListCached, Kind).Add(ParentKey);
         ListCachedUntil.FindOrAdd(Kind).Add(ParentKey, NewCacheExpiry());
         if (auto* Deleted = DeletedFromListCache.Find(Kind)) Deleted->Remove(ParentKey);
@@ -444,6 +524,7 @@ bool FCacheDatabase::PutInternal(
     {
         FScopeLock Lock(&Mutex);
         if (PreconditionLocked && !PreconditionLocked(&Until)) return false;
+        if (IsListPinnedLocked(Kind, ParentKey)) return false;
 
         UE_LOG(Gs2Log, VeryVerbose, TEXT("[%s][%s][%s]: Put %p"), ToCStr(Kind), ToCStr(ParentKey), ToCStr(Key), &Obj);
         auto& Parent = Ensure(Ensure(Cache, Kind), ParentKey);
@@ -475,10 +556,13 @@ void FCacheDatabase::Delete(
     FCacheKey Key
 )
 {
+    TArray<TFunction<void()>> ListRefetchCallbacks;
     TArray<TFunction<void()>> ListCallbacks;
     TArray<TFunction<void()>> ItemRefetchCallbacks;
     {
         FScopeLock Lock(&Mutex);
+        // 1 件だけ消すと、欠けた一覧が期限なしで残る。一覧ごと取り直させる
+        if (IsListPinnedLocked(Kind, ParentKey)) ClearListCacheLocked(Kind, ParentKey, ListRefetchCallbacks);
         if (auto* Cache0 = Cache.Find(Kind))
         {
             if (auto* Cache1 = Cache0->Find(ParentKey))
@@ -497,6 +581,7 @@ void FCacheDatabase::Delete(
         ListCallbacks = GetListCallbacksLocked(Kind, ParentKey);
         ItemRefetchCallbacks = GetItemRefetchCallbacksLocked(Kind, ParentKey, Key);
     }
+    DispatchNotifications(MoveTemp(ListRefetchCallbacks));
     DispatchNotifications(MoveTemp(ListCallbacks));
     DispatchNotifications(MoveTemp(ItemRefetchCallbacks));
 }
@@ -566,7 +651,7 @@ bool FCacheDatabase::TryGet(
         auto* Cache1 = Cache0->Find(ParentKey);
         if (Cache1 == nullptr) return false;
         auto* Data = Cache1->Find(Key);
-        if (Data == nullptr) return false;
+        if (Data == nullptr) return IsListPinnedLocked(Kind, ParentKey);
         if (Data->Value < FDateTime::Now().ToUnixTimestamp())
         {
             ClearListCacheLocked(Kind, ParentKey, ListRefetchCallbacks);

@@ -394,6 +394,22 @@ namespace Gs2::Inventory::Model::Cache
             TimeOffset
         );
     }
+    Gs2::Core::Domain::FCacheDatabase::FListItem FItemModelCache::ToListItem(
+        const TOptional<FString>& NamespaceName,
+        const Gs2::Inventory::Model::FItemModelPtr& Item
+    )
+    {
+        return {
+            CreateCacheParentKey(
+                NamespaceName,
+                (Item->GetItemModelId().IsSet() ? Gs2::Inventory::Model::FItemModel::GetInventoryNameFromGrn(*Item->GetItemModelId()) : TOptional<FString>())
+            ),
+            CreateCacheKey(
+                Item->GetName()
+            ),
+            Item
+        };
+    }
 
     void FItemModelCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,

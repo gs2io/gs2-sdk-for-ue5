@@ -862,6 +862,45 @@ namespace Gs2::Enchant::Domain
         }
         return TOptional<FString>();
     }
+    int32 FGs2EnchantDomain::ReplaceMasterData(
+        const FString& NamespaceName,
+        const Gs2::Core::Domain::FMasterDataEntries& Entries
+    ) {
+        const FString ParentKeyPrefix = TEXT("enchant:") + NamespaceName + TEXT(":");
+        int32 Loaded = 0;
+        // 読めないモデルが混ざった種別は、欠けた一覧を全件と見せないように空にして、今までどおり問い合わせさせる
+        {
+            TArray<Gs2::Core::Domain::FCacheDatabase::FListItem> Items;
+            for (const auto& Entry : Entries)
+            {
+                if (Entry.Get<0>() != TEXT("balanceParameterModel")) continue;
+                const auto Item = Gs2::Enchant::Model::FBalanceParameterModel::FromJson(Entry.Get<1>());
+                if (!Item.IsValid())
+                {
+                    Items.Reset();
+                    break;
+                }
+                Items.Add(Gs2::Enchant::Model::Cache::FBalanceParameterModelCache::ToListItem(NamespaceName, Item));
+            }
+            Loaded += Gs2->Cache->ReplaceLists(Gs2::Enchant::Model::FBalanceParameterModel::TypeName, ParentKeyPrefix, Items);
+        }
+        {
+            TArray<Gs2::Core::Domain::FCacheDatabase::FListItem> Items;
+            for (const auto& Entry : Entries)
+            {
+                if (Entry.Get<0>() != TEXT("rarityParameterModel")) continue;
+                const auto Item = Gs2::Enchant::Model::FRarityParameterModel::FromJson(Entry.Get<1>());
+                if (!Item.IsValid())
+                {
+                    Items.Reset();
+                    break;
+                }
+                Items.Add(Gs2::Enchant::Model::Cache::FRarityParameterModelCache::ToListItem(NamespaceName, Item));
+            }
+            Loaded += Gs2->Cache->ReplaceLists(Gs2::Enchant::Model::FRarityParameterModel::TypeName, ParentKeyPrefix, Items);
+        }
+        return Loaded;
+    }
 
     bool FGs2EnchantDomain::SetListCached(
         const TOptional<int32> TimeOffset,

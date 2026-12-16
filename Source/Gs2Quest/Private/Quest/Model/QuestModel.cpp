@@ -556,6 +556,22 @@ namespace Gs2::Quest::Model::Cache
             TimeOffset
         );
     }
+    Gs2::Core::Domain::FCacheDatabase::FListItem FQuestModelCache::ToListItem(
+        const TOptional<FString>& NamespaceName,
+        const Gs2::Quest::Model::FQuestModelPtr& Item
+    )
+    {
+        return {
+            CreateCacheParentKey(
+                NamespaceName,
+                (Item->GetQuestModelId().IsSet() ? Gs2::Quest::Model::FQuestModel::GetQuestGroupNameFromGrn(*Item->GetQuestModelId()) : TOptional<FString>())
+            ),
+            CreateCacheKey(
+                Item->GetName()
+            ),
+            Item
+        };
+    }
 
     void FQuestModelCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,

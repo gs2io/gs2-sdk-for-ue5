@@ -276,6 +276,21 @@ namespace Gs2::Chat::Model::Cache
             TimeOffset
         );
     }
+    Gs2::Core::Domain::FCacheDatabase::FListItem FCategoryModelCache::ToListItem(
+        const TOptional<FString>& NamespaceName,
+        const Gs2::Chat::Model::FCategoryModelPtr& Item
+    )
+    {
+        return {
+            CreateCacheParentKey(
+                NamespaceName
+            ),
+            CreateCacheKey(
+                Item->GetCategory()
+            ),
+            Item
+        };
+    }
 
     void FCategoryModelCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,

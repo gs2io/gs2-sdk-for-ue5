@@ -365,6 +365,21 @@ namespace Gs2::Formation::Model::Cache
             TimeOffset
         );
     }
+    Gs2::Core::Domain::FCacheDatabase::FListItem FMoldModelCache::ToListItem(
+        const TOptional<FString>& NamespaceName,
+        const Gs2::Formation::Model::FMoldModelPtr& Item
+    )
+    {
+        return {
+            CreateCacheParentKey(
+                NamespaceName
+            ),
+            CreateCacheKey(
+                Item->GetName()
+            ),
+            Item
+        };
+    }
 
     void FMoldModelCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,

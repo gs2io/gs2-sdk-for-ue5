@@ -19,6 +19,7 @@
 #include "CoreMinimal.h"
 #include "Distributor/Domain/Gs2Distributor.h"
 #include "Util/Net/Gs2Connection.h"
+#include "Distributor/Model/Gs2DistributorEzMasterDataTarget.h"
 #include "Distributor/Domain/Model/Gs2DistributorEzNamespaceDomain.h"
 
 namespace Gs2::UE5::Distributor::Domain
@@ -68,6 +69,27 @@ namespace Gs2::UE5::Distributor::Domain
 
         TSharedPtr<FAsyncTask<FLoadUserDataTask>> LoadUserData(
             Gs2::UE5::Util::FGameSessionPtr GameSession
+        );
+
+        class FLoadMasterDataTask final :
+            public Gs2::Core::Util::TGs2Future<int32>,
+            public TSharedFromThis<FLoadMasterDataTask>
+        {
+            const Gs2::Distributor::Domain::FGs2DistributorDomainPtr Domain;
+            const TArray<Gs2::UE5::Distributor::Model::FEzMasterDataTargetPtr> Targets;
+        public:
+            EZGS2_API explicit FLoadMasterDataTask(
+                const Gs2::Distributor::Domain::FGs2DistributorDomainPtr Domain,
+                const TArray<Gs2::UE5::Distributor::Model::FEzMasterDataTargetPtr> Targets
+            );
+
+            EZGS2_API virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<int32>> Result
+            ) override;
+        };
+
+        TSharedPtr<FAsyncTask<FLoadMasterDataTask>> LoadMasterData(
+            const TArray<Gs2::UE5::Distributor::Model::FEzMasterDataTargetPtr> Targets
         );
     };
     typedef TSharedPtr<FEzGs2Distributor> FEzGs2DistributorPtr;

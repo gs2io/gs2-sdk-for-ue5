@@ -267,6 +267,21 @@ namespace Gs2::Dictionary::Model::Cache
             TimeOffset
         );
     }
+    Gs2::Core::Domain::FCacheDatabase::FListItem FEntryModelCache::ToListItem(
+        const TOptional<FString>& NamespaceName,
+        const Gs2::Dictionary::Model::FEntryModelPtr& Item
+    )
+    {
+        return {
+            CreateCacheParentKey(
+                NamespaceName
+            ),
+            CreateCacheKey(
+                Item->GetName()
+            ),
+            Item
+        };
+    }
 
     void FEntryModelCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,

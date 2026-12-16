@@ -366,6 +366,21 @@ namespace Gs2::Enchant::Model::Cache
             TimeOffset
         );
     }
+    Gs2::Core::Domain::FCacheDatabase::FListItem FBalanceParameterModelCache::ToListItem(
+        const TOptional<FString>& NamespaceName,
+        const Gs2::Enchant::Model::FBalanceParameterModelPtr& Item
+    )
+    {
+        return {
+            CreateCacheParentKey(
+                NamespaceName
+            ),
+            CreateCacheKey(
+                Item->GetName()
+            ),
+            Item
+        };
+    }
 
     void FBalanceParameterModelCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,

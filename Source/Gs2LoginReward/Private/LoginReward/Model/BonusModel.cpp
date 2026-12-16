@@ -519,6 +519,21 @@ namespace Gs2::LoginReward::Model::Cache
             TimeOffset
         );
     }
+    Gs2::Core::Domain::FCacheDatabase::FListItem FBonusModelCache::ToListItem(
+        const TOptional<FString>& NamespaceName,
+        const Gs2::LoginReward::Model::FBonusModelPtr& Item
+    )
+    {
+        return {
+            CreateCacheParentKey(
+                NamespaceName
+            ),
+            CreateCacheKey(
+                Item->GetName()
+            ),
+            Item
+        };
+    }
 
     void FBonusModelCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,

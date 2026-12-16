@@ -429,6 +429,21 @@ namespace Gs2::Grade::Model::Cache
             TimeOffset
         );
     }
+    Gs2::Core::Domain::FCacheDatabase::FListItem FGradeModelCache::ToListItem(
+        const TOptional<FString>& NamespaceName,
+        const Gs2::Grade::Model::FGradeModelPtr& Item
+    )
+    {
+        return {
+            CreateCacheParentKey(
+                NamespaceName
+            ),
+            CreateCacheKey(
+                Item->GetName()
+            ),
+            Item
+        };
+    }
 
     void FGradeModelCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,

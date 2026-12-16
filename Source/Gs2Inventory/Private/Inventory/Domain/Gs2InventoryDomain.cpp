@@ -1252,6 +1252,105 @@ namespace Gs2::Inventory::Domain
         }
         return TOptional<FString>();
     }
+    int32 FGs2InventoryDomain::ReplaceMasterData(
+        const FString& NamespaceName,
+        const Gs2::Core::Domain::FMasterDataEntries& Entries
+    ) {
+        const FString ParentKeyPrefix = TEXT("inventory:") + NamespaceName + TEXT(":");
+        int32 Loaded = 0;
+        // 読めないモデルが混ざった種別は、欠けた一覧を全件と見せないように空にして、今までどおり問い合わせさせる
+        {
+            TArray<Gs2::Core::Domain::FCacheDatabase::FListItem> Items;
+            for (const auto& Entry : Entries)
+            {
+                if (Entry.Get<0>() != TEXT("inventoryModel")) continue;
+                const auto Item = Gs2::Inventory::Model::FInventoryModel::FromJson(Entry.Get<1>());
+                if (!Item.IsValid())
+                {
+                    Items.Reset();
+                    break;
+                }
+                Items.Add(Gs2::Inventory::Model::Cache::FInventoryModelCache::ToListItem(NamespaceName, Item));
+            }
+            Loaded += Gs2->Cache->ReplaceLists(Gs2::Inventory::Model::FInventoryModel::TypeName, ParentKeyPrefix, Items);
+        }
+        {
+            TArray<Gs2::Core::Domain::FCacheDatabase::FListItem> Items;
+            for (const auto& Entry : Entries)
+            {
+                if (Entry.Get<0>() != TEXT("itemModel")) continue;
+                const auto Item = Gs2::Inventory::Model::FItemModel::FromJson(Entry.Get<1>());
+                if (!Item.IsValid())
+                {
+                    Items.Reset();
+                    break;
+                }
+                Items.Add(Gs2::Inventory::Model::Cache::FItemModelCache::ToListItem(NamespaceName, Item));
+            }
+            Loaded += Gs2->Cache->ReplaceLists(Gs2::Inventory::Model::FItemModel::TypeName, ParentKeyPrefix, Items);
+        }
+        {
+            TArray<Gs2::Core::Domain::FCacheDatabase::FListItem> Items;
+            for (const auto& Entry : Entries)
+            {
+                if (Entry.Get<0>() != TEXT("simpleInventoryModel")) continue;
+                const auto Item = Gs2::Inventory::Model::FSimpleInventoryModel::FromJson(Entry.Get<1>());
+                if (!Item.IsValid())
+                {
+                    Items.Reset();
+                    break;
+                }
+                Items.Add(Gs2::Inventory::Model::Cache::FSimpleInventoryModelCache::ToListItem(NamespaceName, Item));
+            }
+            Loaded += Gs2->Cache->ReplaceLists(Gs2::Inventory::Model::FSimpleInventoryModel::TypeName, ParentKeyPrefix, Items);
+        }
+        {
+            TArray<Gs2::Core::Domain::FCacheDatabase::FListItem> Items;
+            for (const auto& Entry : Entries)
+            {
+                if (Entry.Get<0>() != TEXT("simpleItemModel")) continue;
+                const auto Item = Gs2::Inventory::Model::FSimpleItemModel::FromJson(Entry.Get<1>());
+                if (!Item.IsValid())
+                {
+                    Items.Reset();
+                    break;
+                }
+                Items.Add(Gs2::Inventory::Model::Cache::FSimpleItemModelCache::ToListItem(NamespaceName, Item));
+            }
+            Loaded += Gs2->Cache->ReplaceLists(Gs2::Inventory::Model::FSimpleItemModel::TypeName, ParentKeyPrefix, Items);
+        }
+        {
+            TArray<Gs2::Core::Domain::FCacheDatabase::FListItem> Items;
+            for (const auto& Entry : Entries)
+            {
+                if (Entry.Get<0>() != TEXT("bigInventoryModel")) continue;
+                const auto Item = Gs2::Inventory::Model::FBigInventoryModel::FromJson(Entry.Get<1>());
+                if (!Item.IsValid())
+                {
+                    Items.Reset();
+                    break;
+                }
+                Items.Add(Gs2::Inventory::Model::Cache::FBigInventoryModelCache::ToListItem(NamespaceName, Item));
+            }
+            Loaded += Gs2->Cache->ReplaceLists(Gs2::Inventory::Model::FBigInventoryModel::TypeName, ParentKeyPrefix, Items);
+        }
+        {
+            TArray<Gs2::Core::Domain::FCacheDatabase::FListItem> Items;
+            for (const auto& Entry : Entries)
+            {
+                if (Entry.Get<0>() != TEXT("bigItemModel")) continue;
+                const auto Item = Gs2::Inventory::Model::FBigItemModel::FromJson(Entry.Get<1>());
+                if (!Item.IsValid())
+                {
+                    Items.Reset();
+                    break;
+                }
+                Items.Add(Gs2::Inventory::Model::Cache::FBigItemModelCache::ToListItem(NamespaceName, Item));
+            }
+            Loaded += Gs2->Cache->ReplaceLists(Gs2::Inventory::Model::FBigItemModel::TypeName, ParentKeyPrefix, Items);
+        }
+        return Loaded;
+    }
 
     bool FGs2InventoryDomain::SetListCached(
         const TOptional<int32> TimeOffset,

@@ -291,6 +291,35 @@ namespace Gs2::UE5::Core::Domain
         return Gs2::Core::Util::New<FAsyncTask<FLoadUserDataTask>>(AsShared(), GameSession);
     }
 
+    FGs2Domain::FLoadMasterDataTask::FLoadMasterDataTask(
+        const TSharedPtr<FGs2Domain> Self,
+        const TArray<Gs2::UE5::Distributor::Model::FEzMasterDataTargetPtr> Targets
+    ): Self(Self), Targets(Targets)
+    {
+    }
+
+    Gs2::Core::Model::FGs2ErrorPtr FGs2Domain::FLoadMasterDataTask::Action(
+        TSharedPtr<TSharedPtr<int32>> Result
+    )
+    {
+        const auto Future = Self->Distributor->LoadMasterData(Targets);
+        Future->StartSynchronousTask();
+        if (Future->GetTask().IsError())
+        {
+            return Future->GetTask().Error();
+        }
+        *Result = Future->GetTask().Result();
+        Future->EnsureCompletion();
+        return nullptr;
+    }
+
+    TSharedPtr<FAsyncTask<FGs2Domain::FLoadMasterDataTask>> FGs2Domain::LoadMasterData(
+        const TArray<Gs2::UE5::Distributor::Model::FEzMasterDataTargetPtr> Targets
+    )
+    {
+        return Gs2::Core::Util::New<FAsyncTask<FLoadMasterDataTask>>(AsShared(), Targets);
+    }
+
     FGs2Domain::FDisconnectTask::FDisconnectTask(
         const TSharedPtr<FGs2Domain> Self
     ): Self(Self)

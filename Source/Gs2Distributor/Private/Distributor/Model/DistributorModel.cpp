@@ -330,6 +330,21 @@ namespace Gs2::Distributor::Model::Cache
             TimeOffset
         );
     }
+    Gs2::Core::Domain::FCacheDatabase::FListItem FDistributorModelCache::ToListItem(
+        const TOptional<FString>& NamespaceName,
+        const Gs2::Distributor::Model::FDistributorModelPtr& Item
+    )
+    {
+        return {
+            CreateCacheParentKey(
+                NamespaceName
+            ),
+            CreateCacheKey(
+                Item->GetName()
+            ),
+            Item
+        };
+    }
 
     void FDistributorModelCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,

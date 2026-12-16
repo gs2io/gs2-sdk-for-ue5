@@ -357,6 +357,21 @@ namespace Gs2::Matchmaking::Model::Cache
             TimeOffset
         );
     }
+    Gs2::Core::Domain::FCacheDatabase::FListItem FSeasonModelCache::ToListItem(
+        const TOptional<FString>& NamespaceName,
+        const Gs2::Matchmaking::Model::FSeasonModelPtr& Item
+    )
+    {
+        return {
+            CreateCacheParentKey(
+                NamespaceName
+            ),
+            CreateCacheKey(
+                Item->GetName()
+            ),
+            Item
+        };
+    }
 
     void FSeasonModelCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,

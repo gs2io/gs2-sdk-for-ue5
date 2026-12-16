@@ -555,6 +555,22 @@ namespace Gs2::Mission::Model::Cache
             TimeOffset
         );
     }
+    Gs2::Core::Domain::FCacheDatabase::FListItem FMissionTaskModelCache::ToListItem(
+        const TOptional<FString>& NamespaceName,
+        const Gs2::Mission::Model::FMissionTaskModelPtr& Item
+    )
+    {
+        return {
+            CreateCacheParentKey(
+                NamespaceName,
+                (Item->GetMissionTaskId().IsSet() ? Gs2::Mission::Model::FMissionTaskModel::GetMissionGroupNameFromGrn(*Item->GetMissionTaskId()) : TOptional<FString>())
+            ),
+            CreateCacheKey(
+                Item->GetName()
+            ),
+            Item
+        };
+    }
 
     void FMissionTaskModelCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,

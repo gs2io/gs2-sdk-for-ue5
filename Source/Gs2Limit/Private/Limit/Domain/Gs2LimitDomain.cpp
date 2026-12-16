@@ -720,6 +720,30 @@ namespace Gs2::Limit::Domain
         }
         return TOptional<FString>();
     }
+    int32 FGs2LimitDomain::ReplaceMasterData(
+        const FString& NamespaceName,
+        const Gs2::Core::Domain::FMasterDataEntries& Entries
+    ) {
+        const FString ParentKeyPrefix = TEXT("limit:") + NamespaceName + TEXT(":");
+        int32 Loaded = 0;
+        // 読めないモデルが混ざった種別は、欠けた一覧を全件と見せないように空にして、今までどおり問い合わせさせる
+        {
+            TArray<Gs2::Core::Domain::FCacheDatabase::FListItem> Items;
+            for (const auto& Entry : Entries)
+            {
+                if (Entry.Get<0>() != TEXT("limitModel")) continue;
+                const auto Item = Gs2::Limit::Model::FLimitModel::FromJson(Entry.Get<1>());
+                if (!Item.IsValid())
+                {
+                    Items.Reset();
+                    break;
+                }
+                Items.Add(Gs2::Limit::Model::Cache::FLimitModelCache::ToListItem(NamespaceName, Item));
+            }
+            Loaded += Gs2->Cache->ReplaceLists(Gs2::Limit::Model::FLimitModel::TypeName, ParentKeyPrefix, Items);
+        }
+        return Loaded;
+    }
 
     bool FGs2LimitDomain::SetListCached(
         const TOptional<int32> TimeOffset,

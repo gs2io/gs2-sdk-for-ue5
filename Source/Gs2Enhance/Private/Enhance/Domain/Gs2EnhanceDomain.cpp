@@ -784,6 +784,45 @@ namespace Gs2::Enhance::Domain
         }
         return TOptional<FString>();
     }
+    int32 FGs2EnhanceDomain::ReplaceMasterData(
+        const FString& NamespaceName,
+        const Gs2::Core::Domain::FMasterDataEntries& Entries
+    ) {
+        const FString ParentKeyPrefix = TEXT("enhance:") + NamespaceName + TEXT(":");
+        int32 Loaded = 0;
+        // 読めないモデルが混ざった種別は、欠けた一覧を全件と見せないように空にして、今までどおり問い合わせさせる
+        {
+            TArray<Gs2::Core::Domain::FCacheDatabase::FListItem> Items;
+            for (const auto& Entry : Entries)
+            {
+                if (Entry.Get<0>() != TEXT("rateModel")) continue;
+                const auto Item = Gs2::Enhance::Model::FRateModel::FromJson(Entry.Get<1>());
+                if (!Item.IsValid())
+                {
+                    Items.Reset();
+                    break;
+                }
+                Items.Add(Gs2::Enhance::Model::Cache::FRateModelCache::ToListItem(NamespaceName, Item));
+            }
+            Loaded += Gs2->Cache->ReplaceLists(Gs2::Enhance::Model::FRateModel::TypeName, ParentKeyPrefix, Items);
+        }
+        {
+            TArray<Gs2::Core::Domain::FCacheDatabase::FListItem> Items;
+            for (const auto& Entry : Entries)
+            {
+                if (Entry.Get<0>() != TEXT("unleashRateModel")) continue;
+                const auto Item = Gs2::Enhance::Model::FUnleashRateModel::FromJson(Entry.Get<1>());
+                if (!Item.IsValid())
+                {
+                    Items.Reset();
+                    break;
+                }
+                Items.Add(Gs2::Enhance::Model::Cache::FUnleashRateModelCache::ToListItem(NamespaceName, Item));
+            }
+            Loaded += Gs2->Cache->ReplaceLists(Gs2::Enhance::Model::FUnleashRateModel::TypeName, ParentKeyPrefix, Items);
+        }
+        return Loaded;
+    }
 
     bool FGs2EnhanceDomain::SetListCached(
         const TOptional<int32> TimeOffset,

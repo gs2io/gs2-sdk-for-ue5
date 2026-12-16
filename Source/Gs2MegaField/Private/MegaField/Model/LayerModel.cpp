@@ -286,6 +286,22 @@ namespace Gs2::MegaField::Model::Cache
             TimeOffset
         );
     }
+    Gs2::Core::Domain::FCacheDatabase::FListItem FLayerModelCache::ToListItem(
+        const TOptional<FString>& NamespaceName,
+        const Gs2::MegaField::Model::FLayerModelPtr& Item
+    )
+    {
+        return {
+            CreateCacheParentKey(
+                NamespaceName,
+                (Item->GetLayerModelId().IsSet() ? Gs2::MegaField::Model::FLayerModel::GetAreaModelNameFromGrn(*Item->GetLayerModelId()) : TOptional<FString>())
+            ),
+            CreateCacheKey(
+                Item->GetName()
+            ),
+            Item
+        };
+    }
 
     void FLayerModelCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,

@@ -67,6 +67,7 @@ namespace Gs2::Distributor::Domain
         TSharedPtr<FCriticalSection> CompletedStampSheetsMutex;
         TFunction<TOptional<FString>(const FString&, const TOptional<FString>&, const TOptional<FString>&, const TOptional<int32>&, const FString&, const FString&)> PutUserDataFunc;
         TFunction<bool(const FString&, const TOptional<int32>&, const FString&, const FString&)> SetListCachedFunc;
+        TFunction<int32(const FString&, const FString&, const Gs2::Core::Domain::FMasterDataEntries&)> ReplaceMasterDataFunc;
         TSharedPtr<TArray<Gs2::Distributor::Model::FAutoRunTransactionNotificationPtr>> CompletedTransactions;
         TSharedPtr<FCriticalSection> CompletedTransactionsMutex;
         FAutoRunStampSheetNotificationEvent AutoRunStampSheetNotificationEvent;
@@ -186,6 +187,12 @@ namespace Gs2::Distributor::Domain
             const FString ParentKey
         );
 
+        // ネームスペースのマスターデータを丸ごと入れ替え、明示的に消すまで残す。戻り値は入れた件数
+        int32 ReplaceMasterData(
+            const FString& NamespaceName,
+            const Gs2::Core::Domain::FMasterDataEntries& Entries
+        );
+
         void UpdateCacheFromJobResult(
             const FString Method,
             const Gs2::JobQueue::Model::FJobPtr Job,
@@ -240,6 +247,34 @@ namespace Gs2::Distributor::Domain
 
         TSharedPtr<FAsyncTask<FLoadUserDataTask>> LoadUserData(
             const Gs2::Auth::Model::FAccessTokenPtr AccessToken
+        );
+
+        void SetMasterDataStore(
+            TFunction<int32(const FString&, const FString&, const Gs2::Core::Domain::FMasterDataEntries&)> Replace
+        );
+
+        class FLoadMasterDataTask final :
+            public Gs2::Core::Util::TGs2Future<int32>,
+            public TSharedFromThis<FLoadMasterDataTask>
+        {
+            const TSharedPtr<FGs2DistributorDomain> Self;
+            const TArray<Gs2::Distributor::Model::FMasterDataTargetPtr> Targets;
+        public:
+            GS2DISTRIBUTOR_API explicit FLoadMasterDataTask(
+                const TSharedPtr<FGs2DistributorDomain> Self,
+                const TArray<Gs2::Distributor::Model::FMasterDataTargetPtr> Targets
+            );
+
+            GS2DISTRIBUTOR_API virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<int32>> Result
+            ) override;
+        };
+        friend FLoadMasterDataTask;
+
+        // 指定したネームスペースのマスターデータをまとめて読み、キャッシュへ入れる。結果はキャッシュへ入れた件数。
+        // 入れたモデルは期限で消えない。マスターデータを更新したときは、もう一度呼ぶと丸ごと入れ替わる
+        TSharedPtr<FAsyncTask<FLoadMasterDataTask>> LoadMasterData(
+            const TArray<Gs2::Distributor::Model::FMasterDataTargetPtr> Targets
         );
 
         class GS2DISTRIBUTOR_API FDispatchTask final :

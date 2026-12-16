@@ -752,6 +752,21 @@ namespace Gs2::Ranking::Model::Cache
             TimeOffset
         );
     }
+    Gs2::Core::Domain::FCacheDatabase::FListItem FCategoryModelCache::ToListItem(
+        const TOptional<FString>& NamespaceName,
+        const Gs2::Ranking::Model::FCategoryModelPtr& Item
+    )
+    {
+        return {
+            CreateCacheParentKey(
+                NamespaceName
+            ),
+            CreateCacheKey(
+                Item->GetName()
+            ),
+            Item
+        };
+    }
 
     void FCategoryModelCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,

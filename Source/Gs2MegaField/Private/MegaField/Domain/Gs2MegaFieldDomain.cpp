@@ -277,6 +277,45 @@ namespace Gs2::MegaField::Domain
     ) {
         return TOptional<FString>();
     }
+    int32 FGs2MegaFieldDomain::ReplaceMasterData(
+        const FString& NamespaceName,
+        const Gs2::Core::Domain::FMasterDataEntries& Entries
+    ) {
+        const FString ParentKeyPrefix = TEXT("megaField:") + NamespaceName + TEXT(":");
+        int32 Loaded = 0;
+        // 読めないモデルが混ざった種別は、欠けた一覧を全件と見せないように空にして、今までどおり問い合わせさせる
+        {
+            TArray<Gs2::Core::Domain::FCacheDatabase::FListItem> Items;
+            for (const auto& Entry : Entries)
+            {
+                if (Entry.Get<0>() != TEXT("areaModel")) continue;
+                const auto Item = Gs2::MegaField::Model::FAreaModel::FromJson(Entry.Get<1>());
+                if (!Item.IsValid())
+                {
+                    Items.Reset();
+                    break;
+                }
+                Items.Add(Gs2::MegaField::Model::Cache::FAreaModelCache::ToListItem(NamespaceName, Item));
+            }
+            Loaded += Gs2->Cache->ReplaceLists(Gs2::MegaField::Model::FAreaModel::TypeName, ParentKeyPrefix, Items);
+        }
+        {
+            TArray<Gs2::Core::Domain::FCacheDatabase::FListItem> Items;
+            for (const auto& Entry : Entries)
+            {
+                if (Entry.Get<0>() != TEXT("layerModel")) continue;
+                const auto Item = Gs2::MegaField::Model::FLayerModel::FromJson(Entry.Get<1>());
+                if (!Item.IsValid())
+                {
+                    Items.Reset();
+                    break;
+                }
+                Items.Add(Gs2::MegaField::Model::Cache::FLayerModelCache::ToListItem(NamespaceName, Item));
+            }
+            Loaded += Gs2->Cache->ReplaceLists(Gs2::MegaField::Model::FLayerModel::TypeName, ParentKeyPrefix, Items);
+        }
+        return Loaded;
+    }
 
     bool FGs2MegaFieldDomain::SetListCached(
         const TOptional<int32> TimeOffset,

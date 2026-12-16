@@ -546,6 +546,12 @@ namespace Gs2::Core::Domain
                 return SetListCached(Service, TimeOffset, Kind, ParentKey);
             }
         );
+        Distributor->SetMasterDataStore(
+            [this](const FString& Service, const FString& NamespaceName, const Gs2::Core::Domain::FMasterDataEntries& Entries)
+            {
+                return ReplaceMasterData(Service, NamespaceName, Entries);
+            }
+        );
         Enchant = MakeShared<Enchant::Domain::FGs2EnchantDomain>(SharedThis(this));
         Enhance = MakeShared<Enhance::Domain::FGs2EnhanceDomain>(SharedThis(this));
         Exchange = MakeShared<Exchange::Domain::FGs2ExchangeDomain>(SharedThis(this));
@@ -1446,6 +1452,80 @@ namespace Gs2::Core::Domain
     )
     {
         return Gs2::Core::Util::New<FAsyncTask<FLoadUserDataTask>>(SharedThis(this), AccessToken);
+    }
+
+    FGs2::FLoadMasterDataTask::FLoadMasterDataTask(
+        const TSharedPtr<FGs2> Self,
+        const TArray<Gs2::Distributor::Model::FMasterDataTargetPtr> Targets
+    ): Self(Self), Targets(Targets)
+    {
+    }
+
+    Gs2::Core::Model::FGs2ErrorPtr FGs2::FLoadMasterDataTask::Action(
+        TSharedPtr<TSharedPtr<int32>> Result
+    )
+    {
+        if (Self->Account == nullptr)
+        {
+            Self->Initialize();
+        }
+        const auto Future = Self->Distributor->LoadMasterData(Targets);
+        Future->StartSynchronousTask();
+        if (Future->GetTask().IsError())
+        {
+            return Future->GetTask().Error();
+        }
+        *Result = Future->GetTask().Result();
+        Future->EnsureCompletion();
+        return nullptr;
+    }
+
+    TSharedPtr<FAsyncTask<FGs2::FLoadMasterDataTask>> FGs2::LoadMasterData(
+        const TArray<Gs2::Distributor::Model::FMasterDataTargetPtr> Targets
+    )
+    {
+        return Gs2::Core::Util::New<FAsyncTask<FLoadMasterDataTask>>(SharedThis(this), Targets);
+    }
+
+    int32 FGs2::ReplaceMasterData(
+        const FString& Service,
+        const FString& NamespaceName,
+        const FMasterDataEntries& Entries
+    ) const
+    {
+        if (Disposed)
+        {
+            UE_LOG(Gs2Log, Error, TEXT("[FGs2::ReplaceMasterData] FGs2 already disposed"));
+            return 0;
+        }
+        if (Service == "buff") return Buff->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "chat") return Chat->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "dictionary") return Dictionary->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "distributor") return Distributor->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "enchant") return Enchant->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "enhance") return Enhance->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "exchange") return Exchange->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "experience") return Experience->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "formation") return Formation->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "grade") return Grade->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "guild") return Guild->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "idle") return Idle->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "inventory") return Inventory->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "limit") return Limit->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "login_reward") return LoginReward->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "lottery") return Lottery->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "matchmaking") return Matchmaking->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "mega_field") return MegaField->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "mission") return Mission->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "money2") return Money2->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "quest") return Quest->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "ranking") return Ranking->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "ranking2") return Ranking2->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "season_rating") return SeasonRating->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "skill_tree") return SkillTree->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "stamina") return Stamina->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "version") return Version->ReplaceMasterData(NamespaceName, Entries);
+        return 0;
     }
 
     TOptional<FString> FGs2::PutUserData(

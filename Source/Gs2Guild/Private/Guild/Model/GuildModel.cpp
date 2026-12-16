@@ -573,6 +573,21 @@ namespace Gs2::Guild::Model::Cache
             TimeOffset
         );
     }
+    Gs2::Core::Domain::FCacheDatabase::FListItem FGuildModelCache::ToListItem(
+        const TOptional<FString>& NamespaceName,
+        const Gs2::Guild::Model::FGuildModelPtr& Item
+    )
+    {
+        return {
+            CreateCacheParentKey(
+                NamespaceName
+            ),
+            CreateCacheKey(
+                Item->GetName()
+            ),
+            Item
+        };
+    }
 
     void FGuildModelCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,

@@ -806,6 +806,61 @@ namespace Gs2::Mission::Domain
         return TOptional<FString>();
     }
 
+    int32 FGs2MissionDomain::ReplaceMasterData(
+        const FString& NamespaceName,
+        const Gs2::Core::Domain::FMasterDataEntries& Entries
+    ) {
+        const FString ParentKeyPrefix = TEXT("mission:") + NamespaceName + TEXT(":");
+        int32 Loaded = 0;
+        // 読めないモデルが混ざった種別は、欠けた一覧を全件と見せないように空にして、今までどおり問い合わせさせる
+        {
+            TArray<Gs2::Core::Domain::FCacheDatabase::FListItem> Items;
+            for (const auto& Entry : Entries)
+            {
+                if (Entry.Get<0>() != TEXT("counterModel")) continue;
+                const auto Item = Gs2::Mission::Model::FCounterModel::FromJson(Entry.Get<1>());
+                if (!Item.IsValid())
+                {
+                    Items.Reset();
+                    break;
+                }
+                Items.Add(Gs2::Mission::Model::Cache::FCounterModelCache::ToListItem(NamespaceName, Item));
+            }
+            Loaded += Gs2->Cache->ReplaceLists(Gs2::Mission::Model::FCounterModel::TypeName, ParentKeyPrefix, Items);
+        }
+        {
+            TArray<Gs2::Core::Domain::FCacheDatabase::FListItem> Items;
+            for (const auto& Entry : Entries)
+            {
+                if (Entry.Get<0>() != TEXT("missionGroupModel")) continue;
+                const auto Item = Gs2::Mission::Model::FMissionGroupModel::FromJson(Entry.Get<1>());
+                if (!Item.IsValid())
+                {
+                    Items.Reset();
+                    break;
+                }
+                Items.Add(Gs2::Mission::Model::Cache::FMissionGroupModelCache::ToListItem(NamespaceName, Item));
+            }
+            Loaded += Gs2->Cache->ReplaceLists(Gs2::Mission::Model::FMissionGroupModel::TypeName, ParentKeyPrefix, Items);
+        }
+        {
+            TArray<Gs2::Core::Domain::FCacheDatabase::FListItem> Items;
+            for (const auto& Entry : Entries)
+            {
+                if (Entry.Get<0>() != TEXT("missionTaskModel")) continue;
+                const auto Item = Gs2::Mission::Model::FMissionTaskModel::FromJson(Entry.Get<1>());
+                if (!Item.IsValid())
+                {
+                    Items.Reset();
+                    break;
+                }
+                Items.Add(Gs2::Mission::Model::Cache::FMissionTaskModelCache::ToListItem(NamespaceName, Item));
+            }
+            Loaded += Gs2->Cache->ReplaceLists(Gs2::Mission::Model::FMissionTaskModel::TypeName, ParentKeyPrefix, Items);
+        }
+        return Loaded;
+    }
+
     bool FGs2MissionDomain::SetListCached(
         const TOptional<int32> TimeOffset,
         const FString Kind,

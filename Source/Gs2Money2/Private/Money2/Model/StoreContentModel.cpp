@@ -319,6 +319,21 @@ namespace Gs2::Money2::Model::Cache
             TimeOffset
         );
     }
+    Gs2::Core::Domain::FCacheDatabase::FListItem FStoreContentModelCache::ToListItem(
+        const TOptional<FString>& NamespaceName,
+        const Gs2::Money2::Model::FStoreContentModelPtr& Item
+    )
+    {
+        return {
+            CreateCacheParentKey(
+                NamespaceName
+            ),
+            CreateCacheKey(
+                Item->GetName()
+            ),
+            Item
+        };
+    }
 
     void FStoreContentModelCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,

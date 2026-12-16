@@ -79,4 +79,38 @@ namespace Gs2::UE5::Distributor::Domain
     {
         return Gs2::Core::Util::New<FAsyncTask<FLoadUserDataTask>>(Domain, GameSession);
     }
+
+    FEzGs2Distributor::FLoadMasterDataTask::FLoadMasterDataTask(
+        const Gs2::Distributor::Domain::FGs2DistributorDomainPtr Domain,
+        const TArray<Gs2::UE5::Distributor::Model::FEzMasterDataTargetPtr> Targets
+    ): Domain(Domain), Targets(Targets)
+    {
+    }
+
+    Gs2::Core::Model::FGs2ErrorPtr FEzGs2Distributor::FLoadMasterDataTask::Action(
+        TSharedPtr<TSharedPtr<int32>> Result
+    )
+    {
+        TArray<Gs2::Distributor::Model::FMasterDataTargetPtr> Models;
+        for (const auto& Target : Targets)
+        {
+            if (Target.IsValid()) Models.Add(Target->ToModel());
+        }
+        const auto Future = Domain->LoadMasterData(Models);
+        Future->StartSynchronousTask();
+        if (Future->GetTask().IsError())
+        {
+            return Future->GetTask().Error();
+        }
+        *Result = Future->GetTask().Result();
+        Future->EnsureCompletion();
+        return nullptr;
+    }
+
+    TSharedPtr<FAsyncTask<FEzGs2Distributor::FLoadMasterDataTask>> FEzGs2Distributor::LoadMasterData(
+        const TArray<Gs2::UE5::Distributor::Model::FEzMasterDataTargetPtr> Targets
+    )
+    {
+        return Gs2::Core::Util::New<FAsyncTask<FLoadMasterDataTask>>(Domain, Targets);
+    }
 }

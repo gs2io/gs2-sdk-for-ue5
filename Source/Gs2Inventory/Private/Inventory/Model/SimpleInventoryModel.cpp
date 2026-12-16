@@ -303,6 +303,21 @@ namespace Gs2::Inventory::Model::Cache
             TimeOffset
         );
     }
+    Gs2::Core::Domain::FCacheDatabase::FListItem FSimpleInventoryModelCache::ToListItem(
+        const TOptional<FString>& NamespaceName,
+        const Gs2::Inventory::Model::FSimpleInventoryModelPtr& Item
+    )
+    {
+        return {
+            CreateCacheParentKey(
+                NamespaceName
+            ),
+            CreateCacheKey(
+                Item->GetName()
+            ),
+            Item
+        };
+    }
 
     void FSimpleInventoryModelCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,

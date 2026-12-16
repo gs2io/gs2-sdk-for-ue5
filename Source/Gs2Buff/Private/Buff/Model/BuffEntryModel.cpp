@@ -436,6 +436,21 @@ namespace Gs2::Buff::Model::Cache
             TimeOffset
         );
     }
+    Gs2::Core::Domain::FCacheDatabase::FListItem FBuffEntryModelCache::ToListItem(
+        const TOptional<FString>& NamespaceName,
+        const Gs2::Buff::Model::FBuffEntryModelPtr& Item
+    )
+    {
+        return {
+            CreateCacheParentKey(
+                NamespaceName
+            ),
+            CreateCacheKey(
+                Item->GetName()
+            ),
+            Item
+        };
+    }
 
     void FBuffEntryModelCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,

@@ -71,6 +71,12 @@ namespace Gs2::UE5::Dictionary::Domain
     typedef TSharedPtr<FEzGs2Dictionary> FEzGs2DictionaryPtr;
 }
 
+namespace Gs2::UE5::Distributor::Model
+{
+    class FEzMasterDataTarget;
+    typedef TSharedPtr<FEzMasterDataTarget> FEzMasterDataTargetPtr;
+}
+
 namespace Gs2::UE5::Distributor::Domain
 {
     class FEzGs2Distributor;
@@ -419,6 +425,28 @@ namespace Gs2::UE5::Core::Domain
 
         TSharedPtr<FAsyncTask<FLoadUserDataTask>> LoadUserData(
             Gs2::UE5::Util::FGameSessionPtr GameSession
+            );
+
+        class FLoadMasterDataTask final :
+            public Gs2::Core::Util::TGs2Future<int32>,
+            public TSharedFromThis<FLoadMasterDataTask>
+        {
+            const TSharedPtr<FGs2Domain> Self;
+            const TArray<Gs2::UE5::Distributor::Model::FEzMasterDataTargetPtr> Targets;
+        public:
+            EZGS2_API explicit FLoadMasterDataTask(
+                const TSharedPtr<FGs2Domain> Self,
+                const TArray<Gs2::UE5::Distributor::Model::FEzMasterDataTargetPtr> Targets
+            );
+
+            EZGS2_API virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<int32>> Result
+            ) override;
+        };
+        friend FLoadMasterDataTask;
+
+        TSharedPtr<FAsyncTask<FLoadMasterDataTask>> LoadMasterData(
+            const TArray<Gs2::UE5::Distributor::Model::FEzMasterDataTargetPtr> Targets
             );
 
         class EZGS2_API FDisconnectTask final :

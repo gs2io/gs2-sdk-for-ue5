@@ -277,6 +277,31 @@ namespace Gs2::Distributor::Domain
         return TOptional<FString>();
     }
 
+    int32 FGs2DistributorDomain::ReplaceMasterData(
+        const FString& NamespaceName,
+        const Gs2::Core::Domain::FMasterDataEntries& Entries
+    ) {
+        const FString ParentKeyPrefix = TEXT("distributor:") + NamespaceName + TEXT(":");
+        int32 Loaded = 0;
+        // 読めないモデルが混ざった種別は、欠けた一覧を全件と見せないように空にして、今までどおり問い合わせさせる
+        {
+            TArray<Gs2::Core::Domain::FCacheDatabase::FListItem> Items;
+            for (const auto& Entry : Entries)
+            {
+                if (Entry.Get<0>() != TEXT("distributorModel")) continue;
+                const auto Item = Gs2::Distributor::Model::FDistributorModel::FromJson(Entry.Get<1>());
+                if (!Item.IsValid())
+                {
+                    Items.Reset();
+                    break;
+                }
+                Items.Add(Gs2::Distributor::Model::Cache::FDistributorModelCache::ToListItem(NamespaceName, Item));
+            }
+            Loaded += Gs2->Cache->ReplaceLists(Gs2::Distributor::Model::FDistributorModel::TypeName, ParentKeyPrefix, Items);
+        }
+        return Loaded;
+    }
+
     bool FGs2DistributorDomain::SetListCached(
         const TOptional<int32> TimeOffset,
         const FString Kind,
@@ -491,6 +516,109 @@ namespace Gs2::Distributor::Domain
     )
     {
         return Gs2::Core::Util::New<FAsyncTask<FGs2DistributorDomain::FLoadUserDataTask>>(this->AsShared(), AccessToken);
+    }
+
+    void FGs2DistributorDomain::SetMasterDataStore(
+        TFunction<int32(const FString&, const FString&, const Gs2::Core::Domain::FMasterDataEntries&)> Replace
+    )
+    {
+        ReplaceMasterDataFunc = Replace;
+    }
+
+    FGs2DistributorDomain::FLoadMasterDataTask::FLoadMasterDataTask(
+        const TSharedPtr<FGs2DistributorDomain> Self,
+        const TArray<Gs2::Distributor::Model::FMasterDataTargetPtr> Targets
+    ): Self(Self), Targets(Targets)
+    {
+    }
+
+    Gs2::Core::Model::FGs2ErrorPtr FGs2DistributorDomain::FLoadMasterDataTask::Action(
+        TSharedPtr<TSharedPtr<int32>> Result
+    )
+    {
+        if (Targets.IsEmpty())
+        {
+            *Result = MakeShared<int32>(0);
+            return nullptr;
+        }
+        if (!Self->ReplaceMasterDataFunc)
+        {
+            const auto Details = MakeShared<TArray<TSharedPtr<Gs2::Core::Model::FGs2ErrorDetail>>>();
+            Details->Add(MakeShared<Gs2::Core::Model::FGs2ErrorDetail>(TEXT("masterDataStore"), TEXT("master data store is not registered. Call FGs2::Initialize first."), TEXT("invalid")));
+            return MakeShared<Gs2::Core::Model::FBadRequestError>(Details);
+        }
+        const auto RequestTargets = MakeShared<TArray<Gs2::Distributor::Model::FMasterDataTargetPtr>>(Targets);
+        TArray<Gs2::Distributor::Model::FMasterDataEntryPtr> Entries;
+        TOptional<FString> PageToken;
+        while (true)
+        {
+            const auto Future = Self->Client->DescribeMasterData(
+                MakeShared<Gs2::Distributor::Request::FDescribeMasterDataRequest>()
+                    ->WithContextStack(Self->Gs2->DefaultContextStack)
+                    ->WithTargets(RequestTargets)
+                    ->WithPageToken(PageToken)
+            );
+            Future->StartSynchronousTask();
+            if (Future->GetTask().IsError())
+            {
+                return Future->GetTask().Error();
+            }
+            const auto ResultModel = Future->GetTask().Result();
+            Future->EnsureCompletion();
+            if (!ResultModel.IsValid())
+            {
+                break;
+            }
+            if (ResultModel->GetItems().IsValid())
+            {
+                Entries.Append(*ResultModel->GetItems());
+            }
+            PageToken = ResultModel->GetNextPageToken();
+            if (!PageToken.IsSet() || PageToken->IsEmpty())
+            {
+                break;
+            }
+        }
+
+        // 途中のページで失敗したら前のキャッシュを残すように、全部届いてから入れ替える。
+        // 入れ替えの途中の姿を見せないように、通知は全部入れ替えてから送る
+        int32 Loaded = 0;
+        Self->Gs2->Cache->ExecuteWithDeferredNotifications([&]
+        {
+            TSet<FString> Replaced;
+            for (const auto& Target : Targets)
+            {
+                if (!Target.IsValid() || !Target->GetService().IsSet() || !Target->GetNamespaceName().IsSet()) continue;
+                const auto Service = *Target->GetService();
+                const auto NamespaceName = *Target->GetNamespaceName();
+                bool bAlreadyReplaced = false;
+                Replaced.Add(Service + TEXT("\t") + NamespaceName, &bAlreadyReplaced);
+                if (bAlreadyReplaced) continue;
+
+                Gs2::Core::Domain::FMasterDataEntries Payloads;
+                for (const auto& Entry : Entries)
+                {
+                    if (!Entry.IsValid()) continue;
+                    if (!Entry->GetService().Get(FString()).Equals(Service) || !Entry->GetNamespaceName().Get(FString()).Equals(NamespaceName)) continue;
+                    TSharedPtr<FJsonObject> Payload;
+                    if (!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Entry->GetPayload().Get(FString())), Payload))
+                    {
+                        Payload = nullptr;
+                    }
+                    Payloads.Add(MakeTuple(Entry->GetKind().Get(FString()), Payload));
+                }
+                Loaded += Self->ReplaceMasterDataFunc(Service, NamespaceName, Payloads);
+            }
+        });
+        *Result = MakeShared<int32>(Loaded);
+        return nullptr;
+    }
+
+    TSharedPtr<FAsyncTask<FGs2DistributorDomain::FLoadMasterDataTask>> FGs2DistributorDomain::LoadMasterData(
+        const TArray<Gs2::Distributor::Model::FMasterDataTargetPtr> Targets
+    )
+    {
+        return Gs2::Core::Util::New<FAsyncTask<FLoadMasterDataTask>>(this->AsShared(), Targets);
     }
 
     FGs2DistributorDomain::FDispatchTask::FDispatchTask(

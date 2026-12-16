@@ -420,6 +420,21 @@ namespace Gs2::Enhance::Model::Cache
             TimeOffset
         );
     }
+    Gs2::Core::Domain::FCacheDatabase::FListItem FUnleashRateModelCache::ToListItem(
+        const TOptional<FString>& NamespaceName,
+        const Gs2::Enhance::Model::FUnleashRateModelPtr& Item
+    )
+    {
+        return {
+            CreateCacheParentKey(
+                NamespaceName
+            ),
+            CreateCacheKey(
+                Item->GetName()
+            ),
+            Item
+        };
+    }
 
     void FUnleashRateModelCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,

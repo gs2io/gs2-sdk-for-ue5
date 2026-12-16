@@ -375,6 +375,21 @@ namespace Gs2::Enchant::Model::Cache
             TimeOffset
         );
     }
+    Gs2::Core::Domain::FCacheDatabase::FListItem FRarityParameterModelCache::ToListItem(
+        const TOptional<FString>& NamespaceName,
+        const Gs2::Enchant::Model::FRarityParameterModelPtr& Item
+    )
+    {
+        return {
+            CreateCacheParentKey(
+                NamespaceName
+            ),
+            CreateCacheKey(
+                Item->GetName()
+            ),
+            Item
+        };
+    }
 
     void FRarityParameterModelCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,

@@ -61,6 +61,10 @@
 #include "Ranking2/Domain/Model/SubscribeUserAccessToken.h"
 #include "Ranking2/Domain/Model/User.h"
 #include "Ranking2/Domain/Model/UserAccessToken.h"
+#include "Ranking2/Model/Cache/GlobalRankingModel.h"
+#include "Ranking2/Model/Cache/GlobalRankingScore.h"
+#include "Ranking2/Model/Cache/GlobalRankingData.h"
+#include "Ranking2/Model/Cache/GlobalRankingReceivedReward.h"
 
 #include "Core/Domain/Gs2.h"
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"
@@ -121,7 +125,7 @@ namespace Gs2::Ranking2::Domain::Model
     )
     {
         Request
-            ->WithContextStack(Self->Gs2->DefaultContextStack)
+            ->WithContextStack((!Request->GetContextStack().IsSet() || Request->GetContextStack()->IsEmpty()) ? Self->Gs2->DefaultContextStack : Request->GetContextStack())
             ->WithNamespaceName(Self->NamespaceName)
             ->WithRankingName(Self->RankingName);
         const auto Future = Self->Client->GetGlobalRankingModel(
@@ -134,6 +138,20 @@ namespace Gs2::Ranking2::Domain::Model
         }
         const auto ResultModel = Future->GetTask().Result();
         Future->EnsureCompletion();
+
+            if (ResultModel.IsValid() && ResultModel->GetItem() != nullptr)
+            {
+
+
+        Gs2::Ranking2::Model::Cache::FGlobalRankingModelCache::Put(
+            Self->Gs2->Cache,
+
+            Request->GetNamespaceName(),
+            Request->GetRankingName(),
+            TOptional<int32>(),
+            ResultModel->GetItem()
+        );
+            }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
             ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
             TOptional<int32>()
@@ -219,76 +237,56 @@ namespace Gs2::Ranking2::Domain::Model
         TSharedPtr<TSharedPtr<Gs2::Ranking2::Model::FGlobalRankingModel>> Result
     )
     {
-        const FString CacheKey = Gs2::Ranking2::Domain::Model::FGlobalRankingModelDomain::CreateCacheKey(
+        const auto CacheParentKey = Gs2::Ranking2::Model::Cache::FGlobalRankingModelCache::CreateCacheParentKey(
+
+            Self->NamespaceName,
+            TOptional<int32>()
+        );
+        const auto CacheKey = Gs2::Ranking2::Model::Cache::FGlobalRankingModelCache::CreateCacheKey(
+
             Self->RankingName
         );
         return Self->Gs2->Cache->ExecuteWithKeyLock(
             Gs2::Ranking2::Model::FGlobalRankingModel::TypeName,
-            Self->ParentKey,
+            CacheParentKey,
             CacheKey,
-            [this, Result, CacheKey]() -> Gs2::Core::Model::FGs2ErrorPtr
+            [Self = Self, Result]() -> Gs2::Core::Model::FGs2ErrorPtr
             {
-                // ReSharper disable once CppLocalVariableMayBeConst
-                TSharedPtr<Gs2::Ranking2::Model::FGlobalRankingModel> Value;
-                auto bCacheHit = Self->Gs2->Cache->TryGet<Gs2::Ranking2::Model::FGlobalRankingModel>(
-                    Self->ParentKey,
-                    CacheKey,
+                Gs2::Ranking2::Model::FGlobalRankingModelPtr Value;
+                const auto CacheHit = Gs2::Ranking2::Model::Cache::FGlobalRankingModelCache::TryGet(
+                    Self->Gs2->Cache,
+
+                    Self->NamespaceName,
+                    Self->RankingName,
+                    TOptional<int32>(),
                     &Value
                 );
-                if (!bCacheHit) {
-                    const auto Future = Self->Get(
-                        MakeShared<Gs2::Ranking2::Request::FGetGlobalRankingModelRequest>()
-                    );
-                    Future->StartSynchronousTask();
-                    if (Future->GetTask().IsError())
-                    {
-                        const auto Error = Future->GetTask().Error();
-                        if (!Error.IsValid() || Error->Type() != Gs2::Core::Model::FNotFoundError::TypeString)
-                        {
-                            return Error;
-                        }
-                        Self->Gs2->Cache->Put(
-                            Gs2::Ranking2::Model::FGlobalRankingModel::TypeName,
-                            Self->ParentKey,
-                            CacheKey,
-                            nullptr,
-                            FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
-                        );
-
-                        if (!Error->GetErrors().IsValid() || Error->Count() == 0 || !Error->Detail(0).IsValid() || Error->Detail(0)->GetComponent() != "globalRankingModel")
-                        {
-                            return Error;
-                        }
-                    }
-                    else
-                    {
-                        Value = Future->GetTask().Result();
-                    }
-                    Future->EnsureCompletion();
-                }
-                if (!bCacheHit)
+                if (CacheHit)
                 {
-                    FGs2ObjectPtr ExistingObject;
-                    const bool Existing = Self->Gs2->Cache->TryGet(
-                        Gs2::Ranking2::Model::FGlobalRankingModel::TypeName,
-                        Self->ParentKey,
-                        CacheKey,
-                        &ExistingObject
-                    );
-                    if (!Existing || ExistingObject != Value)
-                    {
-                        Self->Gs2->Cache->Put(
-                            Gs2::Ranking2::Model::FGlobalRankingModel::TypeName,
-                            Self->ParentKey,
-                            CacheKey,
-                            Value,
-                            FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
-                        );
-                    }
+                    *Result = Value;
+                    return nullptr;
                 }
+                const auto Error = Gs2::Ranking2::Model::Cache::FGlobalRankingModelCache::Fetch(
+                    Self->Gs2->Cache,
 
+                    Self->NamespaceName,
+                    Self->RankingName,
+                    TOptional<int32>(),
+                    [Self](Gs2::Ranking2::Model::FGlobalRankingModelPtr* OutItem) -> Gs2::Core::Model::FGs2ErrorPtr
+                    {
+                        const auto Future = Self->Get(
+                            MakeShared<Gs2::Ranking2::Request::FGetGlobalRankingModelRequest>()
+                        );
+                        Future->StartSynchronousTask();
+                        if (Future->GetTask().IsError()) return Future->GetTask().Error();
+                        *OutItem = Future->GetTask().Result();
+                        Future->EnsureCompletion();
+                        return nullptr;
+                    },
+                    &Value
+                );
+                if (Error.IsValid()) return Error;
                 *Result = Value;
-
                 return nullptr;
             }
         );
@@ -298,21 +296,79 @@ namespace Gs2::Ranking2::Domain::Model
         return Gs2::Core::Util::New<FAsyncTask<FGlobalRankingModelDomain::FModelTask>>(this->AsShared());
     }
 
+    void FGlobalRankingModelDomain::Invalidate()
+    {
+        Gs2::Ranking2::Model::Cache::FGlobalRankingModelCache::Delete(
+            Gs2->Cache,
+
+            NamespaceName,
+            RankingName,
+            TOptional<int32>()
+        );
+    }
+
+    FGlobalRankingModelDomain::FSubscribeWithInitialCallTask::FSubscribeWithInitialCallTask(
+        const TSharedPtr<FGlobalRankingModelDomain>& Self,
+        TFunction<void(Gs2::Ranking2::Model::FGlobalRankingModelPtr)> Callback
+    ):
+        Self(Self),
+        Callback(Callback)
+    {
+    }
+
+    FGlobalRankingModelDomain::FSubscribeWithInitialCallTask::FSubscribeWithInitialCallTask(
+        const FSubscribeWithInitialCallTask& From
+    ):
+        TGs2Future(From),
+        Self(From.Self),
+        Callback(From.Callback)
+    {
+    }
+
+    Gs2::Core::Model::FGs2ErrorPtr FGlobalRankingModelDomain::FSubscribeWithInitialCallTask::Action(
+        TSharedPtr<TSharedPtr<Gs2::Core::Domain::CallbackID>> Result
+    )
+    {
+        const auto Task = Self->Model();
+        Task->StartSynchronousTask();
+        Task->EnsureCompletion();
+        if (Task->GetTask().IsError()) return Task->GetTask().Error();
+        const auto Item = Task->GetTask().Result();
+        const auto CallbackId = Self->Subscribe(Callback);
+        Callback(Item);
+        *Result = MakeShared<Gs2::Core::Domain::CallbackID>(CallbackId);
+        return nullptr;
+    }
+
+    TSharedPtr<FAsyncTask<FGlobalRankingModelDomain::FSubscribeWithInitialCallTask>> FGlobalRankingModelDomain::SubscribeWithInitialCall(
+        TFunction<void(Gs2::Ranking2::Model::FGlobalRankingModelPtr)> Callback
+    )
+    {
+        return Gs2::Core::Util::New<FAsyncTask<FSubscribeWithInitialCallTask>>(this->AsShared(), Callback);
+    }
+
     Gs2::Core::Domain::CallbackID FGlobalRankingModelDomain::Subscribe(
         TFunction<void(Gs2::Ranking2::Model::FGlobalRankingModelPtr)> Callback
     )
     {
+        const auto SubscriptionParentKey = Gs2::Ranking2::Model::Cache::FGlobalRankingModelCache::CreateCacheParentKey(
+
+            NamespaceName,
+            TOptional<int32>()
+        );
+        const auto SubscriptionCacheKey = Gs2::Ranking2::Model::Cache::FGlobalRankingModelCache::CreateCacheKey(
+
+            RankingName
+        );
         const TWeakPtr<Gs2::Core::Domain::FGs2> WeakGs2 = Gs2;
         const TWeakPtr<Ranking2::Domain::FGs2Ranking2Domain> WeakService = Service;
-        const FString RegisteredParentKey = ParentKey;
+        const FString RegisteredParentKey = SubscriptionParentKey;
         const TOptional<FString> QueryNamespaceName = NamespaceName;
         const TOptional<FString> QueryRankingName = RankingName;
         return Gs2->Cache->Subscribe(
             Gs2::Ranking2::Model::FGlobalRankingModel::TypeName,
-            ParentKey,
-            Gs2::Ranking2::Domain::Model::FGlobalRankingModelDomain::CreateCacheKey(
-                RankingName
-            ),
+            SubscriptionParentKey,
+            SubscriptionCacheKey,
             [Callback](TSharedPtr<FGs2Object> obj)
             {
                 Callback(StaticCastSharedPtr<Gs2::Ranking2::Model::FGlobalRankingModel>(obj));
@@ -341,12 +397,19 @@ namespace Gs2::Ranking2::Domain::Model
         Gs2::Core::Domain::CallbackID CallbackID
     )
     {
+        const auto SubscriptionParentKey = Gs2::Ranking2::Model::Cache::FGlobalRankingModelCache::CreateCacheParentKey(
+
+            NamespaceName,
+            TOptional<int32>()
+        );
+        const auto SubscriptionCacheKey = Gs2::Ranking2::Model::Cache::FGlobalRankingModelCache::CreateCacheKey(
+
+            RankingName
+        );
         Gs2->Cache->Unsubscribe(
             Gs2::Ranking2::Model::FGlobalRankingModel::TypeName,
-            ParentKey,
-            Gs2::Ranking2::Domain::Model::FGlobalRankingModelDomain::CreateCacheKey(
-                RankingName
-            ),
+            SubscriptionParentKey,
+            SubscriptionCacheKey,
             CallbackID
         );
     }
@@ -357,4 +420,3 @@ namespace Gs2::Ranking2::Domain::Model
 #elif defined(__clang__)
 #pragma clang diagnostic pop
 #endif
-

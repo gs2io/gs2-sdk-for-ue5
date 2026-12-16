@@ -303,6 +303,21 @@ namespace Gs2::MegaField::Model::Cache
             TimeOffset
         );
     }
+    Gs2::Core::Domain::FCacheDatabase::FListItem FAreaModelCache::ToListItem(
+        const TOptional<FString>& NamespaceName,
+        const Gs2::MegaField::Model::FAreaModelPtr& Item
+    )
+    {
+        return {
+            CreateCacheParentKey(
+                NamespaceName
+            ),
+            CreateCacheKey(
+                Item->GetName()
+            ),
+            Item
+        };
+    }
 
     void FAreaModelCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,

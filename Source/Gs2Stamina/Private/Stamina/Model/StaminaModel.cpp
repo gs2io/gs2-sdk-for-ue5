@@ -525,6 +525,21 @@ namespace Gs2::Stamina::Model::Cache
             TimeOffset
         );
     }
+    Gs2::Core::Domain::FCacheDatabase::FListItem FStaminaModelCache::ToListItem(
+        const TOptional<FString>& NamespaceName,
+        const Gs2::Stamina::Model::FStaminaModelPtr& Item
+    )
+    {
+        return {
+            CreateCacheParentKey(
+                NamespaceName
+            ),
+            CreateCacheKey(
+                Item->GetName()
+            ),
+            Item
+        };
+    }
 
     void FStaminaModelCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,

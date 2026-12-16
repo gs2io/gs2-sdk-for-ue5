@@ -41,6 +41,11 @@ namespace Gs2::Lottery::Model::Cache
             TOptional<int32> TimeOffset,
             const Gs2::Lottery::Model::FLotteryModelPtr& Item
         );
+        // マスターデータの一括取得で、ネームスペースの一覧を丸ごと入れ替えるときの 1 件
+        static Gs2::Core::Domain::FCacheDatabase::FListItem ToListItem(
+            const TOptional<FString>& NamespaceName,
+            const Gs2::Lottery::Model::FLotteryModelPtr& Item
+        );
 
         static void Delete(
             const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,

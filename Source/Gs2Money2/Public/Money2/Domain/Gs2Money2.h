@@ -402,6 +402,12 @@ namespace Gs2::Money2::Domain
             const FString ParentKey
         );
 
+        // ネームスペースのマスターデータを丸ごと入れ替え、明示的に消すまで残す。戻り値は入れた件数
+        int32 ReplaceMasterData(
+            const FString& NamespaceName,
+            const Gs2::Core::Domain::FMasterDataEntries& Entries
+        );
+
         void UpdateCacheFromJobResult(
             const FString Method,
             const Gs2::JobQueue::Model::FJobPtr Job,

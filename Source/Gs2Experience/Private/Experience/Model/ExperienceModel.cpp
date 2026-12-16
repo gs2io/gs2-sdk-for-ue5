@@ -463,6 +463,21 @@ namespace Gs2::Experience::Model::Cache
             TimeOffset
         );
     }
+    Gs2::Core::Domain::FCacheDatabase::FListItem FExperienceModelCache::ToListItem(
+        const TOptional<FString>& NamespaceName,
+        const Gs2::Experience::Model::FExperienceModelPtr& Item
+    )
+    {
+        return {
+            CreateCacheParentKey(
+                NamespaceName
+            ),
+            CreateCacheKey(
+                Item->GetName()
+            ),
+            Item
+        };
+    }
 
     void FExperienceModelCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,

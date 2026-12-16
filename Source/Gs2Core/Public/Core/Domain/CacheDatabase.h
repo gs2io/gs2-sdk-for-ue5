@@ -18,6 +18,7 @@
 
 #include "CoreMinimal.h"
 #include "Core/Model/Gs2Error.h"
+#include "Dom/JsonObject.h"
 #include "Misc/ScopeLock.h"
 
 typedef FString FTypeName;
@@ -88,6 +89,7 @@ namespace Gs2::Core::Domain
         void MarkListCachedIfUserDataLoadedLocked(const FTypeName& Kind, const FParentCacheKey& ParentKey, const TOptional<FString>& UserId, const TOptional<int32>& TimeOffset);
         bool IsListCompleteLocked(const FTypeName& Kind, const FParentCacheKey& ParentKey, const TOptional<FString>& UserId, const TOptional<int32>& TimeOffset, int64* OutUntil = nullptr);
         bool IsKnownAbsentLocked(const FTypeName& Kind, const FParentCacheKey& ParentKey, const FCacheKey& Key, const TOptional<FString>& UserId, const TOptional<int32>& TimeOffset, int64* OutUntil = nullptr);
+        bool IsListPinnedLocked(const FTypeName& Kind, const FParentCacheKey& ParentKey) const;
         bool PutInternal(FTypeName Kind, FParentCacheKey ParentKey, FCacheKey Key, FGs2ObjectPtr Obj, int64 Until, const TFunction<bool(int64*)>& PreconditionLocked);
 
     public:
@@ -177,6 +179,24 @@ namespace Gs2::Core::Domain
             const TOptional<FString>& UserId,
             const TOptional<int32>& TimeOffset
         );
+
+        struct FListItem
+        {
+            FParentCacheKey ParentKey;
+            FCacheKey Key;
+            FGs2ObjectPtr Obj;
+        };
+
+        // ParentKeyPrefix で始まる一覧を Items で丸ごと入れ替え、明示的に消すまで残す。
+        // Items に無い一覧は未取得に戻す。戻り値は入れた件数
+        int32 ReplaceLists(
+            const FTypeName& Kind,
+            const FString& ParentKeyPrefix,
+            const TArray<FListItem>& Items
+        );
+
+        // Action の間の通知を、Action が終わってからまとめて送る
+        void ExecuteWithDeferredNotifications(const TFunction<void()>& Action);
 
         void SetListCacheUpdateRequired(
             FTypeName Kind,
@@ -308,4 +328,7 @@ namespace Gs2::Core::Domain
         }
     };
     typedef TSharedPtr<FCacheDatabase> FCacheDatabasePtr;
+
+    // 一括取得したマスターデータの、種別と中身の列。読めなかった中身は nullptr
+    typedef TArray<TTuple<FString, TSharedPtr<FJsonObject>>> FMasterDataEntries;
 }
