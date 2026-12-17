@@ -186,7 +186,7 @@ namespace Gs2::Friend::Domain::Iterator
                         if (!Item.IsValid()) continue;
                         Gs2::Friend::Model::Cache::FReceiveFriendRequestCache::Put(
                             Self->Gs2->Cache,
-                            Request->GetNamespaceName(), CacheOwnerSnapshotUserId, Request->GetWithProfile().Get(bool{}), Item->GetUserId(),
+                            Request->GetNamespaceName(), CacheOwnerSnapshotUserId, Request->GetWithProfile(), Item->GetUserId(),
                             CacheOwnerSnapshotTimeOffset, Item
                         );
                     }

@@ -393,7 +393,6 @@ namespace Gs2::Matchmaking::Model::Cache
             TimeOffset
         );
     }
-
     void FVoteCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

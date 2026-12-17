@@ -717,7 +717,6 @@ namespace Gs2::Schedule::Domain
         }
         return TOptional<FString>();
     }
-
     bool FGs2ScheduleDomain::SetListCached(
         const TOptional<int32> TimeOffset,
         const FString Kind,

@@ -47,7 +47,6 @@ namespace Gs2::Friend::Model::Cache
             TOptional<int32> TimeOffset,
             const Gs2::Friend::Model::FSendFriendRequestPtr& Item
         );
-
         static void Delete(
             const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
             TOptional<FString> CacheOwnerArgumentNamespaceName,

@@ -429,7 +429,6 @@ namespace Gs2::Chat::Model::Cache
             TimeOffset
         );
     }
-
     void FCategoryModelMasterCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

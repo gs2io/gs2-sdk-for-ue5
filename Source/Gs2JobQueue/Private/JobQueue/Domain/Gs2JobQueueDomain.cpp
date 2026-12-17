@@ -707,7 +707,6 @@ namespace Gs2::JobQueue::Domain
     ) {
         return TOptional<FString>();
     }
-
     bool FGs2JobQueueDomain::SetListCached(
         const TOptional<int32> TimeOffset,
         const FString Kind,

@@ -727,7 +727,6 @@ namespace Gs2::Money::Domain
         }
         return TOptional<FString>();
     }
-
     bool FGs2MoneyDomain::SetListCached(
         const TOptional<int32> TimeOffset,
         const FString Kind,

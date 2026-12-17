@@ -41,7 +41,6 @@ namespace Gs2::Grade::Model::Cache
             TOptional<int32> TimeOffset,
             const Gs2::Grade::Model::FGradeModelMasterPtr& Item
         );
-
         static void Delete(
             const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
             TOptional<FString> CacheOwnerArgumentNamespaceName,

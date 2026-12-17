@@ -38,7 +38,6 @@ namespace Gs2::Lottery::Model::Cache
             TOptional<int32> TimeOffset,
             const Gs2::Lottery::Model::FDrawnPrizePtr& Item
         );
-
         static void Delete(
             const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
             TOptional<FString> CacheOwnerArgumentNamespaceName,

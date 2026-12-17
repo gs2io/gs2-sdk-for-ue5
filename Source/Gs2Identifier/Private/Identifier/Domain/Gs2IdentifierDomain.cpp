@@ -102,6 +102,10 @@ namespace Gs2::Identifier::Domain
         {
             ResultModel->GetItem()->WithName(UserName);
         }
+        Self->Gs2->Cache->ClearListCache(
+            Gs2::Identifier::Model::FUser::TypeName,
+            "identifier:User"
+        );
         if (ResultModel->GetItem() != nullptr)
         {
             Self->Gs2->Cache->Put(
@@ -114,10 +118,6 @@ namespace Gs2::Identifier::Domain
                 FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
             );
         }
-        Self->Gs2->Cache->ClearListCache(
-            Gs2::Identifier::Model::FUser::TypeName,
-            "identifier:User"
-        );
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
             ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
             TOptional<int32>()

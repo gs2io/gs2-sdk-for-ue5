@@ -284,7 +284,6 @@ namespace Gs2::Script::Domain
     ) {
         return TOptional<FString>();
     }
-
     bool FGs2ScriptDomain::SetListCached(
         const TOptional<int32> TimeOffset,
         const FString Kind,

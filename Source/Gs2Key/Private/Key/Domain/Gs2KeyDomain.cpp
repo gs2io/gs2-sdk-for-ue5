@@ -267,7 +267,6 @@ namespace Gs2::Key::Domain
     ) {
         return TOptional<FString>();
     }
-
     bool FGs2KeyDomain::SetListCached(
         const TOptional<int32> TimeOffset,
         const FString Kind,

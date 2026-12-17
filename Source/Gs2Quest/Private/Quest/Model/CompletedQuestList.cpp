@@ -450,7 +450,6 @@ namespace Gs2::Quest::Model::Cache
             TimeOffset
         );
     }
-
     void FCompletedQuestListCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

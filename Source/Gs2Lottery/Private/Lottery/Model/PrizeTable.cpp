@@ -303,7 +303,6 @@ namespace Gs2::Lottery::Model::Cache
             TimeOffset
         );
     }
-
     void FPrizeTableCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

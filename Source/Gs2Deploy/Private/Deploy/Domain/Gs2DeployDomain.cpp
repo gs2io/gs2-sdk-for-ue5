@@ -495,7 +495,6 @@ namespace Gs2::Deploy::Domain
     ) {
         return TOptional<FString>();
     }
-
     bool FGs2DeployDomain::SetListCached(
         const TOptional<int32> TimeOffset,
         const FString Kind,

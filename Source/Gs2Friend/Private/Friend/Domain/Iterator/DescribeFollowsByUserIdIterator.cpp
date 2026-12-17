@@ -162,7 +162,7 @@ namespace Gs2::Friend::Domain::Iterator
                     if (!Item.IsValid()) continue;
                     Gs2::Friend::Model::Cache::FFollowUserCache::Put(
                         Self->Gs2->Cache,
-                        Request->GetNamespaceName(), Request->GetUserId(), Request->GetWithProfile().Get(bool{}), Item->GetUserId(),
+                        Request->GetNamespaceName(), Request->GetUserId(), Request->GetWithProfile(), Item->GetUserId(),
                         TOptional<int32>(), Item
                     );
                 }

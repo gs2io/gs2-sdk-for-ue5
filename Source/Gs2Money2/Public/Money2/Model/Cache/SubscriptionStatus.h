@@ -44,7 +44,6 @@ namespace Gs2::Money2::Model::Cache
             TOptional<int32> TimeOffset,
             const Gs2::Money2::Model::FSubscriptionStatusPtr& Item
         );
-
         static void Delete(
             const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
             TOptional<FString> CacheOwnerArgumentNamespaceName,

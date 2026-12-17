@@ -403,7 +403,6 @@ namespace Gs2::Friend::Model::Cache
             TimeOffset
         );
     }
-
     void FBlackListCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

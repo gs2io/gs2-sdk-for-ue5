@@ -546,7 +546,6 @@ namespace Gs2::Log::Domain
     ) {
         return TOptional<FString>();
     }
-
     bool FGs2LogDomain::SetListCached(
         const TOptional<int32> TimeOffset,
         const FString Kind,

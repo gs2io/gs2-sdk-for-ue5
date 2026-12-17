@@ -510,7 +510,6 @@ namespace Gs2::Matchmaking::Model::Cache
             TimeOffset
         );
     }
-
     void FSeasonModelMasterCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

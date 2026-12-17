@@ -421,7 +421,6 @@ namespace Gs2::Showcase::Model::Cache
             TimeOffset
         );
     }
-
     void FRandomDisplayItemCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

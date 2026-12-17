@@ -220,7 +220,6 @@ namespace Gs2::Enchant::Model::Cache
             TimeOffset
         );
     }
-
     void FCurrentParameterMasterCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

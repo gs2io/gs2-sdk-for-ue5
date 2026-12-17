@@ -492,7 +492,6 @@ namespace Gs2::Matchmaking::Model::Cache
             TimeOffset
         );
     }
-
     void FRatingModelMasterCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

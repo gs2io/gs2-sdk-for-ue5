@@ -265,7 +265,6 @@ namespace Gs2::Realtime::Domain
     ) {
         return TOptional<FString>();
     }
-
     bool FGs2RealtimeDomain::SetListCached(
         const TOptional<int32> TimeOffset,
         const FString Kind,

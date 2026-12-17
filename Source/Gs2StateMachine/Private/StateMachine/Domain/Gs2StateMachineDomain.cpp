@@ -678,7 +678,6 @@ namespace Gs2::StateMachine::Domain
         }
         return TOptional<FString>();
     }
-
     bool FGs2StateMachineDomain::SetListCached(
         const TOptional<int32> TimeOffset,
         const FString Kind,

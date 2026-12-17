@@ -778,6 +778,11 @@ namespace Gs2::Inventory::Domain
                             TimeOffset, Item
                         );
                     }
+                    Gs2::Inventory::Model::Cache::FItemSetCache::Put(
+                        Gs2->Cache,
+                        RequestModel->GetNamespaceName(), RequestModel->GetUserId(), RequestModel->GetInventoryName(), RequestModel->GetItemName(),
+                        TimeOffset, ResultModel->GetItems()
+                    );
                 }
                 Gs2->Cache->SetListCached(
                     Gs2::Inventory::Model::FItemSet::TypeName,
@@ -1453,6 +1458,11 @@ namespace Gs2::Inventory::Domain
                             TimeOffset, Item
                         );
                     }
+                    Gs2::Inventory::Model::Cache::FItemSetCache::Put(
+                        Gs2->Cache,
+                        RequestModel->GetNamespaceName(), RequestModel->GetUserId(), RequestModel->GetInventoryName(), RequestModel->GetItemName(),
+                        TimeOffset, ResultModel->GetItems()
+                    );
                 }
                 Gs2->Cache->SetListCached(
                     Gs2::Inventory::Model::FItemSet::TypeName,
@@ -1955,6 +1965,11 @@ namespace Gs2::Inventory::Domain
                             TimeOffset, Item
                         );
                     }
+                    Gs2::Inventory::Model::Cache::FItemSetCache::Put(
+                        Gs2->Cache,
+                        RequestModel->GetNamespaceName(), RequestModel->GetUserId(), RequestModel->GetInventoryName(), RequestModel->GetItemName(),
+                        TimeOffset, ResultModel->GetItems()
+                    );
                 }
                 Gs2->Cache->SetListCached(
                     Gs2::Inventory::Model::FItemSet::TypeName,

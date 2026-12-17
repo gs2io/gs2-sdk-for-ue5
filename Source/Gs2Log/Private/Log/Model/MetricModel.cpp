@@ -232,7 +232,6 @@ namespace Gs2::Log::Model::Cache
             TimeOffset
         );
     }
-
     void FMetricModelCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

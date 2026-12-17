@@ -38,7 +38,6 @@ namespace Gs2::AdReward::Model::Cache
             TOptional<int32> TimeOffset,
             const Gs2::AdReward::Model::FNamespacePtr& Item
         );
-
         static void Delete(
             const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
             TOptional<FString> CacheOwnerArgumentNamespaceName,

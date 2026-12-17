@@ -331,7 +331,6 @@ namespace Gs2::Log::Model::Cache
             TimeOffset
         );
     }
-
     void FAccessLogCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

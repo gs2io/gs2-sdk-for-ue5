@@ -38,7 +38,6 @@ namespace Gs2::Freeze::Model::Cache
             TOptional<int32> TimeOffset,
             const Gs2::Freeze::Model::FStagePtr& Item
         );
-
         static void Delete(
             const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
             TOptional<FString> CacheOwnerArgumentStageName,

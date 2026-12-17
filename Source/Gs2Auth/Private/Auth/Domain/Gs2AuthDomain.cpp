@@ -80,7 +80,6 @@ namespace Gs2::Auth::Domain
     ) {
         return TOptional<FString>();
     }
-
     bool FGs2AuthDomain::SetListCached(
         const TOptional<int32> TimeOffset,
         const FString Kind,

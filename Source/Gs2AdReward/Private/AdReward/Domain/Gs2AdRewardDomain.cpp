@@ -675,7 +675,6 @@ namespace Gs2::AdReward::Domain
         }
         return TOptional<FString>();
     }
-
     bool FGs2AdRewardDomain::SetListCached(
         const TOptional<int32> TimeOffset,
         const FString Kind,

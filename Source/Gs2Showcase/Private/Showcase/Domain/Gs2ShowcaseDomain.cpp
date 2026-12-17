@@ -722,7 +722,6 @@ namespace Gs2::Showcase::Domain
         }
         return TOptional<FString>();
     }
-
     bool FGs2ShowcaseDomain::SetListCached(
         const TOptional<int32> TimeOffset,
         const FString Kind,

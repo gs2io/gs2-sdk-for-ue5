@@ -273,7 +273,6 @@ namespace Gs2::News::Domain
     ) {
         return TOptional<FString>();
     }
-
     bool FGs2NewsDomain::SetListCached(
         const TOptional<int32> TimeOffset,
         const FString Kind,

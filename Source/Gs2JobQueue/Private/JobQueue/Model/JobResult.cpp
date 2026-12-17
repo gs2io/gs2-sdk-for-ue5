@@ -469,7 +469,6 @@ namespace Gs2::JobQueue::Model::Cache
             TimeOffset
         );
     }
-
     void FJobResultCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

@@ -684,7 +684,6 @@ namespace Gs2::Ranking2::Model::Cache
             TimeOffset
         );
     }
-
     void FClusterRankingDataCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

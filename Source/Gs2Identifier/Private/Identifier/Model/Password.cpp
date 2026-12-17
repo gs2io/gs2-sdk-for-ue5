@@ -379,7 +379,6 @@ namespace Gs2::Identifier::Model::Cache
             TimeOffset
         );
     }
-
     void FPasswordCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentUserName,

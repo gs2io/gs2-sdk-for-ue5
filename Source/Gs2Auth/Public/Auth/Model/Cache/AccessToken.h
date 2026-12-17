@@ -35,7 +35,6 @@ namespace Gs2::Auth::Model::Cache
             TOptional<int32> TimeOffset,
             const Gs2::Auth::Model::FAccessTokenPtr& Item
         );
-
         static void Delete(
             const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
             TOptional<int32> CacheOwnerArgumentTimeOffset

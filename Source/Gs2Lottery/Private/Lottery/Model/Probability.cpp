@@ -222,7 +222,6 @@ namespace Gs2::Lottery::Model::Cache
             TimeOffset
         );
     }
-
     void FProbabilityCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

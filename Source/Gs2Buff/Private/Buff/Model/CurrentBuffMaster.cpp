@@ -220,7 +220,6 @@ namespace Gs2::Buff::Model::Cache
             TimeOffset
         );
     }
-
     void FCurrentBuffMasterCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

@@ -522,7 +522,6 @@ namespace Gs2::Mission::Model::Cache
             TimeOffset
         );
     }
-
     void FCompleteCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

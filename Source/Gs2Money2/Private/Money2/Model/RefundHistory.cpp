@@ -437,7 +437,6 @@ namespace Gs2::Money2::Model::Cache
             TimeOffset
         );
     }
-
     void FRefundHistoryCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

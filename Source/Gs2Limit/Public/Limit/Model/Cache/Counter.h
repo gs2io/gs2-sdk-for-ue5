@@ -47,7 +47,6 @@ namespace Gs2::Limit::Model::Cache
             TOptional<int32> TimeOffset,
             const Gs2::Limit::Model::FCounterPtr& Item
         );
-
         static void Delete(
             const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
             TOptional<FString> CacheOwnerArgumentNamespaceName,

@@ -318,7 +318,6 @@ namespace Gs2::Inventory::Model::Cache
             TimeOffset
         );
     }
-
     void FReferenceOfCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

@@ -644,7 +644,6 @@ namespace Gs2::Gateway::Domain
         }
         return TOptional<FString>();
     }
-
     bool FGs2GatewayDomain::SetListCached(
         const TOptional<int32> TimeOffset,
         const FString Kind,

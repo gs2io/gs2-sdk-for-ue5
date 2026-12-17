@@ -220,7 +220,6 @@ namespace Gs2::Quest::Model::Cache
             TimeOffset
         );
     }
-
     void FCurrentQuestMasterCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

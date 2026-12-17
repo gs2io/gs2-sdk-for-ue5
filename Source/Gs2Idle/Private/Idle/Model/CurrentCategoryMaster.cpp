@@ -220,7 +220,6 @@ namespace Gs2::Idle::Model::Cache
             TimeOffset
         );
     }
-
     void FCurrentCategoryMasterCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

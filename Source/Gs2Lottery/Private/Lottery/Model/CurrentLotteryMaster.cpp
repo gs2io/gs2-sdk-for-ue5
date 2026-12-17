@@ -220,7 +220,6 @@ namespace Gs2::Lottery::Model::Cache
             TimeOffset
         );
     }
-
     void FCurrentLotteryMasterCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

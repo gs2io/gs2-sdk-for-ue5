@@ -287,7 +287,6 @@ namespace Gs2::Log::Model::Cache
             TimeOffset
         );
     }
-
     void FLogEntryCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<int32> CacheOwnerArgumentTimeOffset

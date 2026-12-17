@@ -333,6 +333,13 @@ namespace Gs2::Dictionary::Domain::Model
         }
         const auto ResultModel = Future->GetTask().Result();
         Future->EnsureCompletion();
+        Self->Gs2->Cache->ClearListCache(
+            Gs2::Dictionary::Model::FEntryModelMaster::TypeName,
+            Gs2::Dictionary::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+                Self->NamespaceName,
+                "EntryModelMaster"
+            )
+        );
         if (ResultModel->GetItem() != nullptr)
         {
             const auto ParentKey = Gs2::Dictionary::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
@@ -350,13 +357,6 @@ namespace Gs2::Dictionary::Domain::Model
                 FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
             );
         }
-        Self->Gs2->Cache->ClearListCache(
-            Gs2::Dictionary::Model::FEntryModelMaster::TypeName,
-            Gs2::Dictionary::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
-                Self->NamespaceName,
-                "EntryModelMaster"
-            )
-        );
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
             ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
             TOptional<int32>()
@@ -460,6 +460,13 @@ namespace Gs2::Dictionary::Domain::Model
         }
         const auto ResultModel = Future->GetTask().Result();
         Future->EnsureCompletion();
+        Self->Gs2->Cache->ClearListCache(
+            Gs2::Dictionary::Model::FEntryModelMaster::TypeName,
+            Gs2::Dictionary::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+                Self->NamespaceName,
+                "EntryModelMaster"
+            )
+        );
         if (ResultModel->GetItem() != nullptr)
         {
             const auto ParentKey = Gs2::Dictionary::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
@@ -477,13 +484,6 @@ namespace Gs2::Dictionary::Domain::Model
                 FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
             );
         }
-        Self->Gs2->Cache->ClearListCache(
-            Gs2::Dictionary::Model::FEntryModelMaster::TypeName,
-            Gs2::Dictionary::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
-                Self->NamespaceName,
-                "EntryModelMaster"
-            )
-        );
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
             ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
             TOptional<int32>()

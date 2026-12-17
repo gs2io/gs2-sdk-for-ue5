@@ -640,7 +640,6 @@ namespace Gs2::StateMachine::Model::Cache
             TimeOffset
         );
     }
-
     void FStatusCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

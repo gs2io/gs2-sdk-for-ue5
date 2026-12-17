@@ -400,7 +400,6 @@ namespace Gs2::Ranking::Model::Cache
             TimeOffset
         );
     }
-
     void FRankingCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

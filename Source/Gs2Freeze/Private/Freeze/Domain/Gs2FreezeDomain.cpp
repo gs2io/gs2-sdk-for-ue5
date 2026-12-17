@@ -199,7 +199,6 @@ namespace Gs2::Freeze::Domain
     ) {
         return TOptional<FString>();
     }
-
     bool FGs2FreezeDomain::SetListCached(
         const TOptional<int32> TimeOffset,
         const FString Kind,

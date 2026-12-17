@@ -224,7 +224,6 @@ namespace Gs2::Account::Model::Cache
             TimeOffset
         );
     }
-
     void FBanStatusCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentName,

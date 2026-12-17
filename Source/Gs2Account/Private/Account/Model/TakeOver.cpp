@@ -515,7 +515,6 @@ namespace Gs2::Account::Model::Cache
             TimeOffset
         );
     }
-
     void FTakeOverCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

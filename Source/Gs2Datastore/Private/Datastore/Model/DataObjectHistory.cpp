@@ -435,7 +435,6 @@ namespace Gs2::Datastore::Model::Cache
             TimeOffset
         );
     }
-
     void FDataObjectHistoryCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

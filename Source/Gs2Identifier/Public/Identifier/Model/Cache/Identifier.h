@@ -41,7 +41,6 @@ namespace Gs2::Identifier::Model::Cache
             TOptional<int32> TimeOffset,
             const Gs2::Identifier::Model::FIdentifierPtr& Item
         );
-
         static void Delete(
             const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
             TOptional<FString> CacheOwnerArgumentUserName,

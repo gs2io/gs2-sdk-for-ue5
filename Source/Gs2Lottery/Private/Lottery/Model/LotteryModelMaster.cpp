@@ -528,7 +528,6 @@ namespace Gs2::Lottery::Model::Cache
             TimeOffset
         );
     }
-
     void FLotteryModelMasterCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

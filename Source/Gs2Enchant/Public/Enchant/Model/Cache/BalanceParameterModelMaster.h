@@ -41,7 +41,6 @@ namespace Gs2::Enchant::Model::Cache
             TOptional<int32> TimeOffset,
             const Gs2::Enchant::Model::FBalanceParameterModelMasterPtr& Item
         );
-
         static void Delete(
             const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
             TOptional<FString> CacheOwnerArgumentNamespaceName,

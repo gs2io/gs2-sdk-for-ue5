@@ -672,7 +672,6 @@ namespace Gs2::LoginReward::Model::Cache
             TimeOffset
         );
     }
-
     void FBonusModelMasterCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

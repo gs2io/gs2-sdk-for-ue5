@@ -510,7 +510,6 @@ namespace Gs2::SeasonRating::Model::Cache
             TimeOffset
         );
     }
-
     void FSeasonModelMasterCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

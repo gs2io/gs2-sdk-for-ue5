@@ -543,7 +543,6 @@ namespace Gs2::Inbox::Model::Cache
             TimeOffset
         );
     }
-
     void FMessageCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

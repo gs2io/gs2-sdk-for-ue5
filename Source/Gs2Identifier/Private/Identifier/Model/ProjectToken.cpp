@@ -152,7 +152,6 @@ namespace Gs2::Identifier::Model::Cache
             TimeOffset
         );
     }
-
     void FProjectTokenCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<int32> CacheOwnerArgumentTimeOffset

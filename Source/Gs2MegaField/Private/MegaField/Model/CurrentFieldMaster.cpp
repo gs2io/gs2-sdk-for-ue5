@@ -220,7 +220,6 @@ namespace Gs2::MegaField::Model::Cache
             TimeOffset
         );
     }
-
     void FCurrentFieldMasterCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

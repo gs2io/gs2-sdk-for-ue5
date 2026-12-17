@@ -754,7 +754,6 @@ namespace Gs2::Inbox::Domain
         }
         return TOptional<FString>();
     }
-
     bool FGs2InboxDomain::SetListCached(
         const TOptional<int32> TimeOffset,
         const FString Kind,

@@ -475,7 +475,6 @@ namespace Gs2::SerialKey::Model::Cache
             TimeOffset
         );
     }
-
     void FIssueJobCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

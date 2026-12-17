@@ -468,7 +468,6 @@ namespace Gs2::Chat::Model::Cache
             TimeOffset
         );
     }
-
     void FPostBanCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

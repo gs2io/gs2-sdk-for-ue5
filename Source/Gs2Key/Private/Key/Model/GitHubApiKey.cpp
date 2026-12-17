@@ -447,7 +447,6 @@ namespace Gs2::Key::Model::Cache
             TimeOffset
         );
     }
-
     void FGitHubApiKeyCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

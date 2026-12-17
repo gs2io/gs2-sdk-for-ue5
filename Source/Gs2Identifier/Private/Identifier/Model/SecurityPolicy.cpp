@@ -336,7 +336,6 @@ namespace Gs2::Identifier::Model::Cache
             TimeOffset
         );
     }
-
     void FSecurityPolicyCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentSecurityPolicyName,

@@ -400,7 +400,6 @@ namespace Gs2::Guard::Model::Cache
             TimeOffset
         );
     }
-
     void FNamespaceCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

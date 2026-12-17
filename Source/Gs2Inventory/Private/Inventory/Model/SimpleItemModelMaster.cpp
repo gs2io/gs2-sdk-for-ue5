@@ -439,7 +439,6 @@ namespace Gs2::Inventory::Model::Cache
             TimeOffset
         );
     }
-
     void FSimpleItemModelMasterCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

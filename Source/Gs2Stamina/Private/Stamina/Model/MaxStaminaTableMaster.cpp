@@ -483,7 +483,6 @@ namespace Gs2::Stamina::Model::Cache
             TimeOffset
         );
     }
-
     void FMaxStaminaTableMasterCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

@@ -278,7 +278,6 @@ namespace Gs2::Auth::Model::Cache
             TimeOffset
         );
     }
-
     void FAccessTokenCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<int32> CacheOwnerArgumentTimeOffset

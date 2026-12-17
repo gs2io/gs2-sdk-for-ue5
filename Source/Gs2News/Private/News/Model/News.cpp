@@ -314,7 +314,6 @@ namespace Gs2::News::Model::Cache
             TimeOffset
         );
     }
-
     void FNewsCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

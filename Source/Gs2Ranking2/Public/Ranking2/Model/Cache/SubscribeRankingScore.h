@@ -49,7 +49,6 @@ namespace Gs2::Ranking2::Model::Cache
             TOptional<int32> TimeOffset,
             const Gs2::Ranking2::Model::FSubscribeRankingScorePtr& Item
         );
-
         static void Delete(
             const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
             TOptional<FString> CacheOwnerArgumentNamespaceName,

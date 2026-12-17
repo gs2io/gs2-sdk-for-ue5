@@ -403,7 +403,6 @@ namespace Gs2::Inbox::Model::Cache
             TimeOffset
         );
     }
-
     void FReceivedCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

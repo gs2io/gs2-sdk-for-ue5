@@ -582,7 +582,6 @@ namespace Gs2::Grade::Model::Cache
             TimeOffset
         );
     }
-
     void FGradeModelMasterCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

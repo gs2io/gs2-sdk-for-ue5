@@ -454,7 +454,6 @@ namespace Gs2::Schedule::Model::Cache
             TimeOffset
         );
     }
-
     void FTriggerCache::Delete(
         const Gs2::Core::Domain::FCacheDatabasePtr& CacheOwnerArgumentCache,
         TOptional<FString> CacheOwnerArgumentNamespaceName,

@@ -655,7 +655,6 @@ namespace Gs2::Datastore::Domain
         }
         return TOptional<FString>();
     }
-
     bool FGs2DatastoreDomain::SetListCached(
         const TOptional<int32> TimeOffset,
         const FString Kind,

@@ -633,7 +633,6 @@ namespace Gs2::Account::Domain
     ) {
         return TOptional<FString>();
     }
-
     bool FGs2AccountDomain::SetListCached(
         const TOptional<int32> TimeOffset,
         const FString Kind,
