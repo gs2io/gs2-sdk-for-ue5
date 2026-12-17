@@ -62,6 +62,25 @@ namespace Gs2::UE5::Version::Domain::Model
         }();
     }
 
+    TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Version::Model::FEzMaintenance>>> FEzCheckerGameSessionDomain::Maintenances() const
+    {
+        if (!Domain->Maintenances.IsValid())
+        {
+            return nullptr;
+        }
+        return [&]{
+            auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::Version::Model::FEzMaintenance>>>();
+            for (auto Value : *Domain->Maintenances) {
+                Result->Add(
+                    Gs2::UE5::Version::Model::FEzMaintenance::FromModel(
+                        Value
+                    )
+                );
+            }
+            return Result;
+        }();
+    }
+
     TOptional<FString> FEzCheckerGameSessionDomain::Body() const
     {
         return Domain->Body;

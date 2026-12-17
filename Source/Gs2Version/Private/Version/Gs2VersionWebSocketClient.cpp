@@ -208,6 +208,69 @@ namespace Gs2::Version
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeMaintenanceModelMastersTask>> FGs2VersionWebSocketClient::DescribeMaintenanceModelMasters(
+        const Request::FDescribeMaintenanceModelMastersRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FDescribeMaintenanceModelMastersTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FCreateMaintenanceModelMasterTask>> FGs2VersionWebSocketClient::CreateMaintenanceModelMaster(
+        const Request::FCreateMaintenanceModelMasterRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FCreateMaintenanceModelMasterTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FGetMaintenanceModelMasterTask>> FGs2VersionWebSocketClient::GetMaintenanceModelMaster(
+        const Request::FGetMaintenanceModelMasterRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FGetMaintenanceModelMasterTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FUpdateMaintenanceModelMasterTask>> FGs2VersionWebSocketClient::UpdateMaintenanceModelMaster(
+        const Request::FUpdateMaintenanceModelMasterRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FUpdateMaintenanceModelMasterTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteMaintenanceModelMasterTask>> FGs2VersionWebSocketClient::DeleteMaintenanceModelMaster(
+        const Request::FDeleteMaintenanceModelMasterRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FDeleteMaintenanceModelMasterTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeMaintenanceModelsTask>> FGs2VersionWebSocketClient::DescribeMaintenanceModels(
+        const Request::FDescribeMaintenanceModelsRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FDescribeMaintenanceModelsTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FGetMaintenanceModelTask>> FGs2VersionWebSocketClient::GetMaintenanceModel(
+        const Request::FGetMaintenanceModelRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FGetMaintenanceModelTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeAcceptVersionsTask>> FGs2VersionWebSocketClient::DescribeAcceptVersions(
         const Request::FDescribeAcceptVersionsRequestPtr Request) const
     {

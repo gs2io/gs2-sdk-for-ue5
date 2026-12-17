@@ -24,6 +24,8 @@
 #include "Version/Domain/Iterator/DescribeNamespacesIterator.h"
 #include "Version/Domain/Iterator/DescribeVersionModelMastersIterator.h"
 #include "Version/Domain/Iterator/DescribeVersionModelsIterator.h"
+#include "Version/Domain/Iterator/DescribeMaintenanceModelMastersIterator.h"
+#include "Version/Domain/Iterator/DescribeMaintenanceModelsIterator.h"
 #include "Version/Domain/Iterator/DescribeAcceptVersionsIterator.h"
 #include "Version/Domain/Iterator/DescribeAcceptVersionsByUserIdIterator.h"
 
@@ -44,6 +46,8 @@ namespace Gs2::Version::Domain::Model
     class FNamespaceDomain;
     class FVersionModelMasterDomain;
     class FVersionModelDomain;
+    class FMaintenanceModelMasterDomain;
+    class FMaintenanceModelDomain;
     class FAcceptVersionDomain;
     class FAcceptVersionAccessTokenDomain;
     class FCheckerDomain;

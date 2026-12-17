@@ -28,6 +28,8 @@
 #include "Version/Domain/Model/Namespace.h"
 #include "Version/Domain/Model/VersionModelMaster.h"
 #include "Version/Domain/Model/VersionModel.h"
+#include "Version/Domain/Model/MaintenanceModelMaster.h"
+#include "Version/Domain/Model/MaintenanceModel.h"
 #include "Version/Domain/Model/AcceptVersion.h"
 #include "Version/Domain/Model/Checker.h"
 #include "Version/Domain/Model/User.h"
@@ -35,10 +37,12 @@
 #include "Version/Domain/Model/CurrentVersionMaster.h"
 
 #include "Version/Model/Cache/Namespace.h"
+#include "Version/Model/Cache/MaintenanceModelMaster.h"
 #include "Version/Model/Cache/VersionModelMaster.h"
 #include "Version/Model/Cache/CurrentVersionMaster.h"
 #include "Version/Model/Cache/VersionModel.h"
 #include "Version/Model/Cache/AcceptVersion.h"
+#include "Version/Model/Cache/MaintenanceModel.h"
 #include "Version/Model/Cache/AcceptVersion.h"
 
 #include "Core/Domain/Gs2.h"

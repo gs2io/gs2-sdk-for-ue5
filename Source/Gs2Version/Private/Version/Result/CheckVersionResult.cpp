@@ -22,6 +22,7 @@ namespace Gs2::Version::Result
         ProjectTokenValue(TOptional<FString>()),
         WarningsValue(nullptr),
         ErrorsValue(nullptr),
+        MaintenancesValue(nullptr),
         NewContextStackValue(TOptional<FString>()),
         MetadataValue(nullptr)
     {
@@ -33,6 +34,7 @@ namespace Gs2::Version::Result
         ProjectTokenValue(From.ProjectTokenValue),
         WarningsValue(From.WarningsValue),
         ErrorsValue(From.ErrorsValue),
+        MaintenancesValue(From.MaintenancesValue),
         NewContextStackValue(From.NewContextStackValue),
         MetadataValue(From.MetadataValue)
     {
@@ -59,6 +61,14 @@ namespace Gs2::Version::Result
     )
     {
         this->ErrorsValue = Errors;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FCheckVersionResult> FCheckVersionResult::WithMaintenances(
+        const TSharedPtr<TArray<TSharedPtr<Model::FMaintenance>>> Maintenances
+    )
+    {
+        this->MaintenancesValue = Maintenances;
         return SharedThis(this);
     }
 
@@ -99,6 +109,15 @@ namespace Gs2::Version::Result
             return nullptr;
         }
         return ErrorsValue;
+    }
+
+    TSharedPtr<TArray<TSharedPtr<Model::FMaintenance>>> FCheckVersionResult::GetMaintenances() const
+    {
+        if (!MaintenancesValue.IsValid())
+        {
+            return nullptr;
+        }
+        return MaintenancesValue;
     }
 
     TOptional<FString> FCheckVersionResult::GetNewContextStack() const
@@ -152,6 +171,19 @@ namespace Gs2::Version::Result
                     }
                     return v;
                  }() : nullptr)
+            ->WithMaintenances(Data->HasField(ANSI_TO_TCHAR("maintenances")) ? [Data]() -> TSharedPtr<TArray<Model::FMaintenancePtr>>
+                 {
+                    if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("maintenances")))
+                    {
+                        return nullptr;
+                    }
+                    auto v = MakeShared<TArray<Model::FMaintenancePtr>>();
+                    for (auto JsonObjectValue : Data->GetArrayField(ANSI_TO_TCHAR("maintenances")))
+                    {
+                        v->Add(Model::FMaintenance::FromJson(JsonObjectValue->AsObject()));
+                    }
+                    return v;
+                 }() : nullptr)
             ->WithNewContextStack(Data->HasField(ANSI_TO_TCHAR("newContextStack")) ? [Data]() -> TOptional<FString>
                 {
                     FString v("");
@@ -190,6 +222,15 @@ namespace Gs2::Version::Result
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("errors"), v);
+        }
+        if (MaintenancesValue != nullptr && MaintenancesValue.IsValid())
+        {
+            TArray<TSharedPtr<FJsonValue>> v;
+            for (auto JsonObjectValue : *MaintenancesValue)
+            {
+                v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+            }
+            JsonRootObject->SetArrayField(TEXT("maintenances"), v);
         }
         if (NewContextStackValue.IsSet())
         {

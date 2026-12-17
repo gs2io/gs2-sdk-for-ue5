@@ -60,6 +60,20 @@
 #include "Task/Rest/DescribeVersionModelsTask.h"
 #include "Request/GetVersionModelRequest.h"
 #include "Task/Rest/GetVersionModelTask.h"
+#include "Request/DescribeMaintenanceModelMastersRequest.h"
+#include "Task/Rest/DescribeMaintenanceModelMastersTask.h"
+#include "Request/CreateMaintenanceModelMasterRequest.h"
+#include "Task/Rest/CreateMaintenanceModelMasterTask.h"
+#include "Request/GetMaintenanceModelMasterRequest.h"
+#include "Task/Rest/GetMaintenanceModelMasterTask.h"
+#include "Request/UpdateMaintenanceModelMasterRequest.h"
+#include "Task/Rest/UpdateMaintenanceModelMasterTask.h"
+#include "Request/DeleteMaintenanceModelMasterRequest.h"
+#include "Task/Rest/DeleteMaintenanceModelMasterTask.h"
+#include "Request/DescribeMaintenanceModelsRequest.h"
+#include "Task/Rest/DescribeMaintenanceModelsTask.h"
+#include "Request/GetMaintenanceModelRequest.h"
+#include "Task/Rest/GetMaintenanceModelTask.h"
 #include "Request/DescribeAcceptVersionsRequest.h"
 #include "Task/Rest/DescribeAcceptVersionsTask.h"
 #include "Request/DescribeAcceptVersionsByUserIdRequest.h"
@@ -190,6 +204,34 @@ namespace Gs2::Version
 
         TSharedPtr<FAsyncTask<Task::Rest::FGetVersionModelTask>> GetVersionModel(
             const Request::FGetVersionModelRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FDescribeMaintenanceModelMastersTask>> DescribeMaintenanceModelMasters(
+            const Request::FDescribeMaintenanceModelMastersRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FCreateMaintenanceModelMasterTask>> CreateMaintenanceModelMaster(
+            const Request::FCreateMaintenanceModelMasterRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FGetMaintenanceModelMasterTask>> GetMaintenanceModelMaster(
+            const Request::FGetMaintenanceModelMasterRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FUpdateMaintenanceModelMasterTask>> UpdateMaintenanceModelMaster(
+            const Request::FUpdateMaintenanceModelMasterRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FDeleteMaintenanceModelMasterTask>> DeleteMaintenanceModelMaster(
+            const Request::FDeleteMaintenanceModelMasterRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FDescribeMaintenanceModelsTask>> DescribeMaintenanceModels(
+            const Request::FDescribeMaintenanceModelsRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FGetMaintenanceModelTask>> GetMaintenanceModel(
+            const Request::FGetMaintenanceModelRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::Rest::FDescribeAcceptVersionsTask>> DescribeAcceptVersions(

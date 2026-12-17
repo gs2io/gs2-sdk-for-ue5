@@ -23,6 +23,8 @@
 #include "Version/Domain/Iterator/DescribeNamespacesIterator.h"
 #include "Version/Domain/Iterator/DescribeVersionModelMastersIterator.h"
 #include "Version/Domain/Iterator/DescribeVersionModelsIterator.h"
+#include "Version/Domain/Iterator/DescribeMaintenanceModelMastersIterator.h"
+#include "Version/Domain/Iterator/DescribeMaintenanceModelsIterator.h"
 #include "Version/Domain/Iterator/DescribeAcceptVersionsIterator.h"
 #include "Version/Domain/Iterator/DescribeAcceptVersionsByUserIdIterator.h"
 
@@ -43,6 +45,8 @@ namespace Gs2::Version::Domain::Model
     class FNamespaceDomain;
     class FVersionModelMasterDomain;
     class FVersionModelDomain;
+    class FMaintenanceModelMasterDomain;
+    class FMaintenanceModelDomain;
     class FAcceptVersionDomain;
     class FAcceptVersionAccessTokenDomain;
     class FCheckerDomain;
@@ -62,6 +66,7 @@ namespace Gs2::Version::Domain::Model
         TOptional<FString> ProjectToken;
         TSharedPtr<TArray<TSharedPtr<Gs2::Version::Model::FStatus>>> Warnings;
         TSharedPtr<TArray<TSharedPtr<Gs2::Version::Model::FStatus>>> Errors;
+        TSharedPtr<TArray<TSharedPtr<Gs2::Version::Model::FMaintenance>>> Maintenances;
         TOptional<FString> Body;
         TOptional<FString> Signature;
         TOptional<FString> GetProjectToken() const
@@ -75,6 +80,10 @@ namespace Gs2::Version::Domain::Model
         TSharedPtr<TArray<TSharedPtr<Gs2::Version::Model::FStatus>>> GetErrors() const
         {
             return Errors;
+        }
+        TSharedPtr<TArray<TSharedPtr<Gs2::Version::Model::FMaintenance>>> GetMaintenances() const
+        {
+            return Maintenances;
         }
         TOptional<FString> GetBody() const
         {

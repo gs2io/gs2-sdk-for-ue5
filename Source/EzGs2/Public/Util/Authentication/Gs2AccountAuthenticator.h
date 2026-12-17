@@ -22,10 +22,14 @@
 #include "Util/Configuration/AccountSetting.h"
 #include "Util/Configuration/GatewaySetting.h"
 #include "Util/Configuration/VersionSetting.h"
+#include "Version/Model/Gs2VersionEzMaintenance.h"
 
 namespace Gs2::UE5::Util
 {
     DECLARE_EVENT(FGs2AccountAuthenticator, FGs2DetectVersionUpEvent);
+    // The GS2-Version maintenances running at the version check (also those that stop only some APIs, so the game can
+    // hide the features they stop). If one stops all APIs, the authentication fails with FMaintenanceError.
+    DECLARE_EVENT_OneParam(FGs2AccountAuthenticator, FGs2DetectMaintenanceEvent, TSharedPtr<TArray<Gs2::UE5::Version::Model::FEzMaintenancePtr>>);
     
     class EZGS2_API FGs2AccountAuthenticator final : public IAuthenticator
     {
@@ -39,6 +43,7 @@ namespace Gs2::UE5::Util
         void OnDisconnect();
     public:
         FGs2DetectVersionUpEvent OnDetectVersionUp;
+        FGs2DetectMaintenanceEvent OnDetectMaintenance;
         
         explicit FGs2AccountAuthenticator(
             const FAccountSettingPtr& AccountSetting,

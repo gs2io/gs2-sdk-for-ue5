@@ -282,7 +282,14 @@ namespace Gs2::Core::Model
             Error = MakeShared<FConflictError>(Errors);
             break;
         case 426:
-            Error = MakeShared<FUpgradeRequiredError>(Errors);
+            if (FMaintenanceError::IsMaintenance(Errors))
+            {
+                Error = MakeShared<FMaintenanceError>(Errors);
+            }
+            else
+            {
+                Error = MakeShared<FUpgradeRequiredError>(Errors);
+            }
             break;
         case 500: 
             Error = MakeShared<FInternalServerError>(Errors);

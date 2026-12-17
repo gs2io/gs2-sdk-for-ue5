@@ -60,6 +60,20 @@
 #include "Task/WebSocket/DescribeVersionModelsTask.h"
 #include "Request/GetVersionModelRequest.h"
 #include "Task/WebSocket/GetVersionModelTask.h"
+#include "Request/DescribeMaintenanceModelMastersRequest.h"
+#include "Task/WebSocket/DescribeMaintenanceModelMastersTask.h"
+#include "Request/CreateMaintenanceModelMasterRequest.h"
+#include "Task/WebSocket/CreateMaintenanceModelMasterTask.h"
+#include "Request/GetMaintenanceModelMasterRequest.h"
+#include "Task/WebSocket/GetMaintenanceModelMasterTask.h"
+#include "Request/UpdateMaintenanceModelMasterRequest.h"
+#include "Task/WebSocket/UpdateMaintenanceModelMasterTask.h"
+#include "Request/DeleteMaintenanceModelMasterRequest.h"
+#include "Task/WebSocket/DeleteMaintenanceModelMasterTask.h"
+#include "Request/DescribeMaintenanceModelsRequest.h"
+#include "Task/WebSocket/DescribeMaintenanceModelsTask.h"
+#include "Request/GetMaintenanceModelRequest.h"
+#include "Task/WebSocket/GetMaintenanceModelTask.h"
 #include "Request/DescribeAcceptVersionsRequest.h"
 #include "Task/WebSocket/DescribeAcceptVersionsTask.h"
 #include "Request/DescribeAcceptVersionsByUserIdRequest.h"
@@ -190,6 +204,34 @@ namespace Gs2::Version
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FGetVersionModelTask>> GetVersionModel(
             const Request::FGetVersionModelRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeMaintenanceModelMastersTask>> DescribeMaintenanceModelMasters(
+            const Request::FDescribeMaintenanceModelMastersRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FCreateMaintenanceModelMasterTask>> CreateMaintenanceModelMaster(
+            const Request::FCreateMaintenanceModelMasterRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FGetMaintenanceModelMasterTask>> GetMaintenanceModelMaster(
+            const Request::FGetMaintenanceModelMasterRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FUpdateMaintenanceModelMasterTask>> UpdateMaintenanceModelMaster(
+            const Request::FUpdateMaintenanceModelMasterRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteMaintenanceModelMasterTask>> DeleteMaintenanceModelMaster(
+            const Request::FDeleteMaintenanceModelMasterRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeMaintenanceModelsTask>> DescribeMaintenanceModels(
+            const Request::FDescribeMaintenanceModelsRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FGetMaintenanceModelTask>> GetMaintenanceModel(
+            const Request::FGetMaintenanceModelRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeAcceptVersionsTask>> DescribeAcceptVersions(

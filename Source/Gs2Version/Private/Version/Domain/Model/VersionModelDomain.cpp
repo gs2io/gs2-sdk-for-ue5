@@ -26,6 +26,8 @@
 #include "Version/Domain/Model/Namespace.h"
 #include "Version/Domain/Model/VersionModelMaster.h"
 #include "Version/Domain/Model/VersionModel.h"
+#include "Version/Domain/Model/MaintenanceModelMaster.h"
+#include "Version/Domain/Model/MaintenanceModel.h"
 #include "Version/Domain/Model/AcceptVersion.h"
 #include "Version/Domain/Model/AcceptVersionAccessToken.h"
 #include "Version/Domain/Model/Checker.h"

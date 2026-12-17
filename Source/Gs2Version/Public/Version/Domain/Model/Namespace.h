@@ -23,6 +23,8 @@
 #include "Version/Domain/Iterator/DescribeNamespacesIterator.h"
 #include "Version/Domain/Iterator/DescribeVersionModelMastersIterator.h"
 #include "Version/Domain/Iterator/DescribeVersionModelsIterator.h"
+#include "Version/Domain/Iterator/DescribeMaintenanceModelMastersIterator.h"
+#include "Version/Domain/Iterator/DescribeMaintenanceModelsIterator.h"
 #include "Version/Domain/Iterator/DescribeAcceptVersionsIterator.h"
 #include "Version/Domain/Iterator/DescribeAcceptVersionsByUserIdIterator.h"
 
@@ -43,6 +45,8 @@ namespace Gs2::Version::Domain::Model
     class FNamespaceDomain;
     class FVersionModelMasterDomain;
     class FVersionModelDomain;
+    class FMaintenanceModelMasterDomain;
+    class FMaintenanceModelDomain;
     class FAcceptVersionDomain;
     class FAcceptVersionAccessTokenDomain;
     class FCheckerDomain;
@@ -216,6 +220,34 @@ namespace Gs2::Version::Domain::Model
 
 
 
+        class GS2VERSION_API FCreateMaintenanceModelMasterTask final :
+            public Gs2::Core::Util::TGs2Future<Gs2::Version::Domain::Model::FMaintenanceModelMasterDomain>,
+            public TSharedFromThis<FCreateMaintenanceModelMasterTask>
+        {
+            const TSharedPtr<FNamespaceDomain> Self;
+            const Request::FCreateMaintenanceModelMasterRequestPtr Request;
+        public:
+            explicit FCreateMaintenanceModelMasterTask(
+                const TSharedPtr<FNamespaceDomain>& Self,
+                const Request::FCreateMaintenanceModelMasterRequestPtr Request
+            );
+
+            FCreateMaintenanceModelMasterTask(
+                const FCreateMaintenanceModelMasterTask& From
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::Version::Domain::Model::FMaintenanceModelMasterDomain>> Result
+            ) override;
+        };
+        friend FCreateMaintenanceModelMasterTask;
+
+        TSharedPtr<FAsyncTask<FCreateMaintenanceModelMasterTask>> CreateMaintenanceModelMaster(
+            Request::FCreateMaintenanceModelMasterRequestPtr Request
+        );
+
+
+
         class GS2VERSION_API FCreateVersionModelMasterTask final :
             public Gs2::Core::Util::TGs2Future<Gs2::Version::Domain::Model::FVersionModelMasterDomain>,
             public TSharedFromThis<FCreateVersionModelMasterTask>
@@ -290,6 +322,85 @@ namespace Gs2::Version::Domain::Model
 
         TSharedPtr<Gs2::Version::Domain::Model::FUserAccessTokenDomain> AccessToken(
             Gs2::Auth::Model::FAccessTokenPtr AccessToken
+        );
+
+        Gs2::Version::Domain::Iterator::FDescribeMaintenanceModelsIteratorPtr MaintenanceModels(
+        ) const;
+
+        Gs2::Core::Domain::CallbackID SubscribeMaintenanceModels(
+            TFunction<void()> Callback
+        );
+
+        class FCollectMaintenanceModelsTask;
+
+        Gs2::Core::Domain::CallbackID SubscribeMaintenanceModels(
+            TFunction<void(TArray<Gs2::Version::Model::FMaintenanceModelPtr>)> Callback
+        );
+
+        void InvalidateMaintenanceModels();
+
+        class GS2VERSION_API FSubscribeMaintenanceModelsWithInitialCallTask final :
+            public Gs2::Core::Util::TGs2Future<Gs2::Core::Domain::CallbackID>,
+            public TSharedFromThis<FSubscribeMaintenanceModelsWithInitialCallTask>
+        {
+            const TSharedPtr<FNamespaceDomain> Self;
+            const TFunction<void(TArray<Gs2::Version::Model::FMaintenanceModelPtr>)> Callback;
+
+        public:
+            FSubscribeMaintenanceModelsWithInitialCallTask(const TSharedPtr<FNamespaceDomain>& Self, TFunction<void(TArray<Gs2::Version::Model::FMaintenanceModelPtr>)> Callback);
+            FSubscribeMaintenanceModelsWithInitialCallTask(const FSubscribeMaintenanceModelsWithInitialCallTask& From);
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(TSharedPtr<TSharedPtr<Gs2::Core::Domain::CallbackID>> Result) override;
+        };
+
+        TSharedPtr<FAsyncTask<FSubscribeMaintenanceModelsWithInitialCallTask>> SubscribeMaintenanceModelsWithInitialCall(
+            TFunction<void(TArray<Gs2::Version::Model::FMaintenanceModelPtr>)> Callback
+        );
+        void UnsubscribeMaintenanceModels(
+            Gs2::Core::Domain::CallbackID CallbackID
+        );
+
+        TSharedPtr<Gs2::Version::Domain::Model::FMaintenanceModelDomain> MaintenanceModel(
+            const FString MaintenanceName
+        );
+
+        Gs2::Version::Domain::Iterator::FDescribeMaintenanceModelMastersIteratorPtr MaintenanceModelMasters(
+            const TOptional<FString> NamePrefix = TOptional<FString>()
+        ) const;
+
+        Gs2::Core::Domain::CallbackID SubscribeMaintenanceModelMasters(
+            TFunction<void()> Callback
+        );
+
+        class FCollectMaintenanceModelMastersTask;
+
+        Gs2::Core::Domain::CallbackID SubscribeMaintenanceModelMasters(
+            TFunction<void(TArray<Gs2::Version::Model::FMaintenanceModelMasterPtr>)> Callback,const TOptional<FString> NamePrefix = TOptional<FString>()
+        );
+
+        void InvalidateMaintenanceModelMasters(const TOptional<FString> NamePrefix = TOptional<FString>());
+
+        class GS2VERSION_API FSubscribeMaintenanceModelMastersWithInitialCallTask final :
+            public Gs2::Core::Util::TGs2Future<Gs2::Core::Domain::CallbackID>,
+            public TSharedFromThis<FSubscribeMaintenanceModelMastersWithInitialCallTask>
+        {
+            const TSharedPtr<FNamespaceDomain> Self;
+            const TFunction<void(TArray<Gs2::Version::Model::FMaintenanceModelMasterPtr>)> Callback;
+        const TOptional<FString> QueryNamePrefix;
+        public:
+            FSubscribeMaintenanceModelMastersWithInitialCallTask(const TSharedPtr<FNamespaceDomain>& Self, TFunction<void(TArray<Gs2::Version::Model::FMaintenanceModelMasterPtr>)> Callback,const TOptional<FString> NamePrefix);
+            FSubscribeMaintenanceModelMastersWithInitialCallTask(const FSubscribeMaintenanceModelMastersWithInitialCallTask& From);
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(TSharedPtr<TSharedPtr<Gs2::Core::Domain::CallbackID>> Result) override;
+        };
+
+        TSharedPtr<FAsyncTask<FSubscribeMaintenanceModelMastersWithInitialCallTask>> SubscribeMaintenanceModelMastersWithInitialCall(
+            TFunction<void(TArray<Gs2::Version::Model::FMaintenanceModelMasterPtr>)> Callback,const TOptional<FString> NamePrefix = TOptional<FString>()
+        );
+        void UnsubscribeMaintenanceModelMasters(
+            Gs2::Core::Domain::CallbackID CallbackID
+        );
+
+        TSharedPtr<Gs2::Version::Domain::Model::FMaintenanceModelMasterDomain> MaintenanceModelMaster(
+            const FString MaintenanceName
         );
 
         Gs2::Version::Domain::Iterator::FDescribeVersionModelMastersIteratorPtr VersionModelMasters(

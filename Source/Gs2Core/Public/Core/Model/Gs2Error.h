@@ -219,6 +219,49 @@ namespace Gs2::Core::Model
         }
     };
     
+    // A request stopped by a GS2-Version maintenance (status 426 whose detail is "version.maintenance.<name>.error.maintenance").
+    // It is an FUpgradeRequiredError (IsChildOf), so code that handles that keeps working: go back to the title and run
+    // the version check again, whose result carries the running maintenances. Retrying does not help.
+    class GS2CORE_API FMaintenanceError : public FUpgradeRequiredError
+    {
+    public:
+        inline static const FGs2ErrorType TypeString = "FMaintenanceError";
+        inline static const FGs2ErrorType Class = TypeString;
+
+        explicit FMaintenanceError(TSharedPtr<TArray<TSharedPtr<FGs2ErrorDetail>>> Details): FUpgradeRequiredError(Details) {}
+        FMaintenanceError(
+            const FMaintenanceError& From
+        ): FUpgradeRequiredError(From) {}
+        virtual ~FMaintenanceError() override = default;
+
+        virtual FGs2ErrorType Type() const override
+        {
+            return TypeString;
+        }
+
+        virtual FGs2ErrorType SuperType() const override
+        {
+            return FUpgradeRequiredError::SuperType() + ":" + TypeString;
+        }
+
+        // Whether the 426 details are a GS2-Version maintenance.
+        static bool IsMaintenance(const TSharedPtr<TArray<TSharedPtr<FGs2ErrorDetail>>>& Details)
+        {
+            if (!Details.IsValid())
+            {
+                return false;
+            }
+            for (const auto& Detail : *Details)
+            {
+                if (Detail.IsValid() && Detail->Message().StartsWith(TEXT("version.maintenance.")))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+    };
+
     class GS2CORE_API FInternalServerError : public FGs2Error
     {
     public:

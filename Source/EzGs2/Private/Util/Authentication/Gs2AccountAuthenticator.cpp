@@ -160,12 +160,23 @@ namespace Gs2::UE5::Util
                 Connection->RestSession()->Credential()->UpdateProjectToken(*Future->GetTask().Result()->GetProjectToken());
                 Connection->WebSocketSession()->Credential()->UpdateProjectToken(*Future->GetTask().Result()->GetProjectToken());
             }
-            // The version proof, when the namespace enforces the version check on all APIs. The check runs outside
+            // The version proof, when the namespace enforces the version check on all APIs or has maintenances. The check runs outside
             // the domains, so it goes to the session the domains share (they send it while they have no default of
             // their own).
             if (const auto NewContextStack = Future->GetTask().Result()->GetNewContextStack(); NewContextStack.IsSet() && !NewContextStack->IsEmpty())
             {
                 Connection->RestSession()->SetDefaultContextStack(NewContextStack);
+            }
+            bool bStopsAllApis = false;
+            if (const auto Maintenances = Future->GetTask().Result()->GetMaintenances(); Maintenances.IsValid() && Maintenances->Num() > 0)
+            {
+                auto EzMaintenances = MakeShared<TArray<Gs2::UE5::Version::Model::FEzMaintenancePtr>>();
+                for (const auto& Maintenance : *Maintenances)
+                {
+                    EzMaintenances->Add(Gs2::UE5::Version::Model::FEzMaintenance::FromModel(Maintenance));
+                    bStopsAllApis = bStopsAllApis || (Maintenance.IsValid() && Maintenance->GetStopsAllApis().Get(false));
+                }
+                OnDetectMaintenance.Broadcast(EzMaintenances);
             }
             if (Future->GetTask().Result()->GetErrors()->Num() > 0)
             {
@@ -179,6 +190,24 @@ namespace Gs2::UE5::Util
                             MakeShared<Gs2::Core::Model::FGs2ErrorDetail>(
                                 "version",
                                 "version.version.check.error.failed",
+                                ""
+                            )
+                        );
+                        return Details;
+                    }()
+                );
+            }
+            if (bStopsAllApis)
+            {
+                Future->EnsureCompletion();
+                return MakeShared<Gs2::Core::Model::FMaintenanceError>(
+                    []
+                    {
+                        auto Details = MakeShared<TArray<Gs2::Core::Model::FGs2ErrorDetailPtr>>();
+                        Details->Add(
+                            MakeShared<Gs2::Core::Model::FGs2ErrorDetail>(
+                                "version",
+                                "version.maintenance.check.error.maintenance",
                                 ""
                             )
                         );

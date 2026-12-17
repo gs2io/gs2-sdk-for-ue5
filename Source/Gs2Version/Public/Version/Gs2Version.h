@@ -20,8 +20,11 @@
 #include "Model/Namespace.h"
 #include "Model/VersionModelMaster.h"
 #include "Model/VersionModel.h"
+#include "Model/MaintenanceModelMaster.h"
+#include "Model/MaintenanceModel.h"
 #include "Model/AcceptVersion.h"
 #include "Model/Status.h"
+#include "Model/Maintenance.h"
 #include "Model/TargetVersion.h"
 #include "Model/SignTargetVersion.h"
 #include "Model/CurrentVersionMaster.h"
@@ -158,6 +161,48 @@
 #include "Result/GetVersionModelResult.h"
 #include "Task/Rest/GetVersionModelTask.h"
 #include "Task/WebSocket/GetVersionModelTask.h"
+
+// DescribeMaintenanceModelMasters
+#include "Request/DescribeMaintenanceModelMastersRequest.h"
+#include "Result/DescribeMaintenanceModelMastersResult.h"
+#include "Task/Rest/DescribeMaintenanceModelMastersTask.h"
+#include "Task/WebSocket/DescribeMaintenanceModelMastersTask.h"
+
+// CreateMaintenanceModelMaster
+#include "Request/CreateMaintenanceModelMasterRequest.h"
+#include "Result/CreateMaintenanceModelMasterResult.h"
+#include "Task/Rest/CreateMaintenanceModelMasterTask.h"
+#include "Task/WebSocket/CreateMaintenanceModelMasterTask.h"
+
+// GetMaintenanceModelMaster
+#include "Request/GetMaintenanceModelMasterRequest.h"
+#include "Result/GetMaintenanceModelMasterResult.h"
+#include "Task/Rest/GetMaintenanceModelMasterTask.h"
+#include "Task/WebSocket/GetMaintenanceModelMasterTask.h"
+
+// UpdateMaintenanceModelMaster
+#include "Request/UpdateMaintenanceModelMasterRequest.h"
+#include "Result/UpdateMaintenanceModelMasterResult.h"
+#include "Task/Rest/UpdateMaintenanceModelMasterTask.h"
+#include "Task/WebSocket/UpdateMaintenanceModelMasterTask.h"
+
+// DeleteMaintenanceModelMaster
+#include "Request/DeleteMaintenanceModelMasterRequest.h"
+#include "Result/DeleteMaintenanceModelMasterResult.h"
+#include "Task/Rest/DeleteMaintenanceModelMasterTask.h"
+#include "Task/WebSocket/DeleteMaintenanceModelMasterTask.h"
+
+// DescribeMaintenanceModels
+#include "Request/DescribeMaintenanceModelsRequest.h"
+#include "Result/DescribeMaintenanceModelsResult.h"
+#include "Task/Rest/DescribeMaintenanceModelsTask.h"
+#include "Task/WebSocket/DescribeMaintenanceModelsTask.h"
+
+// GetMaintenanceModel
+#include "Request/GetMaintenanceModelRequest.h"
+#include "Result/GetMaintenanceModelResult.h"
+#include "Task/Rest/GetMaintenanceModelTask.h"
+#include "Task/WebSocket/GetMaintenanceModelTask.h"
 
 // DescribeAcceptVersions
 #include "Request/DescribeAcceptVersionsRequest.h"

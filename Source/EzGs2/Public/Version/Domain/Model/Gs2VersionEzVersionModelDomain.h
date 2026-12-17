@@ -22,6 +22,7 @@
 #include "Version/Model/Gs2VersionEzVersionModel.h"
 #include "Version/Model/Gs2VersionEzAcceptVersion.h"
 #include "Version/Model/Gs2VersionEzStatus.h"
+#include "Version/Model/Gs2VersionEzMaintenance.h"
 #include "Version/Model/Gs2VersionEzTargetVersion.h"
 #include "Gs2VersionEzVersionModelDomain.h"
 #include "Version/Domain/Iterator/Gs2VersionEzDescribeVersionModelsIterator.h"

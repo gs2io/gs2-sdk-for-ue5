@@ -22,6 +22,7 @@
 #include "Version/Model/Gs2VersionEzVersionModel.h"
 #include "Version/Model/Gs2VersionEzAcceptVersion.h"
 #include "Version/Model/Gs2VersionEzStatus.h"
+#include "Version/Model/Gs2VersionEzMaintenance.h"
 #include "Version/Model/Gs2VersionEzTargetVersion.h"
 #include "Gs2VersionEzCheckerDomain.h"
 #include "Core/EzTransactionDomain.h"
@@ -41,6 +42,7 @@ namespace Gs2::UE5::Version::Domain::Model
         TOptional<FString> ProjectToken() const;
         TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Version::Model::FEzStatus>>> Warnings() const;
         TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Version::Model::FEzStatus>>> Errors() const;
+        TSharedPtr<TArray<TSharedPtr<Gs2::UE5::Version::Model::FEzMaintenance>>> Maintenances() const;
         TOptional<FString> Body() const;
         TOptional<FString> Signature() const;
         TOptional<FString> NamespaceName() const;

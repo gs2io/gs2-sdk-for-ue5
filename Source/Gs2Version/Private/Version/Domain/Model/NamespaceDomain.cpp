@@ -26,6 +26,8 @@
 #include "Version/Domain/Model/Namespace.h"
 #include "Version/Domain/Model/VersionModelMaster.h"
 #include "Version/Domain/Model/VersionModel.h"
+#include "Version/Domain/Model/MaintenanceModelMaster.h"
+#include "Version/Domain/Model/MaintenanceModel.h"
 #include "Version/Domain/Model/AcceptVersion.h"
 #include "Version/Domain/Model/AcceptVersionAccessToken.h"
 #include "Version/Domain/Model/Checker.h"
@@ -34,10 +36,12 @@
 #include "Version/Domain/Model/UserAccessToken.h"
 #include "Version/Domain/Model/CurrentVersionMaster.h"
 #include "Version/Model/Cache/Namespace.h"
+#include "Version/Model/Cache/MaintenanceModelMaster.h"
 #include "Version/Model/Cache/VersionModelMaster.h"
 #include "Version/Model/Cache/CurrentVersionMaster.h"
 #include "Version/Model/Cache/VersionModel.h"
 #include "Version/Model/Cache/AcceptVersion.h"
+#include "Version/Model/Cache/MaintenanceModel.h"
 
 #include "Core/Domain/Gs2.h"
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"
@@ -318,6 +322,75 @@ namespace Gs2::Version::Domain::Model
         return Gs2::Core::Util::New<FAsyncTask<FDeleteTask>>(this->AsShared(), Request);
     }
 
+    FNamespaceDomain::FCreateMaintenanceModelMasterTask::FCreateMaintenanceModelMasterTask(
+        const TSharedPtr<FNamespaceDomain>& Self,
+        const Request::FCreateMaintenanceModelMasterRequestPtr Request
+    ): Self(Self), Request(Request)
+    {
+
+    }
+
+    FNamespaceDomain::FCreateMaintenanceModelMasterTask::FCreateMaintenanceModelMasterTask(
+        const FCreateMaintenanceModelMasterTask& From
+    ): TGs2Future(From), Self(From.Self), Request(From.Request)
+    {
+    }
+
+    Gs2::Core::Model::FGs2ErrorPtr FNamespaceDomain::FCreateMaintenanceModelMasterTask::Action(
+        TSharedPtr<TSharedPtr<Gs2::Version::Domain::Model::FMaintenanceModelMasterDomain>> Result
+    )
+    {
+        Request
+            ->WithContextStack((!Request->GetContextStack().IsSet() || Request->GetContextStack()->IsEmpty()) ? Self->Gs2->DefaultContextStack : Request->GetContextStack())
+            ->WithNamespaceName(Self->NamespaceName);
+        const auto Future = Self->Client->CreateMaintenanceModelMaster(
+            Request
+        );
+        Future->StartSynchronousTask();
+        if (Future->GetTask().IsError())
+        {
+            return Future->GetTask().Error();
+        }
+        const auto ResultModel = Future->GetTask().Result();
+        Future->EnsureCompletion();
+
+            if (ResultModel.IsValid() && ResultModel->GetItem() != nullptr)
+            {
+
+
+        Gs2::Version::Model::Cache::FMaintenanceModelMasterCache::Put(
+            Self->Gs2->Cache,
+
+            Request->GetNamespaceName(),
+            ResultModel->GetItem()->GetName(),
+            TOptional<int32>(),
+            ResultModel->GetItem()
+        );
+            }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
+        auto Domain = MakeShared<Gs2::Version::Domain::Model::FMaintenanceModelMasterDomain>(
+            Self->Gs2,
+            Self->Service,
+            Request->GetNamespaceName(),
+            ResultModel->GetItem()->GetName()
+        );
+
+        *Result = Domain;
+        return nullptr;
+    }
+
+    TSharedPtr<FAsyncTask<FNamespaceDomain::FCreateMaintenanceModelMasterTask>> FNamespaceDomain::CreateMaintenanceModelMaster(
+        Request::FCreateMaintenanceModelMasterRequestPtr Request
+    ) {
+        return Gs2::Core::Util::New<FAsyncTask<FCreateMaintenanceModelMasterTask>>(this->AsShared(), Request);
+    }
+
     FNamespaceDomain::FCreateVersionModelMasterTask::FCreateVersionModelMasterTask(
         const TSharedPtr<FNamespaceDomain>& Self,
         const Request::FCreateVersionModelMasterRequestPtr Request
@@ -552,6 +625,277 @@ namespace Gs2::Version::Domain::Model
             Service,
             NamespaceName,
             AccessToken
+        );
+    }
+
+    Gs2::Version::Domain::Iterator::FDescribeMaintenanceModelsIteratorPtr FNamespaceDomain::MaintenanceModels(
+    ) const
+    {
+        return MakeShared<Gs2::Version::Domain::Iterator::FDescribeMaintenanceModelsIterator>(
+            Gs2,
+            Client,
+            NamespaceName
+        );
+    }
+
+    Gs2::Core::Domain::CallbackID FNamespaceDomain::SubscribeMaintenanceModels(
+    TFunction<void()> Callback
+    )
+    {
+        return Gs2->Cache->ListSubscribe(
+            Gs2::Version::Model::FMaintenanceModel::TypeName,
+            Gs2::Version::Model::Cache::FMaintenanceModelCache::CreateCacheParentKey(
+                NamespaceName,
+                TOptional<int32>()
+            ),
+            Callback,
+            Callback
+        );
+    }
+    void FNamespaceDomain::UnsubscribeMaintenanceModels(
+        Gs2::Core::Domain::CallbackID CallbackID
+    )
+    {
+        Gs2->Cache->ListUnsubscribe(
+            Gs2::Version::Model::FMaintenanceModel::TypeName,
+            Gs2::Version::Model::Cache::FMaintenanceModelCache::CreateCacheParentKey(
+                NamespaceName,
+                TOptional<int32>()
+            ),
+            CallbackID
+        );
+    }
+    class FNamespaceDomain::FCollectMaintenanceModelsTask : public Gs2::Core::Util::TGs2Future<TArray<Gs2::Version::Model::FMaintenanceModelPtr>>, public TSharedFromThis<FCollectMaintenanceModelsTask>
+    {
+        const TSharedPtr<FNamespaceDomain> Self;
+        const TFunction<void(TArray<Gs2::Version::Model::FMaintenanceModelPtr>)> OnCollected;
+
+    public:
+        explicit FCollectMaintenanceModelsTask(const TSharedPtr<FNamespaceDomain>& Self, TFunction<void(TArray<Gs2::Version::Model::FMaintenanceModelPtr>)> OnCollected) : Self(Self), OnCollected(OnCollected) {}
+        FCollectMaintenanceModelsTask(const FCollectMaintenanceModelsTask& From) : TGs2Future(From), Self(From.Self), OnCollected(From.OnCollected) {}
+        virtual Gs2::Core::Model::FGs2ErrorPtr Action(TSharedPtr<TSharedPtr<TArray<Gs2::Version::Model::FMaintenanceModelPtr>>> Result) override
+        {
+            TArray<Gs2::Version::Model::FMaintenanceModelPtr> Items;
+            auto Iterator = Self->MaintenanceModels()->begin();
+            while (Iterator.HasNext())
+            {
+                if (Iterator.IsError()) return Iterator.Error();
+                if (Iterator.IsCurrentValid()) Items.Add(Iterator.Current());
+                ++Iterator;
+            }
+            if (Iterator.IsError()) return Iterator.Error();
+            *Result = MakeShared<TArray<Gs2::Version::Model::FMaintenanceModelPtr>>(Items);
+            if (OnCollected) OnCollected(Items);
+            return nullptr;
+        }
+    };
+
+    Gs2::Core::Domain::CallbackID FNamespaceDomain::SubscribeMaintenanceModels(
+        TFunction<void(TArray<Gs2::Version::Model::FMaintenanceModelPtr>)> Callback
+    )
+    {
+        const TWeakPtr<Gs2::Core::Domain::FGs2> WeakGs2 = this->Gs2;
+        const TWeakPtr<Version::Domain::FGs2VersionDomain> WeakService = this->Service;
+        const auto QueryNamespaceName = NamespaceName;
+        const auto Parent = Gs2::Version::Model::Cache::FMaintenanceModelCache::CreateCacheParentKey(
+        NamespaceName,
+        TOptional<int32>()
+    );
+        return Gs2->Cache->ListSubscribeTyped(
+            Gs2::Version::Model::FMaintenanceModel::TypeName,
+            Parent,
+            [Callback, WeakGs2](const TArray<FGs2ObjectPtr>& Values)
+            {
+                if (!WeakGs2.Pin().IsValid()) return;
+                TArray<Gs2::Version::Model::FMaintenanceModelPtr> TypedValues;
+                for (const auto& Value : Values) if (Value.IsValid()) TypedValues.Add(StaticCastSharedPtr<Gs2::Version::Model::FMaintenanceModel>(Value));
+                Callback(TypedValues);
+            },
+            [WeakGs2, WeakService, Callback, QueryNamespaceName]()
+            {
+                const auto Owner = WeakGs2.Pin();
+                if (!Owner.IsValid()) return;
+                const auto Domain = MakeShared<FNamespaceDomain>(Owner, WeakService.Pin(), QueryNamespaceName);
+                const auto Task = Gs2::Core::Util::New<FAsyncTask<FCollectMaintenanceModelsTask>>(Domain, Callback);
+                Task->StartBackgroundTask();
+            }
+        );
+    }
+
+    void FNamespaceDomain::InvalidateMaintenanceModels()
+    {
+        Gs2->Cache->ClearListCache(
+            Gs2::Version::Model::FMaintenanceModel::TypeName,
+            Gs2::Version::Model::Cache::FMaintenanceModelCache::CreateCacheParentKey(
+        NamespaceName,
+        TOptional<int32>()
+    )
+        );
+    }
+
+    FNamespaceDomain::FSubscribeMaintenanceModelsWithInitialCallTask::FSubscribeMaintenanceModelsWithInitialCallTask(const TSharedPtr<FNamespaceDomain>& Self, TFunction<void(TArray<Gs2::Version::Model::FMaintenanceModelPtr>)> Callback) : Self(Self), Callback(Callback) {}
+    FNamespaceDomain::FSubscribeMaintenanceModelsWithInitialCallTask::FSubscribeMaintenanceModelsWithInitialCallTask(const FSubscribeMaintenanceModelsWithInitialCallTask& From) : TGs2Future(From), Self(From.Self), Callback(From.Callback) {}
+    Gs2::Core::Model::FGs2ErrorPtr FNamespaceDomain::FSubscribeMaintenanceModelsWithInitialCallTask::Action(TSharedPtr<TSharedPtr<Gs2::Core::Domain::CallbackID>> Result)
+    {
+        const auto Task = Gs2::Core::Util::New<FAsyncTask<FCollectMaintenanceModelsTask>>(Self, TFunction<void(TArray<Gs2::Version::Model::FMaintenanceModelPtr>)>());
+        Task->StartSynchronousTask(); Task->EnsureCompletion();
+        if (Task->GetTask().IsError()) return Task->GetTask().Error();
+        const auto Values = Task->GetTask().Result();
+        const auto CallbackId = Self->SubscribeMaintenanceModels(Callback);
+        Callback(*Values); *Result = MakeShared<Gs2::Core::Domain::CallbackID>(CallbackId);
+        return nullptr;
+    }
+    TSharedPtr<FAsyncTask<FNamespaceDomain::FSubscribeMaintenanceModelsWithInitialCallTask>> FNamespaceDomain::SubscribeMaintenanceModelsWithInitialCall(TFunction<void(TArray<Gs2::Version::Model::FMaintenanceModelPtr>)> Callback)
+    {
+        return Gs2::Core::Util::New<FAsyncTask<FSubscribeMaintenanceModelsWithInitialCallTask>>(this->AsShared(), Callback);
+    }
+
+    TSharedPtr<Gs2::Version::Domain::Model::FMaintenanceModelDomain> FNamespaceDomain::MaintenanceModel(
+        const FString MaintenanceName
+    )
+    {
+        return MakeShared<Gs2::Version::Domain::Model::FMaintenanceModelDomain>(
+            Gs2,
+            Service,
+            NamespaceName,
+            MaintenanceName == TEXT("") ? TOptional<FString>() : TOptional<FString>(MaintenanceName)
+        );
+    }
+
+    Gs2::Version::Domain::Iterator::FDescribeMaintenanceModelMastersIteratorPtr FNamespaceDomain::MaintenanceModelMasters(
+        const TOptional<FString> NamePrefix
+    ) const
+    {
+        return MakeShared<Gs2::Version::Domain::Iterator::FDescribeMaintenanceModelMastersIterator>(
+            Gs2,
+            Client,
+            NamespaceName,
+            NamePrefix
+        );
+    }
+
+    Gs2::Core::Domain::CallbackID FNamespaceDomain::SubscribeMaintenanceModelMasters(
+    TFunction<void()> Callback
+    )
+    {
+        return Gs2->Cache->ListSubscribe(
+            Gs2::Version::Model::FMaintenanceModelMaster::TypeName,
+            Gs2::Version::Model::Cache::FMaintenanceModelMasterCache::CreateCacheParentKey(
+                NamespaceName,
+                TOptional<int32>()
+            ),
+            Callback,
+            Callback
+        );
+    }
+    void FNamespaceDomain::UnsubscribeMaintenanceModelMasters(
+        Gs2::Core::Domain::CallbackID CallbackID
+    )
+    {
+        Gs2->Cache->ListUnsubscribe(
+            Gs2::Version::Model::FMaintenanceModelMaster::TypeName,
+            Gs2::Version::Model::Cache::FMaintenanceModelMasterCache::CreateCacheParentKey(
+                NamespaceName,
+                TOptional<int32>()
+            ),
+            CallbackID
+        );
+    }
+    class FNamespaceDomain::FCollectMaintenanceModelMastersTask : public Gs2::Core::Util::TGs2Future<TArray<Gs2::Version::Model::FMaintenanceModelMasterPtr>>, public TSharedFromThis<FCollectMaintenanceModelMastersTask>
+    {
+        const TSharedPtr<FNamespaceDomain> Self;
+        const TFunction<void(TArray<Gs2::Version::Model::FMaintenanceModelMasterPtr>)> OnCollected;
+    const TOptional<FString> QueryNamePrefix;
+    public:
+        explicit FCollectMaintenanceModelMastersTask(const TSharedPtr<FNamespaceDomain>& Self, TFunction<void(TArray<Gs2::Version::Model::FMaintenanceModelMasterPtr>)> OnCollected,const TOptional<FString> NamePrefix) : Self(Self), OnCollected(OnCollected), QueryNamePrefix(NamePrefix) {}
+        FCollectMaintenanceModelMastersTask(const FCollectMaintenanceModelMastersTask& From) : TGs2Future(From), Self(From.Self), OnCollected(From.OnCollected), QueryNamePrefix(From.QueryNamePrefix) {}
+        virtual Gs2::Core::Model::FGs2ErrorPtr Action(TSharedPtr<TSharedPtr<TArray<Gs2::Version::Model::FMaintenanceModelMasterPtr>>> Result) override
+        {
+            TArray<Gs2::Version::Model::FMaintenanceModelMasterPtr> Items;
+            auto Iterator = Self->MaintenanceModelMasters(QueryNamePrefix)->begin();
+            while (Iterator.HasNext())
+            {
+                if (Iterator.IsError()) return Iterator.Error();
+                if (Iterator.IsCurrentValid()) Items.Add(Iterator.Current());
+                ++Iterator;
+            }
+            if (Iterator.IsError()) return Iterator.Error();
+            *Result = MakeShared<TArray<Gs2::Version::Model::FMaintenanceModelMasterPtr>>(Items);
+            if (OnCollected) OnCollected(Items);
+            return nullptr;
+        }
+    };
+
+    Gs2::Core::Domain::CallbackID FNamespaceDomain::SubscribeMaintenanceModelMasters(
+        TFunction<void(TArray<Gs2::Version::Model::FMaintenanceModelMasterPtr>)> Callback,const TOptional<FString> NamePrefix
+    )
+    {
+        const TWeakPtr<Gs2::Core::Domain::FGs2> WeakGs2 = this->Gs2;
+        const TWeakPtr<Version::Domain::FGs2VersionDomain> WeakService = this->Service;
+        const auto QueryNamespaceName = NamespaceName;
+        const auto QueryNamePrefix = NamePrefix;
+        const auto Parent = Gs2::Version::Model::Cache::FMaintenanceModelMasterCache::CreateCacheParentKey(
+        NamespaceName,
+        TOptional<int32>()
+    );
+        return Gs2->Cache->ListSubscribeTyped(
+            Gs2::Version::Model::FMaintenanceModelMaster::TypeName,
+            Parent,
+            [Callback, WeakGs2](const TArray<FGs2ObjectPtr>& Values)
+            {
+                if (!WeakGs2.Pin().IsValid()) return;
+                TArray<Gs2::Version::Model::FMaintenanceModelMasterPtr> TypedValues;
+                for (const auto& Value : Values) if (Value.IsValid()) TypedValues.Add(StaticCastSharedPtr<Gs2::Version::Model::FMaintenanceModelMaster>(Value));
+                Callback(TypedValues);
+            },
+            [WeakGs2, WeakService, Callback, QueryNamespaceName, QueryNamePrefix]()
+            {
+                const auto Owner = WeakGs2.Pin();
+                if (!Owner.IsValid()) return;
+                const auto Domain = MakeShared<FNamespaceDomain>(Owner, WeakService.Pin(), QueryNamespaceName);
+                const auto Task = Gs2::Core::Util::New<FAsyncTask<FCollectMaintenanceModelMastersTask>>(Domain, Callback, QueryNamePrefix);
+                Task->StartBackgroundTask();
+            }
+        );
+    }
+
+    void FNamespaceDomain::InvalidateMaintenanceModelMasters(const TOptional<FString> NamePrefix)
+    {
+        Gs2->Cache->ClearListCache(
+            Gs2::Version::Model::FMaintenanceModelMaster::TypeName,
+            Gs2::Version::Model::Cache::FMaintenanceModelMasterCache::CreateCacheParentKey(
+        NamespaceName,
+        TOptional<int32>()
+    )
+        );
+    }
+
+    FNamespaceDomain::FSubscribeMaintenanceModelMastersWithInitialCallTask::FSubscribeMaintenanceModelMastersWithInitialCallTask(const TSharedPtr<FNamespaceDomain>& Self, TFunction<void(TArray<Gs2::Version::Model::FMaintenanceModelMasterPtr>)> Callback,const TOptional<FString> NamePrefix) : Self(Self), Callback(Callback), QueryNamePrefix(NamePrefix) {}
+    FNamespaceDomain::FSubscribeMaintenanceModelMastersWithInitialCallTask::FSubscribeMaintenanceModelMastersWithInitialCallTask(const FSubscribeMaintenanceModelMastersWithInitialCallTask& From) : TGs2Future(From), Self(From.Self), Callback(From.Callback), QueryNamePrefix(From.QueryNamePrefix) {}
+    Gs2::Core::Model::FGs2ErrorPtr FNamespaceDomain::FSubscribeMaintenanceModelMastersWithInitialCallTask::Action(TSharedPtr<TSharedPtr<Gs2::Core::Domain::CallbackID>> Result)
+    {
+        const auto Task = Gs2::Core::Util::New<FAsyncTask<FCollectMaintenanceModelMastersTask>>(Self, TFunction<void(TArray<Gs2::Version::Model::FMaintenanceModelMasterPtr>)>(), QueryNamePrefix);
+        Task->StartSynchronousTask(); Task->EnsureCompletion();
+        if (Task->GetTask().IsError()) return Task->GetTask().Error();
+        const auto Values = Task->GetTask().Result();
+        const auto CallbackId = Self->SubscribeMaintenanceModelMasters(Callback, QueryNamePrefix);
+        Callback(*Values); *Result = MakeShared<Gs2::Core::Domain::CallbackID>(CallbackId);
+        return nullptr;
+    }
+    TSharedPtr<FAsyncTask<FNamespaceDomain::FSubscribeMaintenanceModelMastersWithInitialCallTask>> FNamespaceDomain::SubscribeMaintenanceModelMastersWithInitialCall(TFunction<void(TArray<Gs2::Version::Model::FMaintenanceModelMasterPtr>)> Callback,const TOptional<FString> NamePrefix)
+    {
+        return Gs2::Core::Util::New<FAsyncTask<FSubscribeMaintenanceModelMastersWithInitialCallTask>>(this->AsShared(), Callback, NamePrefix);
+    }
+
+    TSharedPtr<Gs2::Version::Domain::Model::FMaintenanceModelMasterDomain> FNamespaceDomain::MaintenanceModelMaster(
+        const FString MaintenanceName
+    )
+    {
+        return MakeShared<Gs2::Version::Domain::Model::FMaintenanceModelMasterDomain>(
+            Gs2,
+            Service,
+            NamespaceName,
+            MaintenanceName == TEXT("") ? TOptional<FString>() : TOptional<FString>(MaintenanceName)
         );
     }
 

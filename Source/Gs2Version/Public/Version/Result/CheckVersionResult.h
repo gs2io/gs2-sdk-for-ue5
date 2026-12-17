@@ -19,6 +19,7 @@
 #include "CoreMinimal.h"
 #include "Core/Model/ResultMetadata.h"
 #include "../Model/Status.h"
+#include "../Model/Maintenance.h"
 
 namespace Gs2::Version::Result
 {
@@ -27,6 +28,7 @@ namespace Gs2::Version::Result
         TOptional<FString> ProjectTokenValue;
         TSharedPtr<TArray<TSharedPtr<Model::FStatus>>> WarningsValue;
         TSharedPtr<TArray<TSharedPtr<Model::FStatus>>> ErrorsValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FMaintenance>>> MaintenancesValue;
         TOptional<FString> NewContextStackValue;
         TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
@@ -41,12 +43,14 @@ namespace Gs2::Version::Result
         TSharedPtr<FCheckVersionResult> WithProjectToken(const TOptional<FString> ProjectToken);
         TSharedPtr<FCheckVersionResult> WithWarnings(const TSharedPtr<TArray<TSharedPtr<Model::FStatus>>> Warnings);
         TSharedPtr<FCheckVersionResult> WithErrors(const TSharedPtr<TArray<TSharedPtr<Model::FStatus>>> Errors);
+        TSharedPtr<FCheckVersionResult> WithMaintenances(const TSharedPtr<TArray<TSharedPtr<Model::FMaintenance>>> Maintenances);
         TSharedPtr<FCheckVersionResult> WithNewContextStack(const TOptional<FString> NewContextStack);
         TSharedPtr<FCheckVersionResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TOptional<FString> GetProjectToken() const;
         TSharedPtr<TArray<TSharedPtr<Model::FStatus>>> GetWarnings() const;
         TSharedPtr<TArray<TSharedPtr<Model::FStatus>>> GetErrors() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FMaintenance>>> GetMaintenances() const;
         TOptional<FString> GetNewContextStack() const;
         TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 

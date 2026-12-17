@@ -208,6 +208,69 @@ namespace Gs2::Version
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::Rest::FDescribeMaintenanceModelMastersTask>> FGs2VersionRestClient::DescribeMaintenanceModelMasters(
+        const Request::FDescribeMaintenanceModelMastersRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FDescribeMaintenanceModelMastersTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FCreateMaintenanceModelMasterTask>> FGs2VersionRestClient::CreateMaintenanceModelMaster(
+        const Request::FCreateMaintenanceModelMasterRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FCreateMaintenanceModelMasterTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FGetMaintenanceModelMasterTask>> FGs2VersionRestClient::GetMaintenanceModelMaster(
+        const Request::FGetMaintenanceModelMasterRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FGetMaintenanceModelMasterTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FUpdateMaintenanceModelMasterTask>> FGs2VersionRestClient::UpdateMaintenanceModelMaster(
+        const Request::FUpdateMaintenanceModelMasterRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FUpdateMaintenanceModelMasterTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FDeleteMaintenanceModelMasterTask>> FGs2VersionRestClient::DeleteMaintenanceModelMaster(
+        const Request::FDeleteMaintenanceModelMasterRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FDeleteMaintenanceModelMasterTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FDescribeMaintenanceModelsTask>> FGs2VersionRestClient::DescribeMaintenanceModels(
+        const Request::FDescribeMaintenanceModelsRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FDescribeMaintenanceModelsTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FGetMaintenanceModelTask>> FGs2VersionRestClient::GetMaintenanceModel(
+        const Request::FGetMaintenanceModelRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FGetMaintenanceModelTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::Rest::FDescribeAcceptVersionsTask>> FGs2VersionRestClient::DescribeAcceptVersions(
         const Request::FDescribeAcceptVersionsRequestPtr Request) const
     {

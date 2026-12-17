@@ -784,15 +784,6 @@ namespace Gs2::Inventory::Domain
                         TimeOffset, ResultModel->GetItems()
                     );
                 }
-                Gs2->Cache->SetListCached(
-                    Gs2::Inventory::Model::FItemSet::TypeName,
-                    Gs2::Inventory::Model::Cache::FItemSetCache::CreateCacheParentKey(
-                        RequestModel->GetNamespaceName(),
-                        RequestModel->GetUserId(),
-                        RequestModel->GetInventoryName(),
-                        TimeOffset
-                    )
-                );
 
             if (ResultModel->GetInventory() != nullptr)
             {
@@ -1464,15 +1455,6 @@ namespace Gs2::Inventory::Domain
                         TimeOffset, ResultModel->GetItems()
                     );
                 }
-                Gs2->Cache->SetListCached(
-                    Gs2::Inventory::Model::FItemSet::TypeName,
-                    Gs2::Inventory::Model::Cache::FItemSetCache::CreateCacheParentKey(
-                        RequestModel->GetNamespaceName(),
-                        RequestModel->GetUserId(),
-                        RequestModel->GetInventoryName(),
-                        TimeOffset
-                    )
-                );
 
             if (ResultModel->GetInventory() != nullptr)
             {
@@ -1971,15 +1953,6 @@ namespace Gs2::Inventory::Domain
                         TimeOffset, ResultModel->GetItems()
                     );
                 }
-                Gs2->Cache->SetListCached(
-                    Gs2::Inventory::Model::FItemSet::TypeName,
-                    Gs2::Inventory::Model::Cache::FItemSetCache::CreateCacheParentKey(
-                        RequestModel->GetNamespaceName(),
-                        RequestModel->GetUserId(),
-                        RequestModel->GetInventoryName(),
-                        TimeOffset
-                    )
-                );
 
             if (ResultModel->GetInventory() != nullptr)
             {
