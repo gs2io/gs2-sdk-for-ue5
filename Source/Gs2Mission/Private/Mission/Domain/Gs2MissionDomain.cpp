@@ -699,7 +699,8 @@ namespace Gs2::Mission::Domain
                     (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
                     RequestModel->GetCounterName(),
                     TimeOffset,
-                    ResultModel->GetItem()
+                    ResultModel->GetItem(),
+                    true // bKeepCompletes
                 );
                     }
                 if (ResultModel.IsValid() && ResultModel->GetChangedCompletes().IsValid())
@@ -746,7 +747,8 @@ namespace Gs2::Mission::Domain
                     (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
                     RequestModel->GetCounterName(),
                     TimeOffset,
-                    ResultModel->GetItem()
+                    ResultModel->GetItem(),
+                    true // bKeepCompletes
                 );
                     }
                 if (ResultModel.IsValid() && ResultModel->GetChangedCompletes().IsValid())
@@ -990,7 +992,8 @@ namespace Gs2::Mission::Domain
                     (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
                     RequestModel->GetCounterName(),
                     TimeOffset,
-                    ResultModel->GetItem()
+                    ResultModel->GetItem(),
+                    true // bKeepCompletes
                 );
                     }
                 if (ResultModel.IsValid() && ResultModel->GetChangedCompletes().IsValid())
@@ -1215,7 +1218,8 @@ namespace Gs2::Mission::Domain
                     (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
                     RequestModel->GetCounterName(),
                     TimeOffset,
-                    ResultModel->GetItem()
+                    ResultModel->GetItem(),
+                    true // bKeepCompletes
                 );
                     }
                 if (ResultModel.IsValid() && ResultModel->GetChangedCompletes().IsValid())
@@ -1270,7 +1274,8 @@ namespace Gs2::Mission::Domain
                     (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
                     RequestModel->GetCounterName(),
                     TimeOffset,
-                    ResultModel->GetItem()
+                    ResultModel->GetItem(),
+                    true // bKeepCompletes
                 );
                     }
                 if (ResultModel.IsValid() && ResultModel->GetChangedCompletes().IsValid())
@@ -1301,12 +1306,21 @@ namespace Gs2::Mission::Domain
                 return;
             }
             const auto Notification = Gs2::Mission::Model::FCompleteNotification::FromJson(PayloadJson);
-            Gs2::Mission::Model::Cache::FCompleteCache::Delete(
-                Gs2->Cache,
-                Notification->GetNamespaceName(),
-                Notification->GetUserId(),
-                Notification->GetGroupName(),
-                TOptional<int32>()
+            using Gs2::Mission::Model::FComplete;
+            using Gs2::Mission::Model::Cache::FCompleteCache;
+            Gs2->Cache->DeleteUnless(
+                FComplete::TypeName,
+                FCompleteCache::CreateCacheParentKey(Notification->GetNamespaceName(), Notification->GetUserId()),
+                FCompleteCache::CreateCacheKey(Notification->GetGroupName()),
+                [TaskName = Notification->GetTaskName()](const FGs2ObjectPtr& Object)
+                {
+                    const auto Complete = StaticCastSharedPtr<FComplete>(Object);
+                    const auto Tasks = Complete->GetCompletedMissionTaskNames();
+                    const auto ResetAt = Complete->GetNextResetAt();
+                    return TaskName.IsSet() && !TaskName->IsEmpty() && Tasks.IsValid() &&
+                        (!ResetAt.IsSet() || *ResetAt > FDateTime::UtcNow().ToUnixTimestampDecimal() * 1000.0) &&
+                        Tasks->ContainsByPredicate([&](const FString& Name) { return Name.Equals(*TaskName, ESearchCase::CaseSensitive); });
+                }
             );
             CompleteNotificationEvent.Broadcast(Notification);
         }

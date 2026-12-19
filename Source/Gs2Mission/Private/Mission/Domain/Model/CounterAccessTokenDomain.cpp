@@ -24,6 +24,8 @@
 #pragma clang diagnostic ignored "-Wshadow" // declaration shadows a field of
 #endif
 
+#include "Mission/Model/Cache/Complete.h"
+#include "Mission/Model/Cache/Counter.h"
 #include "Mission/Domain/Model/CounterAccessToken.h"
 #include "Mission/Domain/Model/Counter.h"
 #include "Mission/Domain/Model/Complete.h"
@@ -118,45 +120,24 @@ namespace Gs2::Mission::Domain::Model
         }
         const auto ResultModel = Future->GetTask().Result();
         Future->EnsureCompletion();
-        if (ResultModel->GetItem() != nullptr)
+        const auto TimeOffset = Self->AccessToken->GetTimeOffset();
+        if (ResultModel->GetItem().IsValid())
         {
-            const auto Key = Gs2::Mission::Domain::Model::FCounterDomain::CreateCacheKey(
-                ResultModel->GetItem()->GetName()
-            );
-            Self->Gs2->Cache->Put(
-                Gs2::Mission::Model::FCounter::TypeName,
-                Self->ParentKey,
-                Key,
-                ResultModel->GetItem(),
-                FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+            Gs2::Mission::Model::Cache::FCounterCache::Put(
+                Self->Gs2->Cache, Self->NamespaceName, Self->UserId(), Self->CounterName,
+                TimeOffset, ResultModel->GetItem(), true // bKeepCompletes
             );
         }
-        if (ResultModel->GetChangedCompletes() != nullptr)
+        if (ResultModel->GetChangedCompletes().IsValid())
         {
-            const auto CompleteParentKey = Gs2::Mission::Domain::Model::FUserDomain::CreateCacheParentKey(
-                Self->NamespaceName,
-                Self->UserId(),
-                "Complete"
-            );
-            for (const auto& ChangedComplete : *ResultModel->GetChangedCompletes())
+            for (const auto& Item : *ResultModel->GetChangedCompletes())
             {
-                if (ChangedComplete == nullptr) continue;
-                Self->Gs2->Cache->Put(
-                    Gs2::Mission::Model::FComplete::TypeName,
-                    CompleteParentKey,
-                    Gs2::Mission::Domain::Model::FCompleteDomain::CreateCacheKey(
-                        ChangedComplete->GetMissionGroupName()
-                    ),
-                    ChangedComplete,
-                    ChangedComplete->GetNextResetAt().IsSet() && *ChangedComplete->GetNextResetAt() != 0
-                        ? Gs2::Core::Domain::ToCacheExpiry(*ChangedComplete->GetNextResetAt())
-                        : FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                if (!Item.IsValid()) continue;
+                Gs2::Mission::Model::Cache::FCompleteCache::Put(
+                    Self->Gs2->Cache, Self->NamespaceName, Self->UserId(), Item->GetMissionGroupName(),
+                    TimeOffset, Item
                 );
             }
-            Self->Gs2->Cache->ClearListCache(
-                Gs2::Mission::Model::FComplete::TypeName,
-                CompleteParentKey
-            );
         }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
             ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,

@@ -556,11 +556,31 @@ void FCacheDatabase::Delete(
     FCacheKey Key
 )
 {
+    DeleteUnless(Kind, ParentKey, Key, {});
+}
+
+void FCacheDatabase::DeleteUnless(
+    FTypeName Kind,
+    FParentCacheKey ParentKey,
+    FCacheKey Key,
+    const TFunction<bool(const FGs2ObjectPtr&)>& Keep
+)
+{
     TArray<TFunction<void()>> ListRefetchCallbacks;
     TArray<TFunction<void()>> ListCallbacks;
     TArray<TFunction<void()>> ItemRefetchCallbacks;
     {
         FScopeLock Lock(&Mutex);
+        if (Keep)
+        {
+            const auto* Parents = Cache.Find(Kind);
+            const auto* Entries = Parents ? Parents->Find(ParentKey) : nullptr;
+            const auto* Entry = Entries ? Entries->Find(Key) : nullptr;
+            if (Entry && Entry->Value >= FDateTime::Now().ToUnixTimestamp() && Entry->Key.IsValid() && Keep(Entry->Key))
+            {
+                return;
+            }
+        }
         // 1 件だけ消すと、欠けた一覧が期限なしで残る。一覧ごと取り直させる
         if (IsListPinnedLocked(Kind, ParentKey)) ClearListCacheLocked(Kind, ParentKey, ListRefetchCallbacks);
         if (auto* Cache0 = Cache.Find(Kind))

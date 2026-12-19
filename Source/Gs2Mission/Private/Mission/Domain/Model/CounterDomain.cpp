@@ -146,7 +146,8 @@ namespace Gs2::Mission::Domain::Model
             (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
             Request->GetCounterName(),
             TOptional<int32>(),
-            ResultModel->GetItem()
+            ResultModel->GetItem(),
+            true // bKeepCompletes
         );
             }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
@@ -230,7 +231,8 @@ namespace Gs2::Mission::Domain::Model
             (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
             Request->GetCounterName(),
             TOptional<int32>(),
-            ResultModel->GetItem()
+            ResultModel->GetItem(),
+            true // bKeepCompletes
         );
             }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
@@ -314,7 +316,8 @@ namespace Gs2::Mission::Domain::Model
             (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
             Request->GetCounterName(),
             TOptional<int32>(),
-            ResultModel->GetItem()
+            ResultModel->GetItem(),
+            true // bKeepCompletes
         );
             }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(

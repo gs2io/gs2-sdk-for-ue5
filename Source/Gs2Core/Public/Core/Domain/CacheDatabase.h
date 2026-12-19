@@ -260,6 +260,14 @@ namespace Gs2::Core::Domain
             FCacheKey Key
         );
 
+        // Keep runs under the cache mutex and must not access the cache.
+        void DeleteUnless(
+            FTypeName Kind,
+            FParentCacheKey ParentKey,
+            FCacheKey Key,
+            const TFunction<bool(const FGs2ObjectPtr&)>& Keep
+        );
+
         bool TryGet(
             FTypeName Kind,
             FParentCacheKey ParentKey,
