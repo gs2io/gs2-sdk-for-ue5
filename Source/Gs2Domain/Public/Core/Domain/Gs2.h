@@ -137,6 +137,11 @@ namespace Gs2::Gateway::Domain
     typedef TSharedPtr<FGs2GatewayDomain> FGs2GatewayDomainPtr;
 }
 
+namespace Gs2::GlobalCounter::Domain
+{
+    class FGs2GlobalCounterDomain;
+    typedef TSharedPtr<FGs2GlobalCounterDomain> FGs2GlobalCounterDomainPtr;
+}
 namespace Gs2::Grade::Domain
 {
     class FGs2GradeDomain;
@@ -403,6 +408,7 @@ namespace Gs2::Core::Domain
         Gs2::Freeze::Domain::FGs2FreezeDomainPtr Freeze;
         Gs2::Guard::Domain::FGs2GuardDomainPtr Guard;
         Gs2::Gateway::Domain::FGs2GatewayDomainPtr Gateway;
+        Gs2::GlobalCounter::Domain::FGs2GlobalCounterDomainPtr GlobalCounter;
         Gs2::Grade::Domain::FGs2GradeDomainPtr Grade;
         Gs2::Guild::Domain::FGs2GuildDomainPtr Guild;
         Gs2::Identifier::Domain::FGs2IdentifierDomainPtr Identifier;

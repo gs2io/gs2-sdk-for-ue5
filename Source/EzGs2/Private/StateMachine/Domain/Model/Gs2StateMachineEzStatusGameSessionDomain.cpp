@@ -19,6 +19,25 @@
 namespace Gs2::UE5::StateMachine::Domain::Model
 {
 
+    TSharedPtr<TArray<TSharedPtr<Gs2::UE5::StateMachine::Model::FEzAcquireAction>>> FEzStatusGameSessionDomain::RevertAcquireActions() const
+    {
+        if (!Domain->RevertAcquireActions.IsValid())
+        {
+            return nullptr;
+        }
+        return [&]{
+            auto Result = MakeShared<TArray<TSharedPtr<Gs2::UE5::StateMachine::Model::FEzAcquireAction>>>();
+            for (auto Value : *Domain->RevertAcquireActions) {
+                Result->Add(
+                    Gs2::UE5::StateMachine::Model::FEzAcquireAction::FromModel(
+                        Value
+                    )
+                );
+            }
+            return Result;
+        }();
+    }
+
     TOptional<FString> FEzStatusGameSessionDomain::NamespaceName() const
     {
         return Domain->NamespaceName;

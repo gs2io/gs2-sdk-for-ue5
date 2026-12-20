@@ -78,10 +78,16 @@
 #include "Task/WebSocket/DeleteStatusTask.h"
 #include "Request/DeleteStatusByUserIdRequest.h"
 #include "Task/WebSocket/DeleteStatusByUserIdTask.h"
+#include "Request/RestoreStatusByUserIdRequest.h"
+#include "Task/WebSocket/RestoreStatusByUserIdTask.h"
 #include "Request/ExitStateMachineRequest.h"
 #include "Task/WebSocket/ExitStateMachineTask.h"
 #include "Request/ExitStateMachineByUserIdRequest.h"
 #include "Task/WebSocket/ExitStateMachineByUserIdTask.h"
+#include "Request/RestoreStatusByStampSheetRequest.h"
+#include "Task/WebSocket/RestoreStatusByStampSheetTask.h"
+#include "Request/DeleteStatusByStampTaskRequest.h"
+#include "Task/WebSocket/DeleteStatusByStampTaskTask.h"
 
 namespace Gs2::StateMachine
 {
@@ -214,12 +220,24 @@ namespace Gs2::StateMachine
             const Request::FDeleteStatusByUserIdRequestPtr Request
         ) const;
 
+        TSharedPtr<FAsyncTask<Task::WebSocket::FRestoreStatusByUserIdTask>> RestoreStatusByUserId(
+            const Request::FRestoreStatusByUserIdRequestPtr Request
+        ) const;
+
         TSharedPtr<FAsyncTask<Task::WebSocket::FExitStateMachineTask>> ExitStateMachine(
             const Request::FExitStateMachineRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FExitStateMachineByUserIdTask>> ExitStateMachineByUserId(
             const Request::FExitStateMachineByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FRestoreStatusByStampSheetTask>> RestoreStatusByStampSheet(
+            const Request::FRestoreStatusByStampSheetRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteStatusByStampTaskTask>> DeleteStatusByStampTask(
+            const Request::FDeleteStatusByStampTaskRequestPtr Request
         ) const;
     };
     typedef TSharedPtr<FGs2StateMachineWebSocketClient, ESPMode::ThreadSafe> FGs2StateMachineWebSocketClientPtr;

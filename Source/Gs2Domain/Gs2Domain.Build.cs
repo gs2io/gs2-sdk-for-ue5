@@ -35,6 +35,7 @@ public class Gs2Domain : ModuleRules
 			"Gs2Formation",
 			"Gs2Friend",
 			"Gs2Gateway",
+			"Gs2GlobalCounter",
 			"Gs2Grade",
 			"Gs2Guild",
 			"Gs2Identifier",

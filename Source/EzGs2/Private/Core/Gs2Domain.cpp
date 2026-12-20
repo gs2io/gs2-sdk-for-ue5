@@ -31,6 +31,7 @@
 #include "Formation/Domain/EzGs2Formation.h"
 #include "Friend/Domain/EzGs2Friend.h"
 #include "Gateway/Domain/EzGs2Gateway.h"
+#include "GlobalCounter/Domain/EzGs2GlobalCounter.h"
 #include "Grade/Domain/EzGs2Grade.h"
 #include "Guild/Domain/EzGs2Guild.h"
 #include "Idle/Domain/EzGs2Idle.h"
@@ -78,6 +79,7 @@ namespace Gs2::UE5::Core::Domain
         Formation = MakeShared<Gs2::UE5::Formation::Domain::FEzGs2Formation>(Super->Formation, Connection);
         Friend = MakeShared<Gs2::UE5::Friend::Domain::FEzGs2Friend>(Super->Friend, Connection);
         Gateway = MakeShared<Gs2::UE5::Gateway::Domain::FEzGs2Gateway>(Super->Gateway, Connection);
+        GlobalCounter = MakeShared<Gs2::UE5::GlobalCounter::Domain::FEzGs2GlobalCounter>(Super->GlobalCounter, Connection);
         Grade = MakeShared<Gs2::UE5::Grade::Domain::FEzGs2Grade>(Super->Grade, Connection);
         Guild = MakeShared<Gs2::UE5::Guild::Domain::FEzGs2Guild>(Super->Guild, Connection);
         Inbox = MakeShared<Gs2::UE5::Inbox::Domain::FEzGs2Inbox>(Super->Inbox, Connection);
@@ -142,6 +144,7 @@ namespace Gs2::UE5::Core::Domain
         Formation(From.Formation),
         Friend(From.Friend),
         Gateway(From.Gateway),
+        GlobalCounter(From.GlobalCounter),
         Grade(From.Grade),
         Guild(From.Guild),
         Idle(From.Idle),

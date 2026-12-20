@@ -24,6 +24,7 @@
 
 #include "StateMachine/Domain/SpeculativeExecutor/Acquire/AcquireActionSpeculativeExecutorIndex.h"
 #include "StateMachine/Domain/SpeculativeExecutor/Acquire/StartStateMachineByUserIdSpeculativeExecutor.h"
+#include "StateMachine/Domain/SpeculativeExecutor/Acquire/RestoreStatusByUserIdSpeculativeExecutor.h"
 
 #include "Core/Domain/Gs2.h"
 #include "Core/Domain/SpeculativeExecutor/PreparedSpeculativeCommit.h"
@@ -75,6 +76,28 @@ namespace Gs2::StateMachine::Domain::SpeculativeExecutor
             auto Request = Request::FStartStateMachineByUserIdRequest::FromJson(RequestModelJson);
             Request = FStartStateMachineByUserIdSpeculativeExecutor::Rate(Request, Rate);
             auto Future = FStartStateMachineByUserIdSpeculativeExecutor::Execute(
+                Domain,
+                Service,
+                AccessToken,
+                Request
+            );
+            Future->StartSynchronousTask();
+            if (Future->GetTask().IsError())
+            {
+                return Future->GetTask().Error();
+            }
+            *Result = Future->GetTask().Result();
+        }
+        if (FRestoreStatusByUserIdSpeculativeExecutor::Action() == NewAcquireAction->GetAction()) {
+            TSharedPtr<FJsonObject> RequestModelJson;
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(NewAcquireAction->GetRequest().IsSet() ? *NewAcquireAction->GetRequest() : "{}");
+                !FJsonSerializer::Deserialize(JsonReader, RequestModelJson))
+            {
+                return nullptr;
+            }
+            auto Request = Request::FRestoreStatusByUserIdRequest::FromJson(RequestModelJson);
+            Request = FRestoreStatusByUserIdSpeculativeExecutor::Rate(Request, Rate);
+            auto Future = FRestoreStatusByUserIdSpeculativeExecutor::Execute(
                 Domain,
                 Service,
                 AccessToken,

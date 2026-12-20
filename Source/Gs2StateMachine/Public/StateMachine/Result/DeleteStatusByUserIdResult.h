@@ -19,12 +19,14 @@
 #include "CoreMinimal.h"
 #include "Core/Model/ResultMetadata.h"
 #include "../Model/Status.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::StateMachine::Result
 {
     class GS2STATEMACHINE_API FDeleteStatusByUserIdResult final : public TSharedFromThis<FDeleteStatusByUserIdResult>
     {
         TSharedPtr<Model::FStatus> ItemValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActionsValue;
         TSharedPtr<Gs2::Core::Model::FResultMetadata> MetadataValue;
         
     public:
@@ -36,9 +38,11 @@ namespace Gs2::StateMachine::Result
         ~FDeleteStatusByUserIdResult() = default;
 
         TSharedPtr<FDeleteStatusByUserIdResult> WithItem(const TSharedPtr<Model::FStatus> Item);
+        TSharedPtr<FDeleteStatusByUserIdResult> WithRevertAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions);
         TSharedPtr<FDeleteStatusByUserIdResult> WithMetadata(const TSharedPtr<Gs2::Core::Model::FResultMetadata> Metadata);
 
         TSharedPtr<Model::FStatus> GetItem() const;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetRevertAcquireActions() const;
         TSharedPtr<Gs2::Core::Model::FResultMetadata> GetMetadata() const;
 
         static TSharedPtr<FDeleteStatusByUserIdResult> FromJson(const TSharedPtr<FJsonObject> Data);

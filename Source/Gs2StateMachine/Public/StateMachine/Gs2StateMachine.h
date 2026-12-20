@@ -24,6 +24,7 @@
 #include "Model/Variable.h"
 #include "Model/TransactionSetting.h"
 #include "Model/TransactionSettingV2.h"
+#include "Model/AcquireAction.h"
 #include "Model/Event.h"
 #include "Model/ChangeStateEvent.h"
 #include "Model/EmitEvent.h"
@@ -216,6 +217,12 @@
 #include "Task/Rest/DeleteStatusByUserIdTask.h"
 #include "Task/WebSocket/DeleteStatusByUserIdTask.h"
 
+// RestoreStatusByUserId
+#include "Request/RestoreStatusByUserIdRequest.h"
+#include "Result/RestoreStatusByUserIdResult.h"
+#include "Task/Rest/RestoreStatusByUserIdTask.h"
+#include "Task/WebSocket/RestoreStatusByUserIdTask.h"
+
 // ExitStateMachine
 #include "Request/ExitStateMachineRequest.h"
 #include "Result/ExitStateMachineResult.h"
@@ -227,6 +234,18 @@
 #include "Result/ExitStateMachineByUserIdResult.h"
 #include "Task/Rest/ExitStateMachineByUserIdTask.h"
 #include "Task/WebSocket/ExitStateMachineByUserIdTask.h"
+
+// RestoreStatusByStampSheet
+#include "Request/RestoreStatusByStampSheetRequest.h"
+#include "Result/RestoreStatusByStampSheetResult.h"
+#include "Task/Rest/RestoreStatusByStampSheetTask.h"
+#include "Task/WebSocket/RestoreStatusByStampSheetTask.h"
+
+// DeleteStatusByStampTask
+#include "Request/DeleteStatusByStampTaskRequest.h"
+#include "Result/DeleteStatusByStampTaskResult.h"
+#include "Task/Rest/DeleteStatusByStampTaskTask.h"
+#include "Task/WebSocket/DeleteStatusByStampTaskTask.h"
 
 // Client
 #include "Gs2StateMachineRestClient.h"

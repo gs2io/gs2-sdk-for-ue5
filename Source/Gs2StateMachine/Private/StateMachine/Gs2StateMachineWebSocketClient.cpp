@@ -289,6 +289,15 @@ namespace Gs2::StateMachine
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::WebSocket::FRestoreStatusByUserIdTask>> FGs2StateMachineWebSocketClient::RestoreStatusByUserId(
+        const Request::FRestoreStatusByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FRestoreStatusByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::WebSocket::FExitStateMachineTask>> FGs2StateMachineWebSocketClient::ExitStateMachine(
         const Request::FExitStateMachineRequestPtr Request) const
     {
@@ -302,6 +311,24 @@ namespace Gs2::StateMachine
         const Request::FExitStateMachineByUserIdRequestPtr Request) const
     {
         return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FExitStateMachineByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FRestoreStatusByStampSheetTask>> FGs2StateMachineWebSocketClient::RestoreStatusByStampSheet(
+        const Request::FRestoreStatusByStampSheetRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FRestoreStatusByStampSheetTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteStatusByStampTaskTask>> FGs2StateMachineWebSocketClient::DeleteStatusByStampTask(
+        const Request::FDeleteStatusByStampTaskRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FDeleteStatusByStampTaskTask>>(
             Session,
             Request
         );

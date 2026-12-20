@@ -55,6 +55,11 @@ namespace Gs2::StateMachine::Domain::Model
         const Gs2::StateMachine::FGs2StateMachineRestClientPtr Client;
 
         public:
+        TSharedPtr<TArray<TSharedPtr<Gs2::StateMachine::Model::FAcquireAction>>> RevertAcquireActions;
+        TSharedPtr<TArray<TSharedPtr<Gs2::StateMachine::Model::FAcquireAction>>> GetRevertAcquireActions() const
+        {
+            return RevertAcquireActions;
+        }
         TOptional<FString> NamespaceName;
         Gs2::Auth::Model::FAccessTokenPtr AccessToken;
         TOptional<FString> UserId() const { return AccessToken->GetUserId(); }

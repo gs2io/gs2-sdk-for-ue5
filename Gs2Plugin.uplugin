@@ -1,7 +1,7 @@
 {
 	"FileVersion": 3,
 	"Version": 1,
-	"VersionName": "2026.12.26",
+	"VersionName": "2026.12.27",
 	"FriendlyName": "GS2 Plugin",
 	"Description": "Plugin for Game Server Services",
 	"Category": "Online Service",
@@ -103,6 +103,11 @@
 		},
 		{
 			"Name": "Gs2Gateway",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "Gs2GlobalCounter",
 			"Type": "Runtime",
 			"LoadingPhase": "Default"
 		},

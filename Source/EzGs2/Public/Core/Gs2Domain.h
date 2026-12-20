@@ -125,6 +125,11 @@ namespace Gs2::UE5::Gateway::Domain
     typedef TSharedPtr<FEzGs2Gateway> FEzGs2GatewayPtr;
 }
 
+namespace Gs2::UE5::GlobalCounter::Domain
+{
+    class FEzGs2GlobalCounter;
+    typedef TSharedPtr<FEzGs2GlobalCounter> FEzGs2GlobalCounterPtr;
+}
 namespace Gs2::UE5::Grade::Domain
 {
     class FEzGs2Grade;
@@ -315,6 +320,7 @@ namespace Gs2::UE5::Core::Domain
         Gs2::UE5::Formation::Domain::FEzGs2FormationPtr Formation;
         Gs2::UE5::Friend::Domain::FEzGs2FriendPtr Friend;
         Gs2::UE5::Gateway::Domain::FEzGs2GatewayPtr Gateway;
+        Gs2::UE5::GlobalCounter::Domain::FEzGs2GlobalCounterPtr GlobalCounter;
         Gs2::UE5::Grade::Domain::FEzGs2GradePtr Grade;
         Gs2::UE5::Guild::Domain::FEzGs2GuildPtr Guild;
         Gs2::UE5::Idle::Domain::FEzGs2IdlePtr Idle;

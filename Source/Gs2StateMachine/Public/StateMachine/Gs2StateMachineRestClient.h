@@ -78,10 +78,16 @@
 #include "Task/Rest/DeleteStatusTask.h"
 #include "Request/DeleteStatusByUserIdRequest.h"
 #include "Task/Rest/DeleteStatusByUserIdTask.h"
+#include "Request/RestoreStatusByUserIdRequest.h"
+#include "Task/Rest/RestoreStatusByUserIdTask.h"
 #include "Request/ExitStateMachineRequest.h"
 #include "Task/Rest/ExitStateMachineTask.h"
 #include "Request/ExitStateMachineByUserIdRequest.h"
 #include "Task/Rest/ExitStateMachineByUserIdTask.h"
+#include "Request/RestoreStatusByStampSheetRequest.h"
+#include "Task/Rest/RestoreStatusByStampSheetTask.h"
+#include "Request/DeleteStatusByStampTaskRequest.h"
+#include "Task/Rest/DeleteStatusByStampTaskTask.h"
 
 namespace Gs2::StateMachine
 {
@@ -214,12 +220,24 @@ namespace Gs2::StateMachine
             const Request::FDeleteStatusByUserIdRequestPtr Request
         ) const;
 
+        TSharedPtr<FAsyncTask<Task::Rest::FRestoreStatusByUserIdTask>> RestoreStatusByUserId(
+            const Request::FRestoreStatusByUserIdRequestPtr Request
+        ) const;
+
         TSharedPtr<FAsyncTask<Task::Rest::FExitStateMachineTask>> ExitStateMachine(
             const Request::FExitStateMachineRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::Rest::FExitStateMachineByUserIdTask>> ExitStateMachineByUserId(
             const Request::FExitStateMachineByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FRestoreStatusByStampSheetTask>> RestoreStatusByStampSheet(
+            const Request::FRestoreStatusByStampSheetRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FDeleteStatusByStampTaskTask>> DeleteStatusByStampTask(
+            const Request::FDeleteStatusByStampTaskRequestPtr Request
         ) const;
     };
     typedef TSharedPtr<FGs2StateMachineRestClient, ESPMode::ThreadSafe> FGs2StateMachineRestClientPtr;

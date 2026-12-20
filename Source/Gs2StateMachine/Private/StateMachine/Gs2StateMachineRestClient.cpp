@@ -289,6 +289,15 @@ namespace Gs2::StateMachine
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::Rest::FRestoreStatusByUserIdTask>> FGs2StateMachineRestClient::RestoreStatusByUserId(
+        const Request::FRestoreStatusByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FRestoreStatusByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::Rest::FExitStateMachineTask>> FGs2StateMachineRestClient::ExitStateMachine(
         const Request::FExitStateMachineRequestPtr Request) const
     {
@@ -302,6 +311,24 @@ namespace Gs2::StateMachine
         const Request::FExitStateMachineByUserIdRequestPtr Request) const
     {
         return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FExitStateMachineByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FRestoreStatusByStampSheetTask>> FGs2StateMachineRestClient::RestoreStatusByStampSheet(
+        const Request::FRestoreStatusByStampSheetRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FRestoreStatusByStampSheetTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FDeleteStatusByStampTaskTask>> FGs2StateMachineRestClient::DeleteStatusByStampTask(
+        const Request::FDeleteStatusByStampTaskRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FDeleteStatusByStampTaskTask>>(
             Session,
             Request
         );

@@ -20,6 +20,7 @@ namespace Gs2::StateMachine::Result
 {
     FDeleteStatusResult::FDeleteStatusResult():
         ItemValue(nullptr),
+        RevertAcquireActionsValue(nullptr),
         MetadataValue(nullptr)
     {
     }
@@ -28,6 +29,7 @@ namespace Gs2::StateMachine::Result
         const FDeleteStatusResult& From
     ):
         ItemValue(From.ItemValue),
+        RevertAcquireActionsValue(From.RevertAcquireActionsValue),
         MetadataValue(From.MetadataValue)
     {
     }
@@ -37,6 +39,14 @@ namespace Gs2::StateMachine::Result
     )
     {
         this->ItemValue = Item;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FDeleteStatusResult> FDeleteStatusResult::WithRevertAcquireActions(
+        const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RevertAcquireActions
+    )
+    {
+        this->RevertAcquireActionsValue = RevertAcquireActions;
         return SharedThis(this);
     }
 
@@ -55,6 +65,15 @@ namespace Gs2::StateMachine::Result
             return nullptr;
         }
         return ItemValue;
+    }
+
+    TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> FDeleteStatusResult::GetRevertAcquireActions() const
+    {
+        if (!RevertAcquireActionsValue.IsValid())
+        {
+            return nullptr;
+        }
+        return RevertAcquireActionsValue;
     }
 
     TSharedPtr<Gs2::Core::Model::FResultMetadata> FDeleteStatusResult::GetMetadata() const
@@ -76,6 +95,19 @@ namespace Gs2::StateMachine::Result
                     }
                     return Model::FStatus::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("item")));
                  }() : nullptr)
+            ->WithRevertAcquireActions(Data->HasField(ANSI_TO_TCHAR("revertAcquireActions")) ? [Data]() -> TSharedPtr<TArray<Model::FAcquireActionPtr>>
+                 {
+                    if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("revertAcquireActions")))
+                    {
+                        return nullptr;
+                    }
+                    auto v = MakeShared<TArray<Model::FAcquireActionPtr>>();
+                    for (auto JsonObjectValue : Data->GetArrayField(ANSI_TO_TCHAR("revertAcquireActions")))
+                    {
+                        v->Add(Model::FAcquireAction::FromJson(JsonObjectValue->AsObject()));
+                    }
+                    return v;
+                 }() : nullptr)
             ->WithMetadata(Data->HasTypedField<EJson::Object>(ANSI_TO_TCHAR("metadata"))
                 ? Gs2::Core::Model::FResultMetadata::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("metadata")))
                 : nullptr);
@@ -87,6 +119,15 @@ namespace Gs2::StateMachine::Result
         if (ItemValue != nullptr && ItemValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("item"), ItemValue->ToJson());
+        }
+        if (RevertAcquireActionsValue != nullptr && RevertAcquireActionsValue.IsValid())
+        {
+            TArray<TSharedPtr<FJsonValue>> v;
+            for (auto JsonObjectValue : *RevertAcquireActionsValue)
+            {
+                v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+            }
+            JsonRootObject->SetArrayField(TEXT("revertAcquireActions"), v);
         }
         if (MetadataValue.IsValid())
         {

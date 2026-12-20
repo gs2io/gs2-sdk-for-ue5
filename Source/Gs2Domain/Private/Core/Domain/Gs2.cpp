@@ -40,6 +40,7 @@
 #include "Friend/Domain/Gs2Friend.h"
 #include "Freeze/Domain/Gs2Freeze.h"
 #include "Gateway/Domain/Gs2Gateway.h"
+#include "GlobalCounter/Domain/Gs2GlobalCounter.h"
 #include "Grade/Domain/Gs2Grade.h"
 #include "Guard/Domain/Gs2Guard.h"
 #include "Guild/Domain/Gs2Guild.h"
@@ -96,7 +97,7 @@ namespace Gs2::Core::Domain
 
         const FString ActionName = ScriptName.Mid(Prefix.Len());
         static const TCHAR* MultiWordServices[] = {
-            TEXT("state_machine"), TEXT("season_rating"), TEXT("login_reward"),
+            TEXT("state_machine"), TEXT("global_counter"), TEXT("season_rating"), TEXT("login_reward"),
             TEXT("skill_tree"), TEXT("serial_key"), TEXT("mega_field"),
             TEXT("job_queue"), TEXT("ad_reward")
         };
@@ -193,6 +194,7 @@ namespace Gs2::Core::Domain
         Freeze(nullptr),
         Guard(nullptr),
         Gateway(nullptr),
+        GlobalCounter(nullptr),
         Grade(nullptr),
         Guild(nullptr),
         Identifier(nullptr),
@@ -306,6 +308,10 @@ namespace Gs2::Core::Domain
                     if (Service == "Gs2Gateway")
                     {
                         Gateway->HandleNotification(Method, *Message->GetPayload());
+                    }
+                    if (Service == "Gs2GlobalCounter")
+                    {
+                        GlobalCounter->HandleNotification(Method, *Message->GetPayload());
                     }
                     if (Service == "Gs2Grade")
                     {
@@ -477,6 +483,7 @@ namespace Gs2::Core::Domain
         Freeze(From.Freeze),
         Guard(From.Guard),
         Gateway(From.Gateway),
+        GlobalCounter(From.GlobalCounter),
         Grade(From.Grade),
         Guild(From.Guild),
         Identifier(From.Identifier),
@@ -561,6 +568,7 @@ namespace Gs2::Core::Domain
         Freeze = MakeShared<Freeze::Domain::FGs2FreezeDomain>(SharedThis(this));
         Guard = MakeShared<Guard::Domain::FGs2GuardDomain>(SharedThis(this));
         Gateway = MakeShared<Gateway::Domain::FGs2GatewayDomain>(SharedThis(this));
+        GlobalCounter = MakeShared<GlobalCounter::Domain::FGs2GlobalCounterDomain>(SharedThis(this));
         Grade = MakeShared<Grade::Domain::FGs2GradeDomain>(SharedThis(this));
         Guild = MakeShared<Guild::Domain::FGs2GuildDomain>(SharedThis(this));
         Identifier = MakeShared<Identifier::Domain::FGs2IdentifierDomain>(SharedThis(this));
@@ -646,6 +654,7 @@ namespace Gs2::Core::Domain
         Formation->OnIssueTransaction.AddLambda(IssueTransactionAction);
         Friend->OnIssueTransaction.AddLambda(IssueTransactionAction);
         Gateway->OnIssueTransaction.AddLambda(IssueTransactionAction);
+        GlobalCounter->OnIssueTransaction.AddLambda(IssueTransactionAction);
         Grade->OnIssueTransaction.AddLambda(IssueTransactionAction);
         Guild->OnIssueTransaction.AddLambda(IssueTransactionAction);
         Identifier->OnIssueTransaction.AddLambda(IssueTransactionAction);
@@ -758,6 +767,10 @@ namespace Gs2::Core::Domain
             if (Service == "Gs2Gateway")
             {
                 Gateway->UpdateCacheFromStampSheet(Method, Request, Result, TimeOffset);
+            }
+            if (Service == "Gs2GlobalCounter")
+            {
+                GlobalCounter->UpdateCacheFromStampSheet(Method, Request, Result, TimeOffset);
             }
             if (Service == "Gs2Grade")
             {
@@ -967,6 +980,10 @@ namespace Gs2::Core::Domain
             if (Service == "Gs2Gateway")
             {
                 Gateway->UpdateCacheFromStampTask(Method, Request, Result, TimeOffset);
+            }
+            if (Service == "Gs2GlobalCounter")
+            {
+                GlobalCounter->UpdateCacheFromStampTask(Method, Request, Result, TimeOffset);
             }
             if (Service == "Gs2Grade")
             {
@@ -1201,6 +1218,10 @@ namespace Gs2::Core::Domain
             if (Service == "gateway")
             {
                 Gateway->UpdateCacheFromJobResult(Method, Job, Result, TimeOffset);
+            }
+            if (Service == "global_counter")
+            {
+                GlobalCounter->UpdateCacheFromJobResult(Method, Job, Result, TimeOffset);
             }
             if (Service == "grade")
             {
@@ -1507,6 +1528,7 @@ namespace Gs2::Core::Domain
         if (Service == "exchange") return Exchange->ReplaceMasterData(NamespaceName, Entries);
         if (Service == "experience") return Experience->ReplaceMasterData(NamespaceName, Entries);
         if (Service == "formation") return Formation->ReplaceMasterData(NamespaceName, Entries);
+        if (Service == "global_counter") return GlobalCounter->ReplaceMasterData(NamespaceName, Entries);
         if (Service == "grade") return Grade->ReplaceMasterData(NamespaceName, Entries);
         if (Service == "guild") return Guild->ReplaceMasterData(NamespaceName, Entries);
         if (Service == "idle") return Idle->ReplaceMasterData(NamespaceName, Entries);
@@ -1609,6 +1631,10 @@ namespace Gs2::Core::Domain
         if (Service == "gateway")
         {
             return Gateway->PutUserData(NamespaceName, UserId, TimeOffset, Kind, Payload);
+        }
+        if (Service == "global_counter")
+        {
+            return GlobalCounter->PutUserData(NamespaceName, UserId, TimeOffset, Kind, Payload);
         }
         if (Service == "grade")
         {
@@ -1824,6 +1850,10 @@ namespace Gs2::Core::Domain
         if (Service == "gateway")
         {
             return Gateway->SetListCached(TimeOffset, Kind, ParentKey);
+        }
+        if (Service == "global_counter")
+        {
+            return GlobalCounter->SetListCached(TimeOffset, Kind, ParentKey);
         }
         if (Service == "grade")
         {
