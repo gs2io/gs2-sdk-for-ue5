@@ -12,6 +12,7 @@
  * on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
  * express or implied. See the License for the specific language governing
  * permissions and limitations under the License.
+ * deny overwrite
  */
 
 #include "GlobalCounter/Action/Gs2GlobalCounterActionGetCounters.h"
@@ -27,6 +28,7 @@ UGs2GlobalCounterGetCountersAsyncFunction::UGs2GlobalCounterGetCountersAsyncFunc
 UGs2GlobalCounterGetCountersAsyncFunction* UGs2GlobalCounterGetCountersAsyncFunction::GetCounters(
     UObject* WorldContextObject,
     FGs2GlobalCounterNamespace Namespace,
+    FString CounterName, /* diff +++ */
     TArray<FString> TargetIds
 )
 {
@@ -37,6 +39,7 @@ UGs2GlobalCounterGetCountersAsyncFunction* UGs2GlobalCounterGetCountersAsyncFunc
         return Action;
     }
     Action->Namespace = Namespace;
+    Action->CounterName = CounterName; /* diff +++ */
     Action->TargetIds = TargetIds;
     return Action;
 }
@@ -49,6 +52,7 @@ void UGs2GlobalCounterGetCountersAsyncFunction::Activate()
     }
 
     auto Future = Namespace.Value->GetCounters(
+        CounterName, /* diff +++ */
         TargetIds
     );
     Future->GetTask().OnSuccessDelegate().BindLambda([&](auto Result)

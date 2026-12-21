@@ -26,6 +26,7 @@
 #include "StateMachine/Model/Gs2StateMachineEzEvent.h"
 #include "StateMachine/Model/Gs2StateMachineEzRandomStatus.h"
 #include "StateMachine/Model/Gs2StateMachineEzRandomUsed.h"
+#include "StateMachine/Model/Gs2StateMachineEzAcquireAction.h"
 #include "StateMachine/Model/Gs2StateMachineEzVerifyActionResult.h"
 #include "StateMachine/Model/Gs2StateMachineEzConsumeActionResult.h"
 #include "StateMachine/Model/Gs2StateMachineEzAcquireActionResult.h"

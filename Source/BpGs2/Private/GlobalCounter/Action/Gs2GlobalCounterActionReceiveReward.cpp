@@ -12,6 +12,7 @@
  * on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
  * express or implied. See the License for the specific language governing
  * permissions and limitations under the License.
+ * deny overwrite
  */
 
 #include "GlobalCounter/Action/Gs2GlobalCounterActionReceiveReward.h"
@@ -27,7 +28,9 @@ UGs2GlobalCounterReceiveRewardAsyncFunction::UGs2GlobalCounterReceiveRewardAsync
 UGs2GlobalCounterReceiveRewardAsyncFunction* UGs2GlobalCounterReceiveRewardAsyncFunction::ReceiveReward(
     UObject* WorldContextObject,
     FGs2GlobalCounterOwnUser User,
+    FString CounterName, /* diff +++ */
     int64 Threshold,
+    FString TargetId, /* diff +++ */
     TArray<FGs2GlobalCounterConfig> Config
 )
 {
@@ -38,7 +41,9 @@ UGs2GlobalCounterReceiveRewardAsyncFunction* UGs2GlobalCounterReceiveRewardAsync
         return Action;
     }
     Action->User = User;
+    Action->CounterName = CounterName; /* diff +++ */
     Action->Threshold = Threshold;
+    Action->TargetId = TargetId; /* diff +++ */
     Action->Config = Config;
     return Action;
 }
@@ -51,7 +56,9 @@ void UGs2GlobalCounterReceiveRewardAsyncFunction::Activate()
     }
 
     auto Future = User.Value->ReceiveReward(
+        CounterName, /* diff +++ */
         Threshold,
+        TargetId.IsEmpty() ? TOptional<FString>() : TOptional<FString>(TargetId), /* diff +++ */
         [&]
         {
             TArray<Gs2::UE5::GlobalCounter::Model::FEzConfigPtr> r;

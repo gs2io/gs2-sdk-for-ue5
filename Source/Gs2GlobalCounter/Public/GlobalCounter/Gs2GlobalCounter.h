@@ -31,6 +31,10 @@
 #include "Model/CounterReward.h"
 #include "Model/AcquireAction.h"
 #include "Model/Config.h"
+#include "Model/VerifyActionResult.h"
+#include "Model/ConsumeActionResult.h"
+#include "Model/AcquireActionResult.h"
+#include "Model/TransactionResult.h"
 
 // DescribeNamespaces
 #include "Request/DescribeNamespacesRequest.h"

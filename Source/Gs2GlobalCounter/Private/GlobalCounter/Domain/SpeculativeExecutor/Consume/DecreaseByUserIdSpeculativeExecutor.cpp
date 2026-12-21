@@ -12,6 +12,7 @@
  * on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
  * express or implied. See the License for the specific language governing
  * permissions and limitations under the License.
+ * deny overwrite
  */
 
 #if defined(_MSC_VER)
@@ -77,6 +78,7 @@ namespace Gs2::GlobalCounter::Domain::SpeculativeExecutor
         TSharedPtr<TSharedPtr<Gs2::Core::Domain::SpeculativeExecutor::FPreparedSpeculativeCommit>> Result
     )
     {
+/* diff --- start
         const auto Future = Domain->GlobalCounter->Namespace(
                 Request->GetNamespaceName().IsSet() ? *Request->GetNamespaceName() : FString("")
             )->AccessToken(
@@ -125,6 +127,15 @@ namespace Gs2::GlobalCounter::Domain::SpeculativeExecutor
             );
             return nullptr;
         }));
+ diff --- end */
+/* diff +++ start */
+        // The contribution is keyed by the current season, which the request does not carry
+        // (the server decides it), so there is nothing for this player to prepare in the cache.
+        *Result = Gs2::Core::Domain::SpeculativeExecutor::FPreparedSpeculativeCommit::WrapLegacy(MakeShared<TFunction<void()>>([]()
+        {
+            return nullptr;
+        }));
+/* diff +++ end */
         return nullptr;
     }
 

@@ -12,6 +12,7 @@
  * on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
  * express or implied. See the License for the specific language governing
  * permissions and limitations under the License.
+ * deny overwrite
  */
 
 #pragma once
@@ -36,7 +37,9 @@ class BPGS2_API UGs2GlobalCounterReceiveRewardAsyncFunction : public UBlueprintA
     GENERATED_BODY()
 
     FGs2GlobalCounterOwnUser User;
+    FString CounterName; /* diff +++ */
     int64 Threshold;
+    FString TargetId; /* diff +++ */
     TArray<FGs2GlobalCounterConfig> Config;
 
 public:
@@ -53,7 +56,9 @@ public:
     static UGs2GlobalCounterReceiveRewardAsyncFunction* ReceiveReward(
         UObject* WorldContextObject,
         FGs2GlobalCounterOwnUser User,
+        FString CounterName, /* diff +++ */
         int64 Threshold,
+        FString TargetId, /* diff +++ */
         TArray<FGs2GlobalCounterConfig> Config
     );
 

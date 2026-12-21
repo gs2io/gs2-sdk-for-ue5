@@ -18,6 +18,7 @@ public class Gs2GlobalCounter : ModuleRules
 			"JsonUtilities",
 			"Gs2Core",
 			"Gs2Auth",
+			"Gs2Distributor",
 			"Gs2JobQueue"
 		});
 		PublicDependencyModuleNames.AddRange(new string[] {
