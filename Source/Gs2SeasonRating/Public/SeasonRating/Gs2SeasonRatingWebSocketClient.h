@@ -88,6 +88,30 @@
 #include "Task/WebSocket/VoteMultipleTask.h"
 #include "Request/CommitVoteRequest.h"
 #include "Task/WebSocket/CommitVoteTask.h"
+#include "Request/DescribeParticipationsRequest.h"
+#include "Task/WebSocket/DescribeParticipationsTask.h"
+#include "Request/DescribeParticipationsByUserIdRequest.h"
+#include "Task/WebSocket/DescribeParticipationsByUserIdTask.h"
+#include "Request/GetParticipationRequest.h"
+#include "Task/WebSocket/GetParticipationTask.h"
+#include "Request/GetParticipationByUserIdRequest.h"
+#include "Task/WebSocket/GetParticipationByUserIdTask.h"
+#include "Request/DescribeReceivedSeasonRewardsRequest.h"
+#include "Task/WebSocket/DescribeReceivedSeasonRewardsTask.h"
+#include "Request/DescribeReceivedSeasonRewardsByUserIdRequest.h"
+#include "Task/WebSocket/DescribeReceivedSeasonRewardsByUserIdTask.h"
+#include "Request/GetReceivedSeasonRewardRequest.h"
+#include "Task/WebSocket/GetReceivedSeasonRewardTask.h"
+#include "Request/GetReceivedSeasonRewardByUserIdRequest.h"
+#include "Task/WebSocket/GetReceivedSeasonRewardByUserIdTask.h"
+#include "Request/ReceiveSeasonRewardRequest.h"
+#include "Task/WebSocket/ReceiveSeasonRewardTask.h"
+#include "Request/ReceiveSeasonRewardByUserIdRequest.h"
+#include "Task/WebSocket/ReceiveSeasonRewardByUserIdTask.h"
+#include "Request/MarkSeasonRewardReceivedByUserIdRequest.h"
+#include "Task/WebSocket/MarkSeasonRewardReceivedByUserIdTask.h"
+#include "Request/MarkSeasonRewardReceivedByStampTaskRequest.h"
+#include "Task/WebSocket/MarkSeasonRewardReceivedByStampTaskTask.h"
 
 namespace Gs2::SeasonRating
 {
@@ -238,6 +262,54 @@ namespace Gs2::SeasonRating
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FCommitVoteTask>> CommitVote(
             const Request::FCommitVoteRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeParticipationsTask>> DescribeParticipations(
+            const Request::FDescribeParticipationsRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeParticipationsByUserIdTask>> DescribeParticipationsByUserId(
+            const Request::FDescribeParticipationsByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FGetParticipationTask>> GetParticipation(
+            const Request::FGetParticipationRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FGetParticipationByUserIdTask>> GetParticipationByUserId(
+            const Request::FGetParticipationByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeReceivedSeasonRewardsTask>> DescribeReceivedSeasonRewards(
+            const Request::FDescribeReceivedSeasonRewardsRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeReceivedSeasonRewardsByUserIdTask>> DescribeReceivedSeasonRewardsByUserId(
+            const Request::FDescribeReceivedSeasonRewardsByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FGetReceivedSeasonRewardTask>> GetReceivedSeasonReward(
+            const Request::FGetReceivedSeasonRewardRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FGetReceivedSeasonRewardByUserIdTask>> GetReceivedSeasonRewardByUserId(
+            const Request::FGetReceivedSeasonRewardByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FReceiveSeasonRewardTask>> ReceiveSeasonReward(
+            const Request::FReceiveSeasonRewardRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FReceiveSeasonRewardByUserIdTask>> ReceiveSeasonRewardByUserId(
+            const Request::FReceiveSeasonRewardByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FMarkSeasonRewardReceivedByUserIdTask>> MarkSeasonRewardReceivedByUserId(
+            const Request::FMarkSeasonRewardReceivedByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FMarkSeasonRewardReceivedByStampTaskTask>> MarkSeasonRewardReceivedByStampTask(
+            const Request::FMarkSeasonRewardReceivedByStampTaskRequestPtr Request
         ) const;
     };
     typedef TSharedPtr<FGs2SeasonRatingWebSocketClient, ESPMode::ThreadSafe> FGs2SeasonRatingWebSocketClientPtr;

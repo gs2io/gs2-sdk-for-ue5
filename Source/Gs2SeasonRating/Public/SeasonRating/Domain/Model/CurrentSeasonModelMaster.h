@@ -24,6 +24,10 @@
 #include "SeasonRating/Domain/Iterator/DescribeMatchSessionsIterator.h"
 #include "SeasonRating/Domain/Iterator/DescribeSeasonModelMastersIterator.h"
 #include "SeasonRating/Domain/Iterator/DescribeSeasonModelsIterator.h"
+#include "SeasonRating/Domain/Iterator/DescribeParticipationsIterator.h"
+#include "SeasonRating/Domain/Iterator/DescribeParticipationsByUserIdIterator.h"
+#include "SeasonRating/Domain/Iterator/DescribeReceivedSeasonRewardsIterator.h"
+#include "SeasonRating/Domain/Iterator/DescribeReceivedSeasonRewardsByUserIdIterator.h"
 
 namespace Gs2::Core::Domain
 {
@@ -49,6 +53,10 @@ namespace Gs2::SeasonRating::Domain::Model
     class FVoteDomain;
     class FUserDomain;
     class FUserAccessTokenDomain;
+    class FParticipationDomain;
+    class FParticipationAccessTokenDomain;
+    class FReceivedSeasonRewardDomain;
+    class FReceivedSeasonRewardAccessTokenDomain;
 
     class GS2SEASONRATING_API FCurrentSeasonModelMasterDomain:
         public TSharedFromThis<FCurrentSeasonModelMasterDomain>

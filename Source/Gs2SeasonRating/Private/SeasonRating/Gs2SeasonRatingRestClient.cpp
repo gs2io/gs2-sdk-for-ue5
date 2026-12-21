@@ -333,4 +333,112 @@ namespace Gs2::SeasonRating
             Request
         );
     }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FDescribeParticipationsTask>> FGs2SeasonRatingRestClient::DescribeParticipations(
+        const Request::FDescribeParticipationsRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FDescribeParticipationsTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FDescribeParticipationsByUserIdTask>> FGs2SeasonRatingRestClient::DescribeParticipationsByUserId(
+        const Request::FDescribeParticipationsByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FDescribeParticipationsByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FGetParticipationTask>> FGs2SeasonRatingRestClient::GetParticipation(
+        const Request::FGetParticipationRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FGetParticipationTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FGetParticipationByUserIdTask>> FGs2SeasonRatingRestClient::GetParticipationByUserId(
+        const Request::FGetParticipationByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FGetParticipationByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FDescribeReceivedSeasonRewardsTask>> FGs2SeasonRatingRestClient::DescribeReceivedSeasonRewards(
+        const Request::FDescribeReceivedSeasonRewardsRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FDescribeReceivedSeasonRewardsTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FDescribeReceivedSeasonRewardsByUserIdTask>> FGs2SeasonRatingRestClient::DescribeReceivedSeasonRewardsByUserId(
+        const Request::FDescribeReceivedSeasonRewardsByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FDescribeReceivedSeasonRewardsByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FGetReceivedSeasonRewardTask>> FGs2SeasonRatingRestClient::GetReceivedSeasonReward(
+        const Request::FGetReceivedSeasonRewardRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FGetReceivedSeasonRewardTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FGetReceivedSeasonRewardByUserIdTask>> FGs2SeasonRatingRestClient::GetReceivedSeasonRewardByUserId(
+        const Request::FGetReceivedSeasonRewardByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FGetReceivedSeasonRewardByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FReceiveSeasonRewardTask>> FGs2SeasonRatingRestClient::ReceiveSeasonReward(
+        const Request::FReceiveSeasonRewardRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FReceiveSeasonRewardTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FReceiveSeasonRewardByUserIdTask>> FGs2SeasonRatingRestClient::ReceiveSeasonRewardByUserId(
+        const Request::FReceiveSeasonRewardByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FReceiveSeasonRewardByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FMarkSeasonRewardReceivedByUserIdTask>> FGs2SeasonRatingRestClient::MarkSeasonRewardReceivedByUserId(
+        const Request::FMarkSeasonRewardReceivedByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FMarkSeasonRewardReceivedByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FMarkSeasonRewardReceivedByStampTaskTask>> FGs2SeasonRatingRestClient::MarkSeasonRewardReceivedByStampTask(
+        const Request::FMarkSeasonRewardReceivedByStampTaskRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FMarkSeasonRewardReceivedByStampTaskTask>>(
+            Session,
+            Request
+        );
+    }
 }

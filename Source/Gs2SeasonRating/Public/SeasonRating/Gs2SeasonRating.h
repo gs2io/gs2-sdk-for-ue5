@@ -37,6 +37,10 @@
 #include "Model/SignedBallot.h"
 #include "Model/WrittenBallot.h"
 #include "Model/Vote.h"
+#include "Model/Participation.h"
+#include "Model/ReceivedSeasonReward.h"
+#include "Model/AcquireAction.h"
+#include "Model/Config.h"
 
 // DescribeNamespaces
 #include "Request/DescribeNamespacesRequest.h"
@@ -247,6 +251,78 @@
 #include "Result/CommitVoteResult.h"
 #include "Task/Rest/CommitVoteTask.h"
 #include "Task/WebSocket/CommitVoteTask.h"
+
+// DescribeParticipations
+#include "Request/DescribeParticipationsRequest.h"
+#include "Result/DescribeParticipationsResult.h"
+#include "Task/Rest/DescribeParticipationsTask.h"
+#include "Task/WebSocket/DescribeParticipationsTask.h"
+
+// DescribeParticipationsByUserId
+#include "Request/DescribeParticipationsByUserIdRequest.h"
+#include "Result/DescribeParticipationsByUserIdResult.h"
+#include "Task/Rest/DescribeParticipationsByUserIdTask.h"
+#include "Task/WebSocket/DescribeParticipationsByUserIdTask.h"
+
+// GetParticipation
+#include "Request/GetParticipationRequest.h"
+#include "Result/GetParticipationResult.h"
+#include "Task/Rest/GetParticipationTask.h"
+#include "Task/WebSocket/GetParticipationTask.h"
+
+// GetParticipationByUserId
+#include "Request/GetParticipationByUserIdRequest.h"
+#include "Result/GetParticipationByUserIdResult.h"
+#include "Task/Rest/GetParticipationByUserIdTask.h"
+#include "Task/WebSocket/GetParticipationByUserIdTask.h"
+
+// DescribeReceivedSeasonRewards
+#include "Request/DescribeReceivedSeasonRewardsRequest.h"
+#include "Result/DescribeReceivedSeasonRewardsResult.h"
+#include "Task/Rest/DescribeReceivedSeasonRewardsTask.h"
+#include "Task/WebSocket/DescribeReceivedSeasonRewardsTask.h"
+
+// DescribeReceivedSeasonRewardsByUserId
+#include "Request/DescribeReceivedSeasonRewardsByUserIdRequest.h"
+#include "Result/DescribeReceivedSeasonRewardsByUserIdResult.h"
+#include "Task/Rest/DescribeReceivedSeasonRewardsByUserIdTask.h"
+#include "Task/WebSocket/DescribeReceivedSeasonRewardsByUserIdTask.h"
+
+// GetReceivedSeasonReward
+#include "Request/GetReceivedSeasonRewardRequest.h"
+#include "Result/GetReceivedSeasonRewardResult.h"
+#include "Task/Rest/GetReceivedSeasonRewardTask.h"
+#include "Task/WebSocket/GetReceivedSeasonRewardTask.h"
+
+// GetReceivedSeasonRewardByUserId
+#include "Request/GetReceivedSeasonRewardByUserIdRequest.h"
+#include "Result/GetReceivedSeasonRewardByUserIdResult.h"
+#include "Task/Rest/GetReceivedSeasonRewardByUserIdTask.h"
+#include "Task/WebSocket/GetReceivedSeasonRewardByUserIdTask.h"
+
+// ReceiveSeasonReward
+#include "Request/ReceiveSeasonRewardRequest.h"
+#include "Result/ReceiveSeasonRewardResult.h"
+#include "Task/Rest/ReceiveSeasonRewardTask.h"
+#include "Task/WebSocket/ReceiveSeasonRewardTask.h"
+
+// ReceiveSeasonRewardByUserId
+#include "Request/ReceiveSeasonRewardByUserIdRequest.h"
+#include "Result/ReceiveSeasonRewardByUserIdResult.h"
+#include "Task/Rest/ReceiveSeasonRewardByUserIdTask.h"
+#include "Task/WebSocket/ReceiveSeasonRewardByUserIdTask.h"
+
+// MarkSeasonRewardReceivedByUserId
+#include "Request/MarkSeasonRewardReceivedByUserIdRequest.h"
+#include "Result/MarkSeasonRewardReceivedByUserIdResult.h"
+#include "Task/Rest/MarkSeasonRewardReceivedByUserIdTask.h"
+#include "Task/WebSocket/MarkSeasonRewardReceivedByUserIdTask.h"
+
+// MarkSeasonRewardReceivedByStampTask
+#include "Request/MarkSeasonRewardReceivedByStampTaskRequest.h"
+#include "Result/MarkSeasonRewardReceivedByStampTaskResult.h"
+#include "Task/Rest/MarkSeasonRewardReceivedByStampTaskTask.h"
+#include "Task/WebSocket/MarkSeasonRewardReceivedByStampTaskTask.h"
 
 // Client
 #include "Gs2SeasonRatingRestClient.h"

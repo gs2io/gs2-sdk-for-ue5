@@ -50,6 +50,14 @@ namespace Gs2::UE5::SeasonRating::Model
         this->MaximumChangePointValue = MaximumChangePoint;
         return SharedThis(this);
     }
+
+    TSharedPtr<FEzTierModel> FEzTierModel::WithRewardAcquireActions(
+        const TSharedPtr<TArray<TSharedPtr<Gs2::UE5::SeasonRating::Model::FEzAcquireAction>>> RewardAcquireActions
+    )
+    {
+        this->RewardAcquireActionsValue = RewardAcquireActions;
+        return SharedThis(this);
+    }
     TOptional<FString> FEzTierModel::GetMetadata() const
     {
         return MetadataValue;
@@ -93,6 +101,10 @@ namespace Gs2::UE5::SeasonRating::Model
         }
         return FString::Printf(TEXT("%d"), MaximumChangePointValue.GetValue());
     }
+    TSharedPtr<TArray<TSharedPtr<Gs2::UE5::SeasonRating::Model::FEzAcquireAction>>> FEzTierModel::GetRewardAcquireActions() const
+    {
+        return RewardAcquireActionsValue;
+    }
 
     Gs2::SeasonRating::Model::FTierModelPtr FEzTierModel::ToModel() const
     {
@@ -100,7 +112,21 @@ namespace Gs2::UE5::SeasonRating::Model
             ->WithMetadata(MetadataValue)
             ->WithRaiseRankBonus(RaiseRankBonusValue)
             ->WithMinimumChangePoint(MinimumChangePointValue)
-            ->WithMaximumChangePoint(MaximumChangePointValue);
+            ->WithMaximumChangePoint(MaximumChangePointValue)
+            ->WithRewardAcquireActions([&]
+                {
+                    auto v = MakeShared<TArray<TSharedPtr<Gs2::SeasonRating::Model::FAcquireAction>>>();
+                    if (RewardAcquireActionsValue == nullptr)
+                    {
+                        return v;
+                    }
+                    for (auto v2 : *RewardAcquireActionsValue)
+                    {
+                        v->Add(v2->ToModel());
+                    }
+                    return v;
+                }()
+            );
     }
 
     TSharedPtr<FEzTierModel> FEzTierModel::FromModel(const Gs2::SeasonRating::Model::FTierModelPtr Model)
@@ -113,6 +139,20 @@ namespace Gs2::UE5::SeasonRating::Model
             ->WithMetadata(Model->GetMetadata())
             ->WithRaiseRankBonus(Model->GetRaiseRankBonus())
             ->WithMinimumChangePoint(Model->GetMinimumChangePoint())
-            ->WithMaximumChangePoint(Model->GetMaximumChangePoint());
+            ->WithMaximumChangePoint(Model->GetMaximumChangePoint())
+            ->WithRewardAcquireActions([&]
+                {
+                    auto v = MakeShared<TArray<TSharedPtr<FEzAcquireAction>>>();
+                    if (Model->GetRewardAcquireActions() == nullptr)
+                    {
+                        return v;
+                    }
+                    for (auto v2 : *Model->GetRewardAcquireActions())
+                    {
+                        v->Add(FEzAcquireAction::FromModel(v2));
+                    }
+                    return v;
+                }()
+            );
     }
 }

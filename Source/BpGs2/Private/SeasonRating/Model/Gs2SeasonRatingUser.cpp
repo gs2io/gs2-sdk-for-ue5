@@ -17,8 +17,12 @@
 #include "SeasonRating/Model/Gs2SeasonRatingUser.h"
 #include "SeasonRating/Domain/EzGs2SeasonRating.h"
 #include "SeasonRating/Model/Gs2SeasonRatingBallot.h"
+#include "SeasonRating/Model/Gs2SeasonRatingParticipation.h"
+#include "SeasonRating/Model/Gs2SeasonRatingReceivedSeasonReward.h"
 #include "Core/Model/Gs2AccessToken.h"
 #include "SeasonRating/Model/Gs2SeasonRatingBallot.h"
+#include "SeasonRating/Model/Gs2SeasonRatingParticipation.h"
+#include "SeasonRating/Model/Gs2SeasonRatingReceivedSeasonReward.h"
 #include "Core/BpGs2Constant.h"
 
 FGs2SeasonRatingOwnBallot UGs2SeasonRatingUserFunctionLibrary::OwnBallot(
@@ -51,6 +55,46 @@ FGs2SeasonRatingOwnBallot UGs2SeasonRatingUserFunctionLibrary::OwnBallot(
         SessionName,
         NumberOfPlayer,
         KeyId
+    );
+    return Return;
+}
+
+FGs2SeasonRatingOwnParticipation UGs2SeasonRatingUserFunctionLibrary::OwnParticipation(
+    FGs2SeasonRatingOwnUser User,
+    FString SeasonName
+)
+{
+    FGs2SeasonRatingOwnParticipation Return;
+    if (User.Value == nullptr) {
+        UE_LOG(BpGs2Log, Error, TEXT("[UGs2SeasonRatingUserFunctionLibrary::OwnParticipation] User parameter specification is missing."))
+        return Return;
+    }
+    if (SeasonName == "") {
+        UE_LOG(BpGs2Log, Error, TEXT("[UGs2SeasonRatingUserFunctionLibrary::OwnParticipation] SeasonName parameter specification is missing."))
+        return Return;
+    }
+    Return.Value = User.Value->Participation(
+        SeasonName
+    );
+    return Return;
+}
+
+FGs2SeasonRatingOwnReceivedSeasonReward UGs2SeasonRatingUserFunctionLibrary::OwnReceivedSeasonReward(
+    FGs2SeasonRatingOwnUser User,
+    FString SeasonName
+)
+{
+    FGs2SeasonRatingOwnReceivedSeasonReward Return;
+    if (User.Value == nullptr) {
+        UE_LOG(BpGs2Log, Error, TEXT("[UGs2SeasonRatingUserFunctionLibrary::OwnReceivedSeasonReward] User parameter specification is missing."))
+        return Return;
+    }
+    if (SeasonName == "") {
+        UE_LOG(BpGs2Log, Error, TEXT("[UGs2SeasonRatingUserFunctionLibrary::OwnReceivedSeasonReward] SeasonName parameter specification is missing."))
+        return Return;
+    }
+    Return.Value = User.Value->ReceivedSeasonReward(
+        SeasonName
     );
     return Return;
 }

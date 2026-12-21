@@ -19,6 +19,11 @@
 namespace Gs2::UE5::SeasonRating::Domain::Model
 {
 
+    TOptional<FString> FEzUserGameSessionDomain::NextPageToken() const
+    {
+        return Domain->NextPageToken;
+    }
+
     TOptional<FString> FEzUserGameSessionDomain::NamespaceName() const
     {
         return Domain->NamespaceName;
@@ -41,6 +46,56 @@ namespace Gs2::UE5::SeasonRating::Domain::Model
 
     }
 
+    Gs2::UE5::SeasonRating::Domain::Iterator::FEzDescribeParticipationsIteratorPtr FEzUserGameSessionDomain::Participations(
+    ) const
+    {
+        return MakeShared<Gs2::UE5::SeasonRating::Domain::Iterator::FEzDescribeParticipationsIterator>(
+            Domain,
+            GameSession,
+            ConnectionValue
+        );
+    }
+
+    Gs2::Core::Domain::CallbackID FEzUserGameSessionDomain::SubscribeParticipations(TFunction<void()> Callback)
+    {
+        return Domain->SubscribeParticipations(
+            Callback
+        );
+    }
+
+    void FEzUserGameSessionDomain::UnsubscribeParticipations(
+            Gs2::Core::Domain::CallbackID CallbackId)
+    {
+        Domain->UnsubscribeParticipations(
+            CallbackId
+        );
+    }
+
+    Gs2::UE5::SeasonRating::Domain::Iterator::FEzDescribeReceivedSeasonRewardsIteratorPtr FEzUserGameSessionDomain::ReceivedSeasonRewards(
+    ) const
+    {
+        return MakeShared<Gs2::UE5::SeasonRating::Domain::Iterator::FEzDescribeReceivedSeasonRewardsIterator>(
+            Domain,
+            GameSession,
+            ConnectionValue
+        );
+    }
+
+    Gs2::Core::Domain::CallbackID FEzUserGameSessionDomain::SubscribeReceivedSeasonRewards(TFunction<void()> Callback)
+    {
+        return Domain->SubscribeReceivedSeasonRewards(
+            Callback
+        );
+    }
+
+    void FEzUserGameSessionDomain::UnsubscribeReceivedSeasonRewards(
+            Gs2::Core::Domain::CallbackID CallbackId)
+    {
+        Domain->UnsubscribeReceivedSeasonRewards(
+            CallbackId
+        );
+    }
+
     Gs2::UE5::SeasonRating::Domain::Model::FEzBallotGameSessionDomainPtr FEzUserGameSessionDomain::Ballot(
         const FString SeasonName,
         const FString SessionName,
@@ -54,6 +109,32 @@ namespace Gs2::UE5::SeasonRating::Domain::Model
                 SessionName,
                 NumberOfPlayer,
                 KeyId
+            ),
+            GameSession,
+            ConnectionValue
+        );
+    }
+
+    Gs2::UE5::SeasonRating::Domain::Model::FEzParticipationGameSessionDomainPtr FEzUserGameSessionDomain::Participation(
+        const FString SeasonName
+    ) const
+    {
+        return MakeShared<Gs2::UE5::SeasonRating::Domain::Model::FEzParticipationGameSessionDomain>(
+            Domain->Participation(
+                SeasonName
+            ),
+            GameSession,
+            ConnectionValue
+        );
+    }
+
+    Gs2::UE5::SeasonRating::Domain::Model::FEzReceivedSeasonRewardGameSessionDomainPtr FEzUserGameSessionDomain::ReceivedSeasonReward(
+        const FString SeasonName
+    ) const
+    {
+        return MakeShared<Gs2::UE5::SeasonRating::Domain::Model::FEzReceivedSeasonRewardGameSessionDomain>(
+            Domain->ReceivedSeasonReward(
+                SeasonName
             ),
             GameSession,
             ConnectionValue

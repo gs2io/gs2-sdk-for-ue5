@@ -23,11 +23,17 @@
 #include "SeasonRating/Model/Gs2SeasonRatingEzGameResult.h"
 #include "SeasonRating/Model/Gs2SeasonRatingEzBallot.h"
 #include "SeasonRating/Model/Gs2SeasonRatingEzSignedBallot.h"
+#include "SeasonRating/Model/Gs2SeasonRatingEzParticipation.h"
+#include "SeasonRating/Model/Gs2SeasonRatingEzReceivedSeasonReward.h"
+#include "SeasonRating/Model/Gs2SeasonRatingEzAcquireAction.h"
+#include "SeasonRating/Model/Gs2SeasonRatingEzConfig.h"
 #include "SeasonRating/Model/Gs2SeasonRatingEzVerifyActionResult.h"
 #include "SeasonRating/Model/Gs2SeasonRatingEzConsumeActionResult.h"
 #include "SeasonRating/Model/Gs2SeasonRatingEzAcquireActionResult.h"
 #include "SeasonRating/Model/Gs2SeasonRatingEzTransactionResult.h"
 #include "Gs2SeasonRatingEzBallotDomain.h"
+#include "Gs2SeasonRatingEzParticipationDomain.h"
+#include "Gs2SeasonRatingEzReceivedSeasonRewardDomain.h"
 #include "Gs2SeasonRatingEzUserDomain.h"
 #include "Gs2SeasonRatingEzUserDomain.h"
 #include "Gs2SeasonRatingEzUserGameSessionDomain.h"
@@ -45,6 +51,7 @@ namespace Gs2::UE5::SeasonRating::Domain::Model
         Gs2::UE5::Util::FGs2ConnectionPtr ConnectionValue;
 
         public:
+        TOptional<FString> NextPageToken() const;
         TOptional<FString> NamespaceName() const;
         TOptional<FString> UserId() const;
 
@@ -58,6 +65,14 @@ namespace Gs2::UE5::SeasonRating::Domain::Model
             const FString SessionName,
             const int32 NumberOfPlayer,
             const FString KeyId
+        ) const;
+
+        Gs2::UE5::SeasonRating::Domain::Model::FEzParticipationDomainPtr Participation(
+            const FString SeasonName
+        ) const;
+
+        Gs2::UE5::SeasonRating::Domain::Model::FEzReceivedSeasonRewardDomainPtr ReceivedSeasonReward(
+            const FString SeasonName
         ) const;
 
     };

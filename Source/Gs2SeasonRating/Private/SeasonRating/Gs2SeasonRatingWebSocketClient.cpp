@@ -333,4 +333,112 @@ namespace Gs2::SeasonRating
             Request
         );
     }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeParticipationsTask>> FGs2SeasonRatingWebSocketClient::DescribeParticipations(
+        const Request::FDescribeParticipationsRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FDescribeParticipationsTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeParticipationsByUserIdTask>> FGs2SeasonRatingWebSocketClient::DescribeParticipationsByUserId(
+        const Request::FDescribeParticipationsByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FDescribeParticipationsByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FGetParticipationTask>> FGs2SeasonRatingWebSocketClient::GetParticipation(
+        const Request::FGetParticipationRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FGetParticipationTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FGetParticipationByUserIdTask>> FGs2SeasonRatingWebSocketClient::GetParticipationByUserId(
+        const Request::FGetParticipationByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FGetParticipationByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeReceivedSeasonRewardsTask>> FGs2SeasonRatingWebSocketClient::DescribeReceivedSeasonRewards(
+        const Request::FDescribeReceivedSeasonRewardsRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FDescribeReceivedSeasonRewardsTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeReceivedSeasonRewardsByUserIdTask>> FGs2SeasonRatingWebSocketClient::DescribeReceivedSeasonRewardsByUserId(
+        const Request::FDescribeReceivedSeasonRewardsByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FDescribeReceivedSeasonRewardsByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FGetReceivedSeasonRewardTask>> FGs2SeasonRatingWebSocketClient::GetReceivedSeasonReward(
+        const Request::FGetReceivedSeasonRewardRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FGetReceivedSeasonRewardTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FGetReceivedSeasonRewardByUserIdTask>> FGs2SeasonRatingWebSocketClient::GetReceivedSeasonRewardByUserId(
+        const Request::FGetReceivedSeasonRewardByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FGetReceivedSeasonRewardByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FReceiveSeasonRewardTask>> FGs2SeasonRatingWebSocketClient::ReceiveSeasonReward(
+        const Request::FReceiveSeasonRewardRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FReceiveSeasonRewardTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FReceiveSeasonRewardByUserIdTask>> FGs2SeasonRatingWebSocketClient::ReceiveSeasonRewardByUserId(
+        const Request::FReceiveSeasonRewardByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FReceiveSeasonRewardByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FMarkSeasonRewardReceivedByUserIdTask>> FGs2SeasonRatingWebSocketClient::MarkSeasonRewardReceivedByUserId(
+        const Request::FMarkSeasonRewardReceivedByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FMarkSeasonRewardReceivedByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FMarkSeasonRewardReceivedByStampTaskTask>> FGs2SeasonRatingWebSocketClient::MarkSeasonRewardReceivedByStampTask(
+        const Request::FMarkSeasonRewardReceivedByStampTaskRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FMarkSeasonRewardReceivedByStampTaskTask>>(
+            Session,
+            Request
+        );
+    }
 }

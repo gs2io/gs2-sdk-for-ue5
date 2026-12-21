@@ -19,6 +19,7 @@
 #include "CoreMinimal.h"
 
 #include "SeasonRating/Model/Gs2SeasonRatingEzTierModel.h"
+#include "SeasonRating/Model/Gs2SeasonRatingAcquireAction.h"
 #include "Gs2SeasonRatingTierModel.generated.h"
 
 USTRUCT(BlueprintType)
@@ -34,6 +35,8 @@ struct FGs2SeasonRatingTierModel
     int32 MinimumChangePoint = 0;
     UPROPERTY(Category = Gs2, BlueprintReadWrite)
     int32 MaximumChangePoint = 0;
+    UPROPERTY(Category = Gs2, BlueprintReadWrite)
+    TArray<FGs2SeasonRatingAcquireAction> RewardAcquireActions = TArray<FGs2SeasonRatingAcquireAction>();
 };
 
 inline FGs2SeasonRatingTierModel EzTierModelToFGs2SeasonRatingTierModel(
@@ -45,6 +48,14 @@ inline FGs2SeasonRatingTierModel EzTierModelToFGs2SeasonRatingTierModel(
     Value.RaiseRankBonus = Model->GetRaiseRankBonus() ? *Model->GetRaiseRankBonus() : 0;
     Value.MinimumChangePoint = Model->GetMinimumChangePoint() ? *Model->GetMinimumChangePoint() : 0;
     Value.MaximumChangePoint = Model->GetMaximumChangePoint() ? *Model->GetMaximumChangePoint() : 0;
+    Value.RewardAcquireActions = Model->GetRewardAcquireActions() ? [&]
+    {
+        TArray<FGs2SeasonRatingAcquireAction> r;
+        for (auto v : *Model->GetRewardAcquireActions())
+        {r.Add(EzAcquireActionToFGs2SeasonRatingAcquireAction(v));
+        }
+        return r;
+    }() : TArray<FGs2SeasonRatingAcquireAction>();
     return Value;
 }
 
@@ -56,5 +67,12 @@ inline Gs2::UE5::SeasonRating::Model::FEzTierModelPtr FGs2SeasonRatingTierModelT
         ->WithMetadata(Model.Metadata)
         ->WithRaiseRankBonus(Model.RaiseRankBonus)
         ->WithMinimumChangePoint(Model.MinimumChangePoint)
-        ->WithMaximumChangePoint(Model.MaximumChangePoint);
+        ->WithMaximumChangePoint(Model.MaximumChangePoint)
+        ->WithRewardAcquireActions([&]{
+            auto r = MakeShared<TArray<Gs2::UE5::SeasonRating::Model::FEzAcquireActionPtr>>();
+            for (auto v : Model.RewardAcquireActions) {
+                r->Add(FGs2SeasonRatingAcquireActionToEzAcquireAction(v));
+            }
+            return r;
+        }());
 }

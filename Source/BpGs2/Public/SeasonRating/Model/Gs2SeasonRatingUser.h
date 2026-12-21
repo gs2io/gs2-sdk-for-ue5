@@ -42,4 +42,16 @@ class BPGS2_API UGs2SeasonRatingUserFunctionLibrary : public UBlueprintFunctionL
         int32 NumberOfPlayer,
         FString KeyId
     );
+
+    UFUNCTION(BlueprintCallable, DisplayName="Gs2::SeasonRating::OwnParticipation", Category="Game Server Services|GS2-SeasonRating|Namespace|User|Participation", meta=(WorldContext="WorldContextObject"))
+    static UPARAM(DisplayName="Participation") FGs2SeasonRatingOwnParticipation OwnParticipation(
+        FGs2SeasonRatingOwnUser User,
+        FString SeasonName
+    );
+
+    UFUNCTION(BlueprintCallable, DisplayName="Gs2::SeasonRating::OwnReceivedSeasonReward", Category="Game Server Services|GS2-SeasonRating|Namespace|User|ReceivedSeasonReward", meta=(WorldContext="WorldContextObject"))
+    static UPARAM(DisplayName="ReceivedSeasonReward") FGs2SeasonRatingOwnReceivedSeasonReward OwnReceivedSeasonReward(
+        FGs2SeasonRatingOwnUser User,
+        FString SeasonName
+    );
 };

@@ -34,12 +34,20 @@
 #include "SeasonRating/Domain/Model/Vote.h"
 #include "SeasonRating/Domain/Model/User.h"
 #include "SeasonRating/Domain/Model/UserAccessToken.h"
+#include "SeasonRating/Domain/Model/Participation.h"
+#include "SeasonRating/Domain/Model/ParticipationAccessToken.h"
+#include "SeasonRating/Domain/Model/ReceivedSeasonReward.h"
+#include "SeasonRating/Domain/Model/ReceivedSeasonRewardAccessToken.h"
 
 // Iterator
 #include "SeasonRating/Domain/Iterator/DescribeNamespacesIterator.h"
 #include "SeasonRating/Domain/Iterator/DescribeMatchSessionsIterator.h"
 #include "SeasonRating/Domain/Iterator/DescribeSeasonModelMastersIterator.h"
 #include "SeasonRating/Domain/Iterator/DescribeSeasonModelsIterator.h"
+#include "SeasonRating/Domain/Iterator/DescribeParticipationsIterator.h"
+#include "SeasonRating/Domain/Iterator/DescribeParticipationsByUserIdIterator.h"
+#include "SeasonRating/Domain/Iterator/DescribeReceivedSeasonRewardsIterator.h"
+#include "SeasonRating/Domain/Iterator/DescribeReceivedSeasonRewardsByUserIdIterator.h"
 
 // Notification
 

@@ -88,6 +88,30 @@
 #include "Task/Rest/VoteMultipleTask.h"
 #include "Request/CommitVoteRequest.h"
 #include "Task/Rest/CommitVoteTask.h"
+#include "Request/DescribeParticipationsRequest.h"
+#include "Task/Rest/DescribeParticipationsTask.h"
+#include "Request/DescribeParticipationsByUserIdRequest.h"
+#include "Task/Rest/DescribeParticipationsByUserIdTask.h"
+#include "Request/GetParticipationRequest.h"
+#include "Task/Rest/GetParticipationTask.h"
+#include "Request/GetParticipationByUserIdRequest.h"
+#include "Task/Rest/GetParticipationByUserIdTask.h"
+#include "Request/DescribeReceivedSeasonRewardsRequest.h"
+#include "Task/Rest/DescribeReceivedSeasonRewardsTask.h"
+#include "Request/DescribeReceivedSeasonRewardsByUserIdRequest.h"
+#include "Task/Rest/DescribeReceivedSeasonRewardsByUserIdTask.h"
+#include "Request/GetReceivedSeasonRewardRequest.h"
+#include "Task/Rest/GetReceivedSeasonRewardTask.h"
+#include "Request/GetReceivedSeasonRewardByUserIdRequest.h"
+#include "Task/Rest/GetReceivedSeasonRewardByUserIdTask.h"
+#include "Request/ReceiveSeasonRewardRequest.h"
+#include "Task/Rest/ReceiveSeasonRewardTask.h"
+#include "Request/ReceiveSeasonRewardByUserIdRequest.h"
+#include "Task/Rest/ReceiveSeasonRewardByUserIdTask.h"
+#include "Request/MarkSeasonRewardReceivedByUserIdRequest.h"
+#include "Task/Rest/MarkSeasonRewardReceivedByUserIdTask.h"
+#include "Request/MarkSeasonRewardReceivedByStampTaskRequest.h"
+#include "Task/Rest/MarkSeasonRewardReceivedByStampTaskTask.h"
 
 namespace Gs2::SeasonRating
 {
@@ -238,6 +262,54 @@ namespace Gs2::SeasonRating
 
         TSharedPtr<FAsyncTask<Task::Rest::FCommitVoteTask>> CommitVote(
             const Request::FCommitVoteRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FDescribeParticipationsTask>> DescribeParticipations(
+            const Request::FDescribeParticipationsRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FDescribeParticipationsByUserIdTask>> DescribeParticipationsByUserId(
+            const Request::FDescribeParticipationsByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FGetParticipationTask>> GetParticipation(
+            const Request::FGetParticipationRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FGetParticipationByUserIdTask>> GetParticipationByUserId(
+            const Request::FGetParticipationByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FDescribeReceivedSeasonRewardsTask>> DescribeReceivedSeasonRewards(
+            const Request::FDescribeReceivedSeasonRewardsRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FDescribeReceivedSeasonRewardsByUserIdTask>> DescribeReceivedSeasonRewardsByUserId(
+            const Request::FDescribeReceivedSeasonRewardsByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FGetReceivedSeasonRewardTask>> GetReceivedSeasonReward(
+            const Request::FGetReceivedSeasonRewardRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FGetReceivedSeasonRewardByUserIdTask>> GetReceivedSeasonRewardByUserId(
+            const Request::FGetReceivedSeasonRewardByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FReceiveSeasonRewardTask>> ReceiveSeasonReward(
+            const Request::FReceiveSeasonRewardRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FReceiveSeasonRewardByUserIdTask>> ReceiveSeasonRewardByUserId(
+            const Request::FReceiveSeasonRewardByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FMarkSeasonRewardReceivedByUserIdTask>> MarkSeasonRewardReceivedByUserId(
+            const Request::FMarkSeasonRewardReceivedByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FMarkSeasonRewardReceivedByStampTaskTask>> MarkSeasonRewardReceivedByStampTask(
+            const Request::FMarkSeasonRewardReceivedByStampTaskRequestPtr Request
         ) const;
     };
     typedef TSharedPtr<FGs2SeasonRatingRestClient, ESPMode::ThreadSafe> FGs2SeasonRatingRestClientPtr;

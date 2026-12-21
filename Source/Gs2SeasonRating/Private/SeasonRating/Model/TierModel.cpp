@@ -23,7 +23,8 @@ namespace Gs2::SeasonRating::Model
         RaiseRankBonusValue(TOptional<int32>()),
         EntryFeeValue(TOptional<int32>()),
         MinimumChangePointValue(TOptional<int32>()),
-        MaximumChangePointValue(TOptional<int32>())
+        MaximumChangePointValue(TOptional<int32>()),
+        RewardAcquireActionsValue(nullptr)
     {
     }
 
@@ -34,7 +35,8 @@ namespace Gs2::SeasonRating::Model
         RaiseRankBonusValue(From.RaiseRankBonusValue),
         EntryFeeValue(From.EntryFeeValue),
         MinimumChangePointValue(From.MinimumChangePointValue),
-        MaximumChangePointValue(From.MaximumChangePointValue)
+        MaximumChangePointValue(From.MaximumChangePointValue),
+        RewardAcquireActionsValue(From.RewardAcquireActionsValue)
     {
     }
 
@@ -75,6 +77,14 @@ namespace Gs2::SeasonRating::Model
     )
     {
         this->MaximumChangePointValue = MaximumChangePoint;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FTierModel> FTierModel::WithRewardAcquireActions(
+        const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> RewardAcquireActions
+    )
+    {
+        this->RewardAcquireActionsValue = RewardAcquireActions;
         return SharedThis(this);
     }
     TOptional<FString> FTierModel::GetMetadata() const
@@ -133,6 +143,10 @@ namespace Gs2::SeasonRating::Model
         }
         return FString::Printf(TEXT("%d"), MaximumChangePointValue.GetValue());
     }
+    TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> FTierModel::GetRewardAcquireActions() const
+    {
+        return RewardAcquireActionsValue;
+    }
 
     TSharedPtr<FTierModel> FTierModel::FromJson(const TSharedPtr<FJsonObject> Data)
     {
@@ -184,7 +198,20 @@ namespace Gs2::SeasonRating::Model
                         return TOptional(v);
                     }
                     return TOptional<int32>();
-                }() : TOptional<int32>());
+                }() : TOptional<int32>())
+            ->WithRewardAcquireActions(Data->HasField(ANSI_TO_TCHAR("rewardAcquireActions")) ? [Data]() -> TSharedPtr<TArray<Model::FAcquireActionPtr>>
+                {
+                    if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("rewardAcquireActions")))
+                    {
+                        return nullptr;
+                    }
+                    auto v = MakeShared<TArray<Model::FAcquireActionPtr>>();
+                    for (auto JsonObjectValue : Data->GetArrayField(ANSI_TO_TCHAR("rewardAcquireActions")))
+                    {
+                        v->Add(Model::FAcquireAction::FromJson(JsonObjectValue->AsObject()));
+                    }
+                    return v;
+                 }() : nullptr);
     }
 
     TSharedPtr<FJsonObject> FTierModel::ToJson() const
@@ -209,6 +236,15 @@ namespace Gs2::SeasonRating::Model
         if (MaximumChangePointValue.IsSet())
         {
             JsonRootObject->SetNumberField(TEXT("maximumChangePoint"), MaximumChangePointValue.GetValue());
+        }
+        if (RewardAcquireActionsValue != nullptr && RewardAcquireActionsValue.IsValid())
+        {
+            TArray<TSharedPtr<FJsonValue>> v;
+            for (auto JsonObjectValue : *RewardAcquireActionsValue)
+            {
+                v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+            }
+            JsonRootObject->SetArrayField(TEXT("rewardAcquireActions"), v);
         }
         return JsonRootObject;
     }

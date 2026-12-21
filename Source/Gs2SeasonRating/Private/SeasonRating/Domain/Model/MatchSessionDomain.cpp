@@ -33,6 +33,10 @@
 #include "SeasonRating/Domain/Model/Vote.h"
 #include "SeasonRating/Domain/Model/User.h"
 #include "SeasonRating/Domain/Model/UserAccessToken.h"
+#include "SeasonRating/Domain/Model/Participation.h"
+#include "SeasonRating/Domain/Model/ParticipationAccessToken.h"
+#include "SeasonRating/Domain/Model/ReceivedSeasonReward.h"
+#include "SeasonRating/Domain/Model/ReceivedSeasonRewardAccessToken.h"
 #include "SeasonRating/Model/Cache/MatchSession.h"
 
 #include "Core/Domain/Gs2.h"

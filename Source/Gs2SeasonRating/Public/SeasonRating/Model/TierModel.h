@@ -18,6 +18,7 @@
 
 #include "CoreMinimal.h"
 #include "Core/Gs2Object.h"
+#include "AcquireAction.h"
 
 namespace Gs2::SeasonRating::Model
 {
@@ -28,6 +29,7 @@ namespace Gs2::SeasonRating::Model
         TOptional<int32> EntryFeeValue;
         TOptional<int32> MinimumChangePointValue;
         TOptional<int32> MaximumChangePointValue;
+        TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> RewardAcquireActionsValue;
 
     public:
         FTierModel();
@@ -41,6 +43,7 @@ namespace Gs2::SeasonRating::Model
         TSharedPtr<FTierModel> WithEntryFee(const TOptional<int32> EntryFee);
         TSharedPtr<FTierModel> WithMinimumChangePoint(const TOptional<int32> MinimumChangePoint);
         TSharedPtr<FTierModel> WithMaximumChangePoint(const TOptional<int32> MaximumChangePoint);
+        TSharedPtr<FTierModel> WithRewardAcquireActions(const TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> RewardAcquireActions);
 
         TOptional<FString> GetMetadata() const;
         TOptional<int32> GetRaiseRankBonus() const;
@@ -51,6 +54,7 @@ namespace Gs2::SeasonRating::Model
         FString GetMinimumChangePointString() const;
         TOptional<int32> GetMaximumChangePoint() const;
         FString GetMaximumChangePointString() const;
+        TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> GetRewardAcquireActions() const;
 
 
         static TSharedPtr<FTierModel> FromJson(const TSharedPtr<FJsonObject> Data);

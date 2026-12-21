@@ -34,6 +34,9 @@
 #include "SeasonRating/Domain/Model/Vote.h"
 #include "SeasonRating/Domain/Model/User.h"
 #include "SeasonRating/Domain/Model/UserAccessToken.h"
+#include "SeasonRating/Domain/Model/Participation.h"
+#include "SeasonRating/Domain/Model/ReceivedSeasonReward.h"
+#include "SeasonRating/Model/Cache/ReceivedSeasonReward.h"
 
 #include "SeasonRating/Model/Cache/Namespace.h"
 #include "SeasonRating/Model/Cache/SeasonModelMaster.h"
@@ -42,6 +45,10 @@
 #include "SeasonRating/Model/Cache/Ballot.h"
 #include "SeasonRating/Model/Cache/CurrentSeasonModelMaster.h"
 #include "SeasonRating/Model/Cache/SeasonModel.h"
+#include "SeasonRating/Model/Cache/ReceivedSeasonReward.h"
+#include "SeasonRating/Model/Cache/Participation.h"
+#include "SeasonRating/Model/Cache/Participation.h"
+#include "SeasonRating/Model/Cache/ReceivedSeasonReward.h"
 
 #include "Core/Domain/Gs2.h"
 
@@ -629,6 +636,36 @@ namespace Gs2::SeasonRating::Domain
         const FString Kind,
         const FString Payload
     ) {
+        TSharedPtr<FJsonObject> PayloadJson;
+        if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(Payload);
+            !FJsonSerializer::Deserialize(JsonReader, PayloadJson) || !PayloadJson.IsValid())
+        {
+            return TOptional<FString>();
+        }
+        if (Kind == "participation") {
+            const auto Item = Gs2::SeasonRating::Model::FParticipation::FromJson(PayloadJson);
+            if (!Item.IsValid()) return TOptional<FString>();
+            const auto ParentKey = Gs2::SeasonRating::Model::Cache::FParticipationCache::PutUserData(
+                Gs2->Cache,
+                NamespaceName,
+                UserId,
+                TimeOffset,
+                Item
+            );
+            return ParentKey.IsEmpty() ? TOptional<FString>() : TOptional<FString>(ParentKey);
+        }
+        if (Kind == "receivedSeasonReward") {
+            const auto Item = Gs2::SeasonRating::Model::FReceivedSeasonReward::FromJson(PayloadJson);
+            if (!Item.IsValid()) return TOptional<FString>();
+            const auto ParentKey = Gs2::SeasonRating::Model::Cache::FReceivedSeasonRewardCache::PutUserData(
+                Gs2->Cache,
+                NamespaceName,
+                UserId,
+                TimeOffset,
+                Item
+            );
+            return ParentKey.IsEmpty() ? TOptional<FString>() : TOptional<FString>(ParentKey);
+        }
         return TOptional<FString>();
     }
     int32 FGs2SeasonRatingDomain::ReplaceMasterData(
@@ -661,6 +698,14 @@ namespace Gs2::SeasonRating::Domain
         const FString Kind,
         const FString ParentKey
     ) {
+        if (Kind == "participation") {
+            Gs2->Cache->SetListCached(Gs2::SeasonRating::Model::FParticipation::TypeName, ParentKey);
+            return true;
+        }
+        if (Kind == "receivedSeasonReward") {
+            Gs2->Cache->SetListCached(Gs2::SeasonRating::Model::FReceivedSeasonReward::TypeName, ParentKey);
+            return true;
+        }
         return false;
     }
 
@@ -670,6 +715,44 @@ namespace Gs2::SeasonRating::Domain
         const FString Result,
         const TOptional<int32> TimeOffset
     ) {
+        if (Method == "MarkSeasonRewardReceivedByUserId") {
+            TSharedPtr<FJsonObject> RequestModelJson;
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(Request);
+                !FJsonSerializer::Deserialize(JsonReader, RequestModelJson))
+            {
+                return;
+            }
+            TSharedPtr<FJsonObject> ResultModelJson;
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(Result);
+                !FJsonSerializer::Deserialize(JsonReader, ResultModelJson))
+            {
+                return;
+            }
+            const auto RequestModel = Gs2::SeasonRating::Request::FMarkSeasonRewardReceivedByUserIdRequest::FromJson(RequestModelJson);
+            const auto ResultModel = Gs2::SeasonRating::Result::FMarkSeasonRewardReceivedByUserIdResult::FromJson(ResultModelJson);
+
+                    if (ResultModel.IsValid() && ResultModel->GetItem() != nullptr)
+                    {
+
+                if (!ResultModel.IsValid() || !ResultModel->GetItem().IsValid())
+                    {
+                      return;
+                      }if (!ResultModel.IsValid() || !((ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>())).IsSet())
+                    {
+                      return;
+                      }
+                Gs2::SeasonRating::Model::Cache::FReceivedSeasonRewardCache::Put(
+                    Gs2->Cache,
+
+                    RequestModel->GetNamespaceName(),
+                    (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
+                    ResultModel->GetItem()->GetSeasonName(),
+                    TimeOffset,
+                    ResultModel->GetItem()
+                );
+                    }
+
+        }
     }
 
     void FGs2SeasonRatingDomain::UpdateCacheFromJobResult(

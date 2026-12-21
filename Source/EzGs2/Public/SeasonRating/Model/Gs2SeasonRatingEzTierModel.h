@@ -18,6 +18,7 @@
 
 #include "CoreMinimal.h"
 #include "SeasonRating/Model/TierModel.h"
+#include "Gs2SeasonRatingEzAcquireAction.h"
 
 namespace Gs2::UE5::SeasonRating::Model
 {
@@ -27,12 +28,14 @@ namespace Gs2::UE5::SeasonRating::Model
         TOptional<int32> RaiseRankBonusValue;
         TOptional<int32> MinimumChangePointValue;
         TOptional<int32> MaximumChangePointValue;
+        TSharedPtr<TArray<TSharedPtr<Gs2::UE5::SeasonRating::Model::FEzAcquireAction>>> RewardAcquireActionsValue;
 
 	public:
         TSharedPtr<FEzTierModel> WithMetadata(const TOptional<FString> Metadata);
         TSharedPtr<FEzTierModel> WithRaiseRankBonus(const TOptional<int32> RaiseRankBonus);
         TSharedPtr<FEzTierModel> WithMinimumChangePoint(const TOptional<int32> MinimumChangePoint);
         TSharedPtr<FEzTierModel> WithMaximumChangePoint(const TOptional<int32> MaximumChangePoint);
+        TSharedPtr<FEzTierModel> WithRewardAcquireActions(const TSharedPtr<TArray<TSharedPtr<Gs2::UE5::SeasonRating::Model::FEzAcquireAction>>> RewardAcquireActions);
 
         TOptional<FString> GetMetadata() const;
 
@@ -44,6 +47,8 @@ namespace Gs2::UE5::SeasonRating::Model
 
         TOptional<int32> GetMaximumChangePoint() const;
         FString GetMaximumChangePointString() const;
+
+        TSharedPtr<TArray<TSharedPtr<Gs2::UE5::SeasonRating::Model::FEzAcquireAction>>> GetRewardAcquireActions() const;
 
         Gs2::SeasonRating::Model::FTierModelPtr ToModel() const;
         static TSharedPtr<FEzTierModel> FromModel(Gs2::SeasonRating::Model::FTierModelPtr Model);

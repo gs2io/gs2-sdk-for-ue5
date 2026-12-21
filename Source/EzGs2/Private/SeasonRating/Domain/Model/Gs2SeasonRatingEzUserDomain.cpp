@@ -19,6 +19,11 @@
 namespace Gs2::UE5::SeasonRating::Domain::Model
 {
 
+    TOptional<FString> FEzUserDomain::NextPageToken() const
+    {
+        return Domain->NextPageToken;
+    }
+
     TOptional<FString> FEzUserDomain::NamespaceName() const
     {
         return Domain->NamespaceName;
@@ -52,6 +57,30 @@ namespace Gs2::UE5::SeasonRating::Domain::Model
                 SessionName,
                 NumberOfPlayer,
                 KeyId
+            ),
+            ConnectionValue
+        );
+    }
+
+    Gs2::UE5::SeasonRating::Domain::Model::FEzParticipationDomainPtr FEzUserDomain::Participation(
+        const FString SeasonName
+    ) const
+    {
+        return MakeShared<Gs2::UE5::SeasonRating::Domain::Model::FEzParticipationDomain>(
+            Domain->Participation(
+                SeasonName
+            ),
+            ConnectionValue
+        );
+    }
+
+    Gs2::UE5::SeasonRating::Domain::Model::FEzReceivedSeasonRewardDomainPtr FEzUserDomain::ReceivedSeasonReward(
+        const FString SeasonName
+    ) const
+    {
+        return MakeShared<Gs2::UE5::SeasonRating::Domain::Model::FEzReceivedSeasonRewardDomain>(
+            Domain->ReceivedSeasonReward(
+                SeasonName
             ),
             ConnectionValue
         );
