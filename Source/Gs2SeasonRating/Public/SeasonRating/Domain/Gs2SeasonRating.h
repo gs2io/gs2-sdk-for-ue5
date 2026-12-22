@@ -50,6 +50,7 @@
 #include "SeasonRating/Domain/Iterator/DescribeReceivedSeasonRewardsByUserIdIterator.h"
 
 // Notification
+#include "SeasonRating/Model/ChangeRatingNotification.h"
 
 namespace Gs2::Core::Domain
 {
@@ -59,10 +60,12 @@ namespace Gs2::Core::Domain
 
 namespace Gs2::SeasonRating::Domain
 {
+    DECLARE_EVENT_OneParam(FGs2SeasonRatingDomain, FChangeRatingNotificationEvent, Gs2::SeasonRating::Model::FChangeRatingNotificationPtr);
 
     class GS2SEASONRATING_API FGs2SeasonRatingDomain:
         public TSharedFromThis<FGs2SeasonRatingDomain>
     {
+        FChangeRatingNotificationEvent ChangeRatingNotificationEvent;
         const Core::Domain::FGs2Ptr Gs2;
         const Gs2::SeasonRating::FGs2SeasonRatingRestClientPtr Client;
 
@@ -401,6 +404,7 @@ namespace Gs2::SeasonRating::Domain
             const Gs2::JobQueue::Model::FJobResultBodyPtr Result,
             const TOptional<int32> TimeOffset = TOptional<int32>()
         );
+        FChangeRatingNotificationEvent& OnChangeRatingNotification();
 
         void HandleNotification(
             const FString Action,

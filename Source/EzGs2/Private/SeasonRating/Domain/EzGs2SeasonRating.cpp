@@ -40,4 +40,9 @@ namespace Gs2::UE5::SeasonRating::Domain
             ConnectionValue
         );
     }
+
+    FChangeRatingNotificationEvent& FEzGs2SeasonRating::OnChangeRatingNotification()
+    {
+        return ChangeRatingNotificationEvent;
+    }
 }

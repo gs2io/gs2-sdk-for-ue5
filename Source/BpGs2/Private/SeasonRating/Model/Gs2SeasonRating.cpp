@@ -21,7 +21,8 @@
 #include "Core/BpGs2Constant.h"
 
 FGs2SeasonRating UGs2SeasonRatingFunctionLibrary::Service(
-    FGs2Client Client
+    FGs2Client Client,
+    FBpSeasonRatingChangeRatingNotificationEvent ChangeRatingNotification
 )
 {
     FGs2SeasonRating Return;
@@ -29,6 +30,10 @@ FGs2SeasonRating UGs2SeasonRatingFunctionLibrary::Service(
         UE_LOG(BpGs2Log, Error, TEXT("[UGs2SeasonRatingFunctionLibrary::Service] Client parameter specification is missing."))
         return Return;
     }
+    Client.Value->SeasonRating->OnChangeRatingNotification().AddLambda([&ChangeRatingNotification](auto Notification)
+    {
+        ChangeRatingNotification.Value.Execute(EzChangeRatingNotificationToFGs2SeasonRatingChangeRatingNotification(Notification));
+    });
     Return.Value = Client.Value->SeasonRating;
     return Return;
 }

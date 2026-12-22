@@ -36,6 +36,7 @@
 #include "SeasonRating/Domain/Model/UserAccessToken.h"
 #include "SeasonRating/Domain/Model/Participation.h"
 #include "SeasonRating/Domain/Model/ReceivedSeasonReward.h"
+#include "Experience/Model/Cache/Status.h"
 #include "SeasonRating/Model/Cache/ReceivedSeasonReward.h"
 
 #include "SeasonRating/Model/Cache/Namespace.h"
@@ -767,6 +768,29 @@ namespace Gs2::SeasonRating::Domain
         const FString Action,
         const FString Payload
     ) {
+        if (Action == "ChangeRatingNotification") {
+            TSharedPtr<FJsonObject> PayloadJson;
+            if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(Payload);
+                !FJsonSerializer::Deserialize(JsonReader, PayloadJson))
+            {
+                return;
+            }
+            // シーズンのポイントは GS2-Experience のステータスにあるので、そのキャッシュを消す
+            Gs2::Experience::Model::Cache::FStatusCache::Delete(
+                Gs2->Cache,
+                PayloadJson->GetStringField(ANSI_TO_TCHAR("experienceNamespaceName")),
+                PayloadJson->GetStringField(ANSI_TO_TCHAR("userId")),
+                PayloadJson->GetStringField(ANSI_TO_TCHAR("experienceName")),
+                PayloadJson->GetStringField(ANSI_TO_TCHAR("propertyId")),
+                TOptional<int32>()
+            );
+            ChangeRatingNotificationEvent.Broadcast(Gs2::SeasonRating::Model::FChangeRatingNotification::FromJson(PayloadJson));
+        }
+    }
+
+    FChangeRatingNotificationEvent& FGs2SeasonRatingDomain::OnChangeRatingNotification()
+    {
+        return ChangeRatingNotificationEvent;
     }
 }
 

@@ -23,6 +23,7 @@ namespace Gs2::SeasonRating::Request
         DescriptionValue(TOptional<FString>()),
         TransactionSettingValue(nullptr),
         TransactionSettingV2Value(nullptr),
+        ChangeRatingNotificationValue(nullptr),
         LogSettingValue(nullptr)
     {
     }
@@ -34,6 +35,7 @@ namespace Gs2::SeasonRating::Request
         DescriptionValue(From.DescriptionValue),
         TransactionSettingValue(From.TransactionSettingValue),
         TransactionSettingV2Value(From.TransactionSettingV2Value),
+        ChangeRatingNotificationValue(From.ChangeRatingNotificationValue),
         LogSettingValue(From.LogSettingValue)
     {
     }
@@ -78,6 +80,14 @@ namespace Gs2::SeasonRating::Request
         return SharedThis(this);
     }
 
+    TSharedPtr<FUpdateNamespaceRequest> FUpdateNamespaceRequest::WithChangeRatingNotification(
+        const TSharedPtr<Model::FNotificationSetting> ChangeRatingNotification
+    )
+    {
+        this->ChangeRatingNotificationValue = ChangeRatingNotification;
+        return SharedThis(this);
+    }
+
     TSharedPtr<FUpdateNamespaceRequest> FUpdateNamespaceRequest::WithLogSetting(
         const TSharedPtr<Model::FLogSetting> LogSetting
     )
@@ -117,6 +127,15 @@ namespace Gs2::SeasonRating::Request
             return nullptr;
         }
         return TransactionSettingV2Value;
+    }
+
+    TSharedPtr<Model::FNotificationSetting> FUpdateNamespaceRequest::GetChangeRatingNotification() const
+    {
+        if (!ChangeRatingNotificationValue.IsValid())
+        {
+            return nullptr;
+        }
+        return ChangeRatingNotificationValue;
     }
 
     TSharedPtr<Model::FLogSetting> FUpdateNamespaceRequest::GetLogSetting() const
@@ -169,6 +188,14 @@ namespace Gs2::SeasonRating::Request
                   }
                   return Model::FTransactionSettingV2::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("transactionSettingV2")));
               }() : nullptr)
+          ->WithChangeRatingNotification(Data->HasField(ANSI_TO_TCHAR("changeRatingNotification")) ? [Data]() -> Model::FNotificationSettingPtr
+              {
+                  if (Data->HasTypedField<EJson::Null>(ANSI_TO_TCHAR("changeRatingNotification")))
+                  {
+                      return nullptr;
+                  }
+                  return Model::FNotificationSetting::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("changeRatingNotification")));
+              }() : nullptr)
           ->WithLogSetting(Data->HasField(ANSI_TO_TCHAR("logSetting")) ? [Data]() -> Model::FLogSettingPtr
               {
                   if (Data->HasTypedField<EJson::Null>(ANSI_TO_TCHAR("logSetting")))
@@ -201,6 +228,10 @@ namespace Gs2::SeasonRating::Request
         if (TransactionSettingV2Value != nullptr && TransactionSettingV2Value.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("transactionSettingV2"), TransactionSettingV2Value->ToJson());
+        }
+        if (ChangeRatingNotificationValue != nullptr && ChangeRatingNotificationValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("changeRatingNotification"), ChangeRatingNotificationValue->ToJson());
         }
         if (LogSettingValue != nullptr && LogSettingValue.IsValid())
         {

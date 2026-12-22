@@ -96,6 +96,10 @@ namespace Gs2::SeasonRating::Task::Rest
             {
                 JsonRootObject->SetObjectField(TEXT("transactionSettingV2"), this->Request->GetTransactionSettingV2()->ToJson());
             }
+            if (this->Request->GetChangeRatingNotification() != nullptr && this->Request->GetChangeRatingNotification().IsValid())
+            {
+                JsonRootObject->SetObjectField(TEXT("changeRatingNotification"), this->Request->GetChangeRatingNotification()->ToJson());
+            }
             if (this->Request->GetLogSetting() != nullptr && this->Request->GetLogSetting().IsValid())
             {
                 JsonRootObject->SetObjectField(TEXT("logSetting"), this->Request->GetLogSetting()->ToJson());

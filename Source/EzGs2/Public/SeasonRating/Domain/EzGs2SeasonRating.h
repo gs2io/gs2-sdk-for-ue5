@@ -24,12 +24,15 @@
 
 namespace Gs2::UE5::SeasonRating::Domain
 {
+    DECLARE_EVENT_OneParam(Gs2SeasonRating, FChangeRatingNotificationEvent, Gs2::SeasonRating::Model::FChangeRatingNotificationPtr);
+    typedef TSharedPtr<FChangeRatingNotificationEvent> FChangeRatingNotificationEventPtr;
 
     class EZGS2_API FEzGs2SeasonRating {
         Gs2::SeasonRating::Domain::FGs2SeasonRatingDomainPtr Domain;
         Gs2::UE5::Util::FGs2ConnectionPtr ConnectionValue;
 
         public:
+        FChangeRatingNotificationEvent ChangeRatingNotificationEvent;
 
         FEzGs2SeasonRating(
             Gs2::SeasonRating::Domain::FGs2SeasonRatingDomainPtr Domain,
@@ -39,6 +42,8 @@ namespace Gs2::UE5::SeasonRating::Domain
         Gs2::UE5::SeasonRating::Domain::Model::FEzNamespaceDomainPtr Namespace(
             const FString NamespaceName
         ) const;
+
+        FChangeRatingNotificationEvent& OnChangeRatingNotification();
     };
     typedef TSharedPtr<FEzGs2SeasonRating> FEzGs2SeasonRatingPtr;
 }

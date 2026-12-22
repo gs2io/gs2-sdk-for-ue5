@@ -20,6 +20,7 @@
 #include "Dom/JsonObject.h"
 #include "../Model/TransactionSetting.h"
 #include "../Model/TransactionSettingV2.h"
+#include "../Model/NotificationSetting.h"
 #include "../Model/LogSetting.h"
 
 namespace Gs2::SeasonRating::Request
@@ -33,6 +34,7 @@ namespace Gs2::SeasonRating::Request
         TOptional<FString> DescriptionValue;
         TSharedPtr<Model::FTransactionSetting> TransactionSettingValue;
         TSharedPtr<Model::FTransactionSettingV2> TransactionSettingV2Value;
+        TSharedPtr<Model::FNotificationSetting> ChangeRatingNotificationValue;
         TSharedPtr<Model::FLogSetting> LogSettingValue;
         
     public:
@@ -48,6 +50,7 @@ namespace Gs2::SeasonRating::Request
         TSharedPtr<FCreateNamespaceRequest> WithDescription(const TOptional<FString> Description);
         TSharedPtr<FCreateNamespaceRequest> WithTransactionSetting(const TSharedPtr<Model::FTransactionSetting> TransactionSetting);
         TSharedPtr<FCreateNamespaceRequest> WithTransactionSettingV2(const TSharedPtr<Model::FTransactionSettingV2> TransactionSettingV2);
+        TSharedPtr<FCreateNamespaceRequest> WithChangeRatingNotification(const TSharedPtr<Model::FNotificationSetting> ChangeRatingNotification);
         TSharedPtr<FCreateNamespaceRequest> WithLogSetting(const TSharedPtr<Model::FLogSetting> LogSetting);
 
         TOptional<FString> GetContextStack() const;
@@ -55,6 +58,7 @@ namespace Gs2::SeasonRating::Request
         TOptional<FString> GetDescription() const;
         TSharedPtr<Model::FTransactionSetting> GetTransactionSetting() const;
         TSharedPtr<Model::FTransactionSettingV2> GetTransactionSettingV2() const;
+        TSharedPtr<Model::FNotificationSetting> GetChangeRatingNotification() const;
         TSharedPtr<Model::FLogSetting> GetLogSetting() const;
 
         static TSharedPtr<FCreateNamespaceRequest> FromJson(const TSharedPtr<FJsonObject> Data);
