@@ -18,6 +18,7 @@
 
 #include "CoreMinimal.h"
 #include "Core/Gs2Object.h"
+#include "AcquireAction.h"
 
 namespace Gs2::SerialKey::Model
 {
@@ -28,6 +29,7 @@ namespace Gs2::SerialKey::Model
         TOptional<FString> DescriptionValue;
         TOptional<FString> MetadataValue;
         TOptional<bool> EnableCampaignCodeValue;
+        TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> AcquireActionsValue;
         TOptional<int64> CreatedAtValue;
         TOptional<int64> UpdatedAtValue;
         TOptional<int64> RevisionValue;
@@ -44,6 +46,7 @@ namespace Gs2::SerialKey::Model
         TSharedPtr<FCampaignModelMaster> WithDescription(const TOptional<FString> Description);
         TSharedPtr<FCampaignModelMaster> WithMetadata(const TOptional<FString> Metadata);
         TSharedPtr<FCampaignModelMaster> WithEnableCampaignCode(const TOptional<bool> EnableCampaignCode);
+        TSharedPtr<FCampaignModelMaster> WithAcquireActions(const TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> AcquireActions);
         TSharedPtr<FCampaignModelMaster> WithCreatedAt(const TOptional<int64> CreatedAt);
         TSharedPtr<FCampaignModelMaster> WithUpdatedAt(const TOptional<int64> UpdatedAt);
         TSharedPtr<FCampaignModelMaster> WithRevision(const TOptional<int64> Revision);
@@ -54,6 +57,7 @@ namespace Gs2::SerialKey::Model
         TOptional<FString> GetMetadata() const;
         TOptional<bool> GetEnableCampaignCode() const;
         FString GetEnableCampaignCodeString() const;
+        TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> GetAcquireActions() const;
         TOptional<int64> GetCreatedAt() const;
         FString GetCreatedAtString() const;
         TOptional<int64> GetUpdatedAt() const;

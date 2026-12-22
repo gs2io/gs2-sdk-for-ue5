@@ -262,6 +262,15 @@ namespace Gs2::SerialKey
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::Rest::FAcquireCampaignRewardByUserIdTask>> FGs2SerialKeyRestClient::AcquireCampaignRewardByUserId(
+        const Request::FAcquireCampaignRewardByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FAcquireCampaignRewardByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::Rest::FInvalidateSerialKeyTask>> FGs2SerialKeyRestClient::InvalidateSerialKey(
         const Request::FInvalidateSerialKeyRequestPtr Request) const
     {
@@ -311,6 +320,15 @@ namespace Gs2::SerialKey
         const Request::FIssueOnceByStampSheetRequestPtr Request) const
     {
         return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FIssueOnceByStampSheetTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FAcquireCampaignRewardByStampSheetTask>> FGs2SerialKeyRestClient::AcquireCampaignRewardByStampSheet(
+        const Request::FAcquireCampaignRewardByStampSheetRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FAcquireCampaignRewardByStampSheetTask>>(
             Session,
             Request
         );

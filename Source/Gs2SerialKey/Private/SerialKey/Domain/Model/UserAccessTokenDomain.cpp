@@ -33,6 +33,7 @@
 #include "SerialKey/Domain/Model/CampaignModel.h"
 #include "SerialKey/Domain/Model/CampaignModelMaster.h"
 #include "SerialKey/Domain/Model/CurrentCampaignMaster.h"
+#include "SerialKey/Domain/SpeculativeExecutor/Transaction/AcquireCampaignRewardByUserIdSpeculativeExecutor.h"
 #include "SerialKey/Model/Cache/SerialKey.h"
 #include "SerialKey/Model/Cache/CampaignModel.h"
 

@@ -18,6 +18,7 @@
 
 #include "CoreMinimal.h"
 #include "SerialKey/Model/CampaignModel.h"
+#include "Gs2SerialKeyEzAcquireAction.h"
 
 namespace Gs2::UE5::SerialKey::Model
 {
@@ -26,11 +27,13 @@ namespace Gs2::UE5::SerialKey::Model
         TOptional<FString> NameValue;
         TOptional<FString> MetadataValue;
         TOptional<bool> EnableCampaignCodeValue;
+        TSharedPtr<TArray<TSharedPtr<Gs2::UE5::SerialKey::Model::FEzAcquireAction>>> AcquireActionsValue;
 
 	public:
         TSharedPtr<FEzCampaignModel> WithName(const TOptional<FString> Name);
         TSharedPtr<FEzCampaignModel> WithMetadata(const TOptional<FString> Metadata);
         TSharedPtr<FEzCampaignModel> WithEnableCampaignCode(const TOptional<bool> EnableCampaignCode);
+        TSharedPtr<FEzCampaignModel> WithAcquireActions(const TSharedPtr<TArray<TSharedPtr<Gs2::UE5::SerialKey::Model::FEzAcquireAction>>> AcquireActions);
 
         TOptional<FString> GetName() const;
 
@@ -38,6 +41,8 @@ namespace Gs2::UE5::SerialKey::Model
 
         TOptional<bool> GetEnableCampaignCode() const;
         FString GetEnableCampaignCodeString() const;
+
+        TSharedPtr<TArray<TSharedPtr<Gs2::UE5::SerialKey::Model::FEzAcquireAction>>> GetAcquireActions() const;
 
         Gs2::SerialKey::Model::FCampaignModelPtr ToModel() const;
         static TSharedPtr<FEzCampaignModel> FromModel(Gs2::SerialKey::Model::FCampaignModelPtr Model);

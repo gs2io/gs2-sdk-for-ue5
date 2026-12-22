@@ -18,6 +18,7 @@
 
 #include "CoreMinimal.h"
 #include "Core/Gs2Object.h"
+#include "AcquireAction.h"
 
 namespace Gs2::SerialKey::Model
 {
@@ -27,6 +28,7 @@ namespace Gs2::SerialKey::Model
         TOptional<FString> NameValue;
         TOptional<FString> MetadataValue;
         TOptional<bool> EnableCampaignCodeValue;
+        TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> AcquireActionsValue;
 
     public:
         FCampaignModel();
@@ -39,12 +41,14 @@ namespace Gs2::SerialKey::Model
         TSharedPtr<FCampaignModel> WithName(const TOptional<FString> Name);
         TSharedPtr<FCampaignModel> WithMetadata(const TOptional<FString> Metadata);
         TSharedPtr<FCampaignModel> WithEnableCampaignCode(const TOptional<bool> EnableCampaignCode);
+        TSharedPtr<FCampaignModel> WithAcquireActions(const TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> AcquireActions);
 
         TOptional<FString> GetCampaignId() const;
         TOptional<FString> GetName() const;
         TOptional<FString> GetMetadata() const;
         TOptional<bool> GetEnableCampaignCode() const;
         FString GetEnableCampaignCodeString() const;
+        TSharedPtr<TArray<TSharedPtr<FAcquireAction>>> GetAcquireActions() const;
 
         static TOptional<FString> GetRegionFromGrn(const FString Grn);
         static TOptional<FString> GetOwnerIdFromGrn(const FString Grn);

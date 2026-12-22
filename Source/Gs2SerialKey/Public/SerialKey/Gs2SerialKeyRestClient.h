@@ -72,6 +72,8 @@
 #include "Task/Rest/UseByUserIdTask.h"
 #include "Request/RevertUseByUserIdRequest.h"
 #include "Task/Rest/RevertUseByUserIdTask.h"
+#include "Request/AcquireCampaignRewardByUserIdRequest.h"
+#include "Task/Rest/AcquireCampaignRewardByUserIdTask.h"
 #include "Request/InvalidateSerialKeyRequest.h"
 #include "Task/Rest/InvalidateSerialKeyTask.h"
 #include "Request/ActivateSerialKeyRequest.h"
@@ -84,6 +86,8 @@
 #include "Task/Rest/VerifyByStampTaskTask.h"
 #include "Request/IssueOnceByStampSheetRequest.h"
 #include "Task/Rest/IssueOnceByStampSheetTask.h"
+#include "Request/AcquireCampaignRewardByStampSheetRequest.h"
+#include "Task/Rest/AcquireCampaignRewardByStampSheetTask.h"
 #include "Request/DescribeCampaignModelsRequest.h"
 #include "Task/Rest/DescribeCampaignModelsTask.h"
 #include "Request/GetCampaignModelRequest.h"
@@ -228,6 +232,10 @@ namespace Gs2::SerialKey
             const Request::FRevertUseByUserIdRequestPtr Request
         ) const;
 
+        TSharedPtr<FAsyncTask<Task::Rest::FAcquireCampaignRewardByUserIdTask>> AcquireCampaignRewardByUserId(
+            const Request::FAcquireCampaignRewardByUserIdRequestPtr Request
+        ) const;
+
         TSharedPtr<FAsyncTask<Task::Rest::FInvalidateSerialKeyTask>> InvalidateSerialKey(
             const Request::FInvalidateSerialKeyRequestPtr Request
         ) const;
@@ -250,6 +258,10 @@ namespace Gs2::SerialKey
 
         TSharedPtr<FAsyncTask<Task::Rest::FIssueOnceByStampSheetTask>> IssueOnceByStampSheet(
             const Request::FIssueOnceByStampSheetRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FAcquireCampaignRewardByStampSheetTask>> AcquireCampaignRewardByStampSheet(
+            const Request::FAcquireCampaignRewardByStampSheetRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::Rest::FDescribeCampaignModelsTask>> DescribeCampaignModels(

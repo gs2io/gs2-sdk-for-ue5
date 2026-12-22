@@ -22,7 +22,8 @@ namespace Gs2::SerialKey::Model
         CampaignIdValue(TOptional<FString>()),
         NameValue(TOptional<FString>()),
         MetadataValue(TOptional<FString>()),
-        EnableCampaignCodeValue(TOptional<bool>())
+        EnableCampaignCodeValue(TOptional<bool>()),
+        AcquireActionsValue(nullptr)
     {
     }
 
@@ -32,7 +33,8 @@ namespace Gs2::SerialKey::Model
         CampaignIdValue(From.CampaignIdValue),
         NameValue(From.NameValue),
         MetadataValue(From.MetadataValue),
-        EnableCampaignCodeValue(From.EnableCampaignCodeValue)
+        EnableCampaignCodeValue(From.EnableCampaignCodeValue),
+        AcquireActionsValue(From.AcquireActionsValue)
     {
     }
 
@@ -67,6 +69,14 @@ namespace Gs2::SerialKey::Model
         this->EnableCampaignCodeValue = EnableCampaignCode;
         return SharedThis(this);
     }
+
+    TSharedPtr<FCampaignModel> FCampaignModel::WithAcquireActions(
+        const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> AcquireActions
+    )
+    {
+        this->AcquireActionsValue = AcquireActions;
+        return SharedThis(this);
+    }
     TOptional<FString> FCampaignModel::GetCampaignId() const
     {
         return CampaignIdValue;
@@ -91,6 +101,10 @@ namespace Gs2::SerialKey::Model
             return FString("null");
         }
         return FString(EnableCampaignCodeValue.GetValue() ? "true" : "false");
+    }
+    TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> FCampaignModel::GetAcquireActions() const
+    {
+        return AcquireActionsValue;
     }
 
     TOptional<FString> FCampaignModel::GetRegionFromGrn(const FString Grn)
@@ -178,7 +192,20 @@ namespace Gs2::SerialKey::Model
                         return TOptional(v);
                     }
                     return TOptional<bool>();
-                }() : TOptional<bool>());
+                }() : TOptional<bool>())
+            ->WithAcquireActions(Data->HasField(ANSI_TO_TCHAR("acquireActions")) ? [Data]() -> TSharedPtr<TArray<Model::FAcquireActionPtr>>
+                {
+                    if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("acquireActions")))
+                    {
+                        return nullptr;
+                    }
+                    auto v = MakeShared<TArray<Model::FAcquireActionPtr>>();
+                    for (auto JsonObjectValue : Data->GetArrayField(ANSI_TO_TCHAR("acquireActions")))
+                    {
+                        v->Add(Model::FAcquireAction::FromJson(JsonObjectValue->AsObject()));
+                    }
+                    return v;
+                 }() : nullptr);
     }
 
     TSharedPtr<FJsonObject> FCampaignModel::ToJson() const
@@ -199,6 +226,15 @@ namespace Gs2::SerialKey::Model
         if (EnableCampaignCodeValue.IsSet())
         {
             JsonRootObject->SetBoolField(TEXT("enableCampaignCode"), EnableCampaignCodeValue.GetValue());
+        }
+        if (AcquireActionsValue != nullptr && AcquireActionsValue.IsValid())
+        {
+            TArray<TSharedPtr<FJsonValue>> v;
+            for (auto JsonObjectValue : *AcquireActionsValue)
+            {
+                v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+            }
+            JsonRootObject->SetArrayField(TEXT("acquireActions"), v);
         }
         return JsonRootObject;
     }

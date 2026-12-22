@@ -379,6 +379,72 @@ namespace Gs2::SerialKey::Domain::Model
         return Gs2::Core::Util::New<FAsyncTask<FRevertUseTask>>(this->AsShared(), Request);
     }
 
+    FUserDomain::FAcquireCampaignRewardTask::FAcquireCampaignRewardTask(
+        const TSharedPtr<FUserDomain>& Self,
+        const Request::FAcquireCampaignRewardByUserIdRequestPtr Request
+    ): Self(Self), Request(Request)
+    {
+
+    }
+
+    FUserDomain::FAcquireCampaignRewardTask::FAcquireCampaignRewardTask(
+        const FAcquireCampaignRewardTask& From
+    ): TGs2Future(From), Self(From.Self), Request(From.Request)
+    {
+    }
+
+    Gs2::Core::Model::FGs2ErrorPtr FUserDomain::FAcquireCampaignRewardTask::Action(
+        TSharedPtr<TSharedPtr<Gs2::Core::Domain::FTransactionDomain>> Result
+    )
+    {
+        Request
+            ->WithContextStack((!Request->GetContextStack().IsSet() || Request->GetContextStack()->IsEmpty()) ? Self->Gs2->DefaultContextStack : Request->GetContextStack())
+            ->WithNamespaceName(Self->NamespaceName)
+            ->WithUserId(Self->UserId);
+        const auto Future = Self->Client->AcquireCampaignRewardByUserId(
+            Request
+        );
+        Future->StartSynchronousTask();
+        if (Future->GetTask().IsError())
+        {
+            return Future->GetTask().Error();
+        }
+        const auto ResultModel = Future->GetTask().Result();
+        Future->EnsureCompletion();
+
+        const auto Transaction = Gs2::Core::Domain::Internal::FTransactionDomainFactory::ToTransaction(
+            Self->Gs2,
+            *Self->UserId,
+            ResultModel->GetAutoRunStampSheet().IsSet() ? *ResultModel->GetAutoRunStampSheet() : false,
+            ResultModel->GetTransactionId().IsSet() ? *ResultModel->GetTransactionId() : FString(),
+            ResultModel->GetStampSheet().IsSet() ? *ResultModel->GetStampSheet() : FString(),
+            ResultModel->GetStampSheetEncryptionKeyId().IsSet() ? *ResultModel->GetStampSheetEncryptionKeyId() : FString(),
+            ResultModel->GetAtomicCommit().IsSet() ? *ResultModel->GetAtomicCommit() : false,
+            ResultModel->GetTransactionResult()
+        );
+        const auto Future3 = Transaction->Wait(true);
+        Future3->StartSynchronousTask();
+        if (Future3->GetTask().IsError())
+        {
+            return Future3->GetTask().Error();
+        }
+        if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
+            ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
+            TOptional<int32>()
+        ); ScriptTransactionError.IsValid())
+        {
+            return ScriptTransactionError;
+        }
+        *Result = Transaction;
+        return nullptr;
+    }
+
+    TSharedPtr<FAsyncTask<FUserDomain::FAcquireCampaignRewardTask>> FUserDomain::AcquireCampaignReward(
+        Request::FAcquireCampaignRewardByUserIdRequestPtr Request
+    ) {
+        return Gs2::Core::Util::New<FAsyncTask<FAcquireCampaignRewardTask>>(this->AsShared(), Request);
+    }
+
     FUserDomain::FInvalidateSerialKeyTask::FInvalidateSerialKeyTask(
         const TSharedPtr<FUserDomain>& Self,
         const Request::FInvalidateSerialKeyRequestPtr Request

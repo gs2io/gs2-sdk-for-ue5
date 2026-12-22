@@ -20,6 +20,8 @@
 #include "SerialKey/Error/TooManyFailedAttemptsError.h"
 #include "SerialKey/Error/AlreadyUsedError.h"
 #include "SerialKey/Error/CodeNotFoundError.h"
+#include "SerialKey/Error/CampaignCodeDisabledError.h"
+#include "SerialKey/Error/NoCampaignRewardError.h"
 
 namespace Gs2::SerialKey
 {
@@ -58,6 +60,21 @@ namespace Gs2::SerialKey
             else if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("code.failedAttempt.locked")))
             {
                 Resolved = MakeShared<Gs2::SerialKey::Error::FTooManyFailedAttemptsError>(Source);
+            }
+        }
+        else if (Method == TEXT("AcquireCampaignRewardByUserId"))
+        {
+            if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("code.code.notFound")))
+            {
+                Resolved = MakeShared<Gs2::SerialKey::Error::FCodeNotFoundError>(Source);
+            }
+            else if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("code.campaignCode.disabled")))
+            {
+                Resolved = MakeShared<Gs2::SerialKey::Error::FCampaignCodeDisabledError>(Source);
+            }
+            else if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("campaign.acquireActions.empty")))
+            {
+                Resolved = MakeShared<Gs2::SerialKey::Error::FNoCampaignRewardError>(Source);
             }
         }
         else if (Method == TEXT("InvalidateSerialKey") || Method == TEXT("ActivateSerialKey"))

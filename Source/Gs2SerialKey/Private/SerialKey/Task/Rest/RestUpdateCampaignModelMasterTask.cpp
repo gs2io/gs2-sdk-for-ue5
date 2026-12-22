@@ -101,6 +101,15 @@ namespace Gs2::SerialKey::Task::Rest
             {
                 JsonRootObject->SetBoolField(TEXT("enableCampaignCode"), this->Request->GetEnableCampaignCode().GetValue());
             }
+            if (this->Request->GetAcquireActions() != nullptr && this->Request->GetAcquireActions().IsValid())
+            {
+                TArray<TSharedPtr<FJsonValue>> v;
+                for (auto JsonObjectValue : *this->Request->GetAcquireActions())
+                {
+                    v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+                }
+                JsonRootObject->SetArrayField(TEXT("acquireActions"), v);
+            }
             if (this->Request->GetContextStack().IsSet())
             {
                 JsonRootObject->SetStringField(TEXT("contextStack"), this->Request->GetContextStack().GetValue());

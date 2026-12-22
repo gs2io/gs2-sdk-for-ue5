@@ -262,6 +262,15 @@ namespace Gs2::SerialKey
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::WebSocket::FAcquireCampaignRewardByUserIdTask>> FGs2SerialKeyWebSocketClient::AcquireCampaignRewardByUserId(
+        const Request::FAcquireCampaignRewardByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FAcquireCampaignRewardByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::WebSocket::FInvalidateSerialKeyTask>> FGs2SerialKeyWebSocketClient::InvalidateSerialKey(
         const Request::FInvalidateSerialKeyRequestPtr Request) const
     {
@@ -311,6 +320,15 @@ namespace Gs2::SerialKey
         const Request::FIssueOnceByStampSheetRequestPtr Request) const
     {
         return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FIssueOnceByStampSheetTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FAcquireCampaignRewardByStampSheetTask>> FGs2SerialKeyWebSocketClient::AcquireCampaignRewardByStampSheet(
+        const Request::FAcquireCampaignRewardByStampSheetRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FAcquireCampaignRewardByStampSheetTask>>(
             Session,
             Request
         );

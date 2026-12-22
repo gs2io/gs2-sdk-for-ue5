@@ -21,6 +21,10 @@
 #include "Model/IssueJob.h"
 #include "Model/SerialKey.h"
 #include "Model/AcquireAction.h"
+#include "Model/VerifyActionResult.h"
+#include "Model/ConsumeActionResult.h"
+#include "Model/AcquireActionResult.h"
+#include "Model/TransactionResult.h"
 #include "Model/CampaignModel.h"
 #include "Model/CampaignModelMaster.h"
 #include "Model/CurrentCampaignMaster.h"
@@ -192,6 +196,12 @@
 #include "Task/Rest/RevertUseByUserIdTask.h"
 #include "Task/WebSocket/RevertUseByUserIdTask.h"
 
+// AcquireCampaignRewardByUserId
+#include "Request/AcquireCampaignRewardByUserIdRequest.h"
+#include "Result/AcquireCampaignRewardByUserIdResult.h"
+#include "Task/Rest/AcquireCampaignRewardByUserIdTask.h"
+#include "Task/WebSocket/AcquireCampaignRewardByUserIdTask.h"
+
 // InvalidateSerialKey
 #include "Request/InvalidateSerialKeyRequest.h"
 #include "Result/InvalidateSerialKeyResult.h"
@@ -227,6 +237,12 @@
 #include "Result/IssueOnceByStampSheetResult.h"
 #include "Task/Rest/IssueOnceByStampSheetTask.h"
 #include "Task/WebSocket/IssueOnceByStampSheetTask.h"
+
+// AcquireCampaignRewardByStampSheet
+#include "Request/AcquireCampaignRewardByStampSheetRequest.h"
+#include "Result/AcquireCampaignRewardByStampSheetResult.h"
+#include "Task/Rest/AcquireCampaignRewardByStampSheetTask.h"
+#include "Task/WebSocket/AcquireCampaignRewardByStampSheetTask.h"
 
 // DescribeCampaignModels
 #include "Request/DescribeCampaignModelsRequest.h"

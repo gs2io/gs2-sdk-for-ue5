@@ -202,6 +202,34 @@ namespace Gs2::SerialKey::Domain::Model
 
 
 
+        class GS2SERIALKEY_API FAcquireCampaignRewardTask final :
+            public Gs2::Core::Util::TGs2Future<Gs2::Core::Domain::FTransactionDomain>,
+            public TSharedFromThis<FAcquireCampaignRewardTask>
+        {
+            const TSharedPtr<FUserDomain> Self;
+            const Request::FAcquireCampaignRewardByUserIdRequestPtr Request;
+        public:
+            explicit FAcquireCampaignRewardTask(
+                const TSharedPtr<FUserDomain>& Self,
+                const Request::FAcquireCampaignRewardByUserIdRequestPtr Request
+            );
+
+            FAcquireCampaignRewardTask(
+                const FAcquireCampaignRewardTask& From
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::Core::Domain::FTransactionDomain>> Result
+            ) override;
+        };
+        friend FAcquireCampaignRewardTask;
+
+        TSharedPtr<FAsyncTask<FAcquireCampaignRewardTask>> AcquireCampaignReward(
+            Request::FAcquireCampaignRewardByUserIdRequestPtr Request
+        );
+
+
+
         class GS2SERIALKEY_API FInvalidateSerialKeyTask final :
             public Gs2::Core::Util::TGs2Future<Gs2::SerialKey::Domain::Model::FSerialKeyDomain>,
             public TSharedFromThis<FInvalidateSerialKeyTask>

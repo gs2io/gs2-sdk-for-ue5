@@ -18,6 +18,7 @@
 
 #include "CoreMinimal.h"
 #include "Dom/JsonObject.h"
+#include "../Model/AcquireAction.h"
 
 namespace Gs2::SerialKey::Request
 {
@@ -31,6 +32,7 @@ namespace Gs2::SerialKey::Request
         TOptional<FString> DescriptionValue;
         TOptional<FString> MetadataValue;
         TOptional<bool> EnableCampaignCodeValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> AcquireActionsValue;
         
     public:
         
@@ -46,6 +48,7 @@ namespace Gs2::SerialKey::Request
         TSharedPtr<FCreateCampaignModelMasterRequest> WithDescription(const TOptional<FString> Description);
         TSharedPtr<FCreateCampaignModelMasterRequest> WithMetadata(const TOptional<FString> Metadata);
         TSharedPtr<FCreateCampaignModelMasterRequest> WithEnableCampaignCode(const TOptional<bool> EnableCampaignCode);
+        TSharedPtr<FCreateCampaignModelMasterRequest> WithAcquireActions(const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> AcquireActions);
 
         TOptional<FString> GetContextStack() const;
         TOptional<FString> GetNamespaceName() const;
@@ -53,7 +56,7 @@ namespace Gs2::SerialKey::Request
         TOptional<FString> GetDescription() const;
         TOptional<FString> GetMetadata() const;
         TOptional<bool> GetEnableCampaignCode() const;
-        FString GetEnableCampaignCodeString() const;
+        FString GetEnableCampaignCodeString() const;TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> GetAcquireActions() const;
 
         static TSharedPtr<FCreateCampaignModelMasterRequest> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

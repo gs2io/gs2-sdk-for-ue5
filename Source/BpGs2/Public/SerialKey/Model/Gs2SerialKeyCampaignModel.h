@@ -18,6 +18,7 @@
 
 #include "CoreMinimal.h"
 #include "SerialKey/Domain/Model/Gs2SerialKeyEzCampaignModelDomain.h"
+#include "SerialKey/Model/Gs2SerialKeyAcquireAction.h"
 #include "Core/BpGs2Constant.h"
 #include "Gs2SerialKeyCampaignModel.generated.h"
 
@@ -40,6 +41,8 @@ struct FGs2SerialKeyCampaignModelValue
     FString Metadata = "";
     UPROPERTY(Category = Gs2, BlueprintReadOnly)
     bool EnableCampaignCode = false;
+    UPROPERTY(Category = Gs2, BlueprintReadOnly)
+    TArray<FGs2SerialKeyAcquireAction> AcquireActions = TArray<FGs2SerialKeyAcquireAction>();
 };
 
 inline FGs2SerialKeyCampaignModelValue EzCampaignModelToFGs2SerialKeyCampaignModelValue(
@@ -54,6 +57,15 @@ inline FGs2SerialKeyCampaignModelValue EzCampaignModelToFGs2SerialKeyCampaignMod
     Value.Name = Model->GetName() ? *Model->GetName() : "";
     Value.Metadata = Model->GetMetadata() ? *Model->GetMetadata() : "";
     Value.EnableCampaignCode = Model->GetEnableCampaignCode() ? *Model->GetEnableCampaignCode() : false;
+    Value.AcquireActions = Model->GetAcquireActions() ? [&]
+    {
+        TArray<FGs2SerialKeyAcquireAction> r;
+        for (auto v : *Model->GetAcquireActions())
+        {
+            r.Add(EzAcquireActionToFGs2SerialKeyAcquireAction(v));
+        }
+        return r;
+    }() : TArray<FGs2SerialKeyAcquireAction>();
     return Value;
 }
 
@@ -64,7 +76,14 @@ inline Gs2::UE5::SerialKey::Model::FEzCampaignModelPtr FGs2SerialKeyCampaignMode
     return MakeShared<Gs2::UE5::SerialKey::Model::FEzCampaignModel>()
         ->WithName(Model.Name)
         ->WithMetadata(Model.Metadata)
-        ->WithEnableCampaignCode(Model.EnableCampaignCode);
+        ->WithEnableCampaignCode(Model.EnableCampaignCode)
+        ->WithAcquireActions([&]{
+            auto r = MakeShared<TArray<Gs2::UE5::SerialKey::Model::FEzAcquireActionPtr>>();
+            for (auto v : Model.AcquireActions) {
+                r->Add(FGs2SerialKeyAcquireActionToEzAcquireAction(v));
+            }
+            return r;
+        }());
 }
 
 UCLASS()

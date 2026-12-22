@@ -23,7 +23,8 @@ namespace Gs2::SerialKey::Request
         NameValue(TOptional<FString>()),
         DescriptionValue(TOptional<FString>()),
         MetadataValue(TOptional<FString>()),
-        EnableCampaignCodeValue(TOptional<bool>())
+        EnableCampaignCodeValue(TOptional<bool>()),
+        AcquireActionsValue(nullptr)
     {
     }
 
@@ -34,7 +35,8 @@ namespace Gs2::SerialKey::Request
         NameValue(From.NameValue),
         DescriptionValue(From.DescriptionValue),
         MetadataValue(From.MetadataValue),
-        EnableCampaignCodeValue(From.EnableCampaignCodeValue)
+        EnableCampaignCodeValue(From.EnableCampaignCodeValue),
+        AcquireActionsValue(From.AcquireActionsValue)
     {
     }
 
@@ -86,6 +88,14 @@ namespace Gs2::SerialKey::Request
         return SharedThis(this);
     }
 
+    TSharedPtr<FCreateCampaignModelMasterRequest> FCreateCampaignModelMasterRequest::WithAcquireActions(
+        const TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> AcquireActions
+    )
+    {
+        this->AcquireActionsValue = AcquireActions;
+        return SharedThis(this);
+    }
+
     TOptional<FString> FCreateCampaignModelMasterRequest::GetContextStack() const
     {
         return ContextStackValue;
@@ -123,6 +133,15 @@ namespace Gs2::SerialKey::Request
             return FString("null");
         }
         return FString(EnableCampaignCodeValue.GetValue() ? "true" : "false");
+    }
+
+    TSharedPtr<TArray<TSharedPtr<Model::FAcquireAction>>> FCreateCampaignModelMasterRequest::GetAcquireActions() const
+    {
+        if (!AcquireActionsValue.IsValid())
+        {
+            return nullptr;
+        }
+        return AcquireActionsValue;
     }
 
     TSharedPtr<FCreateCampaignModelMasterRequest> FCreateCampaignModelMasterRequest::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -176,7 +195,20 @@ namespace Gs2::SerialKey::Request
                         return TOptional(v);
                   }
                   return TOptional<bool>();
-              }() : TOptional<bool>());
+              }() : TOptional<bool>())
+          ->WithAcquireActions(Data->HasField(ANSI_TO_TCHAR("acquireActions")) ? [Data]() -> TSharedPtr<TArray<Model::FAcquireActionPtr>>
+              {
+                  if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("acquireActions")))
+                  {
+                      return nullptr;
+                  }
+                  auto v = MakeShared<TArray<Model::FAcquireActionPtr>>();
+                  for (auto JsonObjectValue : Data->GetArrayField(ANSI_TO_TCHAR("acquireActions")))
+                      {
+                      v->Add(Model::FAcquireAction::FromJson(JsonObjectValue->AsObject()));
+                      }
+                  return v;
+              }() : nullptr);
     }
 
     TSharedPtr<FJsonObject> FCreateCampaignModelMasterRequest::ToJson() const
@@ -205,6 +237,15 @@ namespace Gs2::SerialKey::Request
         if (EnableCampaignCodeValue.IsSet())
         {
             JsonRootObject->SetBoolField(TEXT("enableCampaignCode"), EnableCampaignCodeValue.GetValue());
+        }
+        if (AcquireActionsValue != nullptr && AcquireActionsValue.IsValid())
+        {
+            TArray<TSharedPtr<FJsonValue>> v;
+            for (auto JsonObjectValue : *AcquireActionsValue)
+            {
+                v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+            }
+            JsonRootObject->SetArrayField(TEXT("acquireActions"), v);
         }
         return JsonRootObject;
     }

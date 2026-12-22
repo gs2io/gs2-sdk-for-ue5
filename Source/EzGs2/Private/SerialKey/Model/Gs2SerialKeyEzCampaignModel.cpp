@@ -42,6 +42,14 @@ namespace Gs2::UE5::SerialKey::Model
         this->EnableCampaignCodeValue = EnableCampaignCode;
         return SharedThis(this);
     }
+
+    TSharedPtr<FEzCampaignModel> FEzCampaignModel::WithAcquireActions(
+        const TSharedPtr<TArray<TSharedPtr<Gs2::UE5::SerialKey::Model::FEzAcquireAction>>> AcquireActions
+    )
+    {
+        this->AcquireActionsValue = AcquireActions;
+        return SharedThis(this);
+    }
     TOptional<FString> FEzCampaignModel::GetName() const
     {
         return NameValue;
@@ -63,13 +71,31 @@ namespace Gs2::UE5::SerialKey::Model
         }
         return FString(EnableCampaignCodeValue.GetValue() ? "true" : "false");
     }
+    TSharedPtr<TArray<TSharedPtr<Gs2::UE5::SerialKey::Model::FEzAcquireAction>>> FEzCampaignModel::GetAcquireActions() const
+    {
+        return AcquireActionsValue;
+    }
 
     Gs2::SerialKey::Model::FCampaignModelPtr FEzCampaignModel::ToModel() const
     {
         return MakeShared<Gs2::SerialKey::Model::FCampaignModel>()
             ->WithName(NameValue)
             ->WithMetadata(MetadataValue)
-            ->WithEnableCampaignCode(EnableCampaignCodeValue);
+            ->WithEnableCampaignCode(EnableCampaignCodeValue)
+            ->WithAcquireActions([&]
+                {
+                    auto v = MakeShared<TArray<TSharedPtr<Gs2::SerialKey::Model::FAcquireAction>>>();
+                    if (AcquireActionsValue == nullptr)
+                    {
+                        return v;
+                    }
+                    for (auto v2 : *AcquireActionsValue)
+                    {
+                        v->Add(v2->ToModel());
+                    }
+                    return v;
+                }()
+            );
     }
 
     TSharedPtr<FEzCampaignModel> FEzCampaignModel::FromModel(const Gs2::SerialKey::Model::FCampaignModelPtr Model)
@@ -81,6 +107,20 @@ namespace Gs2::UE5::SerialKey::Model
         return MakeShared<FEzCampaignModel>()
             ->WithName(Model->GetName())
             ->WithMetadata(Model->GetMetadata())
-            ->WithEnableCampaignCode(Model->GetEnableCampaignCode());
+            ->WithEnableCampaignCode(Model->GetEnableCampaignCode())
+            ->WithAcquireActions([&]
+                {
+                    auto v = MakeShared<TArray<TSharedPtr<FEzAcquireAction>>>();
+                    if (Model->GetAcquireActions() == nullptr)
+                    {
+                        return v;
+                    }
+                    for (auto v2 : *Model->GetAcquireActions())
+                    {
+                        v->Add(FEzAcquireAction::FromModel(v2));
+                    }
+                    return v;
+                }()
+            );
     }
 }

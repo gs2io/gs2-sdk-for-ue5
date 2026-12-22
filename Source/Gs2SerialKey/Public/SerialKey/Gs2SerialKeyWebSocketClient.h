@@ -72,6 +72,8 @@
 #include "Task/WebSocket/UseByUserIdTask.h"
 #include "Request/RevertUseByUserIdRequest.h"
 #include "Task/WebSocket/RevertUseByUserIdTask.h"
+#include "Request/AcquireCampaignRewardByUserIdRequest.h"
+#include "Task/WebSocket/AcquireCampaignRewardByUserIdTask.h"
 #include "Request/InvalidateSerialKeyRequest.h"
 #include "Task/WebSocket/InvalidateSerialKeyTask.h"
 #include "Request/ActivateSerialKeyRequest.h"
@@ -84,6 +86,8 @@
 #include "Task/WebSocket/VerifyByStampTaskTask.h"
 #include "Request/IssueOnceByStampSheetRequest.h"
 #include "Task/WebSocket/IssueOnceByStampSheetTask.h"
+#include "Request/AcquireCampaignRewardByStampSheetRequest.h"
+#include "Task/WebSocket/AcquireCampaignRewardByStampSheetTask.h"
 #include "Request/DescribeCampaignModelsRequest.h"
 #include "Task/WebSocket/DescribeCampaignModelsTask.h"
 #include "Request/GetCampaignModelRequest.h"
@@ -228,6 +232,10 @@ namespace Gs2::SerialKey
             const Request::FRevertUseByUserIdRequestPtr Request
         ) const;
 
+        TSharedPtr<FAsyncTask<Task::WebSocket::FAcquireCampaignRewardByUserIdTask>> AcquireCampaignRewardByUserId(
+            const Request::FAcquireCampaignRewardByUserIdRequestPtr Request
+        ) const;
+
         TSharedPtr<FAsyncTask<Task::WebSocket::FInvalidateSerialKeyTask>> InvalidateSerialKey(
             const Request::FInvalidateSerialKeyRequestPtr Request
         ) const;
@@ -250,6 +258,10 @@ namespace Gs2::SerialKey
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FIssueOnceByStampSheetTask>> IssueOnceByStampSheet(
             const Request::FIssueOnceByStampSheetRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FAcquireCampaignRewardByStampSheetTask>> AcquireCampaignRewardByStampSheet(
+            const Request::FAcquireCampaignRewardByStampSheetRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeCampaignModelsTask>> DescribeCampaignModels(
