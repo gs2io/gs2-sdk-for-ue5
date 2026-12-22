@@ -498,6 +498,7 @@ namespace Gs2::Core::Domain
         ) const;
 
         // Inline, because the modules of the services call it without linking to this one.
+        template<typename = void>
         Gs2::Core::Model::FGs2ErrorPtr UpdateCacheFromScriptTransactionResults(
             const TSharedPtr<Gs2::Core::Model::FResultMetadata>& Metadata,
             const TOptional<int32> TimeOffset = TOptional<int32>()
