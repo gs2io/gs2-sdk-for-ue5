@@ -21,6 +21,7 @@ namespace Gs2::Enhance::Request
     FDeleteProgressByUserIdRequest::FDeleteProgressByUserIdRequest():
         NamespaceNameValue(TOptional<FString>()),
         UserIdValue(TOptional<FString>()),
+        ProgressNameValue(TOptional<FString>()),
         TimeOffsetTokenValue(TOptional<FString>())
     {
     }
@@ -30,6 +31,7 @@ namespace Gs2::Enhance::Request
     ):
         NamespaceNameValue(From.NamespaceNameValue),
         UserIdValue(From.UserIdValue),
+        ProgressNameValue(From.ProgressNameValue),
         TimeOffsetTokenValue(From.TimeOffsetTokenValue)
     {
     }
@@ -55,6 +57,14 @@ namespace Gs2::Enhance::Request
     )
     {
         this->UserIdValue = UserId;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FDeleteProgressByUserIdRequest> FDeleteProgressByUserIdRequest::WithProgressName(
+        const TOptional<FString> ProgressName
+    )
+    {
+        this->ProgressNameValue = ProgressName;
         return SharedThis(this);
     }
 
@@ -87,6 +97,11 @@ namespace Gs2::Enhance::Request
     TOptional<FString> FDeleteProgressByUserIdRequest::GetUserId() const
     {
         return UserIdValue;
+    }
+
+    TOptional<FString> FDeleteProgressByUserIdRequest::GetProgressName() const
+    {
+        return ProgressNameValue;
     }
 
     TOptional<FString> FDeleteProgressByUserIdRequest::GetTimeOffsetToken() const
@@ -124,6 +139,15 @@ namespace Gs2::Enhance::Request
                   }
                   return TOptional<FString>();
               }() : TOptional<FString>())
+            ->WithProgressName(Data->HasField(ANSI_TO_TCHAR("progressName")) ? [Data]() -> TOptional<FString>
+              {
+                  FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("progressName"), v))
+                  {
+                        return TOptional(v);
+                  }
+                  return TOptional<FString>();
+              }() : TOptional<FString>())
             ->WithTimeOffsetToken(Data->HasField(ANSI_TO_TCHAR("timeOffsetToken")) ? [Data]() -> TOptional<FString>
               {
                   FString v("");
@@ -150,6 +174,10 @@ namespace Gs2::Enhance::Request
         if (UserIdValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("userId"), UserIdValue.GetValue());
+        }
+        if (ProgressNameValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("progressName"), ProgressNameValue.GetValue());
         }
         if (TimeOffsetTokenValue.IsSet())
         {

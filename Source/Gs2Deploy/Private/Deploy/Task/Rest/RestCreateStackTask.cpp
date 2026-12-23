@@ -98,6 +98,15 @@ namespace Gs2::Deploy::Task::Rest
             {
                 JsonRootObject->SetStringField(TEXT("uploadToken"), this->Request->GetUploadToken().GetValue());
             }
+            if (this->Request->GetParameters() != nullptr && this->Request->GetParameters().IsValid())
+            {
+                TArray<TSharedPtr<FJsonValue>> v;
+                for (auto JsonObjectValue : *this->Request->GetParameters())
+                {
+                    v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+                }
+                JsonRootObject->SetArrayField(TEXT("parameters"), v);
+            }
             if (this->Request->GetContextStack().IsSet())
             {
                 JsonRootObject->SetStringField(TEXT("contextStack"), this->Request->GetContextStack().GetValue());

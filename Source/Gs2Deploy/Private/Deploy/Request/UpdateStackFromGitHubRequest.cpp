@@ -21,7 +21,8 @@ namespace Gs2::Deploy::Request
     FUpdateStackFromGitHubRequest::FUpdateStackFromGitHubRequest():
         StackNameValue(TOptional<FString>()),
         DescriptionValue(TOptional<FString>()),
-        CheckoutSettingValue(nullptr)
+        CheckoutSettingValue(nullptr),
+        ParametersValue(nullptr)
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::Deploy::Request
     ):
         StackNameValue(From.StackNameValue),
         DescriptionValue(From.DescriptionValue),
-        CheckoutSettingValue(From.CheckoutSettingValue)
+        CheckoutSettingValue(From.CheckoutSettingValue),
+        ParametersValue(From.ParametersValue)
     {
     }
 
@@ -66,6 +68,14 @@ namespace Gs2::Deploy::Request
         return SharedThis(this);
     }
 
+    TSharedPtr<FUpdateStackFromGitHubRequest> FUpdateStackFromGitHubRequest::WithParameters(
+        const TSharedPtr<TArray<TSharedPtr<Model::FStackParameter>>> Parameters
+    )
+    {
+        this->ParametersValue = Parameters;
+        return SharedThis(this);
+    }
+
     TOptional<FString> FUpdateStackFromGitHubRequest::GetContextStack() const
     {
         return ContextStackValue;
@@ -88,6 +98,15 @@ namespace Gs2::Deploy::Request
             return nullptr;
         }
         return CheckoutSettingValue;
+    }
+
+    TSharedPtr<TArray<TSharedPtr<Model::FStackParameter>>> FUpdateStackFromGitHubRequest::GetParameters() const
+    {
+        if (!ParametersValue.IsValid())
+        {
+            return nullptr;
+        }
+        return ParametersValue;
     }
 
     TSharedPtr<FUpdateStackFromGitHubRequest> FUpdateStackFromGitHubRequest::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -122,6 +141,19 @@ namespace Gs2::Deploy::Request
                       return nullptr;
                   }
                   return Model::FGitHubCheckoutSetting::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("checkoutSetting")));
+              }() : nullptr)
+          ->WithParameters(Data->HasField(ANSI_TO_TCHAR("parameters")) ? [Data]() -> TSharedPtr<TArray<Model::FStackParameterPtr>>
+              {
+                  if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("parameters")))
+                  {
+                      return nullptr;
+                  }
+                  auto v = MakeShared<TArray<Model::FStackParameterPtr>>();
+                  for (auto JsonObjectValue : Data->GetArrayField(ANSI_TO_TCHAR("parameters")))
+                      {
+                      v->Add(Model::FStackParameter::FromJson(JsonObjectValue->AsObject()));
+                      }
+                  return v;
               }() : nullptr);
     }
 
@@ -143,6 +175,15 @@ namespace Gs2::Deploy::Request
         if (CheckoutSettingValue != nullptr && CheckoutSettingValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("checkoutSetting"), CheckoutSettingValue->ToJson());
+        }
+        if (ParametersValue != nullptr && ParametersValue.IsValid())
+        {
+            TArray<TSharedPtr<FJsonValue>> v;
+            for (auto JsonObjectValue : *ParametersValue)
+            {
+                v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+            }
+            JsonRootObject->SetArrayField(TEXT("parameters"), v);
         }
         return JsonRootObject;
     }

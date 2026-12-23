@@ -86,6 +86,9 @@ namespace Gs2::Quest::Task::Rest
             if (this->Request->GetContextStack().IsSet()) {
                 queryStrings.Add("contextStack=" + FGenericPlatformHttp::UrlEncode(*this->Request->GetContextStack().GetValue()));
             }
+            if (this->Request->GetTransactionId().IsSet()) {
+                queryStrings.Add("transactionId=" + FGenericPlatformHttp::UrlEncode(this->Request->GetTransactionId().GetValue()));
+            }
             Url += "?" + FString::Join(queryStrings, TEXT("&"));
 
             request->SetURL(Url);

@@ -24,6 +24,7 @@
 #include "Model/OutputField.h"
 #include "Model/ChangeSet.h"
 #include "Model/GitHubCheckoutSetting.h"
+#include "Model/StackParameter.h"
 
 // DescribeStacks
 #include "Request/DescribeStacksRequest.h"

@@ -19,6 +19,7 @@
 #include "CoreMinimal.h"
 #include "Dom/JsonObject.h"
 #include "../Model/GitHubCheckoutSetting.h"
+#include "../Model/StackParameter.h"
 
 namespace Gs2::Deploy::Request
 {
@@ -30,6 +31,7 @@ namespace Gs2::Deploy::Request
         TOptional<FString> NameValue;
         TOptional<FString> DescriptionValue;
         TSharedPtr<Model::FGitHubCheckoutSetting> CheckoutSettingValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FStackParameter>>> ParametersValue;
         
     public:
         
@@ -43,11 +45,12 @@ namespace Gs2::Deploy::Request
         TSharedPtr<FCreateStackFromGitHubRequest> WithName(const TOptional<FString> Name);
         TSharedPtr<FCreateStackFromGitHubRequest> WithDescription(const TOptional<FString> Description);
         TSharedPtr<FCreateStackFromGitHubRequest> WithCheckoutSetting(const TSharedPtr<Model::FGitHubCheckoutSetting> CheckoutSetting);
+        TSharedPtr<FCreateStackFromGitHubRequest> WithParameters(const TSharedPtr<TArray<TSharedPtr<Model::FStackParameter>>> Parameters);
 
         TOptional<FString> GetContextStack() const;
         TOptional<FString> GetName() const;
         TOptional<FString> GetDescription() const;
-        TSharedPtr<Model::FGitHubCheckoutSetting> GetCheckoutSetting() const;
+        TSharedPtr<Model::FGitHubCheckoutSetting> GetCheckoutSetting() const;TSharedPtr<TArray<TSharedPtr<Model::FStackParameter>>> GetParameters() const;
 
         static TSharedPtr<FCreateStackFromGitHubRequest> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;

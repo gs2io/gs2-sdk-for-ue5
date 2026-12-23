@@ -21,6 +21,7 @@ namespace Gs2::Quest::Request
     FDeleteProgressByUserIdRequest::FDeleteProgressByUserIdRequest():
         NamespaceNameValue(TOptional<FString>()),
         UserIdValue(TOptional<FString>()),
+        TransactionIdValue(TOptional<FString>()),
         TimeOffsetTokenValue(TOptional<FString>())
     {
     }
@@ -30,6 +31,7 @@ namespace Gs2::Quest::Request
     ):
         NamespaceNameValue(From.NamespaceNameValue),
         UserIdValue(From.UserIdValue),
+        TransactionIdValue(From.TransactionIdValue),
         TimeOffsetTokenValue(From.TimeOffsetTokenValue)
     {
     }
@@ -55,6 +57,14 @@ namespace Gs2::Quest::Request
     )
     {
         this->UserIdValue = UserId;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FDeleteProgressByUserIdRequest> FDeleteProgressByUserIdRequest::WithTransactionId(
+        const TOptional<FString> TransactionId
+    )
+    {
+        this->TransactionIdValue = TransactionId;
         return SharedThis(this);
     }
 
@@ -87,6 +97,11 @@ namespace Gs2::Quest::Request
     TOptional<FString> FDeleteProgressByUserIdRequest::GetUserId() const
     {
         return UserIdValue;
+    }
+
+    TOptional<FString> FDeleteProgressByUserIdRequest::GetTransactionId() const
+    {
+        return TransactionIdValue;
     }
 
     TOptional<FString> FDeleteProgressByUserIdRequest::GetTimeOffsetToken() const
@@ -124,6 +139,15 @@ namespace Gs2::Quest::Request
                   }
                   return TOptional<FString>();
               }() : TOptional<FString>())
+            ->WithTransactionId(Data->HasField(ANSI_TO_TCHAR("transactionId")) ? [Data]() -> TOptional<FString>
+              {
+                  FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("transactionId"), v))
+                  {
+                        return TOptional(v);
+                  }
+                  return TOptional<FString>();
+              }() : TOptional<FString>())
             ->WithTimeOffsetToken(Data->HasField(ANSI_TO_TCHAR("timeOffsetToken")) ? [Data]() -> TOptional<FString>
               {
                   FString v("");
@@ -150,6 +174,10 @@ namespace Gs2::Quest::Request
         if (UserIdValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("userId"), UserIdValue.GetValue());
+        }
+        if (TransactionIdValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("transactionId"), TransactionIdValue.GetValue());
         }
         if (TimeOffsetTokenValue.IsSet())
         {

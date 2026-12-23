@@ -23,7 +23,8 @@ namespace Gs2::Deploy::Request
         DescriptionValue(TOptional<FString>()),
         ModeValue(TOptional<FString>()),
         TemplateValue(TOptional<FString>()),
-        UploadTokenValue(TOptional<FString>())
+        UploadTokenValue(TOptional<FString>()),
+        ParametersValue(nullptr)
     {
     }
 
@@ -34,7 +35,8 @@ namespace Gs2::Deploy::Request
         DescriptionValue(From.DescriptionValue),
         ModeValue(From.ModeValue),
         TemplateValue(From.TemplateValue),
-        UploadTokenValue(From.UploadTokenValue)
+        UploadTokenValue(From.UploadTokenValue),
+        ParametersValue(From.ParametersValue)
     {
     }
 
@@ -86,6 +88,14 @@ namespace Gs2::Deploy::Request
         return SharedThis(this);
     }
 
+    TSharedPtr<FCreateStackRequest> FCreateStackRequest::WithParameters(
+        const TSharedPtr<TArray<TSharedPtr<Model::FStackParameter>>> Parameters
+    )
+    {
+        this->ParametersValue = Parameters;
+        return SharedThis(this);
+    }
+
     TOptional<FString> FCreateStackRequest::GetContextStack() const
     {
         return ContextStackValue;
@@ -114,6 +124,15 @@ namespace Gs2::Deploy::Request
     TOptional<FString> FCreateStackRequest::GetUploadToken() const
     {
         return UploadTokenValue;
+    }
+
+    TSharedPtr<TArray<TSharedPtr<Model::FStackParameter>>> FCreateStackRequest::GetParameters() const
+    {
+        if (!ParametersValue.IsValid())
+        {
+            return nullptr;
+        }
+        return ParametersValue;
     }
 
     TSharedPtr<FCreateStackRequest> FCreateStackRequest::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -167,7 +186,20 @@ namespace Gs2::Deploy::Request
                         return TOptional(v);
                   }
                   return TOptional<FString>();
-              }() : TOptional<FString>());
+              }() : TOptional<FString>())
+          ->WithParameters(Data->HasField(ANSI_TO_TCHAR("parameters")) ? [Data]() -> TSharedPtr<TArray<Model::FStackParameterPtr>>
+              {
+                  if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("parameters")))
+                  {
+                      return nullptr;
+                  }
+                  auto v = MakeShared<TArray<Model::FStackParameterPtr>>();
+                  for (auto JsonObjectValue : Data->GetArrayField(ANSI_TO_TCHAR("parameters")))
+                      {
+                      v->Add(Model::FStackParameter::FromJson(JsonObjectValue->AsObject()));
+                      }
+                  return v;
+              }() : nullptr);
     }
 
     TSharedPtr<FJsonObject> FCreateStackRequest::ToJson() const
@@ -196,6 +228,15 @@ namespace Gs2::Deploy::Request
         if (UploadTokenValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("uploadToken"), UploadTokenValue.GetValue());
+        }
+        if (ParametersValue != nullptr && ParametersValue.IsValid())
+        {
+            TArray<TSharedPtr<FJsonValue>> v;
+            for (auto JsonObjectValue : *ParametersValue)
+            {
+                v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
+            }
+            JsonRootObject->SetArrayField(TEXT("parameters"), v);
         }
         return JsonRootObject;
     }

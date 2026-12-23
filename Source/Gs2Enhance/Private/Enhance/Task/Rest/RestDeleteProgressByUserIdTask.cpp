@@ -86,6 +86,9 @@ namespace Gs2::Enhance::Task::Rest
             if (this->Request->GetContextStack().IsSet()) {
                 queryStrings.Add("contextStack=" + FGenericPlatformHttp::UrlEncode(*this->Request->GetContextStack().GetValue()));
             }
+            if (this->Request->GetProgressName().IsSet()) {
+                queryStrings.Add("progressName=" + FGenericPlatformHttp::UrlEncode(this->Request->GetProgressName().GetValue()));
+            }
             Url += "?" + FString::Join(queryStrings, TEXT("&"));
 
             request->SetURL(Url);

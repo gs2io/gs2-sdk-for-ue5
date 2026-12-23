@@ -18,6 +18,7 @@
 
 #include "CoreMinimal.h"
 #include "Dom/JsonObject.h"
+#include "../Model/StackParameter.h"
 
 namespace Gs2::Deploy::Request
 {
@@ -30,6 +31,7 @@ namespace Gs2::Deploy::Request
         TOptional<FString> ModeValue;
         TOptional<FString> TemplateValue;
         TOptional<FString> UploadTokenValue;
+        TSharedPtr<TArray<TSharedPtr<Model::FStackParameter>>> ParametersValue;
         
     public:
         
@@ -44,12 +46,13 @@ namespace Gs2::Deploy::Request
         TSharedPtr<FChangeSetRequest> WithMode(const TOptional<FString> Mode);
         TSharedPtr<FChangeSetRequest> WithTemplate(const TOptional<FString> Template);
         TSharedPtr<FChangeSetRequest> WithUploadToken(const TOptional<FString> UploadToken);
+        TSharedPtr<FChangeSetRequest> WithParameters(const TSharedPtr<TArray<TSharedPtr<Model::FStackParameter>>> Parameters);
 
         TOptional<FString> GetContextStack() const;
         TOptional<FString> GetStackName() const;
         TOptional<FString> GetMode() const;
         TOptional<FString> GetTemplate() const;
-        TOptional<FString> GetUploadToken() const;
+        TOptional<FString> GetUploadToken() const;TSharedPtr<TArray<TSharedPtr<Model::FStackParameter>>> GetParameters() const;
 
         static TSharedPtr<FChangeSetRequest> FromJson(const TSharedPtr<FJsonObject> Data);
         TSharedPtr<FJsonObject> ToJson() const;
