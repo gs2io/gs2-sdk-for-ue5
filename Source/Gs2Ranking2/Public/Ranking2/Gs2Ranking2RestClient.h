@@ -46,6 +46,14 @@
 #include "Task/Rest/ImportUserDataByUserIdTask.h"
 #include "Request/CheckImportUserDataByUserIdRequest.h"
 #include "Task/Rest/CheckImportUserDataByUserIdTask.h"
+#include "Request/DescribeIgnoreUsersRequest.h"
+#include "Task/Rest/DescribeIgnoreUsersTask.h"
+#include "Request/GetIgnoreUserRequest.h"
+#include "Task/Rest/GetIgnoreUserTask.h"
+#include "Request/AddIgnoreUserRequest.h"
+#include "Task/Rest/AddIgnoreUserTask.h"
+#include "Request/DeleteIgnoreUserRequest.h"
+#include "Task/Rest/DeleteIgnoreUserTask.h"
 #include "Request/DescribeGlobalRankingModelsRequest.h"
 #include "Task/Rest/DescribeGlobalRankingModelsTask.h"
 #include "Request/GetGlobalRankingModelRequest.h"
@@ -308,6 +316,22 @@ namespace Gs2::Ranking2
 
         TSharedPtr<FAsyncTask<Task::Rest::FCheckImportUserDataByUserIdTask>> CheckImportUserDataByUserId(
             const Request::FCheckImportUserDataByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FDescribeIgnoreUsersTask>> DescribeIgnoreUsers(
+            const Request::FDescribeIgnoreUsersRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FGetIgnoreUserTask>> GetIgnoreUser(
+            const Request::FGetIgnoreUserRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FAddIgnoreUserTask>> AddIgnoreUser(
+            const Request::FAddIgnoreUserRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FDeleteIgnoreUserTask>> DeleteIgnoreUser(
+            const Request::FDeleteIgnoreUserRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::Rest::FDescribeGlobalRankingModelsTask>> DescribeGlobalRankingModels(

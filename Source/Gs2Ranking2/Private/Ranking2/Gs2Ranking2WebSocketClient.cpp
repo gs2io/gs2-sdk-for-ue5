@@ -145,6 +145,42 @@ namespace Gs2::Ranking2
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeIgnoreUsersTask>> FGs2Ranking2WebSocketClient::DescribeIgnoreUsers(
+        const Request::FDescribeIgnoreUsersRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FDescribeIgnoreUsersTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FGetIgnoreUserTask>> FGs2Ranking2WebSocketClient::GetIgnoreUser(
+        const Request::FGetIgnoreUserRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FGetIgnoreUserTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FAddIgnoreUserTask>> FGs2Ranking2WebSocketClient::AddIgnoreUser(
+        const Request::FAddIgnoreUserRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FAddIgnoreUserTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteIgnoreUserTask>> FGs2Ranking2WebSocketClient::DeleteIgnoreUser(
+        const Request::FDeleteIgnoreUserRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FDeleteIgnoreUserTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeGlobalRankingModelsTask>> FGs2Ranking2WebSocketClient::DescribeGlobalRankingModels(
         const Request::FDescribeGlobalRankingModelsRequestPtr Request) const
     {

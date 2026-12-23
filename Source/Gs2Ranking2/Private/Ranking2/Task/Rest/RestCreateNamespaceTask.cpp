@@ -94,6 +94,18 @@ namespace Gs2::Ranking2::Task::Rest
             {
                 JsonRootObject->SetObjectField(TEXT("transactionSettingV2"), this->Request->GetTransactionSettingV2()->ToJson());
             }
+            if (this->Request->GetPutGlobalRankingScoreScript() != nullptr && this->Request->GetPutGlobalRankingScoreScript().IsValid())
+            {
+                JsonRootObject->SetObjectField(TEXT("putGlobalRankingScoreScript"), this->Request->GetPutGlobalRankingScoreScript()->ToJson());
+            }
+            if (this->Request->GetPutClusterRankingScoreScript() != nullptr && this->Request->GetPutClusterRankingScoreScript().IsValid())
+            {
+                JsonRootObject->SetObjectField(TEXT("putClusterRankingScoreScript"), this->Request->GetPutClusterRankingScoreScript()->ToJson());
+            }
+            if (this->Request->GetPutSubscribeRankingScoreScript() != nullptr && this->Request->GetPutSubscribeRankingScoreScript().IsValid())
+            {
+                JsonRootObject->SetObjectField(TEXT("putSubscribeRankingScoreScript"), this->Request->GetPutSubscribeRankingScoreScript()->ToJson());
+            }
             if (this->Request->GetLogSetting() != nullptr && this->Request->GetLogSetting().IsValid())
             {
                 JsonRootObject->SetObjectField(TEXT("logSetting"), this->Request->GetLogSetting()->ToJson());

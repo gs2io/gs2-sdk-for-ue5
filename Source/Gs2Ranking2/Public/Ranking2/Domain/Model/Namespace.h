@@ -21,6 +21,7 @@
 #include "Core/Domain/Gs2Core.h"
 #include "Auth/Gs2Auth.h"
 #include "Ranking2/Domain/Iterator/DescribeNamespacesIterator.h"
+#include "Ranking2/Domain/Iterator/DescribeIgnoreUsersIterator.h"
 #include "Ranking2/Domain/Iterator/DescribeGlobalRankingModelsIterator.h"
 #include "Ranking2/Domain/Iterator/DescribeGlobalRankingModelMastersIterator.h"
 #include "Ranking2/Domain/Iterator/DescribeGlobalRankingScoresIterator.h"
@@ -61,6 +62,8 @@ namespace Gs2::Ranking2::Domain
 namespace Gs2::Ranking2::Domain::Model
 {
     class FNamespaceDomain;
+    class FIgnoreUserDomain;
+    class FIgnoreUserAccessTokenDomain;
     class FGlobalRankingModelDomain;
     class FGlobalRankingModelMasterDomain;
     class FGlobalRankingScoreDomain;
@@ -550,6 +553,45 @@ namespace Gs2::Ranking2::Domain::Model
 
         TSharedPtr<Gs2::Ranking2::Domain::Model::FClusterRankingModelDomain> ClusterRankingModel(
             const FString RankingName
+        );
+
+        Gs2::Ranking2::Domain::Iterator::FDescribeIgnoreUsersIteratorPtr IgnoreUsers(
+        ) const;
+
+        Gs2::Core::Domain::CallbackID SubscribeIgnoreUsers(
+            TFunction<void()> Callback
+        );
+
+        class FCollectIgnoreUsersTask;
+
+        Gs2::Core::Domain::CallbackID SubscribeIgnoreUsers(
+            TFunction<void(TArray<Gs2::Ranking2::Model::FIgnoreUserPtr>)> Callback
+        );
+
+        void InvalidateIgnoreUsers();
+
+        class GS2RANKING2_API FSubscribeIgnoreUsersWithInitialCallTask final :
+            public Gs2::Core::Util::TGs2Future<Gs2::Core::Domain::CallbackID>,
+            public TSharedFromThis<FSubscribeIgnoreUsersWithInitialCallTask>
+        {
+            const TSharedPtr<FNamespaceDomain> Self;
+            const TFunction<void(TArray<Gs2::Ranking2::Model::FIgnoreUserPtr>)> Callback;
+
+        public:
+            FSubscribeIgnoreUsersWithInitialCallTask(const TSharedPtr<FNamespaceDomain>& Self, TFunction<void(TArray<Gs2::Ranking2::Model::FIgnoreUserPtr>)> Callback);
+            FSubscribeIgnoreUsersWithInitialCallTask(const FSubscribeIgnoreUsersWithInitialCallTask& From);
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(TSharedPtr<TSharedPtr<Gs2::Core::Domain::CallbackID>> Result) override;
+        };
+
+        TSharedPtr<FAsyncTask<FSubscribeIgnoreUsersWithInitialCallTask>> SubscribeIgnoreUsersWithInitialCall(
+            TFunction<void(TArray<Gs2::Ranking2::Model::FIgnoreUserPtr>)> Callback
+        );
+        void UnsubscribeIgnoreUsers(
+            Gs2::Core::Domain::CallbackID CallbackID
+        );
+
+        TSharedPtr<Gs2::Ranking2::Domain::Model::FIgnoreUserDomain> IgnoreUser(
+            const FString UserId
         );
 
         Gs2::Ranking2::Domain::Iterator::FDescribeClusterRankingModelMastersIteratorPtr ClusterRankingModelMasters(

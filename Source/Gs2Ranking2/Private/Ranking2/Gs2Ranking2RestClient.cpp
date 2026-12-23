@@ -145,6 +145,42 @@ namespace Gs2::Ranking2
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::Rest::FDescribeIgnoreUsersTask>> FGs2Ranking2RestClient::DescribeIgnoreUsers(
+        const Request::FDescribeIgnoreUsersRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FDescribeIgnoreUsersTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FGetIgnoreUserTask>> FGs2Ranking2RestClient::GetIgnoreUser(
+        const Request::FGetIgnoreUserRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FGetIgnoreUserTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FAddIgnoreUserTask>> FGs2Ranking2RestClient::AddIgnoreUser(
+        const Request::FAddIgnoreUserRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FAddIgnoreUserTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FDeleteIgnoreUserTask>> FGs2Ranking2RestClient::DeleteIgnoreUser(
+        const Request::FDeleteIgnoreUserRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FDeleteIgnoreUserTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::Rest::FDescribeGlobalRankingModelsTask>> FGs2Ranking2RestClient::DescribeGlobalRankingModels(
         const Request::FDescribeGlobalRankingModelsRequestPtr Request) const
     {

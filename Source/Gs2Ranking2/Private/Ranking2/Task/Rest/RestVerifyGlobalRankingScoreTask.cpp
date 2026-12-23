@@ -69,7 +69,7 @@ namespace Gs2::Ranking2::Task::Rest
             auto Url = Core::FGs2Constant::EndpointHost
                 .Replace(TEXT("{service}"), TEXT("ranking2"))
                 .Replace(TEXT("{region}"), *this->Session->RegionName())
-                .Append("/{namespaceName}/user/{userId}/score/global/{rankingName}/verify/{verifyType}");
+                .Append("/{namespaceName}/user/me/score/global/{rankingName}/verify/{verifyType}");
 
             Url = Url.Replace(
                 TEXT("{namespaceName}"),

@@ -23,6 +23,9 @@ namespace Gs2::Ranking2::Request
         DescriptionValue(TOptional<FString>()),
         TransactionSettingValue(nullptr),
         TransactionSettingV2Value(nullptr),
+        PutGlobalRankingScoreScriptValue(nullptr),
+        PutClusterRankingScoreScriptValue(nullptr),
+        PutSubscribeRankingScoreScriptValue(nullptr),
         LogSettingValue(nullptr)
     {
     }
@@ -34,6 +37,9 @@ namespace Gs2::Ranking2::Request
         DescriptionValue(From.DescriptionValue),
         TransactionSettingValue(From.TransactionSettingValue),
         TransactionSettingV2Value(From.TransactionSettingV2Value),
+        PutGlobalRankingScoreScriptValue(From.PutGlobalRankingScoreScriptValue),
+        PutClusterRankingScoreScriptValue(From.PutClusterRankingScoreScriptValue),
+        PutSubscribeRankingScoreScriptValue(From.PutSubscribeRankingScoreScriptValue),
         LogSettingValue(From.LogSettingValue)
     {
     }
@@ -78,6 +84,30 @@ namespace Gs2::Ranking2::Request
         return SharedThis(this);
     }
 
+    TSharedPtr<FCreateNamespaceRequest> FCreateNamespaceRequest::WithPutGlobalRankingScoreScript(
+        const TSharedPtr<Model::FScriptSetting> PutGlobalRankingScoreScript
+    )
+    {
+        this->PutGlobalRankingScoreScriptValue = PutGlobalRankingScoreScript;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FCreateNamespaceRequest> FCreateNamespaceRequest::WithPutClusterRankingScoreScript(
+        const TSharedPtr<Model::FScriptSetting> PutClusterRankingScoreScript
+    )
+    {
+        this->PutClusterRankingScoreScriptValue = PutClusterRankingScoreScript;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FCreateNamespaceRequest> FCreateNamespaceRequest::WithPutSubscribeRankingScoreScript(
+        const TSharedPtr<Model::FScriptSetting> PutSubscribeRankingScoreScript
+    )
+    {
+        this->PutSubscribeRankingScoreScriptValue = PutSubscribeRankingScoreScript;
+        return SharedThis(this);
+    }
+
     TSharedPtr<FCreateNamespaceRequest> FCreateNamespaceRequest::WithLogSetting(
         const TSharedPtr<Model::FLogSetting> LogSetting
     )
@@ -117,6 +147,33 @@ namespace Gs2::Ranking2::Request
             return nullptr;
         }
         return TransactionSettingV2Value;
+    }
+
+    TSharedPtr<Model::FScriptSetting> FCreateNamespaceRequest::GetPutGlobalRankingScoreScript() const
+    {
+        if (!PutGlobalRankingScoreScriptValue.IsValid())
+        {
+            return nullptr;
+        }
+        return PutGlobalRankingScoreScriptValue;
+    }
+
+    TSharedPtr<Model::FScriptSetting> FCreateNamespaceRequest::GetPutClusterRankingScoreScript() const
+    {
+        if (!PutClusterRankingScoreScriptValue.IsValid())
+        {
+            return nullptr;
+        }
+        return PutClusterRankingScoreScriptValue;
+    }
+
+    TSharedPtr<Model::FScriptSetting> FCreateNamespaceRequest::GetPutSubscribeRankingScoreScript() const
+    {
+        if (!PutSubscribeRankingScoreScriptValue.IsValid())
+        {
+            return nullptr;
+        }
+        return PutSubscribeRankingScoreScriptValue;
     }
 
     TSharedPtr<Model::FLogSetting> FCreateNamespaceRequest::GetLogSetting() const
@@ -169,6 +226,30 @@ namespace Gs2::Ranking2::Request
                   }
                   return Model::FTransactionSettingV2::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("transactionSettingV2")));
               }() : nullptr)
+          ->WithPutGlobalRankingScoreScript(Data->HasField(ANSI_TO_TCHAR("putGlobalRankingScoreScript")) ? [Data]() -> Model::FScriptSettingPtr
+              {
+                  if (Data->HasTypedField<EJson::Null>(ANSI_TO_TCHAR("putGlobalRankingScoreScript")))
+                  {
+                      return nullptr;
+                  }
+                  return Model::FScriptSetting::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("putGlobalRankingScoreScript")));
+              }() : nullptr)
+          ->WithPutClusterRankingScoreScript(Data->HasField(ANSI_TO_TCHAR("putClusterRankingScoreScript")) ? [Data]() -> Model::FScriptSettingPtr
+              {
+                  if (Data->HasTypedField<EJson::Null>(ANSI_TO_TCHAR("putClusterRankingScoreScript")))
+                  {
+                      return nullptr;
+                  }
+                  return Model::FScriptSetting::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("putClusterRankingScoreScript")));
+              }() : nullptr)
+          ->WithPutSubscribeRankingScoreScript(Data->HasField(ANSI_TO_TCHAR("putSubscribeRankingScoreScript")) ? [Data]() -> Model::FScriptSettingPtr
+              {
+                  if (Data->HasTypedField<EJson::Null>(ANSI_TO_TCHAR("putSubscribeRankingScoreScript")))
+                  {
+                      return nullptr;
+                  }
+                  return Model::FScriptSetting::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("putSubscribeRankingScoreScript")));
+              }() : nullptr)
           ->WithLogSetting(Data->HasField(ANSI_TO_TCHAR("logSetting")) ? [Data]() -> Model::FLogSettingPtr
               {
                   if (Data->HasTypedField<EJson::Null>(ANSI_TO_TCHAR("logSetting")))
@@ -201,6 +282,18 @@ namespace Gs2::Ranking2::Request
         if (TransactionSettingV2Value != nullptr && TransactionSettingV2Value.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("transactionSettingV2"), TransactionSettingV2Value->ToJson());
+        }
+        if (PutGlobalRankingScoreScriptValue != nullptr && PutGlobalRankingScoreScriptValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("putGlobalRankingScoreScript"), PutGlobalRankingScoreScriptValue->ToJson());
+        }
+        if (PutClusterRankingScoreScriptValue != nullptr && PutClusterRankingScoreScriptValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("putClusterRankingScoreScript"), PutClusterRankingScoreScriptValue->ToJson());
+        }
+        if (PutSubscribeRankingScoreScriptValue != nullptr && PutSubscribeRankingScoreScriptValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("putSubscribeRankingScoreScript"), PutSubscribeRankingScoreScriptValue->ToJson());
         }
         if (LogSettingValue != nullptr && LogSettingValue.IsValid())
         {

@@ -21,6 +21,7 @@
 #include "Core/Domain/Gs2Core.h"
 #include "Auth/Gs2Auth.h"
 #include "Ranking2/Domain/Iterator/DescribeNamespacesIterator.h"
+#include "Ranking2/Domain/Iterator/DescribeIgnoreUsersIterator.h"
 #include "Ranking2/Domain/Iterator/DescribeGlobalRankingModelsIterator.h"
 #include "Ranking2/Domain/Iterator/DescribeGlobalRankingModelMastersIterator.h"
 #include "Ranking2/Domain/Iterator/DescribeGlobalRankingScoresIterator.h"
@@ -61,6 +62,8 @@ namespace Gs2::Ranking2::Domain
 namespace Gs2::Ranking2::Domain::Model
 {
     class FNamespaceDomain;
+    class FIgnoreUserDomain;
+    class FIgnoreUserAccessTokenDomain;
     class FGlobalRankingModelDomain;
     class FGlobalRankingModelMasterDomain;
     class FGlobalRankingScoreDomain;

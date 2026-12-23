@@ -25,6 +25,8 @@
 
 // Model
 #include "Ranking2/Domain/Model/Namespace.h"
+#include "Ranking2/Domain/Model/IgnoreUser.h"
+#include "Ranking2/Domain/Model/IgnoreUserAccessToken.h"
 #include "Ranking2/Domain/Model/GlobalRankingModel.h"
 #include "Ranking2/Domain/Model/GlobalRankingModelMaster.h"
 #include "Ranking2/Domain/Model/GlobalRankingScore.h"
@@ -59,6 +61,7 @@
 
 // Iterator
 #include "Ranking2/Domain/Iterator/DescribeNamespacesIterator.h"
+#include "Ranking2/Domain/Iterator/DescribeIgnoreUsersIterator.h"
 #include "Ranking2/Domain/Iterator/DescribeGlobalRankingModelsIterator.h"
 #include "Ranking2/Domain/Iterator/DescribeGlobalRankingModelMastersIterator.h"
 #include "Ranking2/Domain/Iterator/DescribeGlobalRankingScoresIterator.h"

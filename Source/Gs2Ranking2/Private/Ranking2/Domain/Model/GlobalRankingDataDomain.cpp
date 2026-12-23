@@ -24,6 +24,8 @@
 
 #include "Ranking2/Domain/Model/GlobalRankingData.h"
 #include "Ranking2/Domain/Model/Namespace.h"
+#include "Ranking2/Domain/Model/IgnoreUser.h"
+#include "Ranking2/Domain/Model/IgnoreUserAccessToken.h"
 #include "Ranking2/Domain/Model/GlobalRankingModel.h"
 #include "Ranking2/Domain/Model/GlobalRankingModelMaster.h"
 #include "Ranking2/Domain/Model/GlobalRankingScore.h"

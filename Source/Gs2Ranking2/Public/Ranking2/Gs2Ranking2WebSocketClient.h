@@ -46,6 +46,14 @@
 #include "Task/WebSocket/ImportUserDataByUserIdTask.h"
 #include "Request/CheckImportUserDataByUserIdRequest.h"
 #include "Task/WebSocket/CheckImportUserDataByUserIdTask.h"
+#include "Request/DescribeIgnoreUsersRequest.h"
+#include "Task/WebSocket/DescribeIgnoreUsersTask.h"
+#include "Request/GetIgnoreUserRequest.h"
+#include "Task/WebSocket/GetIgnoreUserTask.h"
+#include "Request/AddIgnoreUserRequest.h"
+#include "Task/WebSocket/AddIgnoreUserTask.h"
+#include "Request/DeleteIgnoreUserRequest.h"
+#include "Task/WebSocket/DeleteIgnoreUserTask.h"
 #include "Request/DescribeGlobalRankingModelsRequest.h"
 #include "Task/WebSocket/DescribeGlobalRankingModelsTask.h"
 #include "Request/GetGlobalRankingModelRequest.h"
@@ -308,6 +316,22 @@ namespace Gs2::Ranking2
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FCheckImportUserDataByUserIdTask>> CheckImportUserDataByUserId(
             const Request::FCheckImportUserDataByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeIgnoreUsersTask>> DescribeIgnoreUsers(
+            const Request::FDescribeIgnoreUsersRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FGetIgnoreUserTask>> GetIgnoreUser(
+            const Request::FGetIgnoreUserRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FAddIgnoreUserTask>> AddIgnoreUser(
+            const Request::FAddIgnoreUserRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteIgnoreUserTask>> DeleteIgnoreUser(
+            const Request::FDeleteIgnoreUserRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeGlobalRankingModelsTask>> DescribeGlobalRankingModels(

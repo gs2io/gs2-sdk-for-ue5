@@ -20,6 +20,7 @@
 #include "Dom/JsonObject.h"
 #include "../Model/TransactionSetting.h"
 #include "../Model/TransactionSettingV2.h"
+#include "../Model/ScriptSetting.h"
 #include "../Model/LogSetting.h"
 
 namespace Gs2::Ranking2::Request
@@ -33,6 +34,9 @@ namespace Gs2::Ranking2::Request
         TOptional<FString> DescriptionValue;
         TSharedPtr<Model::FTransactionSetting> TransactionSettingValue;
         TSharedPtr<Model::FTransactionSettingV2> TransactionSettingV2Value;
+        TSharedPtr<Model::FScriptSetting> PutGlobalRankingScoreScriptValue;
+        TSharedPtr<Model::FScriptSetting> PutClusterRankingScoreScriptValue;
+        TSharedPtr<Model::FScriptSetting> PutSubscribeRankingScoreScriptValue;
         TSharedPtr<Model::FLogSetting> LogSettingValue;
         
     public:
@@ -48,6 +52,9 @@ namespace Gs2::Ranking2::Request
         TSharedPtr<FUpdateNamespaceRequest> WithDescription(const TOptional<FString> Description);
         TSharedPtr<FUpdateNamespaceRequest> WithTransactionSetting(const TSharedPtr<Model::FTransactionSetting> TransactionSetting);
         TSharedPtr<FUpdateNamespaceRequest> WithTransactionSettingV2(const TSharedPtr<Model::FTransactionSettingV2> TransactionSettingV2);
+        TSharedPtr<FUpdateNamespaceRequest> WithPutGlobalRankingScoreScript(const TSharedPtr<Model::FScriptSetting> PutGlobalRankingScoreScript);
+        TSharedPtr<FUpdateNamespaceRequest> WithPutClusterRankingScoreScript(const TSharedPtr<Model::FScriptSetting> PutClusterRankingScoreScript);
+        TSharedPtr<FUpdateNamespaceRequest> WithPutSubscribeRankingScoreScript(const TSharedPtr<Model::FScriptSetting> PutSubscribeRankingScoreScript);
         TSharedPtr<FUpdateNamespaceRequest> WithLogSetting(const TSharedPtr<Model::FLogSetting> LogSetting);
 
         TOptional<FString> GetContextStack() const;
@@ -55,6 +62,9 @@ namespace Gs2::Ranking2::Request
         TOptional<FString> GetDescription() const;
         TSharedPtr<Model::FTransactionSetting> GetTransactionSetting() const;
         TSharedPtr<Model::FTransactionSettingV2> GetTransactionSettingV2() const;
+        TSharedPtr<Model::FScriptSetting> GetPutGlobalRankingScoreScript() const;
+        TSharedPtr<Model::FScriptSetting> GetPutClusterRankingScoreScript() const;
+        TSharedPtr<Model::FScriptSetting> GetPutSubscribeRankingScoreScript() const;
         TSharedPtr<Model::FLogSetting> GetLogSetting() const;
 
         static TSharedPtr<FUpdateNamespaceRequest> FromJson(const TSharedPtr<FJsonObject> Data);

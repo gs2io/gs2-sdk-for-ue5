@@ -26,6 +26,7 @@
 
 #include "Ranking2/Domain/Gs2Ranking2.h"
 #include "Ranking2/Domain/Model/Namespace.h"
+#include "Ranking2/Domain/Model/IgnoreUser.h"
 #include "Ranking2/Domain/Model/GlobalRankingModel.h"
 #include "Ranking2/Domain/Model/GlobalRankingModelMaster.h"
 #include "Ranking2/Domain/Model/GlobalRankingScore.h"
@@ -69,6 +70,7 @@
 #include "Ranking2/Model/Cache/ClusterRankingData.h"
 #include "Ranking2/Model/Cache/ClusterRankingReceivedReward.h"
 #include "Ranking2/Model/Cache/ClusterRankingScore.h"
+#include "Ranking2/Model/Cache/IgnoreUser.h"
 #include "Ranking2/Model/Cache/ClusterRankingReceivedReward.h"
 #include "Ranking2/Model/Cache/ClusterRankingScore.h"
 #include "Ranking2/Model/Cache/GlobalRankingReceivedReward.h"

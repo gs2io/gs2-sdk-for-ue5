@@ -18,6 +18,7 @@
 
 // Model
 #include "Model/Namespace.h"
+#include "Model/IgnoreUser.h"
 #include "Model/GlobalRankingModel.h"
 #include "Model/GlobalRankingModelMaster.h"
 #include "Model/GlobalRankingScore.h"
@@ -42,6 +43,7 @@
 #include "Model/TransactionResult.h"
 #include "Model/TransactionSetting.h"
 #include "Model/TransactionSettingV2.h"
+#include "Model/ScriptSetting.h"
 #include "Model/LogSetting.h"
 #include "Model/GitHubCheckoutSetting.h"
 #include "Model/AcquireAction.h"
@@ -130,6 +132,30 @@
 #include "Result/CheckImportUserDataByUserIdResult.h"
 #include "Task/Rest/CheckImportUserDataByUserIdTask.h"
 #include "Task/WebSocket/CheckImportUserDataByUserIdTask.h"
+
+// DescribeIgnoreUsers
+#include "Request/DescribeIgnoreUsersRequest.h"
+#include "Result/DescribeIgnoreUsersResult.h"
+#include "Task/Rest/DescribeIgnoreUsersTask.h"
+#include "Task/WebSocket/DescribeIgnoreUsersTask.h"
+
+// GetIgnoreUser
+#include "Request/GetIgnoreUserRequest.h"
+#include "Result/GetIgnoreUserResult.h"
+#include "Task/Rest/GetIgnoreUserTask.h"
+#include "Task/WebSocket/GetIgnoreUserTask.h"
+
+// AddIgnoreUser
+#include "Request/AddIgnoreUserRequest.h"
+#include "Result/AddIgnoreUserResult.h"
+#include "Task/Rest/AddIgnoreUserTask.h"
+#include "Task/WebSocket/AddIgnoreUserTask.h"
+
+// DeleteIgnoreUser
+#include "Request/DeleteIgnoreUserRequest.h"
+#include "Result/DeleteIgnoreUserResult.h"
+#include "Task/Rest/DeleteIgnoreUserTask.h"
+#include "Task/WebSocket/DeleteIgnoreUserTask.h"
 
 // DescribeGlobalRankingModels
 #include "Request/DescribeGlobalRankingModelsRequest.h"
