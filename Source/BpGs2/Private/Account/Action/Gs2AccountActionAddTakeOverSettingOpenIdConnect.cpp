@@ -30,7 +30,8 @@ UGs2AccountAddTakeOverSettingOpenIdConnectAsyncFunction* UGs2AccountAddTakeOverS
     UObject* WorldContextObject,
     FGs2AccountOwnTakeOver TakeOver,
     int32 Type,
-    FString IdToken
+    FString IdToken,
+    FString AuthorizationCode
 )
 {
     UGs2AccountAddTakeOverSettingOpenIdConnectAsyncFunction* Action = NewObject<UGs2AccountAddTakeOverSettingOpenIdConnectAsyncFunction>();
@@ -42,6 +43,7 @@ UGs2AccountAddTakeOverSettingOpenIdConnectAsyncFunction* UGs2AccountAddTakeOverS
     Action->TakeOver = TakeOver;
     Action->Type = Type;
     Action->IdToken = IdToken;
+    Action->AuthorizationCode = AuthorizationCode;
     return Action;
 }
 
@@ -53,7 +55,8 @@ void UGs2AccountAddTakeOverSettingOpenIdConnectAsyncFunction::Activate()
     }
 
     auto Future = TakeOver.Value->AddTakeOverSettingOpenIdConnect(
-        IdToken
+        IdToken,
+        AuthorizationCode
     );
     Future->GetTask().OnSuccessDelegate().BindLambda([&](auto Result)
     {

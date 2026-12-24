@@ -76,6 +76,8 @@
 #include "Task/WebSocket/CancelDeletionTask.h"
 #include "Request/CancelDeletionByUserIdRequest.h"
 #include "Task/WebSocket/CancelDeletionByUserIdTask.h"
+#include "Request/ExecuteDeletionRequest.h"
+#include "Task/WebSocket/ExecuteDeletionTask.h"
 #include "Request/ExecuteDeletionByUserIdRequest.h"
 #include "Task/WebSocket/ExecuteDeletionByUserIdTask.h"
 #include "Request/DescribeTakeOversRequest.h"
@@ -102,6 +104,10 @@
 #include "Task/WebSocket/UpdateTakeOverTask.h"
 #include "Request/UpdateTakeOverByUserIdRequest.h"
 #include "Task/WebSocket/UpdateTakeOverByUserIdTask.h"
+#include "Request/UpdateTakeOverOpenIdConnectRequest.h"
+#include "Task/WebSocket/UpdateTakeOverOpenIdConnectTask.h"
+#include "Request/UpdateTakeOverOpenIdConnectByUserIdRequest.h"
+#include "Task/WebSocket/UpdateTakeOverOpenIdConnectByUserIdTask.h"
 #include "Request/DeleteTakeOverRequest.h"
 #include "Task/WebSocket/DeleteTakeOverTask.h"
 #include "Request/DeleteTakeOverByUserIdentifierRequest.h"
@@ -142,6 +148,12 @@
 #include "Task/WebSocket/UpdateDataOwnerByUserIdTask.h"
 #include "Request/DeleteDataOwnerByUserIdRequest.h"
 #include "Task/WebSocket/DeleteDataOwnerByUserIdTask.h"
+#include "Request/DescribeRevocationResultsRequest.h"
+#include "Task/WebSocket/DescribeRevocationResultsTask.h"
+#include "Request/DescribeRevocationResultsByUserIdRequest.h"
+#include "Task/WebSocket/DescribeRevocationResultsByUserIdTask.h"
+#include "Request/GetRevocationResultRequest.h"
+#include "Task/WebSocket/GetRevocationResultTask.h"
 #include "Request/DescribeTakeOverTypeModelsRequest.h"
 #include "Task/WebSocket/DescribeTakeOverTypeModelsTask.h"
 #include "Request/GetTakeOverTypeModelRequest.h"
@@ -294,6 +306,10 @@ namespace Gs2::Account
             const Request::FCancelDeletionByUserIdRequestPtr Request
         ) const;
 
+        TSharedPtr<FAsyncTask<Task::WebSocket::FExecuteDeletionTask>> ExecuteDeletion(
+            const Request::FExecuteDeletionRequestPtr Request
+        ) const;
+
         TSharedPtr<FAsyncTask<Task::WebSocket::FExecuteDeletionByUserIdTask>> ExecuteDeletionByUserId(
             const Request::FExecuteDeletionByUserIdRequestPtr Request
         ) const;
@@ -344,6 +360,14 @@ namespace Gs2::Account
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FUpdateTakeOverByUserIdTask>> UpdateTakeOverByUserId(
             const Request::FUpdateTakeOverByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FUpdateTakeOverOpenIdConnectTask>> UpdateTakeOverOpenIdConnect(
+            const Request::FUpdateTakeOverOpenIdConnectRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FUpdateTakeOverOpenIdConnectByUserIdTask>> UpdateTakeOverOpenIdConnectByUserId(
+            const Request::FUpdateTakeOverOpenIdConnectByUserIdRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteTakeOverTask>> DeleteTakeOver(
@@ -424,6 +448,18 @@ namespace Gs2::Account
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteDataOwnerByUserIdTask>> DeleteDataOwnerByUserId(
             const Request::FDeleteDataOwnerByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeRevocationResultsTask>> DescribeRevocationResults(
+            const Request::FDescribeRevocationResultsRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeRevocationResultsByUserIdTask>> DescribeRevocationResultsByUserId(
+            const Request::FDescribeRevocationResultsByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FGetRevocationResultTask>> GetRevocationResult(
+            const Request::FGetRevocationResultRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeTakeOverTypeModelsTask>> DescribeTakeOverTypeModels(

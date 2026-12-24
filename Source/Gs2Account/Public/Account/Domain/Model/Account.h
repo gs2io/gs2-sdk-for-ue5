@@ -26,6 +26,8 @@
 #include "Account/Domain/Iterator/DescribeTakeOversByUserIdIterator.h"
 #include "Account/Domain/Iterator/DescribePlatformIdsIterator.h"
 #include "Account/Domain/Iterator/DescribePlatformIdsByUserIdIterator.h"
+#include "Account/Domain/Iterator/DescribeRevocationResultsIterator.h"
+#include "Account/Domain/Iterator/DescribeRevocationResultsByUserIdIterator.h"
 #include "Account/Domain/Iterator/DescribeTakeOverTypeModelsIterator.h"
 #include "Account/Domain/Iterator/DescribeTakeOverTypeModelMastersIterator.h"
 
@@ -52,6 +54,7 @@ namespace Gs2::Account::Domain::Model
     class FPlatformIdAccessTokenDomain;
     class FDataOwnerDomain;
     class FDataOwnerAccessTokenDomain;
+    class FRevocationResultDomain;
     class FTakeOverTypeModelDomain;
     class FTakeOverTypeModelMasterDomain;
     class FCurrentModelMasterDomain;
@@ -486,6 +489,34 @@ namespace Gs2::Account::Domain::Model
 
         TSharedPtr<FAsyncTask<FCreateTakeOverOpenIdConnectAndTask>> CreateTakeOverOpenIdConnectAnd(
             Request::FCreateTakeOverOpenIdConnectAndByUserIdRequestPtr Request
+        );
+
+
+
+        class GS2ACCOUNT_API FUpdateTakeOverOpenIdConnectTask final :
+            public Gs2::Core::Util::TGs2Future<Gs2::Account::Domain::Model::FTakeOverDomain>,
+            public TSharedFromThis<FUpdateTakeOverOpenIdConnectTask>
+        {
+            const TSharedPtr<FAccountDomain> Self;
+            const Request::FUpdateTakeOverOpenIdConnectByUserIdRequestPtr Request;
+        public:
+            explicit FUpdateTakeOverOpenIdConnectTask(
+                const TSharedPtr<FAccountDomain>& Self,
+                const Request::FUpdateTakeOverOpenIdConnectByUserIdRequestPtr Request
+            );
+
+            FUpdateTakeOverOpenIdConnectTask(
+                const FUpdateTakeOverOpenIdConnectTask& From
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::Account::Domain::Model::FTakeOverDomain>> Result
+            ) override;
+        };
+        friend FUpdateTakeOverOpenIdConnectTask;
+
+        TSharedPtr<FAsyncTask<FUpdateTakeOverOpenIdConnectTask>> UpdateTakeOverOpenIdConnect(
+            Request::FUpdateTakeOverOpenIdConnectByUserIdRequestPtr Request
         );
 
 

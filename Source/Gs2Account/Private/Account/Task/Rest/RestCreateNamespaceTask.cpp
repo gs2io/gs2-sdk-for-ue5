@@ -142,6 +142,10 @@ namespace Gs2::Account::Task::Rest
             {
                 JsonRootObject->SetObjectField(TEXT("executeDeletionScript"), this->Request->GetExecuteDeletionScript()->ToJson());
             }
+            if (this->Request->GetRevocationSetting() != nullptr && this->Request->GetRevocationSetting().IsValid())
+            {
+                JsonRootObject->SetObjectField(TEXT("revocationSetting"), this->Request->GetRevocationSetting()->ToJson());
+            }
             if (this->Request->GetLogSetting() != nullptr && this->Request->GetLogSetting().IsValid())
             {
                 JsonRootObject->SetObjectField(TEXT("logSetting"), this->Request->GetLogSetting()->ToJson());

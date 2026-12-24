@@ -76,6 +76,8 @@
 #include "Task/Rest/CancelDeletionTask.h"
 #include "Request/CancelDeletionByUserIdRequest.h"
 #include "Task/Rest/CancelDeletionByUserIdTask.h"
+#include "Request/ExecuteDeletionRequest.h"
+#include "Task/Rest/ExecuteDeletionTask.h"
 #include "Request/ExecuteDeletionByUserIdRequest.h"
 #include "Task/Rest/ExecuteDeletionByUserIdTask.h"
 #include "Request/DescribeTakeOversRequest.h"
@@ -102,6 +104,10 @@
 #include "Task/Rest/UpdateTakeOverTask.h"
 #include "Request/UpdateTakeOverByUserIdRequest.h"
 #include "Task/Rest/UpdateTakeOverByUserIdTask.h"
+#include "Request/UpdateTakeOverOpenIdConnectRequest.h"
+#include "Task/Rest/UpdateTakeOverOpenIdConnectTask.h"
+#include "Request/UpdateTakeOverOpenIdConnectByUserIdRequest.h"
+#include "Task/Rest/UpdateTakeOverOpenIdConnectByUserIdTask.h"
 #include "Request/DeleteTakeOverRequest.h"
 #include "Task/Rest/DeleteTakeOverTask.h"
 #include "Request/DeleteTakeOverByUserIdentifierRequest.h"
@@ -142,6 +148,12 @@
 #include "Task/Rest/UpdateDataOwnerByUserIdTask.h"
 #include "Request/DeleteDataOwnerByUserIdRequest.h"
 #include "Task/Rest/DeleteDataOwnerByUserIdTask.h"
+#include "Request/DescribeRevocationResultsRequest.h"
+#include "Task/Rest/DescribeRevocationResultsTask.h"
+#include "Request/DescribeRevocationResultsByUserIdRequest.h"
+#include "Task/Rest/DescribeRevocationResultsByUserIdTask.h"
+#include "Request/GetRevocationResultRequest.h"
+#include "Task/Rest/GetRevocationResultTask.h"
 #include "Request/DescribeTakeOverTypeModelsRequest.h"
 #include "Task/Rest/DescribeTakeOverTypeModelsTask.h"
 #include "Request/GetTakeOverTypeModelRequest.h"
@@ -294,6 +306,10 @@ namespace Gs2::Account
             const Request::FCancelDeletionByUserIdRequestPtr Request
         ) const;
 
+        TSharedPtr<FAsyncTask<Task::Rest::FExecuteDeletionTask>> ExecuteDeletion(
+            const Request::FExecuteDeletionRequestPtr Request
+        ) const;
+
         TSharedPtr<FAsyncTask<Task::Rest::FExecuteDeletionByUserIdTask>> ExecuteDeletionByUserId(
             const Request::FExecuteDeletionByUserIdRequestPtr Request
         ) const;
@@ -344,6 +360,14 @@ namespace Gs2::Account
 
         TSharedPtr<FAsyncTask<Task::Rest::FUpdateTakeOverByUserIdTask>> UpdateTakeOverByUserId(
             const Request::FUpdateTakeOverByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FUpdateTakeOverOpenIdConnectTask>> UpdateTakeOverOpenIdConnect(
+            const Request::FUpdateTakeOverOpenIdConnectRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FUpdateTakeOverOpenIdConnectByUserIdTask>> UpdateTakeOverOpenIdConnectByUserId(
+            const Request::FUpdateTakeOverOpenIdConnectByUserIdRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::Rest::FDeleteTakeOverTask>> DeleteTakeOver(
@@ -424,6 +448,18 @@ namespace Gs2::Account
 
         TSharedPtr<FAsyncTask<Task::Rest::FDeleteDataOwnerByUserIdTask>> DeleteDataOwnerByUserId(
             const Request::FDeleteDataOwnerByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FDescribeRevocationResultsTask>> DescribeRevocationResults(
+            const Request::FDescribeRevocationResultsRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FDescribeRevocationResultsByUserIdTask>> DescribeRevocationResultsByUserId(
+            const Request::FDescribeRevocationResultsByUserIdRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FGetRevocationResultTask>> GetRevocationResult(
+            const Request::FGetRevocationResultRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::Rest::FDescribeTakeOverTypeModelsTask>> DescribeTakeOverTypeModels(

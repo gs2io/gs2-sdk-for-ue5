@@ -26,6 +26,7 @@ namespace Gs2::UE5::Account::Model
         TOptional<FString> UserIdValue;
         TOptional<int32> TypeValue;
         TOptional<FString> UserIdentifierValue;
+        TOptional<bool> RevocableValue;
         TOptional<int64> CreatedAtValue;
         TOptional<int64> ExpiresAtValue;
 
@@ -33,6 +34,7 @@ namespace Gs2::UE5::Account::Model
         TSharedPtr<FEzTakeOver> WithUserId(const TOptional<FString> UserId);
         TSharedPtr<FEzTakeOver> WithType(const TOptional<int32> Type);
         TSharedPtr<FEzTakeOver> WithUserIdentifier(const TOptional<FString> UserIdentifier);
+        TSharedPtr<FEzTakeOver> WithRevocable(const TOptional<bool> Revocable);
         TSharedPtr<FEzTakeOver> WithCreatedAt(const TOptional<int64> CreatedAt);
         TSharedPtr<FEzTakeOver> WithExpiresAt(const TOptional<int64> ExpiresAt);
 
@@ -42,6 +44,9 @@ namespace Gs2::UE5::Account::Model
         FString GetTypeString() const;
 
         TOptional<FString> GetUserIdentifier() const;
+
+        TOptional<bool> GetRevocable() const;
+        FString GetRevocableString() const;
 
         TOptional<int64> GetCreatedAt() const;
         FString GetCreatedAtString() const;

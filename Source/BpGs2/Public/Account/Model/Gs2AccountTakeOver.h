@@ -50,6 +50,8 @@ struct FGs2AccountTakeOverValue
     UPROPERTY(Category = Gs2, BlueprintReadOnly)
     FString UserIdentifier = "";
     UPROPERTY(Category = Gs2, BlueprintReadOnly)
+    bool Revocable = false;
+    UPROPERTY(Category = Gs2, BlueprintReadOnly)
     int64 CreatedAt = 0;
     UPROPERTY(Category = Gs2, BlueprintReadOnly)
     int64 ExpiresAt = 0;
@@ -67,6 +69,7 @@ inline FGs2AccountTakeOverValue EzTakeOverToFGs2AccountTakeOverValue(
     Value.UserId = Model->GetUserId() ? *Model->GetUserId() : "";
     Value.Type = Model->GetType() ? *Model->GetType() : 0;
     Value.UserIdentifier = Model->GetUserIdentifier() ? *Model->GetUserIdentifier() : "";
+    Value.Revocable = Model->GetRevocable() ? *Model->GetRevocable() : false;
     Value.CreatedAt = Model->GetCreatedAt() ? *Model->GetCreatedAt() : 0;
     Value.ExpiresAt = Model->GetExpiresAt() ? *Model->GetExpiresAt() : 0;
     return Value;
@@ -80,6 +83,7 @@ inline Gs2::UE5::Account::Model::FEzTakeOverPtr FGs2AccountTakeOverValueToEzTake
         ->WithUserId(Model.UserId)
         ->WithType(Model.Type)
         ->WithUserIdentifier(Model.UserIdentifier)
+        ->WithRevocable(Model.Revocable)
         ->WithCreatedAt(Model.CreatedAt)
         ->WithExpiresAt(Model.ExpiresAt);
 }

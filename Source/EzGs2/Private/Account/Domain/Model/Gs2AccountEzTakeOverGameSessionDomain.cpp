@@ -123,8 +123,9 @@ namespace Gs2::UE5::Account::Domain::Model
 
     FEzTakeOverGameSessionDomain::FAddTakeOverSettingOpenIdConnectTask::FAddTakeOverSettingOpenIdConnectTask(
         TSharedPtr<FEzTakeOverGameSessionDomain> Self,
-        FString IdToken
-    ): Self(Self), IdToken(IdToken)
+        FString IdToken,
+        TOptional<FString> AuthorizationCode
+    ): Self(Self), IdToken(IdToken), AuthorizationCode(AuthorizationCode)
     {
 
     }
@@ -138,6 +139,7 @@ namespace Gs2::UE5::Account::Domain::Model
                 const auto Task = Self->Domain->CreateOpenIdConnect(
                     MakeShared<Gs2::Account::Request::FCreateTakeOverOpenIdConnectRequest>()
                         ->WithIdToken(IdToken)
+                        ->WithAuthorizationCode(AuthorizationCode)
                 );
                 Task->StartSynchronousTask();
                 if (Task->GetTask().IsError())
@@ -166,12 +168,14 @@ namespace Gs2::UE5::Account::Domain::Model
     }
 
     TSharedPtr<FAsyncTask<FEzTakeOverGameSessionDomain::FAddTakeOverSettingOpenIdConnectTask>> FEzTakeOverGameSessionDomain::AddTakeOverSettingOpenIdConnect(
-        FString IdToken
+        FString IdToken,
+        TOptional<FString> AuthorizationCode
     )
     {
         return Gs2::Core::Util::New<FAsyncTask<FAddTakeOverSettingOpenIdConnectTask>>(
             this->AsShared(),
-            IdToken
+            IdToken,
+            AuthorizationCode
         );
     }
 

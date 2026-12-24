@@ -22,6 +22,7 @@
 #include "Model/TakeOver.h"
 #include "Model/PlatformId.h"
 #include "Model/DataOwner.h"
+#include "Model/RevocationResult.h"
 #include "Model/TakeOverTypeModel.h"
 #include "Model/TakeOverTypeModelMaster.h"
 #include "Model/CurrentModelMaster.h"
@@ -34,6 +35,7 @@
 #include "Model/ScriptSetting.h"
 #include "Model/LogSetting.h"
 #include "Model/AccountDeletionSetting.h"
+#include "Model/RevocationSetting.h"
 #include "Model/TransactionSetting.h"
 #include "Model/TransactionSettingV2.h"
 
@@ -211,6 +213,12 @@
 #include "Task/Rest/CancelDeletionByUserIdTask.h"
 #include "Task/WebSocket/CancelDeletionByUserIdTask.h"
 
+// ExecuteDeletion
+#include "Request/ExecuteDeletionRequest.h"
+#include "Result/ExecuteDeletionResult.h"
+#include "Task/Rest/ExecuteDeletionTask.h"
+#include "Task/WebSocket/ExecuteDeletionTask.h"
+
 // ExecuteDeletionByUserId
 #include "Request/ExecuteDeletionByUserIdRequest.h"
 #include "Result/ExecuteDeletionByUserIdResult.h"
@@ -288,6 +296,18 @@
 #include "Result/UpdateTakeOverByUserIdResult.h"
 #include "Task/Rest/UpdateTakeOverByUserIdTask.h"
 #include "Task/WebSocket/UpdateTakeOverByUserIdTask.h"
+
+// UpdateTakeOverOpenIdConnect
+#include "Request/UpdateTakeOverOpenIdConnectRequest.h"
+#include "Result/UpdateTakeOverOpenIdConnectResult.h"
+#include "Task/Rest/UpdateTakeOverOpenIdConnectTask.h"
+#include "Task/WebSocket/UpdateTakeOverOpenIdConnectTask.h"
+
+// UpdateTakeOverOpenIdConnectByUserId
+#include "Request/UpdateTakeOverOpenIdConnectByUserIdRequest.h"
+#include "Result/UpdateTakeOverOpenIdConnectByUserIdResult.h"
+#include "Task/Rest/UpdateTakeOverOpenIdConnectByUserIdTask.h"
+#include "Task/WebSocket/UpdateTakeOverOpenIdConnectByUserIdTask.h"
 
 // DeleteTakeOver
 #include "Request/DeleteTakeOverRequest.h"
@@ -408,6 +428,24 @@
 #include "Result/DeleteDataOwnerByUserIdResult.h"
 #include "Task/Rest/DeleteDataOwnerByUserIdTask.h"
 #include "Task/WebSocket/DeleteDataOwnerByUserIdTask.h"
+
+// DescribeRevocationResults
+#include "Request/DescribeRevocationResultsRequest.h"
+#include "Result/DescribeRevocationResultsResult.h"
+#include "Task/Rest/DescribeRevocationResultsTask.h"
+#include "Task/WebSocket/DescribeRevocationResultsTask.h"
+
+// DescribeRevocationResultsByUserId
+#include "Request/DescribeRevocationResultsByUserIdRequest.h"
+#include "Result/DescribeRevocationResultsByUserIdResult.h"
+#include "Task/Rest/DescribeRevocationResultsByUserIdTask.h"
+#include "Task/WebSocket/DescribeRevocationResultsByUserIdTask.h"
+
+// GetRevocationResult
+#include "Request/GetRevocationResultRequest.h"
+#include "Result/GetRevocationResultResult.h"
+#include "Task/Rest/GetRevocationResultTask.h"
+#include "Task/WebSocket/GetRevocationResultTask.h"
 
 // DescribeTakeOverTypeModels
 #include "Request/DescribeTakeOverTypeModelsRequest.h"

@@ -30,6 +30,7 @@ namespace Gs2::Account::Request
         TOptional<FString> AccessTokenValue;
         TOptional<int32> TypeValue;
         TOptional<FString> IdTokenValue;
+        TOptional<FString> AuthorizationCodeValue;
         TOptional<FString> DuplicationAvoiderValue;
         
     public:
@@ -45,6 +46,7 @@ namespace Gs2::Account::Request
         TSharedPtr<FCreateTakeOverOpenIdConnectRequest> WithAccessToken(const TOptional<FString> AccessToken);
         TSharedPtr<FCreateTakeOverOpenIdConnectRequest> WithType(const TOptional<int32> Type);
         TSharedPtr<FCreateTakeOverOpenIdConnectRequest> WithIdToken(const TOptional<FString> IdToken);
+        TSharedPtr<FCreateTakeOverOpenIdConnectRequest> WithAuthorizationCode(const TOptional<FString> AuthorizationCode);
         TSharedPtr<FCreateTakeOverOpenIdConnectRequest> WithDuplicationAvoider(const TOptional<FString> DuplicationAvoider);
 
         TOptional<FString> GetContextStack() const;
@@ -53,6 +55,7 @@ namespace Gs2::Account::Request
         TOptional<int32> GetType() const;
         FString GetTypeString() const;
         TOptional<FString> GetIdToken() const;
+        TOptional<FString> GetAuthorizationCode() const;
         TOptional<FString> GetDuplicationAvoider() const;
 
         static TSharedPtr<FCreateTakeOverOpenIdConnectRequest> FromJson(const TSharedPtr<FJsonObject> Data);

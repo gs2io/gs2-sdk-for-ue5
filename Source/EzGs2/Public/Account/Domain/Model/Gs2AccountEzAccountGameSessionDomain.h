@@ -78,6 +78,26 @@ namespace Gs2::UE5::Account::Domain::Model
         TSharedPtr<FAsyncTask<FRequestDeletionTask>> RequestDeletion(
         );
 
+        class EZGS2_API FExecuteDeletionTask :
+            public Gs2::Core::Util::TGs2Future<Gs2::UE5::Account::Domain::Model::FEzAccountGameSessionDomain>,
+            public TSharedFromThis<FExecuteDeletionTask>
+        {
+            TSharedPtr<FEzAccountGameSessionDomain> Self;
+
+        public:
+            explicit FExecuteDeletionTask(
+                TSharedPtr<FEzAccountGameSessionDomain> Self
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::UE5::Account::Domain::Model::FEzAccountGameSessionDomain>> Result
+            ) override;
+        };
+        friend FExecuteDeletionTask;
+
+        TSharedPtr<FAsyncTask<FExecuteDeletionTask>> ExecuteDeletion(
+        );
+
         class EZGS2_API FIssueTakeOverCodeTask :
             public Gs2::Core::Util::TGs2Future<Gs2::UE5::Account::Domain::Model::FEzTakeOverGameSessionDomain>,
             public TSharedFromThis<FIssueTakeOverCodeTask>
@@ -99,6 +119,35 @@ namespace Gs2::UE5::Account::Domain::Model
 
         TSharedPtr<FAsyncTask<FIssueTakeOverCodeTask>> IssueTakeOverCode(
             int32 Type
+        );
+
+        class EZGS2_API FUpdateTakeOverSettingOpenIdConnectTask :
+            public Gs2::Core::Util::TGs2Future<Gs2::UE5::Account::Domain::Model::FEzTakeOverGameSessionDomain>,
+            public TSharedFromThis<FUpdateTakeOverSettingOpenIdConnectTask>
+        {
+            TSharedPtr<FEzAccountGameSessionDomain> Self;
+            int32 Type;
+            FString IdToken;
+            TOptional<FString> AuthorizationCode;
+
+        public:
+            explicit FUpdateTakeOverSettingOpenIdConnectTask(
+                TSharedPtr<FEzAccountGameSessionDomain> Self,
+                int32 Type,
+                FString IdToken,
+                TOptional<FString> AuthorizationCode = TOptional<FString>()
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::UE5::Account::Domain::Model::FEzTakeOverGameSessionDomain>> Result
+            ) override;
+        };
+        friend FUpdateTakeOverSettingOpenIdConnectTask;
+
+        TSharedPtr<FAsyncTask<FUpdateTakeOverSettingOpenIdConnectTask>> UpdateTakeOverSettingOpenIdConnect(
+            int32 Type,
+            FString IdToken,
+            TOptional<FString> AuthorizationCode = TOptional<FString>()
         );
 
         class EZGS2_API FDeleteTakeOverSettingTask :

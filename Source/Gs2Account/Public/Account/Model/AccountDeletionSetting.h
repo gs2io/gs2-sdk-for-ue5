@@ -26,6 +26,7 @@ namespace Gs2::Account::Model
         TOptional<int32> GracePeriodMinutesValue;
         TOptional<FString> LoginDuringGracePeriodValue;
         TOptional<FString> CleanUserDataScopeValue;
+        TOptional<bool> AllowImmediateDeletionValue;
 
     public:
         FAccountDeletionSetting();
@@ -37,11 +38,14 @@ namespace Gs2::Account::Model
         TSharedPtr<FAccountDeletionSetting> WithGracePeriodMinutes(const TOptional<int32> GracePeriodMinutes);
         TSharedPtr<FAccountDeletionSetting> WithLoginDuringGracePeriod(const TOptional<FString> LoginDuringGracePeriod);
         TSharedPtr<FAccountDeletionSetting> WithCleanUserDataScope(const TOptional<FString> CleanUserDataScope);
+        TSharedPtr<FAccountDeletionSetting> WithAllowImmediateDeletion(const TOptional<bool> AllowImmediateDeletion);
 
         TOptional<int32> GetGracePeriodMinutes() const;
         FString GetGracePeriodMinutesString() const;
         TOptional<FString> GetLoginDuringGracePeriod() const;
         TOptional<FString> GetCleanUserDataScope() const;
+        TOptional<bool> GetAllowImmediateDeletion() const;
+        FString GetAllowImmediateDeletionString() const;
 
 
         static TSharedPtr<FAccountDeletionSetting> FromJson(const TSharedPtr<FJsonObject> Data);

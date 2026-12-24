@@ -21,7 +21,8 @@ namespace Gs2::Account::Model
     FAccountDeletionSetting::FAccountDeletionSetting():
         GracePeriodMinutesValue(TOptional<int32>()),
         LoginDuringGracePeriodValue(TOptional<FString>()),
-        CleanUserDataScopeValue(TOptional<FString>())
+        CleanUserDataScopeValue(TOptional<FString>()),
+        AllowImmediateDeletionValue(TOptional<bool>())
     {
     }
 
@@ -30,7 +31,8 @@ namespace Gs2::Account::Model
     ):
         GracePeriodMinutesValue(From.GracePeriodMinutesValue),
         LoginDuringGracePeriodValue(From.LoginDuringGracePeriodValue),
-        CleanUserDataScopeValue(From.CleanUserDataScopeValue)
+        CleanUserDataScopeValue(From.CleanUserDataScopeValue),
+        AllowImmediateDeletionValue(From.AllowImmediateDeletionValue)
     {
     }
 
@@ -57,6 +59,14 @@ namespace Gs2::Account::Model
         this->CleanUserDataScopeValue = CleanUserDataScope;
         return SharedThis(this);
     }
+
+    TSharedPtr<FAccountDeletionSetting> FAccountDeletionSetting::WithAllowImmediateDeletion(
+        const TOptional<bool> AllowImmediateDeletion
+    )
+    {
+        this->AllowImmediateDeletionValue = AllowImmediateDeletion;
+        return SharedThis(this);
+    }
     TOptional<int32> FAccountDeletionSetting::GetGracePeriodMinutes() const
     {
         return GracePeriodMinutesValue;
@@ -77,6 +87,19 @@ namespace Gs2::Account::Model
     TOptional<FString> FAccountDeletionSetting::GetCleanUserDataScope() const
     {
         return CleanUserDataScopeValue;
+    }
+    TOptional<bool> FAccountDeletionSetting::GetAllowImmediateDeletion() const
+    {
+        return AllowImmediateDeletionValue;
+    }
+
+    FString FAccountDeletionSetting::GetAllowImmediateDeletionString() const
+    {
+        if (!AllowImmediateDeletionValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString(AllowImmediateDeletionValue.GetValue() ? "true" : "false");
     }
 
     TSharedPtr<FAccountDeletionSetting> FAccountDeletionSetting::FromJson(const TSharedPtr<FJsonObject> Data)
@@ -111,7 +134,16 @@ namespace Gs2::Account::Model
                         return TOptional(v);
                     }
                     return TOptional<FString>();
-                }() : TOptional<FString>());
+                }() : TOptional<FString>())
+            ->WithAllowImmediateDeletion(Data->HasField(ANSI_TO_TCHAR("allowImmediateDeletion")) ? [Data]() -> TOptional<bool>
+                {
+                    bool v;
+                    if (Data->TryGetBoolField(ANSI_TO_TCHAR("allowImmediateDeletion"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<bool>();
+                }() : TOptional<bool>());
     }
 
     TSharedPtr<FJsonObject> FAccountDeletionSetting::ToJson() const
@@ -128,6 +160,10 @@ namespace Gs2::Account::Model
         if (CleanUserDataScopeValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("cleanUserDataScope"), CleanUserDataScopeValue.GetValue());
+        }
+        if (AllowImmediateDeletionValue.IsSet())
+        {
+            JsonRootObject->SetBoolField(TEXT("allowImmediateDeletion"), AllowImmediateDeletionValue.GetValue());
         }
         return JsonRootObject;
     }

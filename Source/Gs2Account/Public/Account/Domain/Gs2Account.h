@@ -33,6 +33,7 @@
 #include "Account/Domain/Model/PlatformIdAccessToken.h"
 #include "Account/Domain/Model/DataOwner.h"
 #include "Account/Domain/Model/DataOwnerAccessToken.h"
+#include "Account/Domain/Model/RevocationResult.h"
 #include "Account/Domain/Model/TakeOverTypeModel.h"
 #include "Account/Domain/Model/TakeOverTypeModelMaster.h"
 #include "Account/Domain/Model/CurrentModelMaster.h"
@@ -44,6 +45,8 @@
 #include "Account/Domain/Iterator/DescribeTakeOversByUserIdIterator.h"
 #include "Account/Domain/Iterator/DescribePlatformIdsIterator.h"
 #include "Account/Domain/Iterator/DescribePlatformIdsByUserIdIterator.h"
+#include "Account/Domain/Iterator/DescribeRevocationResultsIterator.h"
+#include "Account/Domain/Iterator/DescribeRevocationResultsByUserIdIterator.h"
 #include "Account/Domain/Iterator/DescribeTakeOverTypeModelsIterator.h"
 #include "Account/Domain/Iterator/DescribeTakeOverTypeModelMastersIterator.h"
 

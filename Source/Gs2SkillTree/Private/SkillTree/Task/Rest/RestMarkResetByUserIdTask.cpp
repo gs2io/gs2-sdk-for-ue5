@@ -94,6 +94,10 @@ namespace Gs2::SkillTree::Task::Rest
             FString Body;
             const TSharedRef<TJsonWriter<TCHAR>> Writer = TJsonWriterFactory<TCHAR>::Create(&Body);
             const TSharedPtr<FJsonObject> JsonRootObject = MakeShared<FJsonObject>();
+            if (this->Request->GetExpectedRevision().IsSet())
+            {
+                JsonRootObject->SetStringField(TEXT("expectedRevision"), FString::Printf(TEXT("%lld"), this->Request->GetExpectedRevision().GetValue()));
+            }
             if (this->Request->GetContextStack().IsSet())
             {
                 JsonRootObject->SetStringField(TEXT("contextStack"), this->Request->GetContextStack().GetValue());

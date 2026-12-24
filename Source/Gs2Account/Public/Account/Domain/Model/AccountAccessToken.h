@@ -29,6 +29,8 @@
 #include "Account/Domain/Iterator/DescribeTakeOversByUserIdIterator.h"
 #include "Account/Domain/Iterator/DescribePlatformIdsIterator.h"
 #include "Account/Domain/Iterator/DescribePlatformIdsByUserIdIterator.h"
+#include "Account/Domain/Iterator/DescribeRevocationResultsIterator.h"
+#include "Account/Domain/Iterator/DescribeRevocationResultsByUserIdIterator.h"
 #include "Account/Domain/Iterator/DescribeTakeOverTypeModelsIterator.h"
 #include "Account/Domain/Iterator/DescribeTakeOverTypeModelMastersIterator.h"
 
@@ -55,6 +57,7 @@ namespace Gs2::Account::Domain::Model
     class FPlatformIdAccessTokenDomain;
     class FDataOwnerDomain;
     class FDataOwnerAccessTokenDomain;
+    class FRevocationResultDomain;
     class FTakeOverTypeModelDomain;
     class FTakeOverTypeModelMasterDomain;
     class FCurrentModelMasterDomain;
@@ -138,6 +141,34 @@ namespace Gs2::Account::Domain::Model
 
 
 
+        class GS2ACCOUNT_API FExecuteDeletionTask final :
+            public Gs2::Core::Util::TGs2Future<Gs2::Account::Domain::Model::FAccountAccessTokenDomain>,
+            public TSharedFromThis<FExecuteDeletionTask>
+        {
+            const TSharedPtr<FAccountAccessTokenDomain> Self;
+            const Request::FExecuteDeletionRequestPtr Request;
+        public:
+            explicit FExecuteDeletionTask(
+                const TSharedPtr<FAccountAccessTokenDomain>& Self,
+                const Request::FExecuteDeletionRequestPtr Request
+            );
+
+            FExecuteDeletionTask(
+                const FExecuteDeletionTask& From
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::Account::Domain::Model::FAccountAccessTokenDomain>> Result
+            ) override;
+        };
+        friend FExecuteDeletionTask;
+
+        TSharedPtr<FAsyncTask<FExecuteDeletionTask>> ExecuteDeletion(
+            Request::FExecuteDeletionRequestPtr Request
+        );
+
+
+
         class GS2ACCOUNT_API FIssueTakeOverCodeTask final :
             public Gs2::Core::Util::TGs2Future<Gs2::Account::Domain::Model::FTakeOverAccessTokenDomain>,
             public TSharedFromThis<FIssueTakeOverCodeTask>
@@ -162,6 +193,34 @@ namespace Gs2::Account::Domain::Model
 
         TSharedPtr<FAsyncTask<FIssueTakeOverCodeTask>> IssueTakeOverCode(
             Request::FIssueTakeOverCodeRequestPtr Request
+        );
+
+
+
+        class GS2ACCOUNT_API FUpdateTakeOverOpenIdConnectTask final :
+            public Gs2::Core::Util::TGs2Future<Gs2::Account::Domain::Model::FTakeOverAccessTokenDomain>,
+            public TSharedFromThis<FUpdateTakeOverOpenIdConnectTask>
+        {
+            const TSharedPtr<FAccountAccessTokenDomain> Self;
+            const Request::FUpdateTakeOverOpenIdConnectRequestPtr Request;
+        public:
+            explicit FUpdateTakeOverOpenIdConnectTask(
+                const TSharedPtr<FAccountAccessTokenDomain>& Self,
+                const Request::FUpdateTakeOverOpenIdConnectRequestPtr Request
+            );
+
+            FUpdateTakeOverOpenIdConnectTask(
+                const FUpdateTakeOverOpenIdConnectTask& From
+            );
+
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(
+                TSharedPtr<TSharedPtr<Gs2::Account::Domain::Model::FTakeOverAccessTokenDomain>> Result
+            ) override;
+        };
+        friend FUpdateTakeOverOpenIdConnectTask;
+
+        TSharedPtr<FAsyncTask<FUpdateTakeOverOpenIdConnectTask>> UpdateTakeOverOpenIdConnect(
+            Request::FUpdateTakeOverOpenIdConnectRequestPtr Request
         );
 
 

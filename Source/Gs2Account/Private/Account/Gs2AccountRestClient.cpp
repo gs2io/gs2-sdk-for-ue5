@@ -280,6 +280,15 @@ namespace Gs2::Account
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::Rest::FExecuteDeletionTask>> FGs2AccountRestClient::ExecuteDeletion(
+        const Request::FExecuteDeletionRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FExecuteDeletionTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::Rest::FExecuteDeletionByUserIdTask>> FGs2AccountRestClient::ExecuteDeletionByUserId(
         const Request::FExecuteDeletionByUserIdRequestPtr Request) const
     {
@@ -392,6 +401,24 @@ namespace Gs2::Account
         const Request::FUpdateTakeOverByUserIdRequestPtr Request) const
     {
         return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FUpdateTakeOverByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FUpdateTakeOverOpenIdConnectTask>> FGs2AccountRestClient::UpdateTakeOverOpenIdConnect(
+        const Request::FUpdateTakeOverOpenIdConnectRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FUpdateTakeOverOpenIdConnectTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FUpdateTakeOverOpenIdConnectByUserIdTask>> FGs2AccountRestClient::UpdateTakeOverOpenIdConnectByUserId(
+        const Request::FUpdateTakeOverOpenIdConnectByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FUpdateTakeOverOpenIdConnectByUserIdTask>>(
             Session,
             Request
         );
@@ -572,6 +599,33 @@ namespace Gs2::Account
         const Request::FDeleteDataOwnerByUserIdRequestPtr Request) const
     {
         return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FDeleteDataOwnerByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FDescribeRevocationResultsTask>> FGs2AccountRestClient::DescribeRevocationResults(
+        const Request::FDescribeRevocationResultsRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FDescribeRevocationResultsTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FDescribeRevocationResultsByUserIdTask>> FGs2AccountRestClient::DescribeRevocationResultsByUserId(
+        const Request::FDescribeRevocationResultsByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FDescribeRevocationResultsByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::Rest::FGetRevocationResultTask>> FGs2AccountRestClient::GetRevocationResult(
+        const Request::FGetRevocationResultRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::Rest::FGetRevocationResultTask>>(
             Session,
             Request
         );

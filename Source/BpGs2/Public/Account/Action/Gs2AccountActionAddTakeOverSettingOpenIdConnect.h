@@ -36,6 +36,7 @@ class BPGS2_API UGs2AccountAddTakeOverSettingOpenIdConnectAsyncFunction : public
     FGs2AccountOwnTakeOver TakeOver;
     int32 Type;
     FString IdToken;
+    FString AuthorizationCode;
 
 public:
 
@@ -52,7 +53,8 @@ public:
         UObject* WorldContextObject,
         FGs2AccountOwnTakeOver TakeOver,
         int32 Type,
-        FString IdToken
+        FString IdToken,
+        FString AuthorizationCode
     );
 
     virtual void Activate() override;

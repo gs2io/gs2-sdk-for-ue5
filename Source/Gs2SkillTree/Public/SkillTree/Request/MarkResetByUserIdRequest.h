@@ -29,6 +29,7 @@ namespace Gs2::SkillTree::Request
         TOptional<FString> NamespaceNameValue;
         TOptional<FString> UserIdValue;
         TOptional<FString> PropertyIdValue;
+        TOptional<int64> ExpectedRevisionValue;
         TOptional<FString> TimeOffsetTokenValue;
         TOptional<FString> DuplicationAvoiderValue;
         
@@ -44,6 +45,7 @@ namespace Gs2::SkillTree::Request
         TSharedPtr<FMarkResetByUserIdRequest> WithNamespaceName(const TOptional<FString> NamespaceName);
         TSharedPtr<FMarkResetByUserIdRequest> WithUserId(const TOptional<FString> UserId);
         TSharedPtr<FMarkResetByUserIdRequest> WithPropertyId(const TOptional<FString> PropertyId);
+        TSharedPtr<FMarkResetByUserIdRequest> WithExpectedRevision(const TOptional<int64> ExpectedRevision);
         TSharedPtr<FMarkResetByUserIdRequest> WithTimeOffsetToken(const TOptional<FString> TimeOffsetToken);
         TSharedPtr<FMarkResetByUserIdRequest> WithDuplicationAvoider(const TOptional<FString> DuplicationAvoider);
 
@@ -51,6 +53,8 @@ namespace Gs2::SkillTree::Request
         TOptional<FString> GetNamespaceName() const;
         TOptional<FString> GetUserId() const;
         TOptional<FString> GetPropertyId() const;
+        TOptional<int64> GetExpectedRevision() const;
+        FString GetExpectedRevisionString() const;
         TOptional<FString> GetTimeOffsetToken() const;
         TOptional<FString> GetDuplicationAvoider() const;
 

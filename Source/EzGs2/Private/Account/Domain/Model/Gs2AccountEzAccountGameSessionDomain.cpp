@@ -127,6 +127,56 @@ namespace Gs2::UE5::Account::Domain::Model
         );
     }
 
+    FEzAccountGameSessionDomain::FExecuteDeletionTask::FExecuteDeletionTask(
+        TSharedPtr<FEzAccountGameSessionDomain> Self
+    ): Self(Self)
+    {
+
+    }
+
+    Gs2::Core::Model::FGs2ErrorPtr FEzAccountGameSessionDomain::FExecuteDeletionTask::Action(
+        TSharedPtr<TSharedPtr<Gs2::UE5::Account::Domain::Model::FEzAccountGameSessionDomain>> Result
+    )
+    {
+        const auto Future = Self->ConnectionValue->Run(
+            [&]() -> Gs2::Core::Model::FGs2ErrorPtr {
+                const auto Task = Self->Domain->ExecuteDeletion(
+                    MakeShared<Gs2::Account::Request::FExecuteDeletionRequest>()
+                );
+                Task->StartSynchronousTask();
+                if (Task->GetTask().IsError())
+                {
+                    Task->EnsureCompletion();
+                    return Task->GetTask().Error();
+                }
+                *Result = MakeShared<Gs2::UE5::Account::Domain::Model::FEzAccountGameSessionDomain>(
+                    Task->GetTask().Result(),
+                    Self->GameSession,
+                    Self->ConnectionValue
+                );
+                Task->EnsureCompletion();
+                return nullptr;
+            },
+            nullptr
+        );
+        Future->StartSynchronousTask();
+        if (Future->GetTask().IsError())
+        {
+            Future->EnsureCompletion();
+            return Future->GetTask().Error();
+        }
+        Future->EnsureCompletion();
+        return nullptr;
+    }
+
+    TSharedPtr<FAsyncTask<FEzAccountGameSessionDomain::FExecuteDeletionTask>> FEzAccountGameSessionDomain::ExecuteDeletion(
+    )
+    {
+        return Gs2::Core::Util::New<FAsyncTask<FExecuteDeletionTask>>(
+            this->AsShared()
+        );
+    }
+
     FEzAccountGameSessionDomain::FIssueTakeOverCodeTask::FIssueTakeOverCodeTask(
         TSharedPtr<FEzAccountGameSessionDomain> Self,
         int32 Type
@@ -178,6 +228,68 @@ namespace Gs2::UE5::Account::Domain::Model
         return Gs2::Core::Util::New<FAsyncTask<FIssueTakeOverCodeTask>>(
             this->AsShared(),
             Type
+        );
+    }
+
+    FEzAccountGameSessionDomain::FUpdateTakeOverSettingOpenIdConnectTask::FUpdateTakeOverSettingOpenIdConnectTask(
+        TSharedPtr<FEzAccountGameSessionDomain> Self,
+        int32 Type,
+        FString IdToken,
+        TOptional<FString> AuthorizationCode
+    ): Self(Self), Type(Type), IdToken(IdToken), AuthorizationCode(AuthorizationCode)
+    {
+
+    }
+
+    Gs2::Core::Model::FGs2ErrorPtr FEzAccountGameSessionDomain::FUpdateTakeOverSettingOpenIdConnectTask::Action(
+        TSharedPtr<TSharedPtr<Gs2::UE5::Account::Domain::Model::FEzTakeOverGameSessionDomain>> Result
+    )
+    {
+        const auto Future = Self->ConnectionValue->Run(
+            [&]() -> Gs2::Core::Model::FGs2ErrorPtr {
+                const auto Task = Self->Domain->UpdateTakeOverOpenIdConnect(
+                    MakeShared<Gs2::Account::Request::FUpdateTakeOverOpenIdConnectRequest>()
+                        ->WithType(Type)
+                        ->WithIdToken(IdToken)
+                        ->WithAuthorizationCode(AuthorizationCode)
+                );
+                Task->StartSynchronousTask();
+                if (Task->GetTask().IsError())
+                {
+                    Task->EnsureCompletion();
+                    return Task->GetTask().Error();
+                }
+                *Result = MakeShared<Gs2::UE5::Account::Domain::Model::FEzTakeOverGameSessionDomain>(
+                    Task->GetTask().Result(),
+                    Self->GameSession,
+                    Self->ConnectionValue
+                );
+                Task->EnsureCompletion();
+                return nullptr;
+            },
+            nullptr
+        );
+        Future->StartSynchronousTask();
+        if (Future->GetTask().IsError())
+        {
+            Future->EnsureCompletion();
+            return Future->GetTask().Error();
+        }
+        Future->EnsureCompletion();
+        return nullptr;
+    }
+
+    TSharedPtr<FAsyncTask<FEzAccountGameSessionDomain::FUpdateTakeOverSettingOpenIdConnectTask>> FEzAccountGameSessionDomain::UpdateTakeOverSettingOpenIdConnect(
+        int32 Type,
+        FString IdToken,
+        TOptional<FString> AuthorizationCode
+    )
+    {
+        return Gs2::Core::Util::New<FAsyncTask<FUpdateTakeOverSettingOpenIdConnectTask>>(
+            this->AsShared(),
+            Type,
+            IdToken,
+            AuthorizationCode
         );
     }
 

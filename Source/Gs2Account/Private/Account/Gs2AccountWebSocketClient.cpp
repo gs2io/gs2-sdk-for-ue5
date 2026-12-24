@@ -280,6 +280,15 @@ namespace Gs2::Account
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::WebSocket::FExecuteDeletionTask>> FGs2AccountWebSocketClient::ExecuteDeletion(
+        const Request::FExecuteDeletionRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FExecuteDeletionTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::WebSocket::FExecuteDeletionByUserIdTask>> FGs2AccountWebSocketClient::ExecuteDeletionByUserId(
         const Request::FExecuteDeletionByUserIdRequestPtr Request) const
     {
@@ -392,6 +401,24 @@ namespace Gs2::Account
         const Request::FUpdateTakeOverByUserIdRequestPtr Request) const
     {
         return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FUpdateTakeOverByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FUpdateTakeOverOpenIdConnectTask>> FGs2AccountWebSocketClient::UpdateTakeOverOpenIdConnect(
+        const Request::FUpdateTakeOverOpenIdConnectRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FUpdateTakeOverOpenIdConnectTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FUpdateTakeOverOpenIdConnectByUserIdTask>> FGs2AccountWebSocketClient::UpdateTakeOverOpenIdConnectByUserId(
+        const Request::FUpdateTakeOverOpenIdConnectByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FUpdateTakeOverOpenIdConnectByUserIdTask>>(
             Session,
             Request
         );
@@ -572,6 +599,33 @@ namespace Gs2::Account
         const Request::FDeleteDataOwnerByUserIdRequestPtr Request) const
     {
         return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FDeleteDataOwnerByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeRevocationResultsTask>> FGs2AccountWebSocketClient::DescribeRevocationResults(
+        const Request::FDescribeRevocationResultsRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FDescribeRevocationResultsTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeRevocationResultsByUserIdTask>> FGs2AccountWebSocketClient::DescribeRevocationResultsByUserId(
+        const Request::FDescribeRevocationResultsByUserIdRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FDescribeRevocationResultsByUserIdTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FGetRevocationResultTask>> FGs2AccountWebSocketClient::GetRevocationResult(
+        const Request::FGetRevocationResultRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FGetRevocationResultTask>>(
             Session,
             Request
         );

@@ -87,11 +87,13 @@ namespace Gs2::UE5::Account::Domain::Model
         {
             TSharedPtr<FEzTakeOverGameSessionDomain> Self;
             FString IdToken;
+            TOptional<FString> AuthorizationCode;
 
         public:
             explicit FAddTakeOverSettingOpenIdConnectTask(
                 TSharedPtr<FEzTakeOverGameSessionDomain> Self,
-                FString IdToken
+                FString IdToken,
+                TOptional<FString> AuthorizationCode = TOptional<FString>()
             );
 
             virtual Gs2::Core::Model::FGs2ErrorPtr Action(
@@ -101,7 +103,8 @@ namespace Gs2::UE5::Account::Domain::Model
         friend FAddTakeOverSettingOpenIdConnectTask;
 
         TSharedPtr<FAsyncTask<FAddTakeOverSettingOpenIdConnectTask>> AddTakeOverSettingOpenIdConnect(
-            FString IdToken
+            FString IdToken,
+            TOptional<FString> AuthorizationCode = TOptional<FString>()
         );
 
         class EZGS2_API FUpdateTakeOverSettingTask :

@@ -98,6 +98,10 @@ namespace Gs2::Account::Task::Rest
             {
                 JsonRootObject->SetStringField(TEXT("idToken"), this->Request->GetIdToken().GetValue());
             }
+            if (this->Request->GetAuthorizationCode().IsSet())
+            {
+                JsonRootObject->SetStringField(TEXT("authorizationCode"), this->Request->GetAuthorizationCode().GetValue());
+            }
             if (this->Request->GetContextStack().IsSet())
             {
                 JsonRootObject->SetStringField(TEXT("contextStack"), this->Request->GetContextStack().GetValue());

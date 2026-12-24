@@ -26,6 +26,7 @@ namespace Gs2::Account::Model
     {
         TOptional<FString> ConfigurationPathValue;
         TOptional<FString> ClientIdValue;
+        TSharedPtr<TArray<FString>> AllowedClientIdsValue;
         TOptional<FString> ClientSecretValue;
         TOptional<FString> AppleTeamIdValue;
         TOptional<FString> AppleKeyIdValue;
@@ -43,6 +44,7 @@ namespace Gs2::Account::Model
 
         TSharedPtr<FOpenIdConnectSetting> WithConfigurationPath(const TOptional<FString> ConfigurationPath);
         TSharedPtr<FOpenIdConnectSetting> WithClientId(const TOptional<FString> ClientId);
+        TSharedPtr<FOpenIdConnectSetting> WithAllowedClientIds(const TSharedPtr<TArray<FString>> AllowedClientIds);
         TSharedPtr<FOpenIdConnectSetting> WithClientSecret(const TOptional<FString> ClientSecret);
         TSharedPtr<FOpenIdConnectSetting> WithAppleTeamId(const TOptional<FString> AppleTeamId);
         TSharedPtr<FOpenIdConnectSetting> WithAppleKeyId(const TOptional<FString> AppleKeyId);
@@ -53,6 +55,7 @@ namespace Gs2::Account::Model
 
         TOptional<FString> GetConfigurationPath() const;
         TOptional<FString> GetClientId() const;
+        TSharedPtr<TArray<FString>> GetAllowedClientIds() const;
         TOptional<FString> GetClientSecret() const;
         TOptional<FString> GetAppleTeamId() const;
         TOptional<FString> GetAppleKeyId() const;

@@ -28,6 +28,7 @@ namespace Gs2::Account::Model
         TOptional<int32> TypeValue;
         TOptional<FString> UserIdentifierValue;
         TOptional<FString> PasswordValue;
+        TOptional<bool> RevocableValue;
         TOptional<int64> CreatedAtValue;
         TOptional<int64> ExpiresAtValue;
         TOptional<int32> FailedAttemptsValue;
@@ -45,6 +46,7 @@ namespace Gs2::Account::Model
         TSharedPtr<FTakeOver> WithType(const TOptional<int32> Type);
         TSharedPtr<FTakeOver> WithUserIdentifier(const TOptional<FString> UserIdentifier);
         TSharedPtr<FTakeOver> WithPassword(const TOptional<FString> Password);
+        TSharedPtr<FTakeOver> WithRevocable(const TOptional<bool> Revocable);
         TSharedPtr<FTakeOver> WithCreatedAt(const TOptional<int64> CreatedAt);
         TSharedPtr<FTakeOver> WithExpiresAt(const TOptional<int64> ExpiresAt);
         TSharedPtr<FTakeOver> WithFailedAttempts(const TOptional<int32> FailedAttempts);
@@ -56,6 +58,8 @@ namespace Gs2::Account::Model
         FString GetTypeString() const;
         TOptional<FString> GetUserIdentifier() const;
         TOptional<FString> GetPassword() const;
+        TOptional<bool> GetRevocable() const;
+        FString GetRevocableString() const;
         TOptional<int64> GetCreatedAt() const;
         FString GetCreatedAtString() const;
         TOptional<int64> GetExpiresAt() const;

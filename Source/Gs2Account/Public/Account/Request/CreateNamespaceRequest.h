@@ -22,6 +22,7 @@
 #include "../Model/TransactionSettingV2.h"
 #include "../Model/ScriptSetting.h"
 #include "../Model/AccountDeletionSetting.h"
+#include "../Model/RevocationSetting.h"
 #include "../Model/LogSetting.h"
 
 namespace Gs2::Account::Request
@@ -47,6 +48,7 @@ namespace Gs2::Account::Request
         TSharedPtr<Model::FScriptSetting> RequestDeletionScriptValue;
         TSharedPtr<Model::FScriptSetting> CancelDeletionScriptValue;
         TSharedPtr<Model::FScriptSetting> ExecuteDeletionScriptValue;
+        TSharedPtr<Model::FRevocationSetting> RevocationSettingValue;
         TSharedPtr<Model::FLogSetting> LogSettingValue;
         
     public:
@@ -74,6 +76,7 @@ namespace Gs2::Account::Request
         TSharedPtr<FCreateNamespaceRequest> WithRequestDeletionScript(const TSharedPtr<Model::FScriptSetting> RequestDeletionScript);
         TSharedPtr<FCreateNamespaceRequest> WithCancelDeletionScript(const TSharedPtr<Model::FScriptSetting> CancelDeletionScript);
         TSharedPtr<FCreateNamespaceRequest> WithExecuteDeletionScript(const TSharedPtr<Model::FScriptSetting> ExecuteDeletionScript);
+        TSharedPtr<FCreateNamespaceRequest> WithRevocationSetting(const TSharedPtr<Model::FRevocationSetting> RevocationSetting);
         TSharedPtr<FCreateNamespaceRequest> WithLogSetting(const TSharedPtr<Model::FLogSetting> LogSetting);
 
         TOptional<FString> GetContextStack() const;
@@ -95,6 +98,7 @@ namespace Gs2::Account::Request
         TSharedPtr<Model::FScriptSetting> GetRequestDeletionScript() const;
         TSharedPtr<Model::FScriptSetting> GetCancelDeletionScript() const;
         TSharedPtr<Model::FScriptSetting> GetExecuteDeletionScript() const;
+        TSharedPtr<Model::FRevocationSetting> GetRevocationSetting() const;
         TSharedPtr<Model::FLogSetting> GetLogSetting() const;
 
         static TSharedPtr<FCreateNamespaceRequest> FromJson(const TSharedPtr<FJsonObject> Data);

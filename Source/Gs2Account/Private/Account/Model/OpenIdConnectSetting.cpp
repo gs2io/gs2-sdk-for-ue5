@@ -21,6 +21,7 @@ namespace Gs2::Account::Model
     FOpenIdConnectSetting::FOpenIdConnectSetting():
         ConfigurationPathValue(TOptional<FString>()),
         ClientIdValue(TOptional<FString>()),
+        AllowedClientIdsValue(nullptr),
         ClientSecretValue(TOptional<FString>()),
         AppleTeamIdValue(TOptional<FString>()),
         AppleKeyIdValue(TOptional<FString>()),
@@ -36,6 +37,7 @@ namespace Gs2::Account::Model
     ):
         ConfigurationPathValue(From.ConfigurationPathValue),
         ClientIdValue(From.ClientIdValue),
+        AllowedClientIdsValue(From.AllowedClientIdsValue),
         ClientSecretValue(From.ClientSecretValue),
         AppleTeamIdValue(From.AppleTeamIdValue),
         AppleKeyIdValue(From.AppleKeyIdValue),
@@ -59,6 +61,14 @@ namespace Gs2::Account::Model
     )
     {
         this->ClientIdValue = ClientId;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FOpenIdConnectSetting> FOpenIdConnectSetting::WithAllowedClientIds(
+        const TSharedPtr<TArray<FString>> AllowedClientIds
+    )
+    {
+        this->AllowedClientIdsValue = AllowedClientIds;
         return SharedThis(this);
     }
 
@@ -125,6 +135,10 @@ namespace Gs2::Account::Model
     {
         return ClientIdValue;
     }
+    TSharedPtr<TArray<FString>> FOpenIdConnectSetting::GetAllowedClientIds() const
+    {
+        return AllowedClientIdsValue;
+    }
     TOptional<FString> FOpenIdConnectSetting::GetClientSecret() const
     {
         return ClientSecretValue;
@@ -178,6 +192,19 @@ namespace Gs2::Account::Model
                     }
                     return TOptional<FString>();
                 }() : TOptional<FString>())
+            ->WithAllowedClientIds(Data->HasField(ANSI_TO_TCHAR("allowedClientIds")) ? [Data]() -> TSharedPtr<TArray<FString>>
+                {
+                    if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("allowedClientIds")))
+                    {
+                        return nullptr;
+                    }
+                    auto v = MakeShared<TArray<FString>>();
+                    for (auto JsonObjectValue : Data->GetArrayField(ANSI_TO_TCHAR("allowedClientIds")))
+                    {
+                        v->Add(JsonObjectValue->AsString());
+                    }
+                    return v;
+                 }() : nullptr)
             ->WithClientSecret(Data->HasField(ANSI_TO_TCHAR("clientSecret")) ? [Data]() -> TOptional<FString>
                 {
                     FString v("");
@@ -261,6 +288,15 @@ namespace Gs2::Account::Model
         if (ClientIdValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("clientId"), ClientIdValue.GetValue());
+        }
+        if (AllowedClientIdsValue != nullptr && AllowedClientIdsValue.IsValid())
+        {
+            TArray<TSharedPtr<FJsonValue>> v;
+            for (auto JsonObjectValue : *AllowedClientIdsValue)
+            {
+                v.Add(MakeShared<FJsonValueString>(JsonObjectValue));
+            }
+            JsonRootObject->SetArrayField(TEXT("allowedClientIds"), v);
         }
         if (ClientSecretValue.IsSet())
         {

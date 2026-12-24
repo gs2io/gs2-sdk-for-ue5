@@ -22,7 +22,8 @@ namespace Gs2::Account::Request
         NamespaceNameValue(TOptional<FString>()),
         AccessTokenValue(TOptional<FString>()),
         TypeValue(TOptional<int32>()),
-        IdTokenValue(TOptional<FString>())
+        IdTokenValue(TOptional<FString>()),
+        AuthorizationCodeValue(TOptional<FString>())
     {
     }
 
@@ -32,7 +33,8 @@ namespace Gs2::Account::Request
         NamespaceNameValue(From.NamespaceNameValue),
         AccessTokenValue(From.AccessTokenValue),
         TypeValue(From.TypeValue),
-        IdTokenValue(From.IdTokenValue)
+        IdTokenValue(From.IdTokenValue),
+        AuthorizationCodeValue(From.AuthorizationCodeValue)
     {
     }
 
@@ -76,6 +78,14 @@ namespace Gs2::Account::Request
         return SharedThis(this);
     }
 
+    TSharedPtr<FCreateTakeOverOpenIdConnectRequest> FCreateTakeOverOpenIdConnectRequest::WithAuthorizationCode(
+        const TOptional<FString> AuthorizationCode
+    )
+    {
+        this->AuthorizationCodeValue = AuthorizationCode;
+        return SharedThis(this);
+    }
+
     TSharedPtr<FCreateTakeOverOpenIdConnectRequest> FCreateTakeOverOpenIdConnectRequest::WithDuplicationAvoider(
         const TOptional<FString> DuplicationAvoider
     )
@@ -116,6 +126,11 @@ namespace Gs2::Account::Request
     TOptional<FString> FCreateTakeOverOpenIdConnectRequest::GetIdToken() const
     {
         return IdTokenValue;
+    }
+
+    TOptional<FString> FCreateTakeOverOpenIdConnectRequest::GetAuthorizationCode() const
+    {
+        return AuthorizationCodeValue;
     }
 
     TOptional<FString> FCreateTakeOverOpenIdConnectRequest::GetDuplicationAvoider() const
@@ -166,6 +181,15 @@ namespace Gs2::Account::Request
                   }
                   return TOptional<FString>();
               }() : TOptional<FString>())
+            ->WithAuthorizationCode(Data->HasField(ANSI_TO_TCHAR("authorizationCode")) ? [Data]() -> TOptional<FString>
+              {
+                  FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("authorizationCode"), v))
+                  {
+                        return TOptional(v);
+                  }
+                  return TOptional<FString>();
+              }() : TOptional<FString>())
           ->WithDuplicationAvoider(Data->HasField(ANSI_TO_TCHAR("duplicationAvoider")) ? TOptional<FString>(Data->GetStringField(ANSI_TO_TCHAR("duplicationAvoider"))) : TOptional<FString>());
     }
 
@@ -191,6 +215,10 @@ namespace Gs2::Account::Request
         if (IdTokenValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("idToken"), IdTokenValue.GetValue());
+        }
+        if (AuthorizationCodeValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("authorizationCode"), AuthorizationCodeValue.GetValue());
         }
         if (DuplicationAvoiderValue.IsSet())
         {

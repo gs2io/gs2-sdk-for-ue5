@@ -23,6 +23,7 @@ namespace Gs2::Account::Request
         UserIdValue(TOptional<FString>()),
         TypeValue(TOptional<int32>()),
         IdTokenValue(TOptional<FString>()),
+        AuthorizationCodeValue(TOptional<FString>()),
         TimeOffsetTokenValue(TOptional<FString>())
     {
     }
@@ -34,6 +35,7 @@ namespace Gs2::Account::Request
         UserIdValue(From.UserIdValue),
         TypeValue(From.TypeValue),
         IdTokenValue(From.IdTokenValue),
+        AuthorizationCodeValue(From.AuthorizationCodeValue),
         TimeOffsetTokenValue(From.TimeOffsetTokenValue)
     {
     }
@@ -75,6 +77,14 @@ namespace Gs2::Account::Request
     )
     {
         this->IdTokenValue = IdToken;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FCreateTakeOverOpenIdConnectAndByUserIdRequest> FCreateTakeOverOpenIdConnectAndByUserIdRequest::WithAuthorizationCode(
+        const TOptional<FString> AuthorizationCode
+    )
+    {
+        this->AuthorizationCodeValue = AuthorizationCode;
         return SharedThis(this);
     }
 
@@ -126,6 +136,11 @@ namespace Gs2::Account::Request
     TOptional<FString> FCreateTakeOverOpenIdConnectAndByUserIdRequest::GetIdToken() const
     {
         return IdTokenValue;
+    }
+
+    TOptional<FString> FCreateTakeOverOpenIdConnectAndByUserIdRequest::GetAuthorizationCode() const
+    {
+        return AuthorizationCodeValue;
     }
 
     TOptional<FString> FCreateTakeOverOpenIdConnectAndByUserIdRequest::GetTimeOffsetToken() const
@@ -181,6 +196,15 @@ namespace Gs2::Account::Request
                   }
                   return TOptional<FString>();
               }() : TOptional<FString>())
+            ->WithAuthorizationCode(Data->HasField(ANSI_TO_TCHAR("authorizationCode")) ? [Data]() -> TOptional<FString>
+              {
+                  FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("authorizationCode"), v))
+                  {
+                        return TOptional(v);
+                  }
+                  return TOptional<FString>();
+              }() : TOptional<FString>())
             ->WithTimeOffsetToken(Data->HasField(ANSI_TO_TCHAR("timeOffsetToken")) ? [Data]() -> TOptional<FString>
               {
                   FString v("");
@@ -215,6 +239,10 @@ namespace Gs2::Account::Request
         if (IdTokenValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("idToken"), IdTokenValue.GetValue());
+        }
+        if (AuthorizationCodeValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("authorizationCode"), AuthorizationCodeValue.GetValue());
         }
         if (TimeOffsetTokenValue.IsSet())
         {

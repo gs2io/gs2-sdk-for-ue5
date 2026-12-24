@@ -22,6 +22,7 @@
 #include "TransactionSettingV2.h"
 #include "ScriptSetting.h"
 #include "AccountDeletionSetting.h"
+#include "RevocationSetting.h"
 #include "LogSetting.h"
 
 namespace Gs2::Account::Model
@@ -45,6 +46,7 @@ namespace Gs2::Account::Model
         TSharedPtr<FScriptSetting> RequestDeletionScriptValue;
         TSharedPtr<FScriptSetting> CancelDeletionScriptValue;
         TSharedPtr<FScriptSetting> ExecuteDeletionScriptValue;
+        TSharedPtr<FRevocationSetting> RevocationSettingValue;
         TSharedPtr<FLogSetting> LogSettingValue;
         TOptional<int64> CreatedAtValue;
         TOptional<int64> UpdatedAtValue;
@@ -74,6 +76,7 @@ namespace Gs2::Account::Model
         TSharedPtr<FNamespace> WithRequestDeletionScript(const TSharedPtr<FScriptSetting> RequestDeletionScript);
         TSharedPtr<FNamespace> WithCancelDeletionScript(const TSharedPtr<FScriptSetting> CancelDeletionScript);
         TSharedPtr<FNamespace> WithExecuteDeletionScript(const TSharedPtr<FScriptSetting> ExecuteDeletionScript);
+        TSharedPtr<FNamespace> WithRevocationSetting(const TSharedPtr<FRevocationSetting> RevocationSetting);
         TSharedPtr<FNamespace> WithLogSetting(const TSharedPtr<FLogSetting> LogSetting);
         TSharedPtr<FNamespace> WithCreatedAt(const TOptional<int64> CreatedAt);
         TSharedPtr<FNamespace> WithUpdatedAt(const TOptional<int64> UpdatedAt);
@@ -98,6 +101,7 @@ namespace Gs2::Account::Model
         TSharedPtr<FScriptSetting> GetRequestDeletionScript() const;
         TSharedPtr<FScriptSetting> GetCancelDeletionScript() const;
         TSharedPtr<FScriptSetting> GetExecuteDeletionScript() const;
+        TSharedPtr<FRevocationSetting> GetRevocationSetting() const;
         TSharedPtr<FLogSetting> GetLogSetting() const;
         TOptional<int64> GetCreatedAt() const;
         FString GetCreatedAtString() const;

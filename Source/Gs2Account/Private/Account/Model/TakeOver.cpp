@@ -24,6 +24,7 @@ namespace Gs2::Account::Model
         TypeValue(TOptional<int32>()),
         UserIdentifierValue(TOptional<FString>()),
         PasswordValue(TOptional<FString>()),
+        RevocableValue(TOptional<bool>()),
         CreatedAtValue(TOptional<int64>()),
         ExpiresAtValue(TOptional<int64>()),
         FailedAttemptsValue(TOptional<int32>()),
@@ -39,6 +40,7 @@ namespace Gs2::Account::Model
         TypeValue(From.TypeValue),
         UserIdentifierValue(From.UserIdentifierValue),
         PasswordValue(From.PasswordValue),
+        RevocableValue(From.RevocableValue),
         CreatedAtValue(From.CreatedAtValue),
         ExpiresAtValue(From.ExpiresAtValue),
         FailedAttemptsValue(From.FailedAttemptsValue),
@@ -83,6 +85,14 @@ namespace Gs2::Account::Model
     )
     {
         this->PasswordValue = Password;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FTakeOver> FTakeOver::WithRevocable(
+        const TOptional<bool> Revocable
+    )
+    {
+        this->RevocableValue = Revocable;
         return SharedThis(this);
     }
 
@@ -145,6 +155,19 @@ namespace Gs2::Account::Model
     TOptional<FString> FTakeOver::GetPassword() const
     {
         return PasswordValue;
+    }
+    TOptional<bool> FTakeOver::GetRevocable() const
+    {
+        return RevocableValue;
+    }
+
+    FString FTakeOver::GetRevocableString() const
+    {
+        if (!RevocableValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString(RevocableValue.GetValue() ? "true" : "false");
     }
     TOptional<int64> FTakeOver::GetCreatedAt() const
     {
@@ -305,6 +328,15 @@ namespace Gs2::Account::Model
                     }
                     return TOptional<FString>();
                 }() : TOptional<FString>())
+            ->WithRevocable(Data->HasField(ANSI_TO_TCHAR("revocable")) ? [Data]() -> TOptional<bool>
+                {
+                    bool v;
+                    if (Data->TryGetBoolField(ANSI_TO_TCHAR("revocable"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<bool>();
+                }() : TOptional<bool>())
             ->WithCreatedAt(Data->HasField(ANSI_TO_TCHAR("createdAt")) ? [Data]() -> TOptional<int64>
                 {
                     int64 v;
@@ -365,6 +397,10 @@ namespace Gs2::Account::Model
         if (PasswordValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("password"), PasswordValue.GetValue());
+        }
+        if (RevocableValue.IsSet())
+        {
+            JsonRootObject->SetBoolField(TEXT("revocable"), RevocableValue.GetValue());
         }
         if (CreatedAtValue.IsSet())
         {

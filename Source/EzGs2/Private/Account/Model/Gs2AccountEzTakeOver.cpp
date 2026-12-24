@@ -43,6 +43,14 @@ namespace Gs2::UE5::Account::Model
         return SharedThis(this);
     }
 
+    TSharedPtr<FEzTakeOver> FEzTakeOver::WithRevocable(
+        const TOptional<bool> Revocable
+    )
+    {
+        this->RevocableValue = Revocable;
+        return SharedThis(this);
+    }
+
     TSharedPtr<FEzTakeOver> FEzTakeOver::WithCreatedAt(
         const TOptional<int64> CreatedAt
     )
@@ -79,6 +87,19 @@ namespace Gs2::UE5::Account::Model
     {
         return UserIdentifierValue;
     }
+    TOptional<bool> FEzTakeOver::GetRevocable() const
+    {
+        return RevocableValue;
+    }
+
+    FString FEzTakeOver::GetRevocableString() const
+    {
+        if (!RevocableValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString(RevocableValue.GetValue() ? "true" : "false");
+    }
     TOptional<int64> FEzTakeOver::GetCreatedAt() const
     {
         return CreatedAtValue;
@@ -112,6 +133,7 @@ namespace Gs2::UE5::Account::Model
             ->WithUserId(UserIdValue)
             ->WithType(TypeValue)
             ->WithUserIdentifier(UserIdentifierValue)
+            ->WithRevocable(RevocableValue)
             ->WithCreatedAt(CreatedAtValue)
             ->WithExpiresAt(ExpiresAtValue);
     }
@@ -126,6 +148,7 @@ namespace Gs2::UE5::Account::Model
             ->WithUserId(Model->GetUserId())
             ->WithType(Model->GetType())
             ->WithUserIdentifier(Model->GetUserIdentifier())
+            ->WithRevocable(Model->GetRevocable())
             ->WithCreatedAt(Model->GetCreatedAt())
             ->WithExpiresAt(Model->GetExpiresAt());
     }

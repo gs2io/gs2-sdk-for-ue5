@@ -34,6 +34,7 @@ namespace Gs2::Account::Request
         RequestDeletionScriptValue(nullptr),
         CancelDeletionScriptValue(nullptr),
         ExecuteDeletionScriptValue(nullptr),
+        RevocationSettingValue(nullptr),
         LogSettingValue(nullptr)
     {
     }
@@ -56,6 +57,7 @@ namespace Gs2::Account::Request
         RequestDeletionScriptValue(From.RequestDeletionScriptValue),
         CancelDeletionScriptValue(From.CancelDeletionScriptValue),
         ExecuteDeletionScriptValue(From.ExecuteDeletionScriptValue),
+        RevocationSettingValue(From.RevocationSettingValue),
         LogSettingValue(From.LogSettingValue)
     {
     }
@@ -185,6 +187,14 @@ namespace Gs2::Account::Request
     )
     {
         this->ExecuteDeletionScriptValue = ExecuteDeletionScript;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FUpdateNamespaceRequest> FUpdateNamespaceRequest::WithRevocationSetting(
+        const TSharedPtr<Model::FRevocationSetting> RevocationSetting
+    )
+    {
+        this->RevocationSettingValue = RevocationSetting;
         return SharedThis(this);
     }
 
@@ -333,6 +343,15 @@ namespace Gs2::Account::Request
         return ExecuteDeletionScriptValue;
     }
 
+    TSharedPtr<Model::FRevocationSetting> FUpdateNamespaceRequest::GetRevocationSetting() const
+    {
+        if (!RevocationSettingValue.IsValid())
+        {
+            return nullptr;
+        }
+        return RevocationSettingValue;
+    }
+
     TSharedPtr<Model::FLogSetting> FUpdateNamespaceRequest::GetLogSetting() const
     {
         if (!LogSettingValue.IsValid())
@@ -472,6 +491,14 @@ namespace Gs2::Account::Request
                   }
                   return Model::FScriptSetting::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("executeDeletionScript")));
               }() : nullptr)
+          ->WithRevocationSetting(Data->HasField(ANSI_TO_TCHAR("revocationSetting")) ? [Data]() -> Model::FRevocationSettingPtr
+              {
+                  if (Data->HasTypedField<EJson::Null>(ANSI_TO_TCHAR("revocationSetting")))
+                  {
+                      return nullptr;
+                  }
+                  return Model::FRevocationSetting::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("revocationSetting")));
+              }() : nullptr)
           ->WithLogSetting(Data->HasField(ANSI_TO_TCHAR("logSetting")) ? [Data]() -> Model::FLogSettingPtr
               {
                   if (Data->HasTypedField<EJson::Null>(ANSI_TO_TCHAR("logSetting")))
@@ -548,6 +575,10 @@ namespace Gs2::Account::Request
         if (ExecuteDeletionScriptValue != nullptr && ExecuteDeletionScriptValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("executeDeletionScript"), ExecuteDeletionScriptValue->ToJson());
+        }
+        if (RevocationSettingValue != nullptr && RevocationSettingValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("revocationSetting"), RevocationSettingValue->ToJson());
         }
         if (LogSettingValue != nullptr && LogSettingValue.IsValid())
         {

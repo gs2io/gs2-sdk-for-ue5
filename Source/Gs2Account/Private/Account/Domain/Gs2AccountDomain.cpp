@@ -31,6 +31,7 @@
 #include "Account/Domain/Model/TakeOver.h"
 #include "Account/Domain/Model/PlatformId.h"
 #include "Account/Domain/Model/DataOwner.h"
+#include "Account/Domain/Model/RevocationResult.h"
 #include "Account/Domain/Model/TakeOverTypeModel.h"
 #include "Account/Domain/Model/TakeOverTypeModelMaster.h"
 #include "Account/Domain/Model/CurrentModelMaster.h"
@@ -44,6 +45,7 @@
 #include "Account/Model/Cache/CurrentModelMaster.h"
 #include "Account/Model/Cache/TakeOverTypeModel.h"
 #include "Account/Model/Cache/TakeOverTypeModelMaster.h"
+#include "Account/Model/Cache/RevocationResult.h"
 
 #include "Core/Domain/Gs2.h"
 

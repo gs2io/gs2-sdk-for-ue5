@@ -30,6 +30,7 @@ namespace Gs2::Account::Request
         TOptional<FString> UserIdValue;
         TOptional<int32> TypeValue;
         TOptional<FString> IdTokenValue;
+        TOptional<FString> AuthorizationCodeValue;
         TOptional<FString> TimeOffsetTokenValue;
         TOptional<FString> DuplicationAvoiderValue;
         
@@ -46,6 +47,7 @@ namespace Gs2::Account::Request
         TSharedPtr<FCreateTakeOverOpenIdConnectAndByUserIdRequest> WithUserId(const TOptional<FString> UserId);
         TSharedPtr<FCreateTakeOverOpenIdConnectAndByUserIdRequest> WithType(const TOptional<int32> Type);
         TSharedPtr<FCreateTakeOverOpenIdConnectAndByUserIdRequest> WithIdToken(const TOptional<FString> IdToken);
+        TSharedPtr<FCreateTakeOverOpenIdConnectAndByUserIdRequest> WithAuthorizationCode(const TOptional<FString> AuthorizationCode);
         TSharedPtr<FCreateTakeOverOpenIdConnectAndByUserIdRequest> WithTimeOffsetToken(const TOptional<FString> TimeOffsetToken);
         TSharedPtr<FCreateTakeOverOpenIdConnectAndByUserIdRequest> WithDuplicationAvoider(const TOptional<FString> DuplicationAvoider);
 
@@ -55,6 +57,7 @@ namespace Gs2::Account::Request
         TOptional<int32> GetType() const;
         FString GetTypeString() const;
         TOptional<FString> GetIdToken() const;
+        TOptional<FString> GetAuthorizationCode() const;
         TOptional<FString> GetTimeOffsetToken() const;
         TOptional<FString> GetDuplicationAvoider() const;
 

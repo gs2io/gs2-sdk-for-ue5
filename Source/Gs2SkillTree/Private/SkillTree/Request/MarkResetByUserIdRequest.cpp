@@ -22,6 +22,7 @@ namespace Gs2::SkillTree::Request
         NamespaceNameValue(TOptional<FString>()),
         UserIdValue(TOptional<FString>()),
         PropertyIdValue(TOptional<FString>()),
+        ExpectedRevisionValue(TOptional<int64>()),
         TimeOffsetTokenValue(TOptional<FString>())
     {
     }
@@ -32,6 +33,7 @@ namespace Gs2::SkillTree::Request
         NamespaceNameValue(From.NamespaceNameValue),
         UserIdValue(From.UserIdValue),
         PropertyIdValue(From.PropertyIdValue),
+        ExpectedRevisionValue(From.ExpectedRevisionValue),
         TimeOffsetTokenValue(From.TimeOffsetTokenValue)
     {
     }
@@ -65,6 +67,14 @@ namespace Gs2::SkillTree::Request
     )
     {
         this->PropertyIdValue = PropertyId;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FMarkResetByUserIdRequest> FMarkResetByUserIdRequest::WithExpectedRevision(
+        const TOptional<int64> ExpectedRevision
+    )
+    {
+        this->ExpectedRevisionValue = ExpectedRevision;
         return SharedThis(this);
     }
 
@@ -102,6 +112,20 @@ namespace Gs2::SkillTree::Request
     TOptional<FString> FMarkResetByUserIdRequest::GetPropertyId() const
     {
         return PropertyIdValue;
+    }
+
+    TOptional<int64> FMarkResetByUserIdRequest::GetExpectedRevision() const
+    {
+        return ExpectedRevisionValue;
+    }
+
+    FString FMarkResetByUserIdRequest::GetExpectedRevisionString() const
+    {
+        if (!ExpectedRevisionValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString::Printf(TEXT("%lld"), ExpectedRevisionValue.GetValue());
     }
 
     TOptional<FString> FMarkResetByUserIdRequest::GetTimeOffsetToken() const
@@ -148,6 +172,15 @@ namespace Gs2::SkillTree::Request
                   }
                   return TOptional<FString>();
               }() : TOptional<FString>())
+            ->WithExpectedRevision(Data->HasField(ANSI_TO_TCHAR("expectedRevision")) ? [Data]() -> TOptional<int64>
+              {
+                  int64 v;
+                    if (Data->TryGetNumberField(ANSI_TO_TCHAR("expectedRevision"), v))
+                  {
+                        return TOptional(v);
+                  }
+                  return TOptional<int64>();
+              }() : TOptional<int64>())
             ->WithTimeOffsetToken(Data->HasField(ANSI_TO_TCHAR("timeOffsetToken")) ? [Data]() -> TOptional<FString>
               {
                   FString v("");
@@ -178,6 +211,10 @@ namespace Gs2::SkillTree::Request
         if (PropertyIdValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("propertyId"), PropertyIdValue.GetValue());
+        }
+        if (ExpectedRevisionValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("expectedRevision"), FString::Printf(TEXT("%lld"), ExpectedRevisionValue.GetValue()));
         }
         if (TimeOffsetTokenValue.IsSet())
         {
