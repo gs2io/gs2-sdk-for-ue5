@@ -181,6 +181,24 @@ namespace Gs2::Ranking2
         );
     }
 
+    TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeRankingResetsTask>> FGs2Ranking2WebSocketClient::DescribeRankingResets(
+        const Request::FDescribeRankingResetsRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FDescribeRankingResetsTask>>(
+            Session,
+            Request
+        );
+    }
+
+    TSharedPtr<FAsyncTask<Task::WebSocket::FResetRankingTask>> FGs2Ranking2WebSocketClient::ResetRanking(
+        const Request::FResetRankingRequestPtr Request) const
+    {
+        return Gs2::Core::Util::New<FAsyncTask<Task::WebSocket::FResetRankingTask>>(
+            Session,
+            Request
+        );
+    }
+
     TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeGlobalRankingModelsTask>> FGs2Ranking2WebSocketClient::DescribeGlobalRankingModels(
         const Request::FDescribeGlobalRankingModelsRequestPtr Request) const
     {

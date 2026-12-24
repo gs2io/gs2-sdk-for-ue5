@@ -112,6 +112,10 @@ namespace Gs2::Money2::Task::Rest
             {
                 JsonRootObject->SetNumberField(TEXT("rollupHour"), this->Request->GetRollupHour().GetValue());
             }
+            if (this->Request->GetTriggerStartMode().IsSet())
+            {
+                JsonRootObject->SetStringField(TEXT("triggerStartMode"), this->Request->GetTriggerStartMode().GetValue());
+            }
             if (this->Request->GetReallocateSpanDays().IsSet())
             {
                 JsonRootObject->SetNumberField(TEXT("reallocateSpanDays"), this->Request->GetReallocateSpanDays().GetValue());

@@ -25,6 +25,7 @@ namespace Gs2::Money2::Model
         MetadataValue(TOptional<FString>()),
         ScheduleNamespaceIdValue(TOptional<FString>()),
         TriggerNameValue(TOptional<FString>()),
+        TriggerStartModeValue(TOptional<FString>()),
         ReallocateSpanDaysValue(TOptional<int32>()),
         TriggerExtendModeValue(TOptional<FString>()),
         RollupHourValue(TOptional<int32>()),
@@ -45,6 +46,7 @@ namespace Gs2::Money2::Model
         MetadataValue(From.MetadataValue),
         ScheduleNamespaceIdValue(From.ScheduleNamespaceIdValue),
         TriggerNameValue(From.TriggerNameValue),
+        TriggerStartModeValue(From.TriggerStartModeValue),
         ReallocateSpanDaysValue(From.ReallocateSpanDaysValue),
         TriggerExtendModeValue(From.TriggerExtendModeValue),
         RollupHourValue(From.RollupHourValue),
@@ -101,6 +103,14 @@ namespace Gs2::Money2::Model
     )
     {
         this->TriggerNameValue = TriggerName;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FStoreSubscriptionContentModelMaster> FStoreSubscriptionContentModelMaster::WithTriggerStartMode(
+        const TOptional<FString> TriggerStartMode
+    )
+    {
+        this->TriggerStartModeValue = TriggerStartMode;
         return SharedThis(this);
     }
 
@@ -190,6 +200,10 @@ namespace Gs2::Money2::Model
     TOptional<FString> FStoreSubscriptionContentModelMaster::GetTriggerName() const
     {
         return TriggerNameValue;
+    }
+    TOptional<FString> FStoreSubscriptionContentModelMaster::GetTriggerStartMode() const
+    {
+        return TriggerStartModeValue;
     }
     TOptional<int32> FStoreSubscriptionContentModelMaster::GetReallocateSpanDays() const
     {
@@ -373,6 +387,15 @@ namespace Gs2::Money2::Model
                     }
                     return TOptional<FString>();
                 }() : TOptional<FString>())
+            ->WithTriggerStartMode(Data->HasField(ANSI_TO_TCHAR("triggerStartMode")) ? [Data]() -> TOptional<FString>
+                {
+                    FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("triggerStartMode"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<FString>();
+                }() : TOptional<FString>())
             ->WithReallocateSpanDays(Data->HasField(ANSI_TO_TCHAR("reallocateSpanDays")) ? [Data]() -> TOptional<int32>
                 {
                     int32 v;
@@ -471,6 +494,10 @@ namespace Gs2::Money2::Model
         if (TriggerNameValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("triggerName"), TriggerNameValue.GetValue());
+        }
+        if (TriggerStartModeValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("triggerStartMode"), TriggerStartModeValue.GetValue());
         }
         if (ReallocateSpanDaysValue.IsSet())
         {

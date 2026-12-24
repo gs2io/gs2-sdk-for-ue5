@@ -22,6 +22,7 @@
 #include "Auth/Gs2Auth.h"
 #include "Ranking2/Domain/Iterator/DescribeNamespacesIterator.h"
 #include "Ranking2/Domain/Iterator/DescribeIgnoreUsersIterator.h"
+#include "Ranking2/Domain/Iterator/DescribeRankingResetsIterator.h"
 #include "Ranking2/Domain/Iterator/DescribeGlobalRankingModelsIterator.h"
 #include "Ranking2/Domain/Iterator/DescribeGlobalRankingModelMastersIterator.h"
 #include "Ranking2/Domain/Iterator/DescribeGlobalRankingScoresIterator.h"
@@ -64,6 +65,7 @@ namespace Gs2::Ranking2::Domain::Model
     class FNamespaceDomain;
     class FIgnoreUserDomain;
     class FIgnoreUserAccessTokenDomain;
+    class FRankingResetDomain;
     class FGlobalRankingModelDomain;
     class FGlobalRankingModelMasterDomain;
     class FGlobalRankingScoreDomain;
@@ -592,6 +594,47 @@ namespace Gs2::Ranking2::Domain::Model
 
         TSharedPtr<Gs2::Ranking2::Domain::Model::FIgnoreUserDomain> IgnoreUser(
             const FString UserId
+        );
+
+        Gs2::Ranking2::Domain::Iterator::FDescribeRankingResetsIteratorPtr RankingResets(
+        ) const;
+
+        Gs2::Core::Domain::CallbackID SubscribeRankingResets(
+            TFunction<void()> Callback
+        );
+
+        class FCollectRankingResetsTask;
+
+        Gs2::Core::Domain::CallbackID SubscribeRankingResets(
+            TFunction<void(TArray<Gs2::Ranking2::Model::FRankingResetPtr>)> Callback
+        );
+
+        void InvalidateRankingResets();
+
+        class GS2RANKING2_API FSubscribeRankingResetsWithInitialCallTask final :
+            public Gs2::Core::Util::TGs2Future<Gs2::Core::Domain::CallbackID>,
+            public TSharedFromThis<FSubscribeRankingResetsWithInitialCallTask>
+        {
+            const TSharedPtr<FNamespaceDomain> Self;
+            const TFunction<void(TArray<Gs2::Ranking2::Model::FRankingResetPtr>)> Callback;
+
+        public:
+            FSubscribeRankingResetsWithInitialCallTask(const TSharedPtr<FNamespaceDomain>& Self, TFunction<void(TArray<Gs2::Ranking2::Model::FRankingResetPtr>)> Callback);
+            FSubscribeRankingResetsWithInitialCallTask(const FSubscribeRankingResetsWithInitialCallTask& From);
+            virtual Gs2::Core::Model::FGs2ErrorPtr Action(TSharedPtr<TSharedPtr<Gs2::Core::Domain::CallbackID>> Result) override;
+        };
+
+        TSharedPtr<FAsyncTask<FSubscribeRankingResetsWithInitialCallTask>> SubscribeRankingResetsWithInitialCall(
+            TFunction<void(TArray<Gs2::Ranking2::Model::FRankingResetPtr>)> Callback
+        );
+        void UnsubscribeRankingResets(
+            Gs2::Core::Domain::CallbackID CallbackID
+        );
+
+        TSharedPtr<Gs2::Ranking2::Domain::Model::FRankingResetDomain> RankingReset(
+            const FString RankingType,
+            const FString RankingName,
+            const int64 Season
         );
 
         Gs2::Ranking2::Domain::Iterator::FDescribeClusterRankingModelMastersIteratorPtr ClusterRankingModelMasters(

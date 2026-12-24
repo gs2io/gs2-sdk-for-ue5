@@ -54,6 +54,10 @@
 #include "Task/Rest/AddIgnoreUserTask.h"
 #include "Request/DeleteIgnoreUserRequest.h"
 #include "Task/Rest/DeleteIgnoreUserTask.h"
+#include "Request/DescribeRankingResetsRequest.h"
+#include "Task/Rest/DescribeRankingResetsTask.h"
+#include "Request/ResetRankingRequest.h"
+#include "Task/Rest/ResetRankingTask.h"
 #include "Request/DescribeGlobalRankingModelsRequest.h"
 #include "Task/Rest/DescribeGlobalRankingModelsTask.h"
 #include "Request/GetGlobalRankingModelRequest.h"
@@ -332,6 +336,14 @@ namespace Gs2::Ranking2
 
         TSharedPtr<FAsyncTask<Task::Rest::FDeleteIgnoreUserTask>> DeleteIgnoreUser(
             const Request::FDeleteIgnoreUserRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FDescribeRankingResetsTask>> DescribeRankingResets(
+            const Request::FDescribeRankingResetsRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::Rest::FResetRankingTask>> ResetRanking(
+            const Request::FResetRankingRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::Rest::FDescribeGlobalRankingModelsTask>> DescribeGlobalRankingModels(

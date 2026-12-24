@@ -31,6 +31,7 @@ namespace Gs2::Money2::Model
         TOptional<FString> MetadataValue;
         TOptional<FString> ScheduleNamespaceIdValue;
         TOptional<FString> TriggerNameValue;
+        TOptional<FString> TriggerStartModeValue;
         TOptional<int32> ReallocateSpanDaysValue;
         TOptional<FString> TriggerExtendModeValue;
         TOptional<int32> RollupHourValue;
@@ -53,6 +54,7 @@ namespace Gs2::Money2::Model
         TSharedPtr<FStoreSubscriptionContentModelMaster> WithMetadata(const TOptional<FString> Metadata);
         TSharedPtr<FStoreSubscriptionContentModelMaster> WithScheduleNamespaceId(const TOptional<FString> ScheduleNamespaceId);
         TSharedPtr<FStoreSubscriptionContentModelMaster> WithTriggerName(const TOptional<FString> TriggerName);
+        TSharedPtr<FStoreSubscriptionContentModelMaster> WithTriggerStartMode(const TOptional<FString> TriggerStartMode);
         TSharedPtr<FStoreSubscriptionContentModelMaster> WithReallocateSpanDays(const TOptional<int32> ReallocateSpanDays);
         TSharedPtr<FStoreSubscriptionContentModelMaster> WithTriggerExtendMode(const TOptional<FString> TriggerExtendMode);
         TSharedPtr<FStoreSubscriptionContentModelMaster> WithRollupHour(const TOptional<int32> RollupHour);
@@ -68,6 +70,7 @@ namespace Gs2::Money2::Model
         TOptional<FString> GetMetadata() const;
         TOptional<FString> GetScheduleNamespaceId() const;
         TOptional<FString> GetTriggerName() const;
+        TOptional<FString> GetTriggerStartMode() const;
         TOptional<int32> GetReallocateSpanDays() const;
         FString GetReallocateSpanDaysString() const;
         TOptional<FString> GetTriggerExtendMode() const;

@@ -19,6 +19,7 @@
 // Model
 #include "Model/Namespace.h"
 #include "Model/IgnoreUser.h"
+#include "Model/RankingReset.h"
 #include "Model/GlobalRankingModel.h"
 #include "Model/GlobalRankingModelMaster.h"
 #include "Model/GlobalRankingScore.h"
@@ -156,6 +157,18 @@
 #include "Result/DeleteIgnoreUserResult.h"
 #include "Task/Rest/DeleteIgnoreUserTask.h"
 #include "Task/WebSocket/DeleteIgnoreUserTask.h"
+
+// DescribeRankingResets
+#include "Request/DescribeRankingResetsRequest.h"
+#include "Result/DescribeRankingResetsResult.h"
+#include "Task/Rest/DescribeRankingResetsTask.h"
+#include "Task/WebSocket/DescribeRankingResetsTask.h"
+
+// ResetRanking
+#include "Request/ResetRankingRequest.h"
+#include "Result/ResetRankingResult.h"
+#include "Task/Rest/ResetRankingTask.h"
+#include "Task/WebSocket/ResetRankingTask.h"
 
 // DescribeGlobalRankingModels
 #include "Request/DescribeGlobalRankingModelsRequest.h"

@@ -26,6 +26,7 @@
 #include "Ranking2/Domain/Model/Namespace.h"
 #include "Ranking2/Domain/Model/IgnoreUser.h"
 #include "Ranking2/Domain/Model/IgnoreUserAccessToken.h"
+#include "Ranking2/Domain/Model/RankingReset.h"
 #include "Ranking2/Domain/Model/GlobalRankingModel.h"
 #include "Ranking2/Domain/Model/GlobalRankingModelMaster.h"
 #include "Ranking2/Domain/Model/GlobalRankingScore.h"
@@ -80,6 +81,7 @@
 #include "Ranking2/Model/Cache/ClusterRankingReceivedReward.h"
 #include "Ranking2/Model/Cache/ClusterRankingScore.h"
 #include "Ranking2/Model/Cache/IgnoreUser.h"
+#include "Ranking2/Model/Cache/RankingReset.h"
 
 #include "Core/Domain/Gs2.h"
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"
@@ -1408,6 +1410,144 @@ namespace Gs2::Ranking2::Domain::Model
             Service,
             NamespaceName,
             UserId == TEXT("") ? TOptional<FString>() : TOptional<FString>(UserId)
+        );
+    }
+
+    Gs2::Ranking2::Domain::Iterator::FDescribeRankingResetsIteratorPtr FNamespaceDomain::RankingResets(
+    ) const
+    {
+        return MakeShared<Gs2::Ranking2::Domain::Iterator::FDescribeRankingResetsIterator>(
+            Gs2,
+            Client,
+            NamespaceName
+        );
+    }
+
+    Gs2::Core::Domain::CallbackID FNamespaceDomain::SubscribeRankingResets(
+    TFunction<void()> Callback
+    )
+    {
+        return Gs2->Cache->ListSubscribe(
+            Gs2::Ranking2::Model::FRankingReset::TypeName,
+            Gs2::Ranking2::Model::Cache::FRankingResetCache::CreateCacheParentKey(
+                NamespaceName,
+                TOptional<int32>()
+            ),
+            Callback,
+            Callback
+        );
+    }
+    void FNamespaceDomain::UnsubscribeRankingResets(
+        Gs2::Core::Domain::CallbackID CallbackID
+    )
+    {
+        Gs2->Cache->ListUnsubscribe(
+            Gs2::Ranking2::Model::FRankingReset::TypeName,
+            Gs2::Ranking2::Model::Cache::FRankingResetCache::CreateCacheParentKey(
+                NamespaceName,
+                TOptional<int32>()
+            ),
+            CallbackID
+        );
+    }
+    class FNamespaceDomain::FCollectRankingResetsTask : public Gs2::Core::Util::TGs2Future<TArray<Gs2::Ranking2::Model::FRankingResetPtr>>, public TSharedFromThis<FCollectRankingResetsTask>
+    {
+        const TSharedPtr<FNamespaceDomain> Self;
+        const TFunction<void(TArray<Gs2::Ranking2::Model::FRankingResetPtr>)> OnCollected;
+
+    public:
+        explicit FCollectRankingResetsTask(const TSharedPtr<FNamespaceDomain>& Self, TFunction<void(TArray<Gs2::Ranking2::Model::FRankingResetPtr>)> OnCollected) : Self(Self), OnCollected(OnCollected) {}
+        FCollectRankingResetsTask(const FCollectRankingResetsTask& From) : TGs2Future(From), Self(From.Self), OnCollected(From.OnCollected) {}
+        virtual Gs2::Core::Model::FGs2ErrorPtr Action(TSharedPtr<TSharedPtr<TArray<Gs2::Ranking2::Model::FRankingResetPtr>>> Result) override
+        {
+            TArray<Gs2::Ranking2::Model::FRankingResetPtr> Items;
+            auto Iterator = Self->RankingResets()->begin();
+            while (Iterator.HasNext())
+            {
+                if (Iterator.IsError()) return Iterator.Error();
+                if (Iterator.IsCurrentValid()) Items.Add(Iterator.Current());
+                ++Iterator;
+            }
+            if (Iterator.IsError()) return Iterator.Error();
+            *Result = MakeShared<TArray<Gs2::Ranking2::Model::FRankingResetPtr>>(Items);
+            if (OnCollected) OnCollected(Items);
+            return nullptr;
+        }
+    };
+
+    Gs2::Core::Domain::CallbackID FNamespaceDomain::SubscribeRankingResets(
+        TFunction<void(TArray<Gs2::Ranking2::Model::FRankingResetPtr>)> Callback
+    )
+    {
+        const TWeakPtr<Gs2::Core::Domain::FGs2> WeakGs2 = this->Gs2;
+        const TWeakPtr<Ranking2::Domain::FGs2Ranking2Domain> WeakService = this->Service;
+        const auto QueryNamespaceName = NamespaceName;
+        const auto Parent = Gs2::Ranking2::Model::Cache::FRankingResetCache::CreateCacheParentKey(
+        NamespaceName,
+        TOptional<int32>()
+    );
+        return Gs2->Cache->ListSubscribeTyped(
+            Gs2::Ranking2::Model::FRankingReset::TypeName,
+            Parent,
+            [Callback, WeakGs2](const TArray<FGs2ObjectPtr>& Values)
+            {
+                if (!WeakGs2.Pin().IsValid()) return;
+                TArray<Gs2::Ranking2::Model::FRankingResetPtr> TypedValues;
+                for (const auto& Value : Values) if (Value.IsValid()) TypedValues.Add(StaticCastSharedPtr<Gs2::Ranking2::Model::FRankingReset>(Value));
+                Callback(TypedValues);
+            },
+            [WeakGs2, WeakService, Callback, QueryNamespaceName]()
+            {
+                const auto Owner = WeakGs2.Pin();
+                if (!Owner.IsValid()) return;
+                const auto Domain = MakeShared<FNamespaceDomain>(Owner, WeakService.Pin(), QueryNamespaceName);
+                const auto Task = Gs2::Core::Util::New<FAsyncTask<FCollectRankingResetsTask>>(Domain, Callback);
+                Task->StartBackgroundTask();
+            }
+        );
+    }
+
+    void FNamespaceDomain::InvalidateRankingResets()
+    {
+        Gs2->Cache->ClearListCache(
+            Gs2::Ranking2::Model::FRankingReset::TypeName,
+            Gs2::Ranking2::Model::Cache::FRankingResetCache::CreateCacheParentKey(
+        NamespaceName,
+        TOptional<int32>()
+    )
+        );
+    }
+
+    FNamespaceDomain::FSubscribeRankingResetsWithInitialCallTask::FSubscribeRankingResetsWithInitialCallTask(const TSharedPtr<FNamespaceDomain>& Self, TFunction<void(TArray<Gs2::Ranking2::Model::FRankingResetPtr>)> Callback) : Self(Self), Callback(Callback) {}
+    FNamespaceDomain::FSubscribeRankingResetsWithInitialCallTask::FSubscribeRankingResetsWithInitialCallTask(const FSubscribeRankingResetsWithInitialCallTask& From) : TGs2Future(From), Self(From.Self), Callback(From.Callback) {}
+    Gs2::Core::Model::FGs2ErrorPtr FNamespaceDomain::FSubscribeRankingResetsWithInitialCallTask::Action(TSharedPtr<TSharedPtr<Gs2::Core::Domain::CallbackID>> Result)
+    {
+        const auto Task = Gs2::Core::Util::New<FAsyncTask<FCollectRankingResetsTask>>(Self, TFunction<void(TArray<Gs2::Ranking2::Model::FRankingResetPtr>)>());
+        Task->StartSynchronousTask(); Task->EnsureCompletion();
+        if (Task->GetTask().IsError()) return Task->GetTask().Error();
+        const auto Values = Task->GetTask().Result();
+        const auto CallbackId = Self->SubscribeRankingResets(Callback);
+        Callback(*Values); *Result = MakeShared<Gs2::Core::Domain::CallbackID>(CallbackId);
+        return nullptr;
+    }
+    TSharedPtr<FAsyncTask<FNamespaceDomain::FSubscribeRankingResetsWithInitialCallTask>> FNamespaceDomain::SubscribeRankingResetsWithInitialCall(TFunction<void(TArray<Gs2::Ranking2::Model::FRankingResetPtr>)> Callback)
+    {
+        return Gs2::Core::Util::New<FAsyncTask<FSubscribeRankingResetsWithInitialCallTask>>(this->AsShared(), Callback);
+    }
+
+    TSharedPtr<Gs2::Ranking2::Domain::Model::FRankingResetDomain> FNamespaceDomain::RankingReset(
+        const FString RankingType,
+        const FString RankingName,
+        const int64 Season
+    )
+    {
+        return MakeShared<Gs2::Ranking2::Domain::Model::FRankingResetDomain>(
+            Gs2,
+            Service,
+            NamespaceName,
+            RankingType == TEXT("") ? TOptional<FString>() : TOptional<FString>(RankingType),
+            RankingName == TEXT("") ? TOptional<FString>() : TOptional<FString>(RankingName),
+            Season
         );
     }
 

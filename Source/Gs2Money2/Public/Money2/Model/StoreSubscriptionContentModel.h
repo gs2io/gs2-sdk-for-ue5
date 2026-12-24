@@ -32,6 +32,7 @@ namespace Gs2::Money2::Model
         TOptional<FString> TriggerNameValue;
         TOptional<FString> TriggerExtendModeValue;
         TOptional<int32> RollupHourValue;
+        TOptional<FString> TriggerStartModeValue;
         TOptional<int32> ReallocateSpanDaysValue;
         TSharedPtr<FAppleAppStoreSubscriptionContent> AppleAppStoreValue;
         TSharedPtr<FGooglePlaySubscriptionContent> GooglePlayValue;
@@ -50,6 +51,7 @@ namespace Gs2::Money2::Model
         TSharedPtr<FStoreSubscriptionContentModel> WithTriggerName(const TOptional<FString> TriggerName);
         TSharedPtr<FStoreSubscriptionContentModel> WithTriggerExtendMode(const TOptional<FString> TriggerExtendMode);
         TSharedPtr<FStoreSubscriptionContentModel> WithRollupHour(const TOptional<int32> RollupHour);
+        TSharedPtr<FStoreSubscriptionContentModel> WithTriggerStartMode(const TOptional<FString> TriggerStartMode);
         TSharedPtr<FStoreSubscriptionContentModel> WithReallocateSpanDays(const TOptional<int32> ReallocateSpanDays);
         TSharedPtr<FStoreSubscriptionContentModel> WithAppleAppStore(const TSharedPtr<FAppleAppStoreSubscriptionContent> AppleAppStore);
         TSharedPtr<FStoreSubscriptionContentModel> WithGooglePlay(const TSharedPtr<FGooglePlaySubscriptionContent> GooglePlay);
@@ -62,6 +64,7 @@ namespace Gs2::Money2::Model
         TOptional<FString> GetTriggerExtendMode() const;
         TOptional<int32> GetRollupHour() const;
         FString GetRollupHourString() const;
+        TOptional<FString> GetTriggerStartMode() const;
         TOptional<int32> GetReallocateSpanDays() const;
         FString GetReallocateSpanDaysString() const;
         TSharedPtr<FAppleAppStoreSubscriptionContent> GetAppleAppStore() const;

@@ -54,6 +54,10 @@
 #include "Task/WebSocket/AddIgnoreUserTask.h"
 #include "Request/DeleteIgnoreUserRequest.h"
 #include "Task/WebSocket/DeleteIgnoreUserTask.h"
+#include "Request/DescribeRankingResetsRequest.h"
+#include "Task/WebSocket/DescribeRankingResetsTask.h"
+#include "Request/ResetRankingRequest.h"
+#include "Task/WebSocket/ResetRankingTask.h"
 #include "Request/DescribeGlobalRankingModelsRequest.h"
 #include "Task/WebSocket/DescribeGlobalRankingModelsTask.h"
 #include "Request/GetGlobalRankingModelRequest.h"
@@ -332,6 +336,14 @@ namespace Gs2::Ranking2
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FDeleteIgnoreUserTask>> DeleteIgnoreUser(
             const Request::FDeleteIgnoreUserRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeRankingResetsTask>> DescribeRankingResets(
+            const Request::FDescribeRankingResetsRequestPtr Request
+        ) const;
+
+        TSharedPtr<FAsyncTask<Task::WebSocket::FResetRankingTask>> ResetRanking(
+            const Request::FResetRankingRequestPtr Request
         ) const;
 
         TSharedPtr<FAsyncTask<Task::WebSocket::FDescribeGlobalRankingModelsTask>> DescribeGlobalRankingModels(
