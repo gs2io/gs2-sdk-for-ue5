@@ -34,6 +34,7 @@ namespace Gs2::Money2::Model
         RenewScriptValue(TOptional<FString>()),
         UnsubscribeScriptValue(TOptional<FString>()),
         TakeOverScriptValue(nullptr),
+        RefundScriptValue(TOptional<FString>()),
         ChangeSubscriptionStatusNotificationValue(nullptr),
         LogSettingValue(nullptr),
         CreatedAtValue(TOptional<int64>()),
@@ -60,6 +61,7 @@ namespace Gs2::Money2::Model
         RenewScriptValue(From.RenewScriptValue),
         UnsubscribeScriptValue(From.UnsubscribeScriptValue),
         TakeOverScriptValue(From.TakeOverScriptValue),
+        RefundScriptValue(From.RefundScriptValue),
         ChangeSubscriptionStatusNotificationValue(From.ChangeSubscriptionStatusNotificationValue),
         LogSettingValue(From.LogSettingValue),
         CreatedAtValue(From.CreatedAtValue),
@@ -188,6 +190,14 @@ namespace Gs2::Money2::Model
         return SharedThis(this);
     }
 
+    TSharedPtr<FNamespace> FNamespace::WithRefundScript(
+        const TOptional<FString> RefundScript
+    )
+    {
+        this->RefundScriptValue = RefundScript;
+        return SharedThis(this);
+    }
+
     TSharedPtr<FNamespace> FNamespace::WithChangeSubscriptionStatusNotification(
         const TSharedPtr<FNotificationSetting> ChangeSubscriptionStatusNotification
     )
@@ -295,6 +305,10 @@ namespace Gs2::Money2::Model
     TSharedPtr<FScriptSetting> FNamespace::GetTakeOverScript() const
     {
         return TakeOverScriptValue;
+    }
+    TOptional<FString> FNamespace::GetRefundScript() const
+    {
+        return RefundScriptValue;
     }
     TSharedPtr<FNotificationSetting> FNamespace::GetChangeSubscriptionStatusNotification() const
     {
@@ -511,6 +525,15 @@ namespace Gs2::Money2::Model
                     }
                     return Model::FScriptSetting::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("takeOverScript")));
                  }() : nullptr)
+            ->WithRefundScript(Data->HasField(ANSI_TO_TCHAR("refundScript")) ? [Data]() -> TOptional<FString>
+                {
+                    FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("refundScript"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<FString>();
+                }() : TOptional<FString>())
             ->WithChangeSubscriptionStatusNotification(Data->HasField(ANSI_TO_TCHAR("changeSubscriptionStatusNotification")) ? [Data]() -> Model::FNotificationSettingPtr
                 {
                     if (Data->HasTypedField<EJson::Null>(ANSI_TO_TCHAR("changeSubscriptionStatusNotification")))
@@ -618,6 +641,10 @@ namespace Gs2::Money2::Model
         if (TakeOverScriptValue != nullptr && TakeOverScriptValue.IsValid())
         {
             JsonRootObject->SetObjectField(TEXT("takeOverScript"), TakeOverScriptValue->ToJson());
+        }
+        if (RefundScriptValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("refundScript"), RefundScriptValue.GetValue());
         }
         if (ChangeSubscriptionStatusNotificationValue != nullptr && ChangeSubscriptionStatusNotificationValue.IsValid())
         {

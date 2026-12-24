@@ -45,6 +45,7 @@ namespace Gs2::Money2::Request
         TOptional<FString> RenewScriptValue;
         TOptional<FString> UnsubscribeScriptValue;
         TSharedPtr<Model::FScriptSetting> TakeOverScriptValue;
+        TOptional<FString> RefundScriptValue;
         TSharedPtr<Model::FNotificationSetting> ChangeSubscriptionStatusNotificationValue;
         TSharedPtr<Model::FLogSetting> LogSettingValue;
         
@@ -70,6 +71,7 @@ namespace Gs2::Money2::Request
         TSharedPtr<FUpdateNamespaceRequest> WithRenewScript(const TOptional<FString> RenewScript);
         TSharedPtr<FUpdateNamespaceRequest> WithUnsubscribeScript(const TOptional<FString> UnsubscribeScript);
         TSharedPtr<FUpdateNamespaceRequest> WithTakeOverScript(const TSharedPtr<Model::FScriptSetting> TakeOverScript);
+        TSharedPtr<FUpdateNamespaceRequest> WithRefundScript(const TOptional<FString> RefundScript);
         TSharedPtr<FUpdateNamespaceRequest> WithChangeSubscriptionStatusNotification(const TSharedPtr<Model::FNotificationSetting> ChangeSubscriptionStatusNotification);
         TSharedPtr<FUpdateNamespaceRequest> WithLogSetting(const TSharedPtr<Model::FLogSetting> LogSetting);
 
@@ -87,6 +89,7 @@ namespace Gs2::Money2::Request
         TOptional<FString> GetRenewScript() const;
         TOptional<FString> GetUnsubscribeScript() const;
         TSharedPtr<Model::FScriptSetting> GetTakeOverScript() const;
+        TOptional<FString> GetRefundScript() const;
         TSharedPtr<Model::FNotificationSetting> GetChangeSubscriptionStatusNotification() const;
         TSharedPtr<Model::FLogSetting> GetLogSetting() const;
 

@@ -132,6 +132,10 @@ namespace Gs2::Money2::Task::Rest
             {
                 JsonRootObject->SetObjectField(TEXT("takeOverScript"), this->Request->GetTakeOverScript()->ToJson());
             }
+            if (this->Request->GetRefundScript().IsSet())
+            {
+                JsonRootObject->SetStringField(TEXT("refundScript"), this->Request->GetRefundScript().GetValue());
+            }
             if (this->Request->GetChangeSubscriptionStatusNotification() != nullptr && this->Request->GetChangeSubscriptionStatusNotification().IsValid())
             {
                 JsonRootObject->SetObjectField(TEXT("changeSubscriptionStatusNotification"), this->Request->GetChangeSubscriptionStatusNotification()->ToJson());
