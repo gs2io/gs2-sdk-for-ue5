@@ -16,97 +16,56 @@
 
 #include "Core/Gs2Domain.h"
 
-#include "Account/Domain/EzGs2Account.h"
-#include "AdReward/Domain/EzGs2AdReward.h"
-#include "Auth/Domain/EzGs2Auth.h"
-#include "Buff/Domain/EzGs2Buff.h"
-#include "Chat/Domain/EzGs2Chat.h"
-#include "Datastore/Domain/EzGs2Datastore.h"
-#include "Dictionary/Domain/EzGs2Dictionary.h"
+#include "Core/Gs2DomainServiceFactory.h"
 #include "Distributor/Domain/EzGs2Distributor.h"
-#include "Enchant/Domain/EzGs2Enchant.h"
-#include "Enhance/Domain/EzGs2Enhance.h"
-#include "Exchange/Domain/EzGs2Exchange.h"
-#include "Experience/Domain/EzGs2Experience.h"
-#include "Formation/Domain/EzGs2Formation.h"
-#include "Friend/Domain/EzGs2Friend.h"
-#include "Gateway/Domain/EzGs2Gateway.h"
-#include "GlobalCounter/Domain/EzGs2GlobalCounter.h"
-#include "Grade/Domain/EzGs2Grade.h"
-#include "Guild/Domain/EzGs2Guild.h"
-#include "Idle/Domain/EzGs2Idle.h"
-#include "Inbox/Domain/EzGs2Inbox.h"
-#include "Inventory/Domain/EzGs2Inventory.h"
-#include "JobQueue/Domain/EzGs2JobQueue.h"
-#include "Limit/Domain/EzGs2Limit.h"
-#include "LoginReward/Domain/EzGs2LoginReward.h"
-#include "Lottery/Domain/EzGs2Lottery.h"
-#include "Matchmaking/Domain/EzGs2Matchmaking.h"
-#include "MegaField/Domain/EzGs2MegaField.h"
-#include "Mission/Domain/EzGs2Mission.h"
-#include "Money/Domain/EzGs2Money.h"
-#include "Money2/Domain/EzGs2Money2.h"
-#include "News/Domain/EzGs2News.h"
-#include "Quest/Domain/EzGs2Quest.h"
-#include "Ranking/Domain/EzGs2Ranking.h"
-#include "Ranking2/Domain/EzGs2Ranking2.h"
-#include "Realtime/Domain/EzGs2Realtime.h"
-#include "Schedule/Domain/EzGs2Schedule.h"
-#include "SeasonRating/Domain/EzGs2SeasonRating.h"
-#include "SerialKey/Domain/EzGs2SerialKey.h"
-#include "Showcase/Domain/EzGs2Showcase.h"
-#include "SkillTree/Domain/EzGs2SkillTree.h"
-#include "Stamina/Domain/EzGs2Stamina.h"
-#include "StateMachine/Domain/EzGs2StateMachine.h"
-#include "Version/Domain/EzGs2Version.h"
 
 namespace Gs2::UE5::Core::Domain
 {
     void FGs2Domain::Initialize()
     {
-        Account = MakeShared<Gs2::UE5::Account::Domain::FEzGs2Account>(Super->Account, Connection);
-        AdReward = MakeShared<Gs2::UE5::AdReward::Domain::FEzGs2AdReward>(Super->AdReward, Connection);
-        Auth = MakeShared<Gs2::UE5::Auth::Domain::FEzGs2Auth>(Super->Auth, Connection);
-        Buff = MakeShared<Gs2::UE5::Buff::Domain::FEzGs2Buff>(Super->Buff, Connection);
-        Chat = MakeShared<Gs2::UE5::Chat::Domain::FEzGs2Chat>(Super->Chat, Connection);
-        Datastore = MakeShared<Gs2::UE5::Datastore::Domain::FEzGs2Datastore>(Super->Datastore, Connection);
-        Dictionary = MakeShared<Gs2::UE5::Dictionary::Domain::FEzGs2Dictionary>(Super->Dictionary, Connection);
-        Distributor = MakeShared<Gs2::UE5::Distributor::Domain::FEzGs2Distributor>(Super->Distributor, Connection);
-        Enchant = MakeShared<Gs2::UE5::Enchant::Domain::FEzGs2Enchant>(Super->Enchant, Connection);
-        Enhance = MakeShared<Gs2::UE5::Enhance::Domain::FEzGs2Enhance>(Super->Enhance, Connection);
-        Exchange = MakeShared<Gs2::UE5::Exchange::Domain::FEzGs2Exchange>(Super->Exchange, Connection);
-        Experience = MakeShared<Gs2::UE5::Experience::Domain::FEzGs2Experience>(Super->Experience, Connection);
-        Formation = MakeShared<Gs2::UE5::Formation::Domain::FEzGs2Formation>(Super->Formation, Connection);
-        Friend = MakeShared<Gs2::UE5::Friend::Domain::FEzGs2Friend>(Super->Friend, Connection);
-        Gateway = MakeShared<Gs2::UE5::Gateway::Domain::FEzGs2Gateway>(Super->Gateway, Connection);
-        GlobalCounter = MakeShared<Gs2::UE5::GlobalCounter::Domain::FEzGs2GlobalCounter>(Super->GlobalCounter, Connection);
-        Grade = MakeShared<Gs2::UE5::Grade::Domain::FEzGs2Grade>(Super->Grade, Connection);
-        Guild = MakeShared<Gs2::UE5::Guild::Domain::FEzGs2Guild>(Super->Guild, Connection);
-        Inbox = MakeShared<Gs2::UE5::Inbox::Domain::FEzGs2Inbox>(Super->Inbox, Connection);
-        Idle = MakeShared<Gs2::UE5::Idle::Domain::FEzGs2Idle>(Super->Idle, Connection);
-        Inventory = MakeShared<Gs2::UE5::Inventory::Domain::FEzGs2Inventory>(Super->Inventory, Connection);
-        JobQueue = MakeShared<Gs2::UE5::JobQueue::Domain::FEzGs2JobQueue>(Super->JobQueue, Connection);
-        Limit = MakeShared<Gs2::UE5::Limit::Domain::FEzGs2Limit>(Super->Limit, Connection);
-        LoginReward = MakeShared<Gs2::UE5::LoginReward::Domain::FEzGs2LoginReward>(Super->LoginReward, Connection);
-        Lottery = MakeShared<Gs2::UE5::Lottery::Domain::FEzGs2Lottery>(Super->Lottery, Connection);
-        Matchmaking = MakeShared<Gs2::UE5::Matchmaking::Domain::FEzGs2Matchmaking>(Super->Matchmaking, Connection);
-        MegaField = MakeShared<Gs2::UE5::MegaField::Domain::FEzGs2MegaField>(Super->MegaField, Connection);
-        Mission = MakeShared<Gs2::UE5::Mission::Domain::FEzGs2Mission>(Super->Mission, Connection);
-        Money = MakeShared<Gs2::UE5::Money::Domain::FEzGs2Money>(Super->Money, Connection);
-        Money2 = MakeShared<Gs2::UE5::Money2::Domain::FEzGs2Money2>(Super->Money2, Connection);
-        News = MakeShared<Gs2::UE5::News::Domain::FEzGs2News>(Super->News, Connection);
-        Quest = MakeShared<Gs2::UE5::Quest::Domain::FEzGs2Quest>(Super->Quest, Connection);
-        Ranking = MakeShared<Gs2::UE5::Ranking::Domain::FEzGs2Ranking>(Super->Ranking, Connection);
-        Ranking2 = MakeShared<Gs2::UE5::Ranking2::Domain::FEzGs2Ranking2>(Super->Ranking2, Connection);
-        Realtime = MakeShared<Gs2::UE5::Realtime::Domain::FEzGs2Realtime>(Super->Realtime, Connection);
-        Schedule = MakeShared<Gs2::UE5::Schedule::Domain::FEzGs2Schedule>(Super->Schedule, Connection);
-        SeasonRating = MakeShared<Gs2::UE5::SeasonRating::Domain::FEzGs2SeasonRating>(Super->SeasonRating, Connection);
-        SerialKey = MakeShared<Gs2::UE5::SerialKey::Domain::FEzGs2SerialKey>(Super->SerialKey, Connection);
-        Showcase = MakeShared<Gs2::UE5::Showcase::Domain::FEzGs2Showcase>(Super->Showcase, Connection);
-        SkillTree = MakeShared<Gs2::UE5::SkillTree::Domain::FEzGs2SkillTree>(Super->SkillTree, Connection);
-        Stamina = MakeShared<Gs2::UE5::Stamina::Domain::FEzGs2Stamina>(Super->Stamina, Connection);
-        StateMachine = MakeShared<Gs2::UE5::StateMachine::Domain::FEzGs2StateMachine>(Super->StateMachine, Connection);
-        Version = MakeShared<Gs2::UE5::Version::Domain::FEzGs2Version>(Super->Version, Connection);
+        Account = ServiceFactory::CreateAccount(Super->Account, Connection);
+        AdReward = ServiceFactory::CreateAdReward(Super->AdReward, Connection);
+        Auth = ServiceFactory::CreateAuth(Super->Auth, Connection);
+        Buff = ServiceFactory::CreateBuff(Super->Buff, Connection);
+        Chat = ServiceFactory::CreateChat(Super->Chat, Connection);
+        Datastore = ServiceFactory::CreateDatastore(Super->Datastore, Connection);
+        Dictionary = ServiceFactory::CreateDictionary(Super->Dictionary, Connection);
+        Distributor = ServiceFactory::CreateDistributor(Super->Distributor, Connection);
+        Enchant = ServiceFactory::CreateEnchant(Super->Enchant, Connection);
+        Enhance = ServiceFactory::CreateEnhance(Super->Enhance, Connection);
+        Exchange = ServiceFactory::CreateExchange(Super->Exchange, Connection);
+        Experience = ServiceFactory::CreateExperience(Super->Experience, Connection);
+        Formation = ServiceFactory::CreateFormation(Super->Formation, Connection);
+        Friend = ServiceFactory::CreateFriend(Super->Friend, Connection);
+        Gateway = ServiceFactory::CreateGateway(Super->Gateway, Connection);
+        GlobalCounter = ServiceFactory::CreateGlobalCounter(Super->GlobalCounter, Connection);
+        Grade = ServiceFactory::CreateGrade(Super->Grade, Connection);
+        Guild = ServiceFactory::CreateGuild(Super->Guild, Connection);
+        Inbox = ServiceFactory::CreateInbox(Super->Inbox, Connection);
+        Idle = ServiceFactory::CreateIdle(Super->Idle, Connection);
+        Inventory = ServiceFactory::CreateInventory(Super->Inventory, Connection);
+        JobQueue = ServiceFactory::CreateJobQueue(Super->JobQueue, Connection);
+        Limit = ServiceFactory::CreateLimit(Super->Limit, Connection);
+        LoginReward = ServiceFactory::CreateLoginReward(Super->LoginReward, Connection);
+        Lottery = ServiceFactory::CreateLottery(Super->Lottery, Connection);
+        Matchmaking = ServiceFactory::CreateMatchmaking(Super->Matchmaking, Connection);
+        MegaField = ServiceFactory::CreateMegaField(Super->MegaField, Connection);
+        Mission = ServiceFactory::CreateMission(Super->Mission, Connection);
+        Money = ServiceFactory::CreateMoney(Super->Money, Connection);
+        Money2 = ServiceFactory::CreateMoney2(Super->Money2, Connection);
+        News = ServiceFactory::CreateNews(Super->News, Connection);
+        Quest = ServiceFactory::CreateQuest(Super->Quest, Connection);
+        Ranking = ServiceFactory::CreateRanking(Super->Ranking, Connection);
+        Ranking2 = ServiceFactory::CreateRanking2(Super->Ranking2, Connection);
+        Realtime = ServiceFactory::CreateRealtime(Super->Realtime, Connection);
+        Schedule = ServiceFactory::CreateSchedule(Super->Schedule, Connection);
+        SeasonRating = ServiceFactory::CreateSeasonRating(Super->SeasonRating, Connection);
+        SerialKey = ServiceFactory::CreateSerialKey(Super->SerialKey, Connection);
+        Showcase = ServiceFactory::CreateShowcase(Super->Showcase, Connection);
+        SkillTree = ServiceFactory::CreateSkillTree(Super->SkillTree, Connection);
+        Stamina = ServiceFactory::CreateStamina(Super->Stamina, Connection);
+        StateMachine = ServiceFactory::CreateStateMachine(Super->StateMachine, Connection);
+        Version = ServiceFactory::CreateVersion(Super->Version, Connection);
     }
 
     FGs2Domain::FGs2Domain(

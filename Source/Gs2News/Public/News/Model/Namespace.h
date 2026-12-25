@@ -28,6 +28,7 @@ namespace Gs2::News::Model
         TOptional<FString> NameValue;
         TOptional<FString> DescriptionValue;
         TOptional<FString> VersionValue;
+        TOptional<int32> MaxPatternCountValue;
         TSharedPtr<FLogSetting> LogSettingValue;
         TOptional<int64> CreatedAtValue;
         TOptional<int64> UpdatedAtValue;
@@ -44,6 +45,7 @@ namespace Gs2::News::Model
         TSharedPtr<FNamespace> WithName(const TOptional<FString> Name);
         TSharedPtr<FNamespace> WithDescription(const TOptional<FString> Description);
         TSharedPtr<FNamespace> WithVersion(const TOptional<FString> Version);
+        TSharedPtr<FNamespace> WithMaxPatternCount(const TOptional<int32> MaxPatternCount);
         TSharedPtr<FNamespace> WithLogSetting(const TSharedPtr<FLogSetting> LogSetting);
         TSharedPtr<FNamespace> WithCreatedAt(const TOptional<int64> CreatedAt);
         TSharedPtr<FNamespace> WithUpdatedAt(const TOptional<int64> UpdatedAt);
@@ -53,6 +55,8 @@ namespace Gs2::News::Model
         TOptional<FString> GetName() const;
         TOptional<FString> GetDescription() const;
         TOptional<FString> GetVersion() const;
+        TOptional<int32> GetMaxPatternCount() const;
+        FString GetMaxPatternCountString() const;
         TSharedPtr<FLogSetting> GetLogSetting() const;
         TOptional<int64> GetCreatedAt() const;
         FString GetCreatedAtString() const;

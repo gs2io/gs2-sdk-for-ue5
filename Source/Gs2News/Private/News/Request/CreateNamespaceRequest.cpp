@@ -21,6 +21,7 @@ namespace Gs2::News::Request
     FCreateNamespaceRequest::FCreateNamespaceRequest():
         NameValue(TOptional<FString>()),
         DescriptionValue(TOptional<FString>()),
+        MaxPatternCountValue(TOptional<int32>()),
         LogSettingValue(nullptr)
     {
     }
@@ -30,6 +31,7 @@ namespace Gs2::News::Request
     ):
         NameValue(From.NameValue),
         DescriptionValue(From.DescriptionValue),
+        MaxPatternCountValue(From.MaxPatternCountValue),
         LogSettingValue(From.LogSettingValue)
     {
     }
@@ -58,6 +60,14 @@ namespace Gs2::News::Request
         return SharedThis(this);
     }
 
+    TSharedPtr<FCreateNamespaceRequest> FCreateNamespaceRequest::WithMaxPatternCount(
+        const TOptional<int32> MaxPatternCount
+    )
+    {
+        this->MaxPatternCountValue = MaxPatternCount;
+        return SharedThis(this);
+    }
+
     TSharedPtr<FCreateNamespaceRequest> FCreateNamespaceRequest::WithLogSetting(
         const TSharedPtr<Model::FLogSetting> LogSetting
     )
@@ -79,6 +89,20 @@ namespace Gs2::News::Request
     TOptional<FString> FCreateNamespaceRequest::GetDescription() const
     {
         return DescriptionValue;
+    }
+
+    TOptional<int32> FCreateNamespaceRequest::GetMaxPatternCount() const
+    {
+        return MaxPatternCountValue;
+    }
+
+    FString FCreateNamespaceRequest::GetMaxPatternCountString() const
+    {
+        if (!MaxPatternCountValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString::Printf(TEXT("%d"), MaxPatternCountValue.GetValue());
     }
 
     TSharedPtr<Model::FLogSetting> FCreateNamespaceRequest::GetLogSetting() const
@@ -115,6 +139,15 @@ namespace Gs2::News::Request
                   }
                   return TOptional<FString>();
               }() : TOptional<FString>())
+            ->WithMaxPatternCount(Data->HasField(ANSI_TO_TCHAR("maxPatternCount")) ? [Data]() -> TOptional<int32>
+              {
+                  int32 v;
+                    if (Data->TryGetNumberField(ANSI_TO_TCHAR("maxPatternCount"), v))
+                  {
+                        return TOptional(v);
+                  }
+                  return TOptional<int32>();
+              }() : TOptional<int32>())
           ->WithLogSetting(Data->HasField(ANSI_TO_TCHAR("logSetting")) ? [Data]() -> Model::FLogSettingPtr
               {
                   if (Data->HasTypedField<EJson::Null>(ANSI_TO_TCHAR("logSetting")))
@@ -139,6 +172,10 @@ namespace Gs2::News::Request
         if (DescriptionValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("description"), DescriptionValue.GetValue());
+        }
+        if (MaxPatternCountValue.IsSet())
+        {
+            JsonRootObject->SetNumberField(TEXT("maxPatternCount"), MaxPatternCountValue.GetValue());
         }
         if (LogSettingValue != nullptr && LogSettingValue.IsValid())
         {

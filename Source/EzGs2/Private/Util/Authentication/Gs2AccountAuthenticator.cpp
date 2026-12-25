@@ -61,7 +61,7 @@ namespace Gs2::UE5::Util
         
         const auto AccountClient = MakeShared<Gs2::Account::FGs2AccountRestClient>(Connection->RestSession());
         const auto AuthClient = MakeShared<Gs2::Auth::FGs2AuthRestClient>(Connection->RestSession());
-        Account::Result::FAuthenticationResultPtr AuthenticationResult;
+        Gs2::Account::Result::FAuthenticationResultPtr AuthenticationResult;
         {
             const auto Future = AccountClient->Authentication(
                 MakeShared<Gs2::Account::Request::FAuthenticationRequest>()

@@ -59,7 +59,7 @@ namespace Gs2::UE5::Util
         
         const auto GuildClient = MakeShared<Gs2::Guild::FGs2GuildRestClient>(Connection->RestSession());
 
-        Guild::Result::FAssumeResultPtr _result;
+        Gs2::Guild::Result::FAssumeResultPtr _result;
         {
             const auto Future = GuildClient->Assume(
                 MakeShared<Gs2::Guild::Request::FAssumeRequest>()

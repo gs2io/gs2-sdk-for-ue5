@@ -7,6 +7,8 @@ public class Gs2Domain : ModuleRules
 	public Gs2Domain(ReadOnlyTargetRules Target) : base(Target)
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+		// サービスごとの .cpp を 1 つにまとめると、全サービスのヘッダーを読む遅いコンパイルに戻る
+		bUseUnity = false;
 
 		PrivateDependencyModuleNames.AddRange(new[] {
 			"Core",

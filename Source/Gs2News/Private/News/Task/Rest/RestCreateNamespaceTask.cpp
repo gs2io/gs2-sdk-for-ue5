@@ -86,6 +86,10 @@ namespace Gs2::News::Task::Rest
             {
                 JsonRootObject->SetStringField(TEXT("description"), this->Request->GetDescription().GetValue());
             }
+            if (this->Request->GetMaxPatternCount().IsSet())
+            {
+                JsonRootObject->SetNumberField(TEXT("maxPatternCount"), this->Request->GetMaxPatternCount().GetValue());
+            }
             if (this->Request->GetLogSetting() != nullptr && this->Request->GetLogSetting().IsValid())
             {
                 JsonRootObject->SetObjectField(TEXT("logSetting"), this->Request->GetLogSetting()->ToJson());
