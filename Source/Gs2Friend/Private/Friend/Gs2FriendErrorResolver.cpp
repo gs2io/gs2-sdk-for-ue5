@@ -60,11 +60,15 @@ namespace Gs2::Friend
                 Resolved = MakeShared<Gs2::Friend::Error::FBlockedByBlackListError>(Source);
             }
         }
-        else if (Method == TEXT("AddFriend") || Method == TEXT("AddFriendByUserId"))
+        else if (Method == TEXT("AddFriend") || Method == TEXT("AddFriendByUserId") || Method == TEXT("AcceptRequest") || Method == TEXT("AcceptRequestByUserId"))
         {
             if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("friend.friend.targetUserId.duplicate")))
             {
                 Resolved = MakeShared<Gs2::Friend::Error::FAlreadyFriendError>(Source);
+            }
+            else if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("friend.blackList.targetUserId.blocked")))
+            {
+                Resolved = MakeShared<Gs2::Friend::Error::FBlockedByBlackListError>(Source);
             }
         }
         else if (Method == TEXT("SendRequest") || Method == TEXT("SendRequestByUserId"))
@@ -80,17 +84,6 @@ namespace Gs2::Friend
             else if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("friend.sendFriendRequest.targetUserId.duplicate")))
             {
                 Resolved = MakeShared<Gs2::Friend::Error::FDuplicateFriendRequestError>(Source);
-            }
-            else if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("friend.blackList.targetUserId.blocked")))
-            {
-                Resolved = MakeShared<Gs2::Friend::Error::FBlockedByBlackListError>(Source);
-            }
-        }
-        else if (Method == TEXT("AcceptRequest") || Method == TEXT("AcceptRequestByUserId"))
-        {
-            if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("friend.friend.targetUserId.duplicate")))
-            {
-                Resolved = MakeShared<Gs2::Friend::Error::FAlreadyFriendError>(Source);
             }
             else if (Core::Model::FGs2ErrorResolver::HasCode(Source, TEXT("friend.blackList.targetUserId.blocked")))
             {
