@@ -113,6 +113,10 @@ namespace Gs2::LoginReward::Task::Rest
             {
                 JsonRootObject->SetStringField(TEXT("repeat"), this->Request->GetRepeat().GetValue());
             }
+            if (this->Request->GetResetOnMissedDay().IsSet())
+            {
+                JsonRootObject->SetStringField(TEXT("resetOnMissedDay"), this->Request->GetResetOnMissedDay().GetValue());
+            }
             if (this->Request->GetRewards() != nullptr && this->Request->GetRewards().IsValid())
             {
                 TArray<TSharedPtr<FJsonValue>> v;

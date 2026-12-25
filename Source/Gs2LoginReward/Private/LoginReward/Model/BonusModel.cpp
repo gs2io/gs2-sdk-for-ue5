@@ -26,6 +26,7 @@ namespace Gs2::LoginReward::Model
         PeriodEventIdValue(TOptional<FString>()),
         ResetHourValue(TOptional<int32>()),
         RepeatValue(TOptional<FString>()),
+        ResetOnMissedDayValue(TOptional<FString>()),
         RewardsValue(nullptr),
         MissedReceiveReliefValue(TOptional<FString>()),
         MissedReceiveReliefVerifyActionsValue(nullptr),
@@ -43,6 +44,7 @@ namespace Gs2::LoginReward::Model
         PeriodEventIdValue(From.PeriodEventIdValue),
         ResetHourValue(From.ResetHourValue),
         RepeatValue(From.RepeatValue),
+        ResetOnMissedDayValue(From.ResetOnMissedDayValue),
         RewardsValue(From.RewardsValue),
         MissedReceiveReliefValue(From.MissedReceiveReliefValue),
         MissedReceiveReliefVerifyActionsValue(From.MissedReceiveReliefVerifyActionsValue),
@@ -103,6 +105,14 @@ namespace Gs2::LoginReward::Model
     )
     {
         this->RepeatValue = Repeat;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FBonusModel> FBonusModel::WithResetOnMissedDay(
+        const TOptional<FString> ResetOnMissedDay
+    )
+    {
+        this->ResetOnMissedDayValue = ResetOnMissedDay;
         return SharedThis(this);
     }
 
@@ -173,6 +183,10 @@ namespace Gs2::LoginReward::Model
     TOptional<FString> FBonusModel::GetRepeat() const
     {
         return RepeatValue;
+    }
+    TOptional<FString> FBonusModel::GetResetOnMissedDay() const
+    {
+        return ResetOnMissedDayValue;
     }
     TSharedPtr<TArray<TSharedPtr<Model::FReward>>> FBonusModel::GetRewards() const
     {
@@ -304,6 +318,15 @@ namespace Gs2::LoginReward::Model
                     }
                     return TOptional<FString>();
                 }() : TOptional<FString>())
+            ->WithResetOnMissedDay(Data->HasField(ANSI_TO_TCHAR("resetOnMissedDay")) ? [Data]() -> TOptional<FString>
+                {
+                    FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("resetOnMissedDay"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<FString>();
+                }() : TOptional<FString>())
             ->WithRewards(Data->HasField(ANSI_TO_TCHAR("rewards")) ? [Data]() -> TSharedPtr<TArray<Model::FRewardPtr>>
                 {
                     if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("rewards")))
@@ -384,6 +407,10 @@ namespace Gs2::LoginReward::Model
         if (RepeatValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("repeat"), RepeatValue.GetValue());
+        }
+        if (ResetOnMissedDayValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("resetOnMissedDay"), ResetOnMissedDayValue.GetValue());
         }
         if (RewardsValue != nullptr && RewardsValue.IsValid())
         {

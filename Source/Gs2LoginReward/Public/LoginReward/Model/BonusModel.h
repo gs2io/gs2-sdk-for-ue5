@@ -33,6 +33,7 @@ namespace Gs2::LoginReward::Model
         TOptional<FString> PeriodEventIdValue;
         TOptional<int32> ResetHourValue;
         TOptional<FString> RepeatValue;
+        TOptional<FString> ResetOnMissedDayValue;
         TSharedPtr<TArray<TSharedPtr<FReward>>> RewardsValue;
         TOptional<FString> MissedReceiveReliefValue;
         TSharedPtr<TArray<TSharedPtr<FVerifyAction>>> MissedReceiveReliefVerifyActionsValue;
@@ -52,6 +53,7 @@ namespace Gs2::LoginReward::Model
         TSharedPtr<FBonusModel> WithPeriodEventId(const TOptional<FString> PeriodEventId);
         TSharedPtr<FBonusModel> WithResetHour(const TOptional<int32> ResetHour);
         TSharedPtr<FBonusModel> WithRepeat(const TOptional<FString> Repeat);
+        TSharedPtr<FBonusModel> WithResetOnMissedDay(const TOptional<FString> ResetOnMissedDay);
         TSharedPtr<FBonusModel> WithRewards(const TSharedPtr<TArray<TSharedPtr<FReward>>> Rewards);
         TSharedPtr<FBonusModel> WithMissedReceiveRelief(const TOptional<FString> MissedReceiveRelief);
         TSharedPtr<FBonusModel> WithMissedReceiveReliefVerifyActions(const TSharedPtr<TArray<TSharedPtr<FVerifyAction>>> MissedReceiveReliefVerifyActions);
@@ -65,6 +67,7 @@ namespace Gs2::LoginReward::Model
         TOptional<int32> GetResetHour() const;
         FString GetResetHourString() const;
         TOptional<FString> GetRepeat() const;
+        TOptional<FString> GetResetOnMissedDay() const;
         TSharedPtr<TArray<TSharedPtr<FReward>>> GetRewards() const;
         TOptional<FString> GetMissedReceiveRelief() const;
         TSharedPtr<TArray<TSharedPtr<FVerifyAction>>> GetMissedReceiveReliefVerifyActions() const;

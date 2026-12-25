@@ -67,6 +67,14 @@ namespace Gs2::UE5::LoginReward::Model
         return SharedThis(this);
     }
 
+    TSharedPtr<FEzBonusModel> FEzBonusModel::WithResetOnMissedDay(
+        const TOptional<FString> ResetOnMissedDay
+    )
+    {
+        this->ResetOnMissedDayValue = ResetOnMissedDay;
+        return SharedThis(this);
+    }
+
     TSharedPtr<FEzBonusModel> FEzBonusModel::WithRewards(
         const TSharedPtr<TArray<TSharedPtr<Gs2::UE5::LoginReward::Model::FEzReward>>> Rewards
     )
@@ -131,6 +139,10 @@ namespace Gs2::UE5::LoginReward::Model
     {
         return RepeatValue;
     }
+    TOptional<FString> FEzBonusModel::GetResetOnMissedDay() const
+    {
+        return ResetOnMissedDayValue;
+    }
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::LoginReward::Model::FEzReward>>> FEzBonusModel::GetRewards() const
     {
         return RewardsValue;
@@ -157,6 +169,7 @@ namespace Gs2::UE5::LoginReward::Model
             ->WithPeriodEventId(PeriodEventIdValue)
             ->WithResetHour(ResetHourValue)
             ->WithRepeat(RepeatValue)
+            ->WithResetOnMissedDay(ResetOnMissedDayValue)
             ->WithRewards([&]
                 {
                     auto v = MakeShared<TArray<TSharedPtr<Gs2::LoginReward::Model::FReward>>>();
@@ -215,6 +228,7 @@ namespace Gs2::UE5::LoginReward::Model
             ->WithPeriodEventId(Model->GetPeriodEventId())
             ->WithResetHour(Model->GetResetHour())
             ->WithRepeat(Model->GetRepeat())
+            ->WithResetOnMissedDay(Model->GetResetOnMissedDay())
             ->WithRewards([&]
                 {
                     auto v = MakeShared<TArray<TSharedPtr<FEzReward>>>();

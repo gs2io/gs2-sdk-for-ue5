@@ -50,6 +50,8 @@ struct FGs2LoginRewardBonusModelValue
     UPROPERTY(Category = Gs2, BlueprintReadOnly)
     FString Repeat = "";
     UPROPERTY(Category = Gs2, BlueprintReadOnly)
+    FString ResetOnMissedDay = "";
+    UPROPERTY(Category = Gs2, BlueprintReadOnly)
     TArray<FGs2LoginRewardReward> Rewards = TArray<FGs2LoginRewardReward>();
     UPROPERTY(Category = Gs2, BlueprintReadOnly)
     FString MissedReceiveRelief = "";
@@ -74,6 +76,7 @@ inline FGs2LoginRewardBonusModelValue EzBonusModelToFGs2LoginRewardBonusModelVal
     Value.PeriodEventId = Model->GetPeriodEventId() ? *Model->GetPeriodEventId() : "";
     Value.ResetHour = Model->GetResetHour() ? *Model->GetResetHour() : 0;
     Value.Repeat = Model->GetRepeat() ? *Model->GetRepeat() : "";
+    Value.ResetOnMissedDay = Model->GetResetOnMissedDay() ? *Model->GetResetOnMissedDay() : "";
     Value.Rewards = Model->GetRewards() ? [&]
     {
         TArray<FGs2LoginRewardReward> r;
@@ -116,6 +119,7 @@ inline Gs2::UE5::LoginReward::Model::FEzBonusModelPtr FGs2LoginRewardBonusModelV
         ->WithPeriodEventId(Model.PeriodEventId)
         ->WithResetHour(Model.ResetHour)
         ->WithRepeat(Model.Repeat)
+        ->WithResetOnMissedDay(Model.ResetOnMissedDay)
         ->WithRewards([&]{
             auto r = MakeShared<TArray<Gs2::UE5::LoginReward::Model::FEzRewardPtr>>();
             for (auto v : Model.Rewards) {

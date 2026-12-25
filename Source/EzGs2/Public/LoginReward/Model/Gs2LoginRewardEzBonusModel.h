@@ -32,6 +32,7 @@ namespace Gs2::UE5::LoginReward::Model
         TOptional<FString> PeriodEventIdValue;
         TOptional<int32> ResetHourValue;
         TOptional<FString> RepeatValue;
+        TOptional<FString> ResetOnMissedDayValue;
         TSharedPtr<TArray<TSharedPtr<Gs2::UE5::LoginReward::Model::FEzReward>>> RewardsValue;
         TOptional<FString> MissedReceiveReliefValue;
         TSharedPtr<TArray<TSharedPtr<Gs2::UE5::LoginReward::Model::FEzVerifyAction>>> MissedReceiveReliefVerifyActionsValue;
@@ -44,6 +45,7 @@ namespace Gs2::UE5::LoginReward::Model
         TSharedPtr<FEzBonusModel> WithPeriodEventId(const TOptional<FString> PeriodEventId);
         TSharedPtr<FEzBonusModel> WithResetHour(const TOptional<int32> ResetHour);
         TSharedPtr<FEzBonusModel> WithRepeat(const TOptional<FString> Repeat);
+        TSharedPtr<FEzBonusModel> WithResetOnMissedDay(const TOptional<FString> ResetOnMissedDay);
         TSharedPtr<FEzBonusModel> WithRewards(const TSharedPtr<TArray<TSharedPtr<Gs2::UE5::LoginReward::Model::FEzReward>>> Rewards);
         TSharedPtr<FEzBonusModel> WithMissedReceiveRelief(const TOptional<FString> MissedReceiveRelief);
         TSharedPtr<FEzBonusModel> WithMissedReceiveReliefVerifyActions(const TSharedPtr<TArray<TSharedPtr<Gs2::UE5::LoginReward::Model::FEzVerifyAction>>> MissedReceiveReliefVerifyActions);
@@ -61,6 +63,8 @@ namespace Gs2::UE5::LoginReward::Model
         FString GetResetHourString() const;
 
         TOptional<FString> GetRepeat() const;
+
+        TOptional<FString> GetResetOnMissedDay() const;
 
         TSharedPtr<TArray<TSharedPtr<Gs2::UE5::LoginReward::Model::FEzReward>>> GetRewards() const;
 

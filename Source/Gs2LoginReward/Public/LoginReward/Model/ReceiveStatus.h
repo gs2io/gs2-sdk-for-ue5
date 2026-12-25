@@ -30,6 +30,7 @@ namespace Gs2::LoginReward::Model
         TOptional<int64> LastReceivedAtValue;
         TOptional<bool> ReceivableValue;
         TOptional<int64> NextReceivableAtValue;
+        TOptional<bool> StreakBrokenValue;
         TOptional<int64> CreatedAtValue;
         TOptional<int64> UpdatedAtValue;
         TOptional<int64> RevisionValue;
@@ -48,6 +49,7 @@ namespace Gs2::LoginReward::Model
         TSharedPtr<FReceiveStatus> WithLastReceivedAt(const TOptional<int64> LastReceivedAt);
         TSharedPtr<FReceiveStatus> WithReceivable(const TOptional<bool> Receivable);
         TSharedPtr<FReceiveStatus> WithNextReceivableAt(const TOptional<int64> NextReceivableAt);
+        TSharedPtr<FReceiveStatus> WithStreakBroken(const TOptional<bool> StreakBroken);
         TSharedPtr<FReceiveStatus> WithCreatedAt(const TOptional<int64> CreatedAt);
         TSharedPtr<FReceiveStatus> WithUpdatedAt(const TOptional<int64> UpdatedAt);
         TSharedPtr<FReceiveStatus> WithRevision(const TOptional<int64> Revision);
@@ -62,6 +64,8 @@ namespace Gs2::LoginReward::Model
         FString GetReceivableString() const;
         TOptional<int64> GetNextReceivableAt() const;
         FString GetNextReceivableAtString() const;
+        TOptional<bool> GetStreakBroken() const;
+        FString GetStreakBrokenString() const;
         TOptional<int64> GetCreatedAt() const;
         FString GetCreatedAtString() const;
         TOptional<int64> GetUpdatedAt() const;

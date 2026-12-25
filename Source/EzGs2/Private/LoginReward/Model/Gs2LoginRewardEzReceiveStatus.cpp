@@ -58,6 +58,14 @@ namespace Gs2::UE5::LoginReward::Model
         this->NextReceivableAtValue = NextReceivableAt;
         return SharedThis(this);
     }
+
+    TSharedPtr<FEzReceiveStatus> FEzReceiveStatus::WithStreakBroken(
+        const TOptional<bool> StreakBroken
+    )
+    {
+        this->StreakBrokenValue = StreakBroken;
+        return SharedThis(this);
+    }
     TOptional<FString> FEzReceiveStatus::GetBonusModelName() const
     {
         return BonusModelNameValue;
@@ -105,6 +113,19 @@ namespace Gs2::UE5::LoginReward::Model
         }
         return FString::Printf(TEXT("%lld"), NextReceivableAtValue.GetValue());
     }
+    TOptional<bool> FEzReceiveStatus::GetStreakBroken() const
+    {
+        return StreakBrokenValue;
+    }
+
+    FString FEzReceiveStatus::GetStreakBrokenString() const
+    {
+        if (!StreakBrokenValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString(StreakBrokenValue.GetValue() ? "true" : "false");
+    }
 
     Gs2::LoginReward::Model::FReceiveStatusPtr FEzReceiveStatus::ToModel() const
     {
@@ -113,7 +134,8 @@ namespace Gs2::UE5::LoginReward::Model
             ->WithReceivedSteps(ReceivedStepsValue)
             ->WithLastReceivedAt(LastReceivedAtValue)
             ->WithReceivable(ReceivableValue)
-            ->WithNextReceivableAt(NextReceivableAtValue);
+            ->WithNextReceivableAt(NextReceivableAtValue)
+            ->WithStreakBroken(StreakBrokenValue);
     }
 
     TSharedPtr<FEzReceiveStatus> FEzReceiveStatus::FromModel(const Gs2::LoginReward::Model::FReceiveStatusPtr Model)
@@ -127,6 +149,7 @@ namespace Gs2::UE5::LoginReward::Model
             ->WithReceivedSteps(Model->GetReceivedSteps())
             ->WithLastReceivedAt(Model->GetLastReceivedAt())
             ->WithReceivable(Model->GetReceivable())
-            ->WithNextReceivableAt(Model->GetNextReceivableAt());
+            ->WithNextReceivableAt(Model->GetNextReceivableAt())
+            ->WithStreakBroken(Model->GetStreakBroken());
     }
 }

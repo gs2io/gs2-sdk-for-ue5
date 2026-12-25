@@ -28,6 +28,7 @@ namespace Gs2::UE5::LoginReward::Model
         TOptional<int64> LastReceivedAtValue;
         TOptional<bool> ReceivableValue;
         TOptional<int64> NextReceivableAtValue;
+        TOptional<bool> StreakBrokenValue;
 
 	public:
         TSharedPtr<FEzReceiveStatus> WithBonusModelName(const TOptional<FString> BonusModelName);
@@ -35,6 +36,7 @@ namespace Gs2::UE5::LoginReward::Model
         TSharedPtr<FEzReceiveStatus> WithLastReceivedAt(const TOptional<int64> LastReceivedAt);
         TSharedPtr<FEzReceiveStatus> WithReceivable(const TOptional<bool> Receivable);
         TSharedPtr<FEzReceiveStatus> WithNextReceivableAt(const TOptional<int64> NextReceivableAt);
+        TSharedPtr<FEzReceiveStatus> WithStreakBroken(const TOptional<bool> StreakBroken);
 
         TOptional<FString> GetBonusModelName() const;
 
@@ -48,6 +50,9 @@ namespace Gs2::UE5::LoginReward::Model
 
         TOptional<int64> GetNextReceivableAt() const;
         FString GetNextReceivableAtString() const;
+
+        TOptional<bool> GetStreakBroken() const;
+        FString GetStreakBrokenString() const;
 
         Gs2::LoginReward::Model::FReceiveStatusPtr ToModel() const;
         static TSharedPtr<FEzReceiveStatus> FromModel(Gs2::LoginReward::Model::FReceiveStatusPtr Model);

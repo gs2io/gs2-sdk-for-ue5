@@ -26,6 +26,7 @@ namespace Gs2::LoginReward::Model
         LastReceivedAtValue(TOptional<int64>()),
         ReceivableValue(TOptional<bool>()),
         NextReceivableAtValue(TOptional<int64>()),
+        StreakBrokenValue(TOptional<bool>()),
         CreatedAtValue(TOptional<int64>()),
         UpdatedAtValue(TOptional<int64>()),
         RevisionValue(TOptional<int64>())
@@ -42,6 +43,7 @@ namespace Gs2::LoginReward::Model
         LastReceivedAtValue(From.LastReceivedAtValue),
         ReceivableValue(From.ReceivableValue),
         NextReceivableAtValue(From.NextReceivableAtValue),
+        StreakBrokenValue(From.StreakBrokenValue),
         CreatedAtValue(From.CreatedAtValue),
         UpdatedAtValue(From.UpdatedAtValue),
         RevisionValue(From.RevisionValue)
@@ -101,6 +103,14 @@ namespace Gs2::LoginReward::Model
     )
     {
         this->NextReceivableAtValue = NextReceivableAt;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FReceiveStatus> FReceiveStatus::WithStreakBroken(
+        const TOptional<bool> StreakBroken
+    )
+    {
+        this->StreakBrokenValue = StreakBroken;
         return SharedThis(this);
     }
 
@@ -181,6 +191,19 @@ namespace Gs2::LoginReward::Model
             return FString("null");
         }
         return FString::Printf(TEXT("%lld"), NextReceivableAtValue.GetValue());
+    }
+    TOptional<bool> FReceiveStatus::GetStreakBroken() const
+    {
+        return StreakBrokenValue;
+    }
+
+    FString FReceiveStatus::GetStreakBrokenString() const
+    {
+        if (!StreakBrokenValue.IsSet())
+        {
+            return FString("null");
+        }
+        return FString(StreakBrokenValue.GetValue() ? "true" : "false");
     }
     TOptional<int64> FReceiveStatus::GetCreatedAt() const
     {
@@ -350,6 +373,15 @@ namespace Gs2::LoginReward::Model
                     }
                     return TOptional<int64>();
                 }() : TOptional<int64>())
+            ->WithStreakBroken(Data->HasField(ANSI_TO_TCHAR("streakBroken")) ? [Data]() -> TOptional<bool>
+                {
+                    bool v;
+                    if (Data->TryGetBoolField(ANSI_TO_TCHAR("streakBroken"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<bool>();
+                }() : TOptional<bool>())
             ->WithCreatedAt(Data->HasField(ANSI_TO_TCHAR("createdAt")) ? [Data]() -> TOptional<int64>
                 {
                     int64 v;
@@ -414,6 +446,10 @@ namespace Gs2::LoginReward::Model
         if (NextReceivableAtValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("nextReceivableAt"), FString::Printf(TEXT("%lld"), NextReceivableAtValue.GetValue()));
+        }
+        if (StreakBrokenValue.IsSet())
+        {
+            JsonRootObject->SetBoolField(TEXT("streakBroken"), StreakBrokenValue.GetValue());
         }
         if (CreatedAtValue.IsSet())
         {

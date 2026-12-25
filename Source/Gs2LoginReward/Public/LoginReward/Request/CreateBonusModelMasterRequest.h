@@ -37,6 +37,7 @@ namespace Gs2::LoginReward::Request
         TOptional<FString> PeriodEventIdValue;
         TOptional<int32> ResetHourValue;
         TOptional<FString> RepeatValue;
+        TOptional<FString> ResetOnMissedDayValue;
         TSharedPtr<TArray<TSharedPtr<Model::FReward>>> RewardsValue;
         TOptional<FString> MissedReceiveReliefValue;
         TSharedPtr<TArray<TSharedPtr<Model::FVerifyAction>>> MissedReceiveReliefVerifyActionsValue;
@@ -59,6 +60,7 @@ namespace Gs2::LoginReward::Request
         TSharedPtr<FCreateBonusModelMasterRequest> WithPeriodEventId(const TOptional<FString> PeriodEventId);
         TSharedPtr<FCreateBonusModelMasterRequest> WithResetHour(const TOptional<int32> ResetHour);
         TSharedPtr<FCreateBonusModelMasterRequest> WithRepeat(const TOptional<FString> Repeat);
+        TSharedPtr<FCreateBonusModelMasterRequest> WithResetOnMissedDay(const TOptional<FString> ResetOnMissedDay);
         TSharedPtr<FCreateBonusModelMasterRequest> WithRewards(const TSharedPtr<TArray<TSharedPtr<Model::FReward>>> Rewards);
         TSharedPtr<FCreateBonusModelMasterRequest> WithMissedReceiveRelief(const TOptional<FString> MissedReceiveRelief);
         TSharedPtr<FCreateBonusModelMasterRequest> WithMissedReceiveReliefVerifyActions(const TSharedPtr<TArray<TSharedPtr<Model::FVerifyAction>>> MissedReceiveReliefVerifyActions);
@@ -73,7 +75,8 @@ namespace Gs2::LoginReward::Request
         TOptional<FString> GetPeriodEventId() const;
         TOptional<int32> GetResetHour() const;
         FString GetResetHourString() const;
-        TOptional<FString> GetRepeat() const;TSharedPtr<TArray<TSharedPtr<Model::FReward>>> GetRewards() const;
+        TOptional<FString> GetRepeat() const;
+        TOptional<FString> GetResetOnMissedDay() const;TSharedPtr<TArray<TSharedPtr<Model::FReward>>> GetRewards() const;
         TOptional<FString> GetMissedReceiveRelief() const;TSharedPtr<TArray<TSharedPtr<Model::FVerifyAction>>> GetMissedReceiveReliefVerifyActions() const;TSharedPtr<TArray<TSharedPtr<Model::FConsumeAction>>> GetMissedReceiveReliefConsumeActions() const;
 
         static TSharedPtr<FCreateBonusModelMasterRequest> FromJson(const TSharedPtr<FJsonObject> Data);
