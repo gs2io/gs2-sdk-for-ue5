@@ -32,6 +32,7 @@
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"
 #include "Core/Domain/Transaction/InternalTransactionDomainFactory.h"
 #include "Core/Domain/Transaction/ManualTransactionDomain.h"
+#include "Script/Model/Cache/Script.h"
 
 namespace Gs2::Script::Domain::Model
 {
@@ -543,9 +544,9 @@ namespace Gs2::Script::Domain::Model
     {
         return Gs2->Cache->ListSubscribe(
             Gs2::Script::Model::FScript::TypeName,
-            Gs2::Script::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+            Gs2::Script::Model::Cache::FScriptCache::CreateCacheParentKey(
                 NamespaceName,
-                "Script"
+                TOptional<int32>()
             ),
             Callback,
             Callback
@@ -558,9 +559,9 @@ namespace Gs2::Script::Domain::Model
     {
         Gs2->Cache->ListUnsubscribe(
             Gs2::Script::Model::FScript::TypeName,
-            Gs2::Script::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+            Gs2::Script::Model::Cache::FScriptCache::CreateCacheParentKey(
                 NamespaceName,
-                "Script"
+                TOptional<int32>()
             ),
             CallbackID
         );

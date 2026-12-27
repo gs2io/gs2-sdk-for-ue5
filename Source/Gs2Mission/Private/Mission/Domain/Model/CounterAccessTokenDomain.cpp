@@ -65,10 +65,10 @@ namespace Gs2::Mission::Domain::Model
         NamespaceName(NamespaceName),
         AccessToken(AccessToken),
         CounterName(CounterName),
-        ParentKey(Gs2::Mission::Domain::Model::FUserDomain::CreateCacheParentKey(
+        ParentKey(Gs2::Mission::Model::Cache::FCounterCache::CreateCacheParentKey(
             NamespaceName,
             UserId(),
-            "Counter"
+            AccessToken.IsValid() ? AccessToken->GetTimeOffset() : TOptional<int32>()
         ))
     {
     }
@@ -243,15 +243,14 @@ namespace Gs2::Mission::Domain::Model
         Future->EnsureCompletion();
         if (ResultModel->GetItem() != nullptr)
         {
-            const auto Key = Gs2::Mission::Domain::Model::FCounterDomain::CreateCacheKey(
-                ResultModel->GetItem()->GetName()
-            );
-            Self->Gs2->Cache->Put(
-                Gs2::Mission::Model::FCounter::TypeName,
-                Self->ParentKey,
-                Key,
+            Gs2::Mission::Model::Cache::FCounterCache::Put(
+                Self->Gs2->Cache,
+                Self->NamespaceName,
+                Self->UserId(),
+                ResultModel->GetItem()->GetName(),
+                Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>(),
                 ResultModel->GetItem(),
-                FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                true // bKeepCompletes
             );
         }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
@@ -308,15 +307,14 @@ namespace Gs2::Mission::Domain::Model
         Future->EnsureCompletion();
         if (ResultModel->GetItem() != nullptr)
         {
-            const auto Key = Gs2::Mission::Domain::Model::FCounterDomain::CreateCacheKey(
-                ResultModel->GetItem()->GetName()
-            );
-            Self->Gs2->Cache->Put(
-                Gs2::Mission::Model::FCounter::TypeName,
-                Self->ParentKey,
-                Key,
+            Gs2::Mission::Model::Cache::FCounterCache::Put(
+                Self->Gs2->Cache,
+                Self->NamespaceName,
+                Self->UserId(),
+                ResultModel->GetItem()->GetName(),
+                Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>(),
                 ResultModel->GetItem(),
-                FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                true // bKeepCompletes
             );
         }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
@@ -503,12 +501,14 @@ namespace Gs2::Mission::Domain::Model
                     );
                     if (!Existing || ExistingObject != Value)
                     {
-                        Self->Gs2->Cache->Put(
-                            Gs2::Mission::Model::FCounter::TypeName,
-                            Self->ParentKey,
-                            CacheKey,
+                        Gs2::Mission::Model::Cache::FCounterCache::Put(
+                            Self->Gs2->Cache,
+                            Self->NamespaceName,
+                            Self->UserId(),
+                            Self->CounterName,
+                            Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>(),
                             Value,
-                            FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                            true // bKeepCompletes
                         );
                     }
                 }

@@ -12,6 +12,8 @@
  * on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
  * express or implied. See the License for the specific language governing
  * permissions and limitations under the License.
+ *
+ * deny overwrite
  */
 
 #if defined(_MSC_VER)
@@ -43,6 +45,7 @@
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"
 #include "Core/Domain/Transaction/InternalTransactionDomainFactory.h"
 #include "Core/Domain/Transaction/ManualTransactionDomain.h"
+#include "Lottery/Model/Cache/Probability.h"
 
 namespace Gs2::Lottery::Domain::Model
 {
@@ -63,11 +66,11 @@ namespace Gs2::Lottery::Domain::Model
         UserId(UserId),
         LotteryName(LotteryName),
         PrizeId(PrizeId),
-        ParentKey(Gs2::Lottery::Domain::Model::FLotteryDomain::CreateCacheParentKey(
+        ParentKey(Gs2::Lottery::Model::Cache::FProbabilityCache::CreateCacheParentKey(
             NamespaceName,
             UserId,
             LotteryName,
-            "Probability"
+            TOptional<int32>()
         ))
     {
     }

@@ -67,6 +67,7 @@
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"
 #include "Core/Domain/Transaction/InternalTransactionDomainFactory.h"
 #include "Core/Domain/Transaction/ManualTransactionAccessTokenDomain.h"
+#include "Ranking2/Model/Cache/ClusterRankingScore.h"
 
 namespace Gs2::Ranking2::Domain::Model
 {
@@ -89,12 +90,11 @@ namespace Gs2::Ranking2::Domain::Model
         ClusterName(ClusterName),
         Season(Season),
         AccessToken(AccessToken),
-        ParentKey(Gs2::Ranking2::Domain::Model::FClusterRankingSeasonDomain::CreateCacheParentKey(
+        ParentKey(Gs2::Ranking2::Model::Cache::FClusterRankingScoreCache::CreateCacheParentKey(
             NamespaceName,
+            UserId(),
             RankingName,
-            ClusterName,
-            Season,
-            "ClusterRankingScore"
+            AccessToken.IsValid() ? AccessToken->GetTimeOffset() : TOptional<int32>()
         ))
     {
     }
@@ -154,46 +154,28 @@ namespace Gs2::Ranking2::Domain::Model
         if (Item.IsValid())
         {
             const TOptional<int64> ResolvedSeason(Item->GetSeason().Get(static_cast<int64>(0)));
-            const auto ResponseParentKey = Gs2::Ranking2::Domain::Model::FClusterRankingSeasonDomain::CreateCacheParentKey(
+            Gs2::Ranking2::Model::Cache::FClusterRankingScoreCache::Put(
+                Self->Gs2->Cache,
                 Request->GetNamespaceName(),
                 Item->GetRankingName(),
                 Item->GetClusterName(),
                 ResolvedSeason,
-                "ClusterRankingScore"
-            );
-            const auto ResponseKey = Gs2::Ranking2::Domain::Model::FClusterRankingScoreDomain::CreateCacheKey(
-                Item->GetClusterName(),
-                ResolvedSeason,
-                Item->GetUserId()
-            );
-            Self->Gs2->Cache->Put(
-                Gs2::Ranking2::Model::FClusterRankingScore::TypeName,
-                ResponseParentKey,
-                ResponseKey,
-                Item,
-                FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                Item->GetUserId(),
+                Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>(),
+                Item
             );
             if (!Request->GetSeason().IsSet())
             {
                 const TOptional<int64> UnspecifiedSeason;
-                const auto AliasParentKey = Gs2::Ranking2::Domain::Model::FClusterRankingSeasonDomain::CreateCacheParentKey(
+                Gs2::Ranking2::Model::Cache::FClusterRankingScoreCache::Put(
+                    Self->Gs2->Cache,
                     Request->GetNamespaceName(),
                     Item->GetRankingName(),
                     Item->GetClusterName(),
                     UnspecifiedSeason,
-                    "ClusterRankingScore"
-                );
-                const auto AliasKey = Gs2::Ranking2::Domain::Model::FClusterRankingScoreDomain::CreateCacheKey(
-                    Item->GetClusterName(),
-                    UnspecifiedSeason,
-                    Item->GetUserId()
-                );
-                Self->Gs2->Cache->Put(
-                    Gs2::Ranking2::Model::FClusterRankingScore::TypeName,
-                    AliasParentKey,
-                    AliasKey,
-                    Item,
-                    FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                    Item->GetUserId(),
+                    Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>(),
+                    Item
                 );
             }
         }

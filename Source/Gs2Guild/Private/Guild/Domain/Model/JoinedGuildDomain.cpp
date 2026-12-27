@@ -65,10 +65,10 @@ namespace Gs2::Guild::Domain::Model
         UserId(UserId),
         GuildModelName(GuildModelName),
         GuildName(GuildName),
-        ParentKey(Gs2::Guild::Domain::Model::FUserDomain::CreateCacheParentKey(
+        ParentKey(Gs2::Guild::Model::Cache::FJoinedGuildCache::CreateCacheParentKey(
             NamespaceName,
             UserId,
-            "JoinedGuild"
+            TOptional<int32>()
         ))
     {
     }
@@ -367,12 +367,14 @@ namespace Gs2::Guild::Domain::Model
                     );
                     if (!Existing || ExistingObject != Value)
                     {
-                        Self->Gs2->Cache->Put(
-                            Gs2::Guild::Model::FJoinedGuild::TypeName,
-                            Self->ParentKey,
-                            CacheKey,
-                            Value,
-                            FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                        Gs2::Guild::Model::Cache::FJoinedGuildCache::Put(
+                            Self->Gs2->Cache,
+                            Self->NamespaceName,
+                            Self->UserId,
+                            Self->GuildModelName,
+                            Self->GuildName,
+                            TOptional<int32>(),
+                            Value
                         );
                     }
                 }

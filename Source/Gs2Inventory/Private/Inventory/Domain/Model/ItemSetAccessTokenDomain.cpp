@@ -63,6 +63,8 @@
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"
 #include "Core/Domain/Transaction/InternalTransactionDomainFactory.h"
 #include "Core/Domain/Transaction/ManualTransactionAccessTokenDomain.h"
+#include "Inventory/Model/Cache/Inventory.h"
+#include "Inventory/Model/Cache/ItemModel.h"
 
 namespace Gs2::Inventory::Domain::Model
 {
@@ -85,11 +87,11 @@ namespace Gs2::Inventory::Domain::Model
         InventoryName(InventoryName),
         ItemName(ItemName),
         ItemSetName(ItemSetName),
-        ParentKey(Gs2::Inventory::Domain::Model::FInventoryDomain::CreateCacheParentKey(
+        ParentKey(Gs2::Inventory::Model::Cache::FItemSetCache::CreateCacheParentKey(
             NamespaceName,
             UserId(),
             InventoryName,
-            "ItemSet"
+            AccessToken.IsValid() ? AccessToken->GetTimeOffset() : TOptional<int32>()
         ))
     {
     }
@@ -156,123 +158,32 @@ namespace Gs2::Inventory::Domain::Model
         if (ResultModel != nullptr) {
             if (ResultModel->GetItems().IsValid())
             {
-                for (auto Item : *ResultModel->GetItems())
+                for (const auto& Item : *ResultModel->GetItems())
                 {
-                    const auto ParentKey = Gs2::Inventory::Domain::Model::FInventoryDomain::CreateCacheParentKey(
-                        Self->NamespaceName,
-                        Self->UserId(),
-                        Self->InventoryName,
-                        "ItemSet"
-                    );
-                    const auto Key = Gs2::Inventory::Domain::Model::FItemSetDomain::CreateCacheKey(
-                        Item->GetItemName(),
-                        Item->GetName()
-                    );
-                    if (Item->GetCount() == 0) {
-                        Self->Gs2->Cache->Put(
-                            Gs2::Inventory::Model::FItemSetEntry::TypeName,
-                            ParentKey,
-                            Key,
-                            nullptr,
-                            Item->GetExpiresAt().IsSet() && *Item->GetExpiresAt() != 0 ? Gs2::Core::Domain::ToCacheExpiry(*Item->GetExpiresAt()) : FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
-                        );
-                    }
-                    else
-                    {
-                        Self->Gs2->Cache->Put(
-                            Gs2::Inventory::Model::FItemSetEntry::TypeName,
-                            ParentKey,
-                            Key,
-                            MakeShared<Gs2::Inventory::Model::FItemSetEntry>(Item),
-                            Item->GetExpiresAt().IsSet() && *Item->GetExpiresAt() != 0 ? Gs2::Core::Domain::ToCacheExpiry(*Item->GetExpiresAt()) : FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
-                        );
-                    }
-                }
-                if (ResultModel->GetItems()->Num() == 0)
-                {
-                    const auto ParentKey = Gs2::Inventory::Domain::Model::FInventoryDomain::CreateCacheParentKey(
-                        Self->NamespaceName,
-                        Self->UserId(),
-                        Self->InventoryName,
-                        "ItemSet"
-                    );
-                    const auto Key = Gs2::Inventory::Domain::Model::FItemSetDomain::CreateCacheKey(
-                        Self->ItemName,
-                        TOptional<FString>()
-                        );
-                    Self->Gs2->Cache->Put(
-                        Gs2::Inventory::Model::FItemSetEntry::TypeName,
-                        Self->ParentKey,
-                        Key,
-                        MakeShared<Gs2::Inventory::Model::FItemSetEntry>(*ResultModel->GetItems()),
-                        FDateTime::FromUnixTimestamp((FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)).ToUnixTimestamp())
-                    );
-                }
-                TMap<FString, TSharedPtr<TArray<Gs2::Inventory::Model::FItemSetPtr>>> Groups;
-                for (auto Item : *ResultModel->GetItems())
-                {
-                    if (!Groups.Contains(*Item->GetItemName()))
-                    {
-                        Groups.Add(*Item->GetItemName(), MakeShared<TArray<Gs2::Inventory::Model::FItemSetPtr>>());
-                    }
-                    Groups[*Item->GetItemName()]->Add(Item);
-                }
-                for (auto Group : Groups)
-                {
-                    const auto ParentKey = Gs2::Inventory::Domain::Model::FInventoryDomain::CreateCacheParentKey(
-                        Self->NamespaceName,
-                        Self->UserId(),
-                        Self->InventoryName,
-                        "ItemSet"
-                    );
-                    const auto Key = Gs2::Inventory::Domain::Model::FItemSetDomain::CreateCacheKey(
-                        Group.Key,
-                        TOptional<FString>()
-                    );
-                    int64 ExpiresAt = (FDateTime::UtcNow() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)).ToUnixTimestamp() * 1000;
-                    for (auto Item : *Group.Value)
-                    {
-                        if (Item->GetExpiresAt().IsSet())
-                        {
-                            if (*Item->GetExpiresAt() != 0 && ExpiresAt > *Item->GetExpiresAt())
-                            {
-                                ExpiresAt = *Item->GetExpiresAt();
-                            }
-                        }
-                    }
-                    Self->Gs2->Cache->Put(
-                        Gs2::Inventory::Model::FItemSetEntry::TypeName,
-                        Self->ParentKey,
-                        Key,
-                        MakeShared<Gs2::Inventory::Model::FItemSetEntry>(*Group.Value),
-                        Gs2::Core::Domain::ToCacheExpiry(ExpiresAt)
+                    if (!Item.IsValid()) continue;
+                    Gs2::Inventory::Model::Cache::FItemSetCache::Put(
+                        Self->Gs2->Cache, Self->NamespaceName, Self->UserId(), Self->InventoryName, Item->GetItemName(),
+                        Item->GetName(), Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>(), Item
                     );
                 }
             }
             if (ResultModel->GetItemModel() != nullptr)
             {
-                const auto ParentKey = Gs2::Inventory::Domain::Model::FInventoryModelDomain::CreateCacheParentKey(
+                Gs2::Inventory::Model::Cache::FItemModelCache::Put(
+                    Self->Gs2->Cache,
                     Self->NamespaceName,
                     Self->InventoryName,
-                    "ItemModel"
-                );
-                const auto Key = Gs2::Inventory::Domain::Model::FItemModelDomain::CreateCacheKey(
-                    ResultModel->GetItemModel()->GetName()
-                );
-                Self->Gs2->Cache->Put(
-                    Gs2::Inventory::Model::FItemModel::TypeName,
-                    ParentKey,
-                    Key,
-                    ResultModel->GetItemModel(),
-                    FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                    ResultModel->GetItemModel()->GetName(),
+                    Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>(),
+                    ResultModel->GetItemModel()
                 );
             }
             if (ResultModel->GetInventory() != nullptr)
             {
-                const auto ParentKey = Gs2::Inventory::Domain::Model::FUserDomain::CreateCacheParentKey(
+                const auto ParentKey = Gs2::Inventory::Model::Cache::FInventoryCache::CreateCacheParentKey(
                     Self->NamespaceName,
                     Self->UserId(),
-                    "Inventory"
+                    Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
                 );
                 const auto Key = Gs2::Inventory::Domain::Model::FInventoryDomain::CreateCacheKey(
                     ResultModel->GetInventory()->GetInventoryName()
@@ -283,7 +194,7 @@ namespace Gs2::Inventory::Domain::Model
                     Key,
                     &Item
                 );
-                if (Item == nullptr || *Item->GetRevision() < *ResultModel->GetInventory()->GetRevision())
+                if (Item == nullptr || Item->GetRevision().Get(0) < ResultModel->GetInventory()->GetRevision().Get(0))
                 {
                     int64 ExpiresAt = (FDateTime::UtcNow() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)).ToUnixTimestamp() * 1000;
                     if (ResultModel->GetItems().IsValid())
@@ -370,124 +281,34 @@ namespace Gs2::Inventory::Domain::Model
             );
         }
         if (ResultModel != nullptr) {
+            if (ResultModel->GetItems().IsValid())
             {
-                for (auto Item : *ResultModel->GetItems())
+                for (const auto& Item : *ResultModel->GetItems())
                 {
-                    const auto ParentKey = Gs2::Inventory::Domain::Model::FInventoryDomain::CreateCacheParentKey(
-                        Self->NamespaceName,
-                        Self->UserId(),
-                        Self->InventoryName,
-                        "ItemSet"
-                    );
-                    const auto Key = Gs2::Inventory::Domain::Model::FItemSetDomain::CreateCacheKey(
-                        Item->GetItemName(),
-                        Item->GetName()
-                    );
-                    if (Item->GetCount() == 0) {
-                        Self->Gs2->Cache->Put(
-                            Gs2::Inventory::Model::FItemSetEntry::TypeName,
-                            ParentKey,
-                            Key,
-                            nullptr,
-                            Item->GetExpiresAt().IsSet() && *Item->GetExpiresAt() != 0 ? Gs2::Core::Domain::ToCacheExpiry(*Item->GetExpiresAt()) : FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
-                        );
-                    }
-                    else
-                    {
-                        Self->Gs2->Cache->Put(
-                            Gs2::Inventory::Model::FItemSetEntry::TypeName,
-                            ParentKey,
-                            Key,
-                            MakeShared<Gs2::Inventory::Model::FItemSetEntry>(Item),
-                            Item->GetExpiresAt().IsSet() && *Item->GetExpiresAt() != 0 ? Gs2::Core::Domain::ToCacheExpiry(*Item->GetExpiresAt()) : FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
-                        );
-                    }
-                }
-                if (ResultModel->GetItems()->Num() == 0)
-                {
-                    const auto ParentKey = Gs2::Inventory::Domain::Model::FInventoryDomain::CreateCacheParentKey(
-                        Self->NamespaceName,
-                        Self->UserId(),
-                        Self->InventoryName,
-                        "ItemSet"
-                    );
-                    const auto Key = Gs2::Inventory::Domain::Model::FItemSetDomain::CreateCacheKey(
-                        Self->ItemName,
-                        TOptional<FString>()
-                        );
-                    Self->Gs2->Cache->Put(
-                        Gs2::Inventory::Model::FItemSetEntry::TypeName,
-                        Self->ParentKey,
-                        Key,
-                        MakeShared<Gs2::Inventory::Model::FItemSetEntry>(*ResultModel->GetItems()),
-                        FDateTime::FromUnixTimestamp((FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)).ToUnixTimestamp())
-                    );
-                }
-                TMap<FString, TSharedPtr<TArray<Gs2::Inventory::Model::FItemSetPtr>>> Groups;
-                for (auto Item : *ResultModel->GetItems())
-                {
-                    if (!Groups.Contains(*Item->GetItemName()))
-                    {
-                        Groups.Add(*Item->GetItemName(), MakeShared<TArray<Gs2::Inventory::Model::FItemSetPtr>>());
-                    }
-                    Groups[*Item->GetItemName()]->Add(Item);
-                }
-                for (auto Group : Groups)
-                {
-                    const auto ParentKey = Gs2::Inventory::Domain::Model::FInventoryDomain::CreateCacheParentKey(
-                        Self->NamespaceName,
-                        Self->UserId(),
-                        Self->InventoryName,
-                        "ItemSet"
-                    );
-                    const auto Key = Gs2::Inventory::Domain::Model::FItemSetDomain::CreateCacheKey(
-                        Group.Key,
-                        TOptional<FString>()
-                    );
-                    int64 ExpiresAt = (FDateTime::UtcNow() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)).ToUnixTimestamp() * 1000;
-                    for (auto Item : *Group.Value)
-                    {
-                        if (Item->GetExpiresAt().IsSet())
-                        {
-                            if (*Item->GetExpiresAt() != 0 && ExpiresAt > *Item->GetExpiresAt())
-                            {
-                                ExpiresAt = *Item->GetExpiresAt();
-                            }
-                        }
-                    }
-                    Self->Gs2->Cache->Put(
-                        Gs2::Inventory::Model::FItemSetEntry::TypeName,
-                        Self->ParentKey,
-                        Key,
-                        MakeShared<Gs2::Inventory::Model::FItemSetEntry>(*Group.Value),
-                        Gs2::Core::Domain::ToCacheExpiry(ExpiresAt)
+                    if (!Item.IsValid()) continue;
+                    Gs2::Inventory::Model::Cache::FItemSetCache::Put(
+                        Self->Gs2->Cache, Self->NamespaceName, Self->UserId(), Self->InventoryName, Item->GetItemName(),
+                        Item->GetName(), Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>(), Item
                     );
                 }
             }
             if (ResultModel->GetItemModel() != nullptr)
             {
-                const auto ParentKey = Gs2::Inventory::Domain::Model::FInventoryModelDomain::CreateCacheParentKey(
+                Gs2::Inventory::Model::Cache::FItemModelCache::Put(
+                    Self->Gs2->Cache,
                     Self->NamespaceName,
                     Self->InventoryName,
-                    "ItemModel"
-                );
-                const auto Key = Gs2::Inventory::Domain::Model::FItemModelDomain::CreateCacheKey(
-                    ResultModel->GetItemModel()->GetName()
-                );
-                Self->Gs2->Cache->Put(
-                    Gs2::Inventory::Model::FItemModel::TypeName,
-                    ParentKey,
-                    Key,
-                    ResultModel->GetItemModel(),
-                    FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                    ResultModel->GetItemModel()->GetName(),
+                    Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>(),
+                    ResultModel->GetItemModel()
                 );
             }
             if (ResultModel->GetInventory() != nullptr)
             {
-                const auto ParentKey = Gs2::Inventory::Domain::Model::FUserDomain::CreateCacheParentKey(
+                const auto ParentKey = Gs2::Inventory::Model::Cache::FInventoryCache::CreateCacheParentKey(
                     Self->NamespaceName,
                     Self->UserId(),
-                    "Inventory"
+                    Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
                 );
                 const auto Key = Gs2::Inventory::Domain::Model::FInventoryDomain::CreateCacheKey(
                     ResultModel->GetInventory()->GetInventoryName()
@@ -498,7 +319,7 @@ namespace Gs2::Inventory::Domain::Model
                     Key,
                     &Item
                 );
-                if (Item == nullptr || *Item->GetRevision() < *ResultModel->GetInventory()->GetRevision())
+                if (Item == nullptr || Item->GetRevision().Get(0) < ResultModel->GetInventory()->GetRevision().Get(0))
                 {
                     int64 ExpiresAt = (FDateTime::UtcNow() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)).ToUnixTimestamp() * 1000;
                     for (auto Item2 : *ResultModel->GetItems())
@@ -607,124 +428,34 @@ namespace Gs2::Inventory::Domain::Model
             );
         }
         if (ResultModel != nullptr) {
+            if (ResultModel->GetItems().IsValid())
             {
-                for (auto Item : *ResultModel->GetItems())
+                for (const auto& Item : *ResultModel->GetItems())
                 {
-                    const auto ParentKey = Gs2::Inventory::Domain::Model::FInventoryDomain::CreateCacheParentKey(
-                        Self->NamespaceName,
-                        Self->UserId(),
-                        Self->InventoryName,
-                        "ItemSet"
-                    );
-                    const auto Key = Gs2::Inventory::Domain::Model::FItemSetDomain::CreateCacheKey(
-                        Item->GetItemName(),
-                        Item->GetName()
-                    );
-                    if (Item->GetCount() == 0) {
-                        Self->Gs2->Cache->Put(
-                            Gs2::Inventory::Model::FItemSetEntry::TypeName,
-                            ParentKey,
-                            Key,
-                            nullptr,
-                            Item->GetExpiresAt().IsSet() && *Item->GetExpiresAt() != 0 ? Gs2::Core::Domain::ToCacheExpiry(*Item->GetExpiresAt()) : FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
-                        );
-                    }
-                    else
-                    {
-                        Self->Gs2->Cache->Put(
-                            Gs2::Inventory::Model::FItemSetEntry::TypeName,
-                            ParentKey,
-                            Key,
-                            MakeShared<Gs2::Inventory::Model::FItemSetEntry>(Item),
-                            Item->GetExpiresAt().IsSet() && *Item->GetExpiresAt() != 0 ? Gs2::Core::Domain::ToCacheExpiry(*Item->GetExpiresAt()) : FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
-                        );
-                    }
-                }
-                if (ResultModel->GetItems()->Num() == 0)
-                {
-                    const auto ParentKey = Gs2::Inventory::Domain::Model::FInventoryDomain::CreateCacheParentKey(
-                        Self->NamespaceName,
-                        Self->UserId(),
-                        Self->InventoryName,
-                        "ItemSet"
-                    );
-                    const auto Key = Gs2::Inventory::Domain::Model::FItemSetDomain::CreateCacheKey(
-                        Self->ItemName,
-                        TOptional<FString>()
-                        );
-                    Self->Gs2->Cache->Put(
-                        Gs2::Inventory::Model::FItemSetEntry::TypeName,
-                        Self->ParentKey,
-                        Key,
-                        MakeShared<Gs2::Inventory::Model::FItemSetEntry>(*ResultModel->GetItems()),
-                        FDateTime::FromUnixTimestamp((FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)).ToUnixTimestamp())
-                    );
-                }
-                TMap<FString, TSharedPtr<TArray<Gs2::Inventory::Model::FItemSetPtr>>> Groups;
-                for (auto Item : *ResultModel->GetItems())
-                {
-                    if (!Groups.Contains(*Item->GetItemName()))
-                    {
-                        Groups.Add(*Item->GetItemName(), MakeShared<TArray<Gs2::Inventory::Model::FItemSetPtr>>());
-                    }
-                    Groups[*Item->GetItemName()]->Add(Item);
-                }
-                for (auto Group : Groups)
-                {
-                    const auto ParentKey = Gs2::Inventory::Domain::Model::FInventoryDomain::CreateCacheParentKey(
-                        Self->NamespaceName,
-                        Self->UserId(),
-                        Self->InventoryName,
-                        "ItemSet"
-                    );
-                    const auto Key = Gs2::Inventory::Domain::Model::FItemSetDomain::CreateCacheKey(
-                        Group.Key,
-                        TOptional<FString>()
-                    );
-                    int64 ExpiresAt = (FDateTime::UtcNow() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)).ToUnixTimestamp() * 1000;
-                    for (auto Item : *Group.Value)
-                    {
-                        if (Item->GetExpiresAt().IsSet())
-                        {
-                            if (*Item->GetExpiresAt() != 0 && ExpiresAt > *Item->GetExpiresAt())
-                            {
-                                ExpiresAt = *Item->GetExpiresAt();
-                            }
-                        }
-                    }
-                    Self->Gs2->Cache->Put(
-                        Gs2::Inventory::Model::FItemSetEntry::TypeName,
-                        Self->ParentKey,
-                        Key,
-                        MakeShared<Gs2::Inventory::Model::FItemSetEntry>(*Group.Value),
-                        Gs2::Core::Domain::ToCacheExpiry(ExpiresAt)
+                    if (!Item.IsValid()) continue;
+                    Gs2::Inventory::Model::Cache::FItemSetCache::Put(
+                        Self->Gs2->Cache, Self->NamespaceName, Self->UserId(), Self->InventoryName, Item->GetItemName(),
+                        Item->GetName(), Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>(), Item
                     );
                 }
             }
             if (ResultModel->GetItemModel() != nullptr)
             {
-                const auto ParentKey = Gs2::Inventory::Domain::Model::FInventoryModelDomain::CreateCacheParentKey(
+                Gs2::Inventory::Model::Cache::FItemModelCache::Put(
+                    Self->Gs2->Cache,
                     Self->NamespaceName,
                     Self->InventoryName,
-                    "ItemModel"
-                );
-                const auto Key = Gs2::Inventory::Domain::Model::FItemModelDomain::CreateCacheKey(
-                    ResultModel->GetItemModel()->GetName()
-                );
-                Self->Gs2->Cache->Put(
-                    Gs2::Inventory::Model::FItemModel::TypeName,
-                    ParentKey,
-                    Key,
-                    ResultModel->GetItemModel(),
-                    FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                    ResultModel->GetItemModel()->GetName(),
+                    Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>(),
+                    ResultModel->GetItemModel()
                 );
             }
             if (ResultModel->GetInventory() != nullptr)
             {
-                const auto ParentKey = Gs2::Inventory::Domain::Model::FUserDomain::CreateCacheParentKey(
+                const auto ParentKey = Gs2::Inventory::Model::Cache::FInventoryCache::CreateCacheParentKey(
                     Self->NamespaceName,
                     Self->UserId(),
-                    "Inventory"
+                    Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
                 );
                 const auto Key = Gs2::Inventory::Domain::Model::FInventoryDomain::CreateCacheKey(
                     ResultModel->GetInventory()->GetInventoryName()
@@ -735,7 +466,7 @@ namespace Gs2::Inventory::Domain::Model
                     Key,
                     &Item
                 );
-                if (Item == nullptr || *Item->GetRevision() < *ResultModel->GetInventory()->GetRevision())
+                if (Item == nullptr || Item->GetRevision().Get(0) < ResultModel->GetInventory()->GetRevision().Get(0))
                 {
                     int64 ExpiresAt = (FDateTime::UtcNow() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)).ToUnixTimestamp() * 1000;
                     for (auto Item2 : *ResultModel->GetItems())
@@ -897,48 +628,34 @@ namespace Gs2::Inventory::Domain::Model
             
             if (ResultModel->GetItemSet() != nullptr)
             {
-                const auto ParentKey = Gs2::Inventory::Domain::Model::FInventoryDomain::CreateCacheParentKey(
+                Gs2::Inventory::Model::Cache::FItemSetCache::Put(
+                    Self->Gs2->Cache,
                     Self->NamespaceName,
                     Self->UserId(),
                     Self->InventoryName,
-                    "ItemSet"
-                );
-                const auto Key = Gs2::Inventory::Domain::Model::FItemSetDomain::CreateCacheKey(
                     ResultModel->GetItemSet()->GetItemName(),
-                    ResultModel->GetItemSet()->GetName()
-                );
-                Self->Gs2->Cache->Put(
-                    Gs2::Inventory::Model::FItemSetEntry::TypeName,
-                    ParentKey,
-                    Key,
-                    MakeShared<Gs2::Inventory::Model::FItemSetEntry>(ResultModel->GetItemSet()),
-                    ResultModel->GetItemSet()->GetExpiresAt().IsSet() && *ResultModel->GetItemSet()->GetExpiresAt() != 0 ? Gs2::Core::Domain::ToCacheExpiry(*ResultModel->GetItemSet()->GetExpiresAt()) : FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                    ResultModel->GetItemSet()->GetName(),
+                    Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>(),
+                    ResultModel->GetItemSet()
                 );
             }
             if (ResultModel->GetItemModel() != nullptr)
             {
-                const auto ParentKey = Gs2::Inventory::Domain::Model::FInventoryModelDomain::CreateCacheParentKey(
+                Gs2::Inventory::Model::Cache::FItemModelCache::Put(
+                    Self->Gs2->Cache,
                     Self->NamespaceName,
                     Self->InventoryName,
-                    "ItemModel"
-                );
-                const auto Key = Gs2::Inventory::Domain::Model::FItemModelDomain::CreateCacheKey(
-                    ResultModel->GetItemModel()->GetName()
-                );
-                Self->Gs2->Cache->Put(
-                    Gs2::Inventory::Model::FItemModel::TypeName,
-                    ParentKey,
-                    Key,
-                    ResultModel->GetItemModel(),
-                    FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                    ResultModel->GetItemModel()->GetName(),
+                    Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>(),
+                    ResultModel->GetItemModel()
                 );
             }
             if (ResultModel->GetInventory() != nullptr)
             {
-                const auto ParentKey = Gs2::Inventory::Domain::Model::FUserDomain::CreateCacheParentKey(
+                const auto ParentKey = Gs2::Inventory::Model::Cache::FInventoryCache::CreateCacheParentKey(
                     Self->NamespaceName,
                     Self->UserId(),
-                    "Inventory"
+                    Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
                 );
                 const auto Key = Gs2::Inventory::Domain::Model::FInventoryDomain::CreateCacheKey(
                     ResultModel->GetInventory()->GetInventoryName()
@@ -1088,18 +805,18 @@ namespace Gs2::Inventory::Domain::Model
             *Result = ResultItemSets;
             return nullptr;
         }
-        const FString CacheKey = Gs2::Inventory::Domain::Model::FItemSetDomain::CreateCacheKey(
+        const FString CacheKey = Gs2::Inventory::Model::Cache::FItemSetCache::CreateCacheKey(
             Self->ItemName,
             Self->ItemSetName
         );
         return Self->Gs2->Cache->ExecuteWithKeyLock(
-            Gs2::Inventory::Model::FItemSetEntry::TypeName,
+            Gs2::Inventory::Model::FItemSet::TypeName,
             Self->ParentKey,
             CacheKey,
             [this, Result, CacheKey]() -> Gs2::Core::Model::FGs2ErrorPtr
             {
-                Gs2::Inventory::Model::FItemSetEntryPtr Value;
-                auto bCacheHit = Self->Gs2->Cache->TryGet<Gs2::Inventory::Model::FItemSetEntry>(
+                Gs2::Inventory::Model::FItemSetPtr Value;
+                auto bCacheHit = Self->Gs2->Cache->TryGet<Gs2::Inventory::Model::FItemSet>(
                     Self->ParentKey,
                     CacheKey,
                     &Value
@@ -1118,7 +835,7 @@ namespace Gs2::Inventory::Domain::Model
                             return Error;
                         }
                         Self->Gs2->Cache->Put(
-                            Gs2::Inventory::Model::FItemSetEntry::TypeName,
+                            Gs2::Inventory::Model::FItemSet::TypeName,
                             Self->ParentKey,
                             CacheKey,
                             nullptr,
@@ -1133,7 +850,7 @@ namespace Gs2::Inventory::Domain::Model
                     }
                     const auto ResultItemSets = Future->GetTask().Result();
                     Future->EnsureCompletion();
-                    const bool bFetchedCacheHit = Self->Gs2->Cache->TryGet<Gs2::Inventory::Model::FItemSetEntry>(
+                    const bool bFetchedCacheHit = Self->Gs2->Cache->TryGet<Gs2::Inventory::Model::FItemSet>(
                         Self->ParentKey,
                         CacheKey,
                         &Value
@@ -1142,7 +859,7 @@ namespace Gs2::Inventory::Domain::Model
                     {
                         if (Value.IsValid())
                         {
-                            *Result = MakeShared<TArray<Gs2::Inventory::Model::FItemSetPtr>>(Value->Value);
+                            *Result = MakeShared<TArray<Gs2::Inventory::Model::FItemSetPtr>>(TArray<Gs2::Inventory::Model::FItemSetPtr>{Value});
                         }
                         else
                         {
@@ -1155,7 +872,7 @@ namespace Gs2::Inventory::Domain::Model
                 }
                 if (Value.IsValid())
                 {
-                    *Result = MakeShared<TArray<Gs2::Inventory::Model::FItemSetPtr>>(Value->Value);
+                    *Result = MakeShared<TArray<Gs2::Inventory::Model::FItemSetPtr>>(TArray<Gs2::Inventory::Model::FItemSetPtr>{Value});
                 }
                 else
                 {
@@ -1174,16 +891,32 @@ namespace Gs2::Inventory::Domain::Model
         TFunction<void(TSharedPtr<Gs2::Inventory::Model::FItemSetEntry>)> Callback
     )
     {
+        if (!ItemSetName.IsSet())
+        {
+            return Gs2::Inventory::Model::Cache::FItemSetCache::SubscribeItems(
+                Gs2->Cache,
+                NamespaceName,
+                UserId(),
+                InventoryName,
+                ItemName,
+                AccessToken.IsValid() ? AccessToken->GetTimeOffset() : TOptional<int32>(),
+                [Callback](const TArray<Gs2::Inventory::Model::FItemSetPtr>& Items)
+                {
+                    Callback(MakeShared<Gs2::Inventory::Model::FItemSetEntry>(Items));
+                }
+            );
+        }
         return Gs2->Cache->Subscribe(
-            Gs2::Inventory::Model::FItemSetEntry::TypeName,
+            Gs2::Inventory::Model::FItemSet::TypeName,
             ParentKey,
-            Gs2::Inventory::Domain::Model::FItemSetDomain::CreateCacheKey(
+            Gs2::Inventory::Model::Cache::FItemSetCache::CreateCacheKey(
                 ItemName,
                 ItemSetName
             ),
             [Callback](TSharedPtr<FGs2Object> obj)
             {
-                Callback(StaticCastSharedPtr<Gs2::Inventory::Model::FItemSetEntry>(obj));
+                const auto Item = StaticCastSharedPtr<Gs2::Inventory::Model::FItemSet>(obj);
+                Callback(Item.IsValid() ? MakeShared<Gs2::Inventory::Model::FItemSetEntry>(Item).ToSharedPtr() : nullptr);
             }
         );
     }
@@ -1192,10 +925,23 @@ namespace Gs2::Inventory::Domain::Model
         Gs2::Core::Domain::CallbackID CallbackID
     )
     {
+        if (!ItemSetName.IsSet())
+        {
+            Gs2::Inventory::Model::Cache::FItemSetCache::UnsubscribeItems(
+                Gs2->Cache,
+                NamespaceName,
+                UserId(),
+                InventoryName,
+                ItemName,
+                AccessToken.IsValid() ? AccessToken->GetTimeOffset() : TOptional<int32>(),
+                CallbackID
+            );
+            return;
+        }
         Gs2->Cache->Unsubscribe(
-            Gs2::Inventory::Model::FItemSetEntry::TypeName,
+            Gs2::Inventory::Model::FItemSet::TypeName,
             ParentKey,
-            Gs2::Inventory::Domain::Model::FItemSetDomain::CreateCacheKey(
+            Gs2::Inventory::Model::Cache::FItemSetCache::CreateCacheKey(
                 ItemName,
                 ItemSetName
             ),

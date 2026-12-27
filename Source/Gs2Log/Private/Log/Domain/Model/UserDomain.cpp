@@ -41,6 +41,7 @@
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"
 #include "Core/Domain/Transaction/InternalTransactionDomainFactory.h"
 #include "Core/Domain/Transaction/ManualTransactionDomain.h"
+#include "Log/Model/Cache/InGameLog.h"
 
 namespace Gs2::Log::Domain::Model
 {
@@ -114,20 +115,13 @@ namespace Gs2::Log::Domain::Model
             
             if (ResultModel->GetItem() != nullptr)
             {
-                const auto ParentKey = Gs2::Log::Domain::Model::FUserDomain::CreateCacheParentKey(
+                Gs2::Log::Model::Cache::FInGameLogCache::Put(
+                    Self->Gs2->Cache,
                     Self->NamespaceName,
                     Self->UserId,
-                    "InGameLog"
-                );
-                const auto Key = Gs2::Log::Domain::Model::FInGameLogDomain::CreateCacheKey(
-                    ResultModel->GetItem()->GetRequestId()
-                );
-                Self->Gs2->Cache->Put(
-                    Gs2::Log::Model::FInGameLog::TypeName,
-                    ParentKey,
-                    Key,
-                    ResultModel->GetItem(),
-                    FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                    ResultModel->GetItem()->GetRequestId(),
+                    TOptional<int32>(),
+                    ResultModel->GetItem()
                 );
             }
         }
@@ -183,10 +177,10 @@ namespace Gs2::Log::Domain::Model
     {
         return Gs2->Cache->ListSubscribe(
             Gs2::Log::Model::FInGameLog::TypeName,
-            Gs2::Log::Domain::Model::FUserDomain::CreateCacheParentKey(
+            Gs2::Log::Model::Cache::FInGameLogCache::CreateCacheParentKey(
                 NamespaceName,
                 UserId,
-                "InGameLog"
+                TOptional<int32>()
             ),
             Callback,
             Callback
@@ -199,10 +193,10 @@ namespace Gs2::Log::Domain::Model
     {
         Gs2->Cache->ListUnsubscribe(
             Gs2::Log::Model::FInGameLog::TypeName,
-            Gs2::Log::Domain::Model::FUserDomain::CreateCacheParentKey(
+            Gs2::Log::Model::Cache::FInGameLogCache::CreateCacheParentKey(
                 NamespaceName,
                 UserId,
-                "InGameLog"
+                TOptional<int32>()
             ),
             CallbackID
         );

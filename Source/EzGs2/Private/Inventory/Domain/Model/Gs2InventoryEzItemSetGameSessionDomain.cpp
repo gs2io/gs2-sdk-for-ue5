@@ -243,9 +243,12 @@ namespace Gs2::UE5::Inventory::Domain::Model
             [=](TSharedPtr<Gs2::Inventory::Model::FItemSetEntry> Items)
             {
                 TArray<Gs2::UE5::Inventory::Model::FEzItemSetPtr> Arr;
-                for (auto ItemSet : Items->Value)
+                if (Items.IsValid())
                 {
-                    Arr.Add(Gs2::UE5::Inventory::Model::FEzItemSet::FromModel(ItemSet));
+                    for (auto ItemSet : Items->Value)
+                    {
+                        Arr.Add(Gs2::UE5::Inventory::Model::FEzItemSet::FromModel(ItemSet));
+                    }
                 }
                 Callback(Arr);
             }

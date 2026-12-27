@@ -64,6 +64,10 @@
 
 #include "Ranking2/Model/Cache/SubscribeUser.h"
 #include "Core/Domain/Gs2.h"
+#include "Ranking2/Model/Cache/ClusterRankingScore.h"
+#include "Ranking2/Model/Cache/ClusterRankingReceivedReward.h"
+#include "Ranking2/Model/Cache/GlobalRankingReceivedReward.h"
+#include "Ranking2/Model/Cache/GlobalRankingScore.h"
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"
 #include "Core/Domain/Transaction/InternalTransactionDomainFactory.h"
 #include "Core/Domain/Transaction/ManualTransactionDomain.h"
@@ -140,21 +144,14 @@ namespace Gs2::Ranking2::Domain::Model
             
             if (ResultModel->GetItem() != nullptr)
             {
-                const auto ParentKey = Gs2::Ranking2::Domain::Model::FUserDomain::CreateCacheParentKey(
+                Gs2::Ranking2::Model::Cache::FGlobalRankingScoreCache::Put(
+                    Self->Gs2->Cache,
                     Self->NamespaceName,
-                    Self->UserId,
-                    "GlobalRankingScore"
-                );
-                const auto Key = Gs2::Ranking2::Domain::Model::FGlobalRankingScoreDomain::CreateCacheKey(
+                    ResultModel->GetItem()->GetRankingName(),
                     ResultModel->GetItem()->GetSeason(),
-                    Self->UserId
-                );
-                Self->Gs2->Cache->Put(
-                    Gs2::Ranking2::Model::FGlobalRankingScore::TypeName,
-                    ParentKey,
-                    Key,
-                    ResultModel->GetItem(),
-                    FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                    Self->UserId,
+                    TOptional<int32>(),
+                    ResultModel->GetItem()
                 );
             }
         }
@@ -221,22 +218,15 @@ namespace Gs2::Ranking2::Domain::Model
             
             if (ResultModel->GetItem() != nullptr)
             {
-                const auto ParentKey = Gs2::Ranking2::Domain::Model::FUserDomain::CreateCacheParentKey(
+                Gs2::Ranking2::Model::Cache::FClusterRankingScoreCache::Put(
+                    Self->Gs2->Cache,
                     Self->NamespaceName,
-                    Self->UserId,
-                    "ClusterRankingScore"
-                );
-                const auto Key = Gs2::Ranking2::Domain::Model::FClusterRankingScoreDomain::CreateCacheKey(
                     ResultModel->GetItem()->GetRankingName(),
+                    ResultModel->GetItem()->GetClusterName(),
                     ResultModel->GetItem()->GetSeason(),
-                    Self->UserId
-                );
-                Self->Gs2->Cache->Put(
-                    Gs2::Ranking2::Model::FClusterRankingScore::TypeName,
-                    ParentKey,
-                    Key,
-                    ResultModel->GetItem(),
-                    FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                    Self->UserId,
+                    TOptional<int32>(),
+                    ResultModel->GetItem()
                 );
             }
         }
@@ -283,15 +273,17 @@ namespace Gs2::Ranking2::Domain::Model
     }
 
     Gs2::Core::Domain::CallbackID FUserDomain::SubscribeGlobalRankingScores(
-    TFunction<void()> Callback
+    TFunction<void()> Callback,
+        const TOptional<FString> RankingName
     )
     {
         return Gs2->Cache->ListSubscribe(
             Gs2::Ranking2::Model::FGlobalRankingScore::TypeName,
-            Gs2::Ranking2::Domain::Model::FUserDomain::CreateCacheParentKey(
+            Gs2::Ranking2::Model::Cache::FGlobalRankingScoreCache::CreateCacheParentKey(
                 NamespaceName,
                 UserId,
-                "GlobalRankingScore"
+                RankingName,
+                TOptional<int32>()
             ),
             Callback,
             Callback
@@ -299,15 +291,17 @@ namespace Gs2::Ranking2::Domain::Model
     }
 
     void FUserDomain::UnsubscribeGlobalRankingScores(
-        Gs2::Core::Domain::CallbackID CallbackID
+        Gs2::Core::Domain::CallbackID CallbackID,
+        const TOptional<FString> RankingName
     )
     {
         Gs2->Cache->ListUnsubscribe(
             Gs2::Ranking2::Model::FGlobalRankingScore::TypeName,
-            Gs2::Ranking2::Domain::Model::FUserDomain::CreateCacheParentKey(
+            Gs2::Ranking2::Model::Cache::FGlobalRankingScoreCache::CreateCacheParentKey(
                 NamespaceName,
                 UserId,
-                "GlobalRankingScore"
+                RankingName,
+                TOptional<int32>()
             ),
             CallbackID
         );
@@ -513,15 +507,17 @@ namespace Gs2::Ranking2::Domain::Model
     }
 
     Gs2::Core::Domain::CallbackID FUserDomain::SubscribeGlobalRankingReceivedRewards(
-    TFunction<void()> Callback
+    TFunction<void()> Callback,
+        const TOptional<FString> RankingName
     )
     {
         return Gs2->Cache->ListSubscribe(
             Gs2::Ranking2::Model::FGlobalRankingReceivedReward::TypeName,
-            Gs2::Ranking2::Domain::Model::FUserDomain::CreateCacheParentKey(
+            Gs2::Ranking2::Model::Cache::FGlobalRankingReceivedRewardCache::CreateCacheParentKey(
                 NamespaceName,
                 UserId,
-                "GlobalRankingReceivedReward"
+                RankingName,
+                TOptional<int32>()
             ),
             Callback,
             Callback
@@ -529,15 +525,17 @@ namespace Gs2::Ranking2::Domain::Model
     }
 
     void FUserDomain::UnsubscribeGlobalRankingReceivedRewards(
-        Gs2::Core::Domain::CallbackID CallbackID
+        Gs2::Core::Domain::CallbackID CallbackID,
+        const TOptional<FString> RankingName
     )
     {
         Gs2->Cache->ListUnsubscribe(
             Gs2::Ranking2::Model::FGlobalRankingReceivedReward::TypeName,
-            Gs2::Ranking2::Domain::Model::FUserDomain::CreateCacheParentKey(
+            Gs2::Ranking2::Model::Cache::FGlobalRankingReceivedRewardCache::CreateCacheParentKey(
                 NamespaceName,
                 UserId,
-                "GlobalRankingReceivedReward"
+                RankingName,
+                TOptional<int32>()
             ),
             CallbackID
         );
@@ -578,15 +576,17 @@ namespace Gs2::Ranking2::Domain::Model
     }
 
     Gs2::Core::Domain::CallbackID FUserDomain::SubscribeClusterRankingReceivedRewards(
-    TFunction<void()> Callback
+    TFunction<void()> Callback,
+        const TOptional<FString> RankingName
     )
     {
         return Gs2->Cache->ListSubscribe(
             Gs2::Ranking2::Model::FClusterRankingReceivedReward::TypeName,
-            Gs2::Ranking2::Domain::Model::FUserDomain::CreateCacheParentKey(
+            Gs2::Ranking2::Model::Cache::FClusterRankingReceivedRewardCache::CreateCacheParentKey(
                 NamespaceName,
                 UserId,
-                "ClusterRankingReceivedReward"
+                RankingName,
+                TOptional<int32>()
             ),
             Callback,
             Callback
@@ -594,15 +594,17 @@ namespace Gs2::Ranking2::Domain::Model
     }
 
     void FUserDomain::UnsubscribeClusterRankingReceivedRewards(
-        Gs2::Core::Domain::CallbackID CallbackID
+        Gs2::Core::Domain::CallbackID CallbackID,
+        const TOptional<FString> RankingName
     )
     {
         Gs2->Cache->ListUnsubscribe(
             Gs2::Ranking2::Model::FClusterRankingReceivedReward::TypeName,
-            Gs2::Ranking2::Domain::Model::FUserDomain::CreateCacheParentKey(
+            Gs2::Ranking2::Model::Cache::FClusterRankingReceivedRewardCache::CreateCacheParentKey(
                 NamespaceName,
                 UserId,
-                "ClusterRankingReceivedReward"
+                RankingName,
+                TOptional<int32>()
             ),
             CallbackID
         );
@@ -645,15 +647,17 @@ namespace Gs2::Ranking2::Domain::Model
     }
 
     Gs2::Core::Domain::CallbackID FUserDomain::SubscribeClusterRankingScores(
-    TFunction<void()> Callback
+    TFunction<void()> Callback,
+        const TOptional<FString> RankingName
     )
     {
         return Gs2->Cache->ListSubscribe(
             Gs2::Ranking2::Model::FClusterRankingScore::TypeName,
-            Gs2::Ranking2::Domain::Model::FUserDomain::CreateCacheParentKey(
+            Gs2::Ranking2::Model::Cache::FClusterRankingScoreCache::CreateCacheParentKey(
                 NamespaceName,
                 UserId,
-                "ClusterRankingScore"
+                RankingName,
+                TOptional<int32>()
             ),
             Callback,
             Callback
@@ -661,15 +665,17 @@ namespace Gs2::Ranking2::Domain::Model
     }
 
     void FUserDomain::UnsubscribeClusterRankingScores(
-        Gs2::Core::Domain::CallbackID CallbackID
+        Gs2::Core::Domain::CallbackID CallbackID,
+        const TOptional<FString> RankingName
     )
     {
         Gs2->Cache->ListUnsubscribe(
             Gs2::Ranking2::Model::FClusterRankingScore::TypeName,
-            Gs2::Ranking2::Domain::Model::FUserDomain::CreateCacheParentKey(
+            Gs2::Ranking2::Model::Cache::FClusterRankingScoreCache::CreateCacheParentKey(
                 NamespaceName,
                 UserId,
-                "ClusterRankingScore"
+                RankingName,
+                TOptional<int32>()
             ),
             CallbackID
         );

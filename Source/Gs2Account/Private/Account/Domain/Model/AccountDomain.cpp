@@ -46,6 +46,8 @@
 #include "Account/Error/BannedInfinityError.h"
 #include "Account/Model/Cache/Account.h"
 #include "Account/Model/Cache/TakeOver.h"
+#include "Account/Model/Cache/DataOwner.h"
+#include "Account/Model/Cache/PlatformId.h"
 
 namespace Gs2::Account::Domain::Model
 {
@@ -62,9 +64,9 @@ namespace Gs2::Account::Domain::Model
         Client(MakeShared<Gs2::Account::FGs2AccountRestClient>(Gs2->RestSession)),
         NamespaceName(NamespaceName),
         UserId(UserId),
-        ParentKey(Gs2::Account::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+        ParentKey(Gs2::Account::Model::Cache::FAccountCache::CreateCacheParentKey(
             NamespaceName,
-            "Account"
+            TOptional<int32>()
         ))
     {
     }
@@ -116,15 +118,12 @@ namespace Gs2::Account::Domain::Model
         Future->EnsureCompletion();
         if (ResultModel->GetItem() != nullptr)
         {
-            const auto Key = Gs2::Account::Domain::Model::FAccountDomain::CreateCacheKey(
-                ResultModel->GetItem()->GetUserId()
-            );
-            Self->Gs2->Cache->Put(
-                Gs2::Account::Model::FAccount::TypeName,
-                Self->ParentKey,
-                Key,
-                ResultModel->GetItem(),
-                FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+            Gs2::Account::Model::Cache::FAccountCache::Put(
+                Self->Gs2->Cache,
+                Self->NamespaceName,
+                ResultModel->GetItem()->GetUserId(),
+                TOptional<int32>(),
+                ResultModel->GetItem()
             );
         }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
@@ -180,15 +179,12 @@ namespace Gs2::Account::Domain::Model
         Future->EnsureCompletion();
         if (ResultModel->GetItem() != nullptr)
         {
-            const auto Key = Gs2::Account::Domain::Model::FAccountDomain::CreateCacheKey(
-                ResultModel->GetItem()->GetUserId()
-            );
-            Self->Gs2->Cache->Put(
-                Gs2::Account::Model::FAccount::TypeName,
-                Self->ParentKey,
-                Key,
-                ResultModel->GetItem(),
-                FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+            Gs2::Account::Model::Cache::FAccountCache::Put(
+                Self->Gs2->Cache,
+                Self->NamespaceName,
+                ResultModel->GetItem()->GetUserId(),
+                TOptional<int32>(),
+                ResultModel->GetItem()
             );
         }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
@@ -244,15 +240,12 @@ namespace Gs2::Account::Domain::Model
         Future->EnsureCompletion();
         if (ResultModel->GetItem() != nullptr)
         {
-            const auto Key = Gs2::Account::Domain::Model::FAccountDomain::CreateCacheKey(
-                ResultModel->GetItem()->GetUserId()
-            );
-            Self->Gs2->Cache->Put(
-                Gs2::Account::Model::FAccount::TypeName,
-                Self->ParentKey,
-                Key,
-                ResultModel->GetItem(),
-                FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+            Gs2::Account::Model::Cache::FAccountCache::Put(
+                Self->Gs2->Cache,
+                Self->NamespaceName,
+                ResultModel->GetItem()->GetUserId(),
+                TOptional<int32>(),
+                ResultModel->GetItem()
             );
         }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
@@ -308,15 +301,12 @@ namespace Gs2::Account::Domain::Model
         Future->EnsureCompletion();
         if (ResultModel->GetItem() != nullptr)
         {
-            const auto Key = Gs2::Account::Domain::Model::FAccountDomain::CreateCacheKey(
-                ResultModel->GetItem()->GetUserId()
-            );
-            Self->Gs2->Cache->Put(
-                Gs2::Account::Model::FAccount::TypeName,
-                Self->ParentKey,
-                Key,
-                ResultModel->GetItem(),
-                FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+            Gs2::Account::Model::Cache::FAccountCache::Put(
+                Self->Gs2->Cache,
+                Self->NamespaceName,
+                ResultModel->GetItem()->GetUserId(),
+                TOptional<int32>(),
+                ResultModel->GetItem()
             );
         }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
@@ -504,15 +494,12 @@ namespace Gs2::Account::Domain::Model
         Future->EnsureCompletion();
         if (ResultModel->GetItem() != nullptr)
         {
-            const auto Key = Gs2::Account::Domain::Model::FAccountDomain::CreateCacheKey(
-                ResultModel->GetItem()->GetUserId()
-            );
-            Self->Gs2->Cache->Put(
-                Gs2::Account::Model::FAccount::TypeName,
-                Self->ParentKey,
-                Key,
-                ResultModel->GetItem(),
-                FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+            Gs2::Account::Model::Cache::FAccountCache::Put(
+                Self->Gs2->Cache,
+                Self->NamespaceName,
+                ResultModel->GetItem()->GetUserId(),
+                TOptional<int32>(),
+                ResultModel->GetItem()
             );
         }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
@@ -972,15 +959,13 @@ namespace Gs2::Account::Domain::Model
         Future->EnsureCompletion();
         if (ResultModel->GetItem() != nullptr)
         {
-            const auto Key = Gs2::Account::Domain::Model::FTakeOverDomain::CreateCacheKey(
-                ResultModel->GetItem()->GetType()
-            );
-            Self->Gs2->Cache->Put(
-                Gs2::Account::Model::FTakeOver::TypeName,
-                Self->ParentKey,
-                Key,
-                ResultModel->GetItem(),
-                FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+            Gs2::Account::Model::Cache::FTakeOverCache::Put(
+                Self->Gs2->Cache,
+                Self->NamespaceName,
+                Self->UserId,
+                ResultModel->GetItem()->GetType(),
+                TOptional<int32>(),
+                ResultModel->GetItem()
             );
         }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
@@ -1128,18 +1113,21 @@ namespace Gs2::Account::Domain::Model
         {
             if (ResultModel->GetItem() != nullptr)
             {
-                const auto Key = Gs2::Account::Domain::Model::FTakeOverDomain::CreateCacheKey(
-                    ResultModel->GetItem()->GetType()
-                );
-                Self->Gs2->Cache->Delete(
-                    Gs2::Account::Model::FTakeOver::TypeName,
-                    Self->ParentKey,
-                    Key
+                Gs2::Account::Model::Cache::FTakeOverCache::Delete(
+                    Self->Gs2->Cache,
+                    Self->NamespaceName,
+                    Self->UserId,
+                    ResultModel->GetItem()->GetType(),
+                    TOptional<int32>()
                 );
             }
             Self->Gs2->Cache->ClearListCache(
                 Gs2::Account::Model::FTakeOver::TypeName,
-                Self->ParentKey
+                Gs2::Account::Model::Cache::FTakeOverCache::CreateCacheParentKey(
+                    Self->NamespaceName,
+                    Self->UserId,
+                    TOptional<int32>()
+                )
             );
         }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
@@ -1206,18 +1194,21 @@ namespace Gs2::Account::Domain::Model
         {
             if (ResultModel->GetItem() != nullptr)
             {
-                const auto Key = Gs2::Account::Domain::Model::FTakeOverDomain::CreateCacheKey(
-                    ResultModel->GetItem()->GetType()
-                );
-                Self->Gs2->Cache->Delete(
-                    Gs2::Account::Model::FTakeOver::TypeName,
-                    Self->ParentKey,
-                    Key
+                Gs2::Account::Model::Cache::FTakeOverCache::Delete(
+                    Self->Gs2->Cache,
+                    Self->NamespaceName,
+                    Self->UserId,
+                    ResultModel->GetItem()->GetType(),
+                    TOptional<int32>()
                 );
             }
             Self->Gs2->Cache->ClearListCache(
                 Gs2::Account::Model::FTakeOver::TypeName,
-                Self->ParentKey
+                Gs2::Account::Model::Cache::FTakeOverCache::CreateCacheParentKey(
+                    Self->NamespaceName,
+                    Self->UserId,
+                    TOptional<int32>()
+                )
             );
         }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
@@ -1339,12 +1330,11 @@ namespace Gs2::Account::Domain::Model
         {
             if (ResultModel->GetItem() != nullptr)
             {
-                const auto Key = Gs2::Account::Domain::Model::FDataOwnerDomain::CreateCacheKey(
-                );
-                Self->Gs2->Cache->Delete(
-                    Gs2::Account::Model::FDataOwner::TypeName,
-                    Self->ParentKey,
-                    Key
+                Gs2::Account::Model::Cache::FDataOwnerCache::Delete(
+                    Self->Gs2->Cache,
+                    Self->NamespaceName,
+                    Self->UserId,
+                    TOptional<int32>()
                 );
             }
         }
@@ -1411,18 +1401,21 @@ namespace Gs2::Account::Domain::Model
         {
             if (ResultModel->GetItem() != nullptr)
             {
-                const auto Key = Gs2::Account::Domain::Model::FPlatformIdDomain::CreateCacheKey(
-                    ResultModel->GetItem()->GetType()
-                );
-                Self->Gs2->Cache->Delete(
-                    Gs2::Account::Model::FPlatformId::TypeName,
-                    Self->ParentKey,
-                    Key
+                Gs2::Account::Model::Cache::FPlatformIdCache::Delete(
+                    Self->Gs2->Cache,
+                    Self->NamespaceName,
+                    Self->UserId,
+                    ResultModel->GetItem()->GetType(),
+                    TOptional<int32>()
                 );
             }
             Self->Gs2->Cache->ClearListCache(
                 Gs2::Account::Model::FPlatformId::TypeName,
-                Self->ParentKey
+                Gs2::Account::Model::Cache::FPlatformIdCache::CreateCacheParentKey(
+                    Self->NamespaceName,
+                    Self->UserId,
+                    TOptional<int32>()
+                )
             );
         }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
@@ -1469,10 +1462,10 @@ namespace Gs2::Account::Domain::Model
     {
         return Gs2->Cache->ListSubscribe(
             Gs2::Account::Model::FTakeOver::TypeName,
-            Gs2::Account::Domain::Model::FAccountDomain::CreateCacheParentKey(
+            Gs2::Account::Model::Cache::FTakeOverCache::CreateCacheParentKey(
                 NamespaceName,
                 UserId,
-                "TakeOver"
+                TOptional<int32>()
             ),
             Callback,
             Callback
@@ -1485,10 +1478,10 @@ namespace Gs2::Account::Domain::Model
     {
         Gs2->Cache->ListUnsubscribe(
             Gs2::Account::Model::FTakeOver::TypeName,
-            Gs2::Account::Domain::Model::FAccountDomain::CreateCacheParentKey(
+            Gs2::Account::Model::Cache::FTakeOverCache::CreateCacheParentKey(
                 NamespaceName,
                 UserId,
-                "TakeOver"
+                TOptional<int32>()
             ),
             CallbackID
         );
@@ -1537,10 +1530,10 @@ namespace Gs2::Account::Domain::Model
     {
         return Gs2->Cache->ListSubscribe(
             Gs2::Account::Model::FPlatformId::TypeName,
-            Gs2::Account::Domain::Model::FAccountDomain::CreateCacheParentKey(
+            Gs2::Account::Model::Cache::FPlatformIdCache::CreateCacheParentKey(
                 NamespaceName,
                 UserId,
-                "PlatformId"
+                TOptional<int32>()
             ),
             Callback,
             Callback
@@ -1553,10 +1546,10 @@ namespace Gs2::Account::Domain::Model
     {
         Gs2->Cache->ListUnsubscribe(
             Gs2::Account::Model::FPlatformId::TypeName,
-            Gs2::Account::Domain::Model::FAccountDomain::CreateCacheParentKey(
+            Gs2::Account::Model::Cache::FPlatformIdCache::CreateCacheParentKey(
                 NamespaceName,
                 UserId,
-                "PlatformId"
+                TOptional<int32>()
             ),
             CallbackID
         );
@@ -1671,12 +1664,12 @@ namespace Gs2::Account::Domain::Model
                     );
                     if (!Existing || ExistingObject != Value)
                     {
-                        Self->Gs2->Cache->Put(
-                            Gs2::Account::Model::FAccount::TypeName,
-                            Self->ParentKey,
-                            CacheKey,
-                            Value,
-                            FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                        Gs2::Account::Model::Cache::FAccountCache::Put(
+                            Self->Gs2->Cache,
+                            Self->NamespaceName,
+                            Self->UserId,
+                            TOptional<int32>(),
+                            Value
                         );
                     }
                 }

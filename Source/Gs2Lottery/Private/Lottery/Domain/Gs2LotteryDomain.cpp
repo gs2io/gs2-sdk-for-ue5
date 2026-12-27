@@ -547,20 +547,13 @@ namespace Gs2::Lottery::Domain
 
             if (ResultModel->GetBoxItems() != nullptr)
             {
-                const auto ParentKey = Gs2::Lottery::Domain::Model::FUserDomain::CreateCacheParentKey(
+                Gs2::Lottery::Model::Cache::FBoxItemsCache::Put(
+                    Gs2->Cache,
                     RequestModel->GetNamespaceName(),
                     RequestModel->GetUserId(),
-                    "BoxItems"
-                );
-                const auto Key = Gs2::Lottery::Domain::Model::FBoxItemsDomain::CreateCacheKey(
-                    ResultModel->GetBoxItems()->GetPrizeTableName()
-                );
-                Gs2->Cache->Put(
-                    Gs2::Lottery::Model::FBoxItems::TypeName,
-                    ParentKey,
-                    Key,
-                    ResultModel->GetBoxItems(),
-                    FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                    ResultModel->GetBoxItems()->GetPrizeTableName(),
+                    TimeOffset,
+                    ResultModel->GetBoxItems()
                 );
             }
             DrawnResultEvent.Broadcast(
@@ -587,35 +580,27 @@ namespace Gs2::Lottery::Domain
 
             if (ResultModel->GetItem() != nullptr)
             {
-                const auto ParentKey = Gs2::Lottery::Domain::Model::FUserDomain::CreateCacheParentKey(
+                Gs2::Lottery::Model::Cache::FBoxItemsCache::Put(
+                    Gs2->Cache,
                     RequestModel->GetNamespaceName(),
                     RequestModel->GetUserId(),
-                    "BoxItems"
-                );
-                const auto Key = Gs2::Lottery::Domain::Model::FBoxItemsDomain::CreateCacheKey(
-                    ResultModel->GetItem()->GetPrizeTableName()
-                );
-                Gs2->Cache->Put(
-                    Gs2::Lottery::Model::FBoxItems::TypeName,
-                    ParentKey,
-                    Key,
-                    ResultModel->GetItem(),
-                    FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                    ResultModel->GetItem()->GetPrizeTableName(),
+                    TimeOffset,
+                    ResultModel->GetItem()
                 );
             }
             {
-                const auto ParentKey = Gs2::Lottery::Domain::Model::FUserDomain::CreateCacheParentKey(
+                const auto ParentKey = Gs2::Lottery::Model::Cache::FBoxItemsCache::CreateCacheParentKey(
                     RequestModel->GetNamespaceName(),
                     RequestModel->GetUserId(),
-                    "BoxItems"
+                    TimeOffset
                 );
-                const auto Key = Gs2::Lottery::Domain::Model::FBoxItemsDomain::CreateCacheKey(
-                    RequestModel->GetPrizeTableName()
-                );
-                Gs2->Cache->Delete(
-                    Gs2::Lottery::Model::FBoxItems::TypeName,
-                    ParentKey,
-                    Key
+                Gs2::Lottery::Model::Cache::FBoxItemsCache::Delete(
+                    Gs2->Cache,
+                    RequestModel->GetNamespaceName(),
+                    RequestModel->GetUserId(),
+                    RequestModel->GetPrizeTableName(),
+                    TimeOffset
                 );
                 Gs2->Cache->ClearListCache(
                     Gs2::Lottery::Model::FBoxItems::TypeName,
@@ -728,20 +713,13 @@ namespace Gs2::Lottery::Domain
 
             if (ResultModel->GetBoxItems() != nullptr)
             {
-                const auto ParentKey = Gs2::Lottery::Domain::Model::FUserDomain::CreateCacheParentKey(
+                Gs2::Lottery::Model::Cache::FBoxItemsCache::Put(
+                    Gs2->Cache,
                     RequestModel->GetNamespaceName(),
                     RequestModel->GetUserId(),
-                    "BoxItems"
-                );
-                const auto Key = Gs2::Lottery::Domain::Model::FBoxItemsDomain::CreateCacheKey(
-                    ResultModel->GetBoxItems()->GetPrizeTableName()
-                );
-                Gs2->Cache->Put(
-                    Gs2::Lottery::Model::FBoxItems::TypeName,
-                    ParentKey,
-                    Key,
-                    ResultModel->GetBoxItems(),
-                    FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                    ResultModel->GetBoxItems()->GetPrizeTableName(),
+                    TimeOffset,
+                    ResultModel->GetBoxItems()
                 );
             }
             DrawnResultEvent.Broadcast(
@@ -776,35 +754,27 @@ namespace Gs2::Lottery::Domain
 
             if (ResultModel->GetItem() != nullptr)
             {
-                const auto ParentKey = Gs2::Lottery::Domain::Model::FUserDomain::CreateCacheParentKey(
+                Gs2::Lottery::Model::Cache::FBoxItemsCache::Put(
+                    Gs2->Cache,
                     RequestModel->GetNamespaceName(),
                     RequestModel->GetUserId(),
-                    "BoxItems"
-                );
-                const auto Key = Gs2::Lottery::Domain::Model::FBoxItemsDomain::CreateCacheKey(
-                    ResultModel->GetItem()->GetPrizeTableName()
-                );
-                Gs2->Cache->Put(
-                    Gs2::Lottery::Model::FBoxItems::TypeName,
-                    ParentKey,
-                    Key,
-                    ResultModel->GetItem(),
-                    FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                    ResultModel->GetItem()->GetPrizeTableName(),
+                    TimeOffset,
+                    ResultModel->GetItem()
                 );
             }
             {
-                const auto ParentKey = Gs2::Lottery::Domain::Model::FUserDomain::CreateCacheParentKey(
+                const auto ParentKey = Gs2::Lottery::Model::Cache::FBoxItemsCache::CreateCacheParentKey(
                     RequestModel->GetNamespaceName(),
                     RequestModel->GetUserId(),
-                    "BoxItems"
+                    TimeOffset
                 );
-                const auto Key = Gs2::Lottery::Domain::Model::FBoxItemsDomain::CreateCacheKey(
-                    RequestModel->GetPrizeTableName()
-                );
-                Gs2->Cache->Delete(
-                    Gs2::Lottery::Model::FBoxItems::TypeName,
-                    ParentKey,
-                    Key
+                Gs2::Lottery::Model::Cache::FBoxItemsCache::Delete(
+                    Gs2->Cache,
+                    RequestModel->GetNamespaceName(),
+                    RequestModel->GetUserId(),
+                    RequestModel->GetPrizeTableName(),
+                    TimeOffset
                 );
                 Gs2->Cache->ClearListCache(
                     Gs2::Lottery::Model::FBoxItems::TypeName,

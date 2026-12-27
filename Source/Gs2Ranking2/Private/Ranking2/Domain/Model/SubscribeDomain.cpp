@@ -66,6 +66,7 @@
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"
 #include "Core/Domain/Transaction/InternalTransactionDomainFactory.h"
 #include "Core/Domain/Transaction/ManualTransactionDomain.h"
+#include "Ranking2/Model/Cache/Subscribe.h"
 #include "Ranking2/Model/Cache/SubscribeUser.h"
 
 namespace Gs2::Ranking2::Domain::Model
@@ -85,10 +86,10 @@ namespace Gs2::Ranking2::Domain::Model
         NamespaceName(NamespaceName),
         UserId(UserId),
         RankingName(RankingName),
-        ParentKey(Gs2::Ranking2::Domain::Model::FUserDomain::CreateCacheParentKey(
+        ParentKey(Gs2::Ranking2::Model::Cache::FSubscribeCache::CreateCacheParentKey(
             NamespaceName,
             UserId,
-            "Subscribe"
+            TOptional<int32>()
         ))
     {
     }

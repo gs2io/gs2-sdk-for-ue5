@@ -35,6 +35,7 @@
 #include "Idle/Domain/Model/CurrentCategoryMaster.h"
 
 #include "Core/Domain/Gs2.h"
+#include "Idle/Model/Cache/CategoryModelMaster.h"
 
 namespace Gs2::Idle::Domain::Model
 {
@@ -51,9 +52,9 @@ namespace Gs2::Idle::Domain::Model
         Client(MakeShared<Gs2::Idle::FGs2IdleRestClient>(Gs2->RestSession)),
         NamespaceName(NamespaceName),
         CategoryName(CategoryName),
-        ParentKey(Gs2::Idle::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+        ParentKey(Gs2::Idle::Model::Cache::FCategoryModelMasterCache::CreateCacheParentKey(
             NamespaceName,
-            "CategoryModelMaster"
+            TOptional<int32>()
         ))
     {
     }
@@ -108,19 +109,12 @@ namespace Gs2::Idle::Domain::Model
             
             if (ResultModel->GetItem() != nullptr)
             {
-                const auto ParentKey = Gs2::Idle::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+                Gs2::Idle::Model::Cache::FCategoryModelMasterCache::Put(
+                    Self->Gs2->Cache,
                     Self->NamespaceName,
-                    "CategoryModelMaster"
-                );
-                const auto Key = Gs2::Idle::Domain::Model::FCategoryModelMasterDomain::CreateCacheKey(
-                    ResultModel->GetItem()->GetName()
-                );
-                Self->Gs2->Cache->Put(
-                    Gs2::Idle::Model::FCategoryModelMaster::TypeName,
-                    ParentKey,
-                    Key,
-                    ResultModel->GetItem(),
-                    FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                    ResultModel->GetItem()->GetName(),
+                    TOptional<int32>(),
+                    ResultModel->GetItem()
                 );
             }
         }
@@ -178,19 +172,12 @@ namespace Gs2::Idle::Domain::Model
             
             if (ResultModel->GetItem() != nullptr)
             {
-                const auto ParentKey = Gs2::Idle::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+                Gs2::Idle::Model::Cache::FCategoryModelMasterCache::Put(
+                    Self->Gs2->Cache,
                     Self->NamespaceName,
-                    "CategoryModelMaster"
-                );
-                const auto Key = Gs2::Idle::Domain::Model::FCategoryModelMasterDomain::CreateCacheKey(
-                    ResultModel->GetItem()->GetName()
-                );
-                Self->Gs2->Cache->Put(
-                    Gs2::Idle::Model::FCategoryModelMaster::TypeName,
-                    ParentKey,
-                    Key,
-                    ResultModel->GetItem(),
-                    FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                    ResultModel->GetItem()->GetName(),
+                    TOptional<int32>(),
+                    ResultModel->GetItem()
                 );
             }
         }
@@ -250,14 +237,12 @@ namespace Gs2::Idle::Domain::Model
             
             if (ResultModel->GetItem() != nullptr)
             {
-                const auto ParentKey = Gs2::Idle::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+                Gs2::Idle::Model::Cache::FCategoryModelMasterCache::Delete(
+                    Self->Gs2->Cache,
                     Self->NamespaceName,
-                    "CategoryModelMaster"
+                    ResultModel->GetItem()->GetName(),
+                    TOptional<int32>()
                 );
-                const auto Key = Gs2::Idle::Domain::Model::FCategoryModelMasterDomain::CreateCacheKey(
-                    ResultModel->GetItem()->GetName()
-                );
-                Self->Gs2->Cache->Delete(Gs2::Idle::Model::FCategoryModelMaster::TypeName, ParentKey, Key);
             }
         }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
@@ -375,12 +360,12 @@ namespace Gs2::Idle::Domain::Model
                     );
                     if (!Existing || ExistingObject != Value)
                     {
-                        Self->Gs2->Cache->Put(
-                            Gs2::Idle::Model::FCategoryModelMaster::TypeName,
-                            Self->ParentKey,
-                            CacheKey,
-                            Value,
-                            FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                        Gs2::Idle::Model::Cache::FCategoryModelMasterCache::Put(
+                            Self->Gs2->Cache,
+                            Self->NamespaceName,
+                            Self->CategoryName,
+                            TOptional<int32>(),
+                            Value
                         );
                     }
                 }

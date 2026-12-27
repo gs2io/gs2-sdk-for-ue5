@@ -60,7 +60,12 @@ namespace Gs2::News::Task::WebSocket
 
         while (!Session->IsConnected() || !Session->IsComplete(RequestPayload->TaskId()))
         {
-            FTSBackgroundableTicker::GetCoreTicker().Tick(0.01f);
+            // The engine ticker belongs to the game thread, which drives it while
+            // another thread waits here.
+            if (IsInGameThread())
+            {
+                FTSBackgroundableTicker::GetCoreTicker().Tick(0.01f);
+            }
             FPlatformProcess::Sleep(0.01f);
         }
 

@@ -32,6 +32,7 @@
 #include "Ranking2/Domain/Model/SubscribeRankingSeason.h"
 
 #include "Core/Domain/Gs2.h"
+#include "Ranking2/Model/Cache/SubscribeRankingData.h"
 
 namespace Gs2::Ranking2::Domain::Iterator
 {
@@ -105,11 +106,11 @@ namespace Gs2::Ranking2::Domain::Iterator
         // 0 件のページ（手元で絞った・サーバーが返した）は読み飛ばす
         while (!RangeIteratorOpt || (!*RangeIteratorOpt && !bLast))
         {
-            const auto ListParentKey = Gs2::Ranking2::Domain::Model::FSubscribeRankingSeasonDomain::CreateCacheParentKey(
+            const auto ListParentKey = Gs2::Ranking2::Model::Cache::FSubscribeRankingDataCache::CreateCacheParentKey(
                 Self->NamespaceName,
                 Self->RankingName,
                 Self->Season,
-                "SubscribeRankingData"
+                TOptional<int32>()
             );
             if (!RangeIteratorOpt)
             {

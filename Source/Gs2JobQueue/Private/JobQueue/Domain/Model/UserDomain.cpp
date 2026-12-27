@@ -198,21 +198,25 @@ namespace Gs2::JobQueue::Domain::Model
         }
         const auto ResultModel = Future->GetTask().Result();
         Future->EnsureCompletion();
-
-              if (!ResultModel.IsValid() || !((ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>())).IsSet())
-                  {
-                    const auto Details = MakeShared<TArray<TSharedPtr<Gs2::Core::Model::FGs2ErrorDetail>>>();
-                      Details->Add(MakeShared<Gs2::Core::Model::FGs2ErrorDetail>(TEXT("userId"), TEXT("userId is invalid."), TEXT("invalid_response")));
-                      return MakeShared<Gs2::Core::Model::FUnknownError>(Details);
-                    }
-              Gs2::JobQueue::Model::Cache::FJobCache::Delete(
-            Self->Gs2->Cache,
-
-            Request->GetNamespaceName(),
-            (ResultModel.IsValid() && ResultModel->GetItem().IsValid() ? ResultModel->GetItem()->GetUserId() : TOptional<FString>()),
-            TOptional<FString>(),
-            TOptional<int32>()
-        );
+        const auto Item = ResultModel.IsValid() ? ResultModel->GetItem() : nullptr;
+        if (Item.IsValid())
+        {
+            if (ResultModel->GetResult().IsValid() && ResultModel->GetResult()->GetResult().IsSet())
+            {
+                Self->Gs2->JobQueueDomain->JobQueueExecutedEventHandler(
+                    Item,
+                    ResultModel->GetResult(),
+                    TOptional<int32>()
+                );
+            }
+            Gs2::JobQueue::Model::Cache::FJobCache::Delete(
+                Self->Gs2->Cache,
+                Request->GetNamespaceName(),
+                Request->GetUserId(),
+                Item->GetName(),
+                TOptional<int32>()
+            );
+        }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
             ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
             TOptional<int32>()
@@ -224,9 +228,11 @@ namespace Gs2::JobQueue::Domain::Model
             Self->Gs2,
             Self->Service,
             Request->GetNamespaceName(),
-            ResultModel->GetItem()->GetUserId(),
-            ResultModel->GetItem()->GetName()
+            Request->GetUserId(),
+            Item.IsValid() ? Item->GetName() : TOptional<FString>()
         );
+        Domain->Item = Item;
+        Domain->Result = Item.IsValid() ? ResultModel->GetResult() : nullptr;
         if (ResultModel != nullptr)
         {
             if (ResultModel->GetIsLastJob().IsSet())

@@ -16,6 +16,7 @@
 
 #include "../Public/Core/Domain/Transaction/ManualJobQueueAccessTokenDomain.h"
 
+#include "JobScriptTransactionResults.h"
 #include "Core/Domain/Gs2.h"
 #include "JobQueue/Domain/Gs2JobQueue.h"
 #include "JobQueue/Request/RunRequest.h"
@@ -25,7 +26,8 @@ namespace Gs2::Core::Domain
 {
 	FTransactionAccessTokenDomainPtr FManualJobQueueAccessTokenDomain::HandleResult(
 		const Gs2::JobQueue::Model::FJobPtr& Job,
-		const Gs2::JobQueue::Model::FJobResultBodyPtr& Result
+		const Gs2::JobQueue::Model::FJobResultBodyPtr& Result,
+		Gs2::Core::Model::FGs2ErrorPtr& Error
 	)
 	{
 		if (!Result || !Result->GetResult().IsSet())
@@ -35,6 +37,16 @@ namespace Gs2::Core::Domain
 		TSharedPtr<FJsonObject> ResultModelJson;
 		if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(*Result->GetResult());
 			!FJsonSerializer::Deserialize(JsonReader, ResultModelJson))
+		{
+			return nullptr;
+		}
+		Error = ApplyJobScriptTransactionResults(
+			Gs2,
+			ResultModelJson,
+			AccessToken.IsValid() ? AccessToken->GetTimeOffset() : TOptional<int32>(),
+			false
+		);
+		if (Error.IsValid())
 		{
 			return nullptr;
 		}
@@ -160,7 +172,12 @@ namespace Gs2::Core::Domain
 			);
 		}
 		if (Job->GetName() != JobName) {
-			const auto Transaction = HandleResult(Job, JobResult);
+			Gs2::Core::Model::FGs2ErrorPtr HandleError;
+			const auto Transaction = HandleResult(Job, JobResult, HandleError);
+			if (HandleError.IsValid())
+			{
+				return HandleError;
+			}
 			if (Transaction.IsValid()) {
 				const auto Future3 = Transaction->Wait(true);
 				Future3->StartSynchronousTask();
@@ -175,7 +192,12 @@ namespace Gs2::Core::Domain
 			goto RETRY;
 		}
 
-		const auto Transaction = HandleResult(Job, JobResult);
+		Gs2::Core::Model::FGs2ErrorPtr HandleError;
+		const auto Transaction = HandleResult(Job, JobResult, HandleError);
+		if (HandleError.IsValid())
+		{
+			return HandleError;
+		}
 		if (All && Transaction.IsValid()) {
 			const auto Future3 = Transaction->Wait(true);
 			Future3->StartSynchronousTask();

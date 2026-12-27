@@ -43,6 +43,7 @@
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"
 #include "Core/Domain/Transaction/InternalTransactionDomainFactory.h"
 #include "Core/Domain/Transaction/ManualTransactionDomain.h"
+#include "Account/Model/Cache/PlatformId.h"
 
 namespace Gs2::Account::Domain::Model
 {
@@ -61,10 +62,10 @@ namespace Gs2::Account::Domain::Model
         NamespaceName(NamespaceName),
         UserId(UserId),
         Type(Type),
-        ParentKey(Gs2::Account::Domain::Model::FAccountDomain::CreateCacheParentKey(
+        ParentKey(Gs2::Account::Model::Cache::FPlatformIdCache::CreateCacheParentKey(
             NamespaceName,
             UserId,
-            "PlatformId"
+            TOptional<int32>()
         ))
     {
     }
@@ -118,15 +119,13 @@ namespace Gs2::Account::Domain::Model
         Future->EnsureCompletion();
         if (ResultModel->GetItem() != nullptr)
         {
-            const auto Key = Gs2::Account::Domain::Model::FPlatformIdDomain::CreateCacheKey(
-                ResultModel->GetItem()->GetType()
-            );
-            Self->Gs2->Cache->Put(
-                Gs2::Account::Model::FPlatformId::TypeName,
-                Self->ParentKey,
-                Key,
-                ResultModel->GetItem(),
-                FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+            Gs2::Account::Model::Cache::FPlatformIdCache::Put(
+                Self->Gs2->Cache,
+                Self->NamespaceName,
+                Self->UserId,
+                ResultModel->GetItem()->GetType(),
+                TOptional<int32>(),
+                ResultModel->GetItem()
             );
         }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
@@ -346,12 +345,13 @@ namespace Gs2::Account::Domain::Model
                     );
                     if (!Existing || ExistingObject != Value)
                     {
-                        Self->Gs2->Cache->Put(
-                            Gs2::Account::Model::FPlatformId::TypeName,
-                            Self->ParentKey,
-                            CacheKey,
-                            Value,
-                            FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                        Gs2::Account::Model::Cache::FPlatformIdCache::Put(
+                            Self->Gs2->Cache,
+                            Self->NamespaceName,
+                            Self->UserId,
+                            Self->Type,
+                            TOptional<int32>(),
+                            Value
                         );
                     }
                 }

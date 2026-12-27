@@ -188,11 +188,13 @@ namespace Gs2::Ranking2::Domain::Model
         ) const;
 
         Gs2::Core::Domain::CallbackID SubscribeGlobalRankingScores(
-            TFunction<void()> Callback
+            TFunction<void()> Callback,
+            const TOptional<FString> RankingName = TOptional<FString>()
         );
 
         void UnsubscribeGlobalRankingScores(
-            Gs2::Core::Domain::CallbackID CallbackID
+            Gs2::Core::Domain::CallbackID CallbackID,
+            const TOptional<FString> RankingName = TOptional<FString>()
         );
 
         TSharedPtr<Gs2::Ranking2::Domain::Model::FGlobalRankingScoreDomain> GlobalRankingScore(
@@ -254,11 +256,13 @@ namespace Gs2::Ranking2::Domain::Model
         ) const;
 
         Gs2::Core::Domain::CallbackID SubscribeGlobalRankingReceivedRewards(
-            TFunction<void()> Callback
+            TFunction<void()> Callback,
+            const TOptional<FString> RankingName = TOptional<FString>()
         );
 
         void UnsubscribeGlobalRankingReceivedRewards(
-            Gs2::Core::Domain::CallbackID CallbackID
+            Gs2::Core::Domain::CallbackID CallbackID,
+            const TOptional<FString> RankingName = TOptional<FString>()
         );
 
         TSharedPtr<Gs2::Ranking2::Domain::Model::FGlobalRankingReceivedRewardDomain> GlobalRankingReceivedReward(
@@ -274,11 +278,13 @@ namespace Gs2::Ranking2::Domain::Model
         ) const;
 
         Gs2::Core::Domain::CallbackID SubscribeClusterRankingReceivedRewards(
-            TFunction<void()> Callback
+            TFunction<void()> Callback,
+            const TOptional<FString> RankingName = TOptional<FString>()
         );
 
         void UnsubscribeClusterRankingReceivedRewards(
-            Gs2::Core::Domain::CallbackID CallbackID
+            Gs2::Core::Domain::CallbackID CallbackID,
+            const TOptional<FString> RankingName = TOptional<FString>()
         );
 
         TSharedPtr<Gs2::Ranking2::Domain::Model::FClusterRankingReceivedRewardDomain> ClusterRankingReceivedReward(
@@ -295,11 +301,13 @@ namespace Gs2::Ranking2::Domain::Model
         ) const;
 
         Gs2::Core::Domain::CallbackID SubscribeClusterRankingScores(
-            TFunction<void()> Callback
+            TFunction<void()> Callback,
+            const TOptional<FString> RankingName = TOptional<FString>()
         );
 
         void UnsubscribeClusterRankingScores(
-            Gs2::Core::Domain::CallbackID CallbackID
+            Gs2::Core::Domain::CallbackID CallbackID,
+            const TOptional<FString> RankingName = TOptional<FString>()
         );
 
         TSharedPtr<Gs2::Ranking2::Domain::Model::FClusterRankingScoreDomain> ClusterRankingScore(

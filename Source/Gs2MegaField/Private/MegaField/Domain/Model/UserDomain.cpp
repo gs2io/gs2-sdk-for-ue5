@@ -37,6 +37,7 @@
 #include "MegaField/Domain/Model/SpatialAccessToken.h"
 
 #include "Core/Domain/Gs2.h"
+#include "MegaField/Model/Cache/Spatial.h"
 
 namespace Gs2::MegaField::Domain::Model
 {
@@ -109,21 +110,14 @@ namespace Gs2::MegaField::Domain::Model
             {
                 for (auto Item : *ResultModel->GetItems())
                 {
-                    const auto ParentKey = Gs2::MegaField::Domain::Model::FUserDomain::CreateCacheParentKey(
+                    Gs2::MegaField::Model::Cache::FSpatialCache::Put(
+                        Self->Gs2->Cache,
                         Self->NamespaceName,
                         Self->UserId,
-                        "Spatial"
-                    );
-                    const auto Key = Gs2::MegaField::Domain::Model::FSpatialDomain::CreateCacheKey(
                         Item->GetAreaModelName(),
-                        Item->GetLayerModelName()
-                    );
-                    Self->Gs2->Cache->Put(
-                        Gs2::MegaField::Model::FSpatial::TypeName,
-                        ParentKey,
-                        Key,
-                        Item,
-                        FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                        Item->GetLayerModelName(),
+                        TOptional<int32>(),
+                        Item
                     );
                 }
             }
@@ -148,21 +142,14 @@ namespace Gs2::MegaField::Domain::Model
                     (*ResultModel->GetItems())[i]->GetLayerModelName()
                 )
             );
-            const auto ParentKey = Gs2::MegaField::Domain::Model::FUserDomain::CreateCacheParentKey(
+            Gs2::MegaField::Model::Cache::FSpatialCache::Put(
+                Self->Gs2->Cache,
                 Self->NamespaceName,
                 Self->UserId,
-                "Spatial"
-            );
-            const auto Key = Gs2::MegaField::Domain::Model::FSpatialDomain::CreateCacheKey(
                 (*ResultModel->GetItems())[i]->GetAreaModelName(),
-                (*ResultModel->GetItems())[i]->GetLayerModelName()
-            );
-            Self->Gs2->Cache->Put(
-                Gs2::MegaField::Model::FSpatial::TypeName,
-                ParentKey,
-                Key,
-                (*ResultModel->GetItems())[i],
-                FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                (*ResultModel->GetItems())[i]->GetLayerModelName(),
+                TOptional<int32>(),
+                (*ResultModel->GetItems())[i]
             );
         }
         *Result = Domain;

@@ -37,10 +37,9 @@ namespace Gs2::UE5::Util
         FGatewaySettingPtr GatewaySetting;
         FVersionSettingPtr VersionSetting;
 
-        bool NeedReAuthenticationValue;
+        TSharedPtr<TAtomic<bool>> NeedReAuthenticationValue;
 
         FDelegateHandle OnDisconnectHandle;
-        void OnDisconnect();
     public:
         FGs2DetectVersionUpEvent OnDetectVersionUp;
         FGs2DetectMaintenanceEvent OnDetectMaintenance;

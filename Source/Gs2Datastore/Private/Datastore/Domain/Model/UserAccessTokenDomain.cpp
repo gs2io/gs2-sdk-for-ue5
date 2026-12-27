@@ -184,19 +184,13 @@ namespace Gs2::Datastore::Domain::Model
         Future->EnsureCompletion();
         if (ResultModel->GetItem() != nullptr)
         {
-            const auto Key = Gs2::Datastore::Domain::Model::FDataObjectDomain::CreateCacheKey(
-                ResultModel->GetItem()->GetName()
-            );
-            Self->Gs2->Cache->Put(
-                Gs2::Datastore::Model::FDataObject::TypeName,
-                Gs2::Datastore::Domain::Model::FUserDomain::CreateCacheParentKey(
-                    Self->NamespaceName,
-                    Self->AccessToken->GetUserId(),
-                    "DataObject"
-                ),
-                Key,
-                ResultModel->GetItem(),
-                FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+            Gs2::Datastore::Model::Cache::FDataObjectCache::Put(
+                Self->Gs2->Cache,
+                Self->NamespaceName,
+                Self->AccessToken->GetUserId(),
+                ResultModel->GetItem()->GetName(),
+                Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>(),
+                ResultModel->GetItem()
             );
         }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
@@ -269,19 +263,13 @@ namespace Gs2::Datastore::Domain::Model
         Future->EnsureCompletion();
         if (ResultModel->GetItem() != nullptr)
         {
-            const auto Key = Gs2::Datastore::Domain::Model::FDataObjectDomain::CreateCacheKey(
-                ResultModel->GetItem()->GetName()
-            );
-            Self->Gs2->Cache->Put(
-                Gs2::Datastore::Model::FDataObject::TypeName,
-                Gs2::Datastore::Domain::Model::FUserDomain::CreateCacheParentKey(
-                    Self->NamespaceName,
-                    Self->AccessToken->GetUserId(),
-                    "DataObject"
-                ),
-                Key,
-                ResultModel->GetItem(),
-                FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+            Gs2::Datastore::Model::Cache::FDataObjectCache::Put(
+                Self->Gs2->Cache,
+                Self->NamespaceName,
+                Self->AccessToken->GetUserId(),
+                ResultModel->GetItem()->GetName(),
+                Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>(),
+                ResultModel->GetItem()
             );
         }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
@@ -339,10 +327,10 @@ namespace Gs2::Datastore::Domain::Model
     {
         return Gs2->Cache->ListSubscribe(
             Gs2::Datastore::Model::FDataObject::TypeName,
-            Gs2::Datastore::Domain::Model::FUserDomain::CreateCacheParentKey(
+            Gs2::Datastore::Model::Cache::FDataObjectCache::CreateCacheParentKey(
                 NamespaceName,
                 UserId(),
-                "DataObject"
+                AccessToken.IsValid() ? AccessToken->GetTimeOffset() : TOptional<int32>()
             ),
             Callback,
             Callback
@@ -355,10 +343,10 @@ namespace Gs2::Datastore::Domain::Model
     {
         Gs2->Cache->ListUnsubscribe(
             Gs2::Datastore::Model::FDataObject::TypeName,
-            Gs2::Datastore::Domain::Model::FUserDomain::CreateCacheParentKey(
+            Gs2::Datastore::Model::Cache::FDataObjectCache::CreateCacheParentKey(
                 NamespaceName,
                 UserId(),
-                "DataObject"
+                AccessToken.IsValid() ? AccessToken->GetTimeOffset() : TOptional<int32>()
             ),
             CallbackID
         );

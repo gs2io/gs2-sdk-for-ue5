@@ -40,6 +40,8 @@
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"
 #include "Core/Domain/Transaction/InternalTransactionDomainFactory.h"
 #include "Core/Domain/Transaction/ManualTransactionDomain.h"
+#include "Dictionary/Model/Cache/EntryModel.h"
+#include "Dictionary/Model/Cache/EntryModelMaster.h"
 
 namespace Gs2::Dictionary::Domain::Model
 {
@@ -335,26 +337,19 @@ namespace Gs2::Dictionary::Domain::Model
         Future->EnsureCompletion();
         Self->Gs2->Cache->ClearListCache(
             Gs2::Dictionary::Model::FEntryModelMaster::TypeName,
-            Gs2::Dictionary::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+            Gs2::Dictionary::Model::Cache::FEntryModelMasterCache::CreateCacheParentKey(
                 Self->NamespaceName,
-                "EntryModelMaster"
+                TOptional<int32>()
             )
         );
         if (ResultModel->GetItem() != nullptr)
         {
-            const auto ParentKey = Gs2::Dictionary::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+            Gs2::Dictionary::Model::Cache::FEntryModelMasterCache::Put(
+                Self->Gs2->Cache,
                 Self->NamespaceName,
-                "EntryModelMaster"
-            );
-            const auto Key = Gs2::Dictionary::Domain::Model::FEntryModelMasterDomain::CreateCacheKey(
-                ResultModel->GetItem()->GetName()
-            );
-            Self->Gs2->Cache->Put(
-                Gs2::Dictionary::Model::FEntryModelMaster::TypeName,
-                ParentKey,
-                Key,
-                ResultModel->GetItem(),
-                FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                ResultModel->GetItem()->GetName(),
+                TOptional<int32>(),
+                ResultModel->GetItem()
             );
         }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
@@ -462,26 +457,19 @@ namespace Gs2::Dictionary::Domain::Model
         Future->EnsureCompletion();
         Self->Gs2->Cache->ClearListCache(
             Gs2::Dictionary::Model::FEntryModelMaster::TypeName,
-            Gs2::Dictionary::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+            Gs2::Dictionary::Model::Cache::FEntryModelMasterCache::CreateCacheParentKey(
                 Self->NamespaceName,
-                "EntryModelMaster"
+                TOptional<int32>()
             )
         );
         if (ResultModel->GetItem() != nullptr)
         {
-            const auto ParentKey = Gs2::Dictionary::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+            Gs2::Dictionary::Model::Cache::FEntryModelMasterCache::Put(
+                Self->Gs2->Cache,
                 Self->NamespaceName,
-                "EntryModelMaster"
-            );
-            const auto Key = Gs2::Dictionary::Domain::Model::FEntryModelMasterDomain::CreateCacheKey(
-                ResultModel->GetItem()->GetName()
-            );
-            Self->Gs2->Cache->Put(
-                Gs2::Dictionary::Model::FEntryModelMaster::TypeName,
-                ParentKey,
-                Key,
-                ResultModel->GetItem(),
-                FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                ResultModel->GetItem()->GetName(),
+                TOptional<int32>(),
+                ResultModel->GetItem()
             );
         }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
@@ -541,24 +529,18 @@ namespace Gs2::Dictionary::Domain::Model
         Future->EnsureCompletion();
         if (ResultModel->GetItem() != nullptr)
         {
-            const auto ParentKey = Gs2::Dictionary::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+            Gs2::Dictionary::Model::Cache::FEntryModelMasterCache::Delete(
+                Self->Gs2->Cache,
                 Self->NamespaceName,
-                "EntryModelMaster"
-            );
-            const auto Key = Gs2::Dictionary::Domain::Model::FEntryModelMasterDomain::CreateCacheKey(
-                ResultModel->GetItem()->GetName()
-            );
-            Self->Gs2->Cache->Delete(
-                Gs2::Dictionary::Model::FEntryModelMaster::TypeName,
-                ParentKey,
-                Key
+                ResultModel->GetItem()->GetName(),
+                TOptional<int32>()
             );
         }
         Self->Gs2->Cache->ClearListCache(
             Gs2::Dictionary::Model::FEntryModelMaster::TypeName,
-            Gs2::Dictionary::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+            Gs2::Dictionary::Model::Cache::FEntryModelMasterCache::CreateCacheParentKey(
                 Self->NamespaceName,
-                "EntryModelMaster"
+                TOptional<int32>()
             )
         );
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
@@ -611,9 +593,9 @@ namespace Gs2::Dictionary::Domain::Model
     {
         return Gs2->Cache->ListSubscribe(
             Gs2::Dictionary::Model::FEntryModel::TypeName,
-            Gs2::Dictionary::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+            Gs2::Dictionary::Model::Cache::FEntryModelCache::CreateCacheParentKey(
                 NamespaceName,
-                "EntryModel"
+                TOptional<int32>()
             ),
             Callback,
             Callback
@@ -626,9 +608,9 @@ namespace Gs2::Dictionary::Domain::Model
     {
         Gs2->Cache->ListUnsubscribe(
             Gs2::Dictionary::Model::FEntryModel::TypeName,
-            Gs2::Dictionary::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+            Gs2::Dictionary::Model::Cache::FEntryModelCache::CreateCacheParentKey(
                 NamespaceName,
-                "EntryModel"
+                TOptional<int32>()
             ),
             CallbackID
         );
@@ -688,9 +670,9 @@ namespace Gs2::Dictionary::Domain::Model
     {
         return Gs2->Cache->ListSubscribe(
             Gs2::Dictionary::Model::FEntryModelMaster::TypeName,
-            Gs2::Dictionary::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+            Gs2::Dictionary::Model::Cache::FEntryModelMasterCache::CreateCacheParentKey(
                 NamespaceName,
-                "EntryModelMaster"
+                TOptional<int32>()
             ),
             Callback,
             Callback
@@ -703,9 +685,9 @@ namespace Gs2::Dictionary::Domain::Model
     {
         Gs2->Cache->ListUnsubscribe(
             Gs2::Dictionary::Model::FEntryModelMaster::TypeName,
-            Gs2::Dictionary::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+            Gs2::Dictionary::Model::Cache::FEntryModelMasterCache::CreateCacheParentKey(
                 NamespaceName,
-                "EntryModelMaster"
+                TOptional<int32>()
             ),
             CallbackID
         );

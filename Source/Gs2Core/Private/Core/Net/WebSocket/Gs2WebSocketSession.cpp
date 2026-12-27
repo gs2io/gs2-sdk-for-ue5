@@ -102,57 +102,65 @@ namespace Gs2::Core::Net::WebSocket
         }
 
         const auto Socket = WebSocketFactory(EndpointUrl());
-        Socket->OnConnected().AddLambda([this, Processing, Generation]
+        // Socket はセッションより長く残ることがあるので、this を直接持たせない
+        const TWeakPtr<FGs2WebSocketSession> WeakSelf = AsShared();
+        Socket->OnConnected().AddLambda([WeakSelf, Processing, Generation]
         {
-            if (Disposed || !IsCurrentGeneration(Generation))
+            const auto Self = WeakSelf.Pin();
+            if (!Self.IsValid() || Self->Disposed || !Self->IsCurrentGeneration(Generation))
             {
                 return;
             }
-            if (Credential()->IsProjectTokenCredential())
+            if (Self->Credential()->IsProjectTokenCredential())
             {
                 *Processing = false;
                 return;
             }
             const TSharedPtr<FJsonObject> JsonRootObject = MakeShared<FJsonObject>();
-            if (Credential()->ClientId() != "")
+            if (Self->Credential()->ClientId() != "")
             {
-                JsonRootObject->SetStringField(TEXT("client_id"), Credential()->ClientId());
+                JsonRootObject->SetStringField(TEXT("client_id"), Self->Credential()->ClientId());
             }
-            if (Credential()->ClientSecret() != "")
+            if (Self->Credential()->ClientSecret() != "")
             {
-                JsonRootObject->SetStringField(TEXT("client_secret"), Credential()->ClientSecret());
+                JsonRootObject->SetStringField(TEXT("client_secret"), Self->Credential()->ClientSecret());
             }
             const auto Request = MakeShared<Task::FWebSocketSessionRequest>(JsonRootObject);
-            LoginTaskId = Request->TaskId();
+            Self->LoginTaskId = Request->TaskId();
             Request->AddHeader(
-                Credential()->ClientId(),
-                Credential()->ProjectToken(),
+                Self->Credential()->ClientId(),
+                Self->Credential()->ProjectToken(),
                 "identifier",
                 "projectToken",
                 "login"
             );
-            Send(Request);
+            Self->Send(Request);
         });
-        Socket->OnMessage().AddLambda([this, Processing, Generation](const FString& Message)
+        Socket->OnMessage().AddLambda([WeakSelf, Processing, Generation](const FString& Message)
         {
             UE_LOG(Gs2Log, VeryVerbose, TEXT("%s"), ToCStr(Message));
-            if (Disposed)
+            const auto Self = WeakSelf.Pin();
+            if (!Self.IsValid())
+            {
+                return;
+            }
+            if (Self->Disposed)
             {
                 UE_LOG(Gs2Log, Error, TEXT("[Socket::OnMessage] FGs2WebSocketSession is already disposed."));
                 return;
             }
-            if (!IsCurrentGeneration(Generation))
+            if (!Self->IsCurrentGeneration(Generation))
             {
                 return;
             }
 
-            const auto Fail = [this, Processing](const FString& Reason)
+            const auto Fail = [Self, Processing](const FString& Reason)
             {
                 UE_LOG(Gs2Log, Warning, TEXT("Failed to parse WebSocket response."));
                 *Processing = false;
-                if (DropConnection(Reason))
+                if (Self->DropConnection(Reason))
                 {
-                    DisconnectEvent.Broadcast();
+                    Self->DisconnectEvent.Broadcast();
                 }
             };
 
@@ -205,28 +213,28 @@ namespace Gs2::Core::Net::WebSocket
                             Notification->GetPayload().IsSet();
                         if (bHasDispatchFields)
                         {
-                            NotificationEvent.Broadcast(Notification);
+                            Self->NotificationEvent.Broadcast(Notification);
                         }
                         else
                         {
                             UE_LOG(Gs2Log, Warning, TEXT("Notification did not contain required dispatch fields."));
-                            if (DropConnection(TEXT("notification did not contain required dispatch fields")))
+                            if (Self->DropConnection(TEXT("notification did not contain required dispatch fields")))
                             {
-                                DisconnectEvent.Broadcast();
+                                Self->DisconnectEvent.Broadcast();
                             }
                         }
                     }
                 }
                 else
                 {
-                    if (LoginTaskId == Response->TaskId())
+                    if (Self->LoginTaskId == Response->TaskId())
                     {
                         if (!Response->IsError())
                         {
                             FString Token;
                             if (Response->Body().IsValid() && Response->Body()->TryGetStringField(ANSI_TO_TCHAR("access_token"), Token))
                             {
-                                Credential()->UpdateProjectToken(Token);
+                                Self->Credential()->UpdateProjectToken(Token);
                             }
                             else
                             {
@@ -243,48 +251,50 @@ namespace Gs2::Core::Net::WebSocket
                                 );
                             }
                         }
-                        OnMessage(Response);
+                        Self->OnMessage(Response);
                         *Processing = false;
-                        if (Response->IsError() && DropConnection(TEXT("websocket login failed")))
+                        if (Response->IsError() && Self->DropConnection(TEXT("websocket login failed")))
                         {
-                            DisconnectEvent.Broadcast();
+                            Self->DisconnectEvent.Broadcast();
                         }
                     }
-                    if (LoginTaskId != Response->TaskId())
+                    if (Self->LoginTaskId != Response->TaskId())
                     {
-                        OnMessage(Response);
+                        Self->OnMessage(Response);
                     }
                 }
             }
         });
-        Socket->OnConnectionError().AddLambda([this, Processing, Generation](const FString& Error)
+        Socket->OnConnectionError().AddLambda([WeakSelf, Processing, Generation](const FString& Error)
         {
             UE_LOG(Gs2Log, Warning, TEXT("disconnect websocket session: %s"), ToCStr(Error));
             *Processing = false;
-            if (Disposed || !IsCurrentGeneration(Generation))
+            const auto Self = WeakSelf.Pin();
+            if (!Self.IsValid() || Self->Disposed || !Self->IsCurrentGeneration(Generation))
             {
                 return;
             }
-            if (DropConnection(FString::Printf(TEXT("connection error: %s"), *Error)))
+            if (Self->DropConnection(FString::Printf(TEXT("connection error: %s"), *Error)))
             {
-                DisconnectEvent.Broadcast();
+                Self->DisconnectEvent.Broadcast();
             }
         });
-        Socket->OnClosed().AddLambda([this, Processing, Generation](int32 StatusCode, const FString& Reason, bool bWasClean)
+        Socket->OnClosed().AddLambda([WeakSelf, Processing, Generation](int32 StatusCode, const FString& Reason, bool bWasClean)
         {
             *Processing = false;
-            if (Disposed || !IsCurrentGeneration(Generation))
+            const auto Self = WeakSelf.Pin();
+            if (!Self.IsValid() || Self->Disposed || !Self->IsCurrentGeneration(Generation))
             {
                 return;
             }
-            if (DropConnection(FString::Printf(
+            if (Self->DropConnection(FString::Printf(
                 TEXT("closed: status=%d, clean=%s, reason=%s"),
                 StatusCode,
                 bWasClean ? TEXT("true") : TEXT("false"),
                 *Reason
             )))
             {
-                DisconnectEvent.Broadcast();
+                Self->DisconnectEvent.Broadcast();
             }
         });
         

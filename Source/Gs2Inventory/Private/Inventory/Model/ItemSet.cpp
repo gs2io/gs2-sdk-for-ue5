@@ -722,6 +722,46 @@ namespace Gs2::Inventory::Model::Cache
         );
     }
 
+    Gs2::Core::Domain::CallbackID FItemSetCache::SubscribeItems(
+        const Gs2::Core::Domain::FCacheDatabasePtr& Cache,
+        TOptional<FString> NamespaceName,
+        TOptional<FString> UserId,
+        TOptional<FString> InventoryName,
+        TOptional<FString> ItemName,
+        TOptional<int32> TimeOffset,
+        const TFunction<void(const TArray<Gs2::Inventory::Model::FItemSetPtr>&)>& Callback
+    )
+    {
+        return Cache->Subscribe(
+            FItemSetAggregateCacheValue::TypeName,
+            CreateCacheParentKey(NamespaceName, UserId, InventoryName, TimeOffset),
+            CreateCacheKey(ItemName),
+            [Callback](FGs2ObjectPtr Object)
+            {
+                const auto Items = StaticCastSharedPtr<FItemSetAggregateCacheValue>(Object);
+                Callback(Items.IsValid() ? Items->Value : TArray<Gs2::Inventory::Model::FItemSetPtr>());
+            }
+        );
+    }
+
+    void FItemSetCache::UnsubscribeItems(
+        const Gs2::Core::Domain::FCacheDatabasePtr& Cache,
+        TOptional<FString> NamespaceName,
+        TOptional<FString> UserId,
+        TOptional<FString> InventoryName,
+        TOptional<FString> ItemName,
+        TOptional<int32> TimeOffset,
+        Gs2::Core::Domain::CallbackID CallbackId
+    )
+    {
+        Cache->Unsubscribe(
+            FItemSetAggregateCacheValue::TypeName,
+            CreateCacheParentKey(NamespaceName, UserId, InventoryName, TimeOffset),
+            CreateCacheKey(ItemName),
+            CallbackId
+        );
+    }
+
     /* diff +++ start */
     FString FItemSetCache::PutUserData(
         const Gs2::Core::Domain::FCacheDatabasePtr& Cache,

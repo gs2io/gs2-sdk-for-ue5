@@ -63,9 +63,9 @@ namespace Gs2::Account::Domain::Model
         Client(MakeShared<Gs2::Account::FGs2AccountRestClient>(Gs2->RestSession)),
         NamespaceName(NamespaceName),
         AccessToken(AccessToken),
-        ParentKey(Gs2::Account::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+        ParentKey(Gs2::Account::Model::Cache::FAccountCache::CreateCacheParentKey(
             NamespaceName,
-            "Account"
+            AccessToken.IsValid() ? AccessToken->GetTimeOffset() : TOptional<int32>()
         ))
     {
     }

@@ -61,10 +61,10 @@ namespace Gs2::Distributor::Domain::Model
         NamespaceName(NamespaceName),
         UserId(UserId),
         TransactionId(TransactionId),
-        ParentKey(Gs2::Distributor::Domain::Model::FUserDomain::CreateCacheParentKey(
+        ParentKey(Gs2::Distributor::Model::Cache::FTransactionResultCache::CreateCacheParentKey(
             NamespaceName,
             UserId,
-            "TransactionResult"
+            TOptional<int32>()
         ))
     {
     }

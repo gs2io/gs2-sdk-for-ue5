@@ -31,6 +31,7 @@
 #include "Money2/Domain/Model/User.h"
 
 #include "Core/Domain/Gs2.h"
+#include "Money2/Model/Cache/Event.h"
 
 namespace Gs2::Money2::Domain::Iterator
 {
@@ -104,10 +105,10 @@ namespace Gs2::Money2::Domain::Iterator
         // 0 件のページ（手元で絞った・サーバーが返した）は読み飛ばす
         while (!RangeIteratorOpt || (!*RangeIteratorOpt && !bLast))
         {
-            const auto ListParentKey = Gs2::Money2::Domain::Model::FUserDomain::CreateCacheParentKey(
+            const auto ListParentKey = Gs2::Money2::Model::Cache::FEventCache::CreateCacheParentKey(
                 Self->NamespaceName,
                 Self->UserId,
-                "Event"
+                TOptional<int32>()
             );
 
             if (!RangeIteratorOpt && (!Self->Begin.IsSet() && !Self->End.IsSet()))

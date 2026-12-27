@@ -38,6 +38,7 @@
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"
 #include "Core/Domain/Transaction/InternalTransactionDomainFactory.h"
 #include "Core/Domain/Transaction/ManualTransactionAccessTokenDomain.h"
+#include "JobQueue/Model/Cache/Job.h"
 
 namespace Gs2::JobQueue::Domain::Model
 {
@@ -61,10 +62,10 @@ namespace Gs2::JobQueue::Domain::Model
         NamespaceName(NamespaceName),
         AccessToken(AccessToken),
         JobName(JobName),
-        ParentKey(Gs2::JobQueue::Domain::Model::FUserDomain::CreateCacheParentKey(
+        ParentKey(Gs2::JobQueue::Model::Cache::FJobCache::CreateCacheParentKey(
             NamespaceName,
             UserId(),
-            "Job"
+            AccessToken.IsValid() ? AccessToken->GetTimeOffset() : TOptional<int32>()
         ))
     {
     }

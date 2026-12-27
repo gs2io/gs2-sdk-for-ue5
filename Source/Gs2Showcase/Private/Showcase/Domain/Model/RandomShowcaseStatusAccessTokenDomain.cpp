@@ -49,6 +49,7 @@
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"
 #include "Core/Domain/Transaction/InternalTransactionDomainFactory.h"
 #include "Core/Domain/Transaction/ManualTransactionAccessTokenDomain.h"
+#include "Showcase/Model/Cache/RandomDisplayItem.h"
 
 namespace Gs2::Showcase::Domain::Model
 {
@@ -124,15 +125,14 @@ namespace Gs2::Showcase::Domain::Model
         Future->EnsureCompletion();
         if (ResultModel->GetItem() != nullptr)
         {
-            const auto Key = Gs2::Showcase::Domain::Model::FRandomShowcaseStatusDomain::CreateCacheKey(
-                ResultModel->GetItem()->GetShowcaseName()
-            );
-            Self->Gs2->Cache->Put(
-                Gs2::Showcase::Model::FRandomDisplayItem::TypeName,
-                Self->ParentKey,
-                Key,
-                ResultModel->GetItem(),
-                FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+            Gs2::Showcase::Model::Cache::FRandomDisplayItemCache::Put(
+                Self->Gs2->Cache,
+                Self->NamespaceName,
+                Self->UserId(),
+                Self->ShowcaseName,
+                ResultModel->GetItem()->GetName(),
+                Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>(),
+                ResultModel->GetItem()
             );
         }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(

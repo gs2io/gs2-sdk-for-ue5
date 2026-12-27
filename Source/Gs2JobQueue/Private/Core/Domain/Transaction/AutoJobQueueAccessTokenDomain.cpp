@@ -16,6 +16,7 @@
 
 #include "../Public/Core/Domain/Transaction/AutoJobQueueAccessTokenDomain.h"
 
+#include "JobScriptTransactionResults.h"
 #include "Core/Domain/Gs2.h"
 #include "JobQueue/Domain/Gs2JobQueue.h"
 #include "Core/Model/Gs2ErrorResolver.h"
@@ -47,7 +48,8 @@ namespace Gs2::Core::Domain
 	
 	FTransactionAccessTokenDomainPtr FAutoJobQueueAccessTokenDomain::HandleResult(
 		const Gs2::JobQueue::Model::FJobPtr& Job,
-		const Gs2::JobQueue::Model::FJobResultBodyPtr& Result
+		const Gs2::JobQueue::Model::FJobResultBodyPtr& Result,
+		Gs2::Core::Model::FGs2ErrorPtr& Error
 	)
 	{
 		const bool bSkipCallback = MarkHandled();
@@ -63,6 +65,16 @@ namespace Gs2::Core::Domain
 		TSharedPtr<FJsonObject> ResultModelJson;
 		if (const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(*Result->GetResult());
 			!FJsonSerializer::Deserialize(JsonReader, ResultModelJson))
+		{
+			return nullptr;
+		}
+		Error = ApplyJobScriptTransactionResults(
+			Gs2,
+			ResultModelJson,
+			AccessToken.IsValid() ? AccessToken->GetTimeOffset() : TOptional<int32>(),
+			bSkipCallback
+		);
+		if (Error.IsValid())
 		{
 			return nullptr;
 		}
@@ -205,6 +217,7 @@ namespace Gs2::Core::Domain
 			);
 		}
 
+		Gs2::Core::Model::FGs2ErrorPtr HandleError;
 		const auto Transaction = HandleResult(
 			MakeShared<Gs2::JobQueue::Model::FJob>()
 				->WithJobId(FutureResult->GetJobId())
@@ -215,8 +228,13 @@ namespace Gs2::Core::Domain
 			MakeShared<Gs2::JobQueue::Model::FJobResultBody>()
 				->WithTryNumber(FutureResult->GetTryNumber())
 				->WithStatusCode(FutureResult->GetStatusCode())
-				->WithResult(FutureResult->GetResult())
+				->WithResult(FutureResult->GetResult()),
+			HandleError
 		);
+		if (HandleError.IsValid())
+		{
+			return HandleError;
+		}
 		if (All && Transaction.IsValid()) {
 			const auto Future3 = Transaction->Wait(true);
 			Future3->StartSynchronousTask();

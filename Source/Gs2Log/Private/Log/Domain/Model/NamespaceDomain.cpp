@@ -368,19 +368,12 @@ namespace Gs2::Log::Domain::Model
             
             if (ResultModel->GetItem() != nullptr)
             {
-                const auto ParentKey = Gs2::Log::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+                Gs2::Log::Model::Cache::FInsightCache::Put(
+                    Self->Gs2->Cache,
                     Self->NamespaceName,
-                    "Insight"
-                );
-                const auto Key = Gs2::Log::Domain::Model::FInsightDomain::CreateCacheKey(
-                    ResultModel->GetItem()->GetName()
-                );
-                Self->Gs2->Cache->Put(
-                    Gs2::Log::Model::FInsight::TypeName,
-                    ParentKey,
-                    Key,
-                    ResultModel->GetItem(),
-                    FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                    ResultModel->GetItem()->GetName(),
+                    TOptional<int32>(),
+                    ResultModel->GetItem()
                 );
             }
         }

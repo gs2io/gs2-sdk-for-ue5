@@ -36,6 +36,8 @@
 #include "SerialKey/Domain/Model/CurrentCampaignMaster.h"
 
 #include "Core/Domain/Gs2.h"
+#include "SerialKey/Model/Cache/SerialKey.h"
+#include "SerialKey/Model/Cache/CampaignModel.h"
 
 namespace Gs2::SerialKey::Domain::Model
 {
@@ -54,10 +56,10 @@ namespace Gs2::SerialKey::Domain::Model
         NamespaceName(NamespaceName),
         UserId(UserId),
         SerialKeyCode(SerialKeyCode),
-        ParentKey(Gs2::SerialKey::Domain::Model::FUserDomain::CreateCacheParentKey(
+        ParentKey(Gs2::SerialKey::Model::Cache::FSerialKeyCache::CreateCacheParentKey(
             NamespaceName,
             UserId,
-            "SerialKey"
+            TOptional<int32>()
         ))
     {
     }
@@ -113,37 +115,23 @@ namespace Gs2::SerialKey::Domain::Model
             
             if (ResultModel->GetItem() != nullptr)
             {
-                const auto ParentKey = Gs2::SerialKey::Domain::Model::FUserDomain::CreateCacheParentKey(
+                Gs2::SerialKey::Model::Cache::FSerialKeyCache::Put(
+                    Self->Gs2->Cache,
                     Self->NamespaceName,
                     Self->UserId,
-                    "SerialKey"
-                );
-                const auto Key = Gs2::SerialKey::Domain::Model::FSerialKeyDomain::CreateCacheKey(
-                    ResultModel->GetItem()->GetCode()
-                );
-                Self->Gs2->Cache->Put(
-                    Gs2::SerialKey::Model::FSerialKey::TypeName,
-                    ParentKey,
-                    Key,
-                    ResultModel->GetItem(),
-                    FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                    ResultModel->GetItem()->GetCode(),
+                    TOptional<int32>(),
+                    ResultModel->GetItem()
                 );
             }
             if (ResultModel->GetCampaignModel() != nullptr)
             {
-                const auto ParentKey = Gs2::SerialKey::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+                Gs2::SerialKey::Model::Cache::FCampaignModelCache::Put(
+                    Self->Gs2->Cache,
                     Self->NamespaceName,
-                    "CampaignModel"
-                );
-                const auto Key = Gs2::SerialKey::Domain::Model::FCampaignModelDomain::CreateCacheKey(
-                    ResultModel->GetCampaignModel()->GetName()
-                );
-                Self->Gs2->Cache->Put(
-                    Gs2::SerialKey::Model::FCampaignModel::TypeName,
-                    ParentKey,
-                    Key,
-                    ResultModel->GetCampaignModel(),
-                    FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                    ResultModel->GetCampaignModel()->GetName(),
+                    TOptional<int32>(),
+                    ResultModel->GetCampaignModel()
                 );
             }
         }
@@ -201,37 +189,23 @@ namespace Gs2::SerialKey::Domain::Model
             
             if (ResultModel->GetItem() != nullptr)
             {
-                const auto ParentKey = Gs2::SerialKey::Domain::Model::FUserDomain::CreateCacheParentKey(
+                Gs2::SerialKey::Model::Cache::FSerialKeyCache::Put(
+                    Self->Gs2->Cache,
                     Self->NamespaceName,
                     Self->UserId,
-                    "SerialKey"
-                );
-                const auto Key = Gs2::SerialKey::Domain::Model::FSerialKeyDomain::CreateCacheKey(
-                    ResultModel->GetItem()->GetCode()
-                );
-                Self->Gs2->Cache->Put(
-                    Gs2::SerialKey::Model::FSerialKey::TypeName,
-                    ParentKey,
-                    Key,
-                    ResultModel->GetItem(),
-                    FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                    ResultModel->GetItem()->GetCode(),
+                    TOptional<int32>(),
+                    ResultModel->GetItem()
                 );
             }
             if (ResultModel->GetCampaignModel() != nullptr)
             {
-                const auto ParentKey = Gs2::SerialKey::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+                Gs2::SerialKey::Model::Cache::FCampaignModelCache::Put(
+                    Self->Gs2->Cache,
                     Self->NamespaceName,
-                    "CampaignModel"
-                );
-                const auto Key = Gs2::SerialKey::Domain::Model::FCampaignModelDomain::CreateCacheKey(
-                    ResultModel->GetCampaignModel()->GetName()
-                );
-                Self->Gs2->Cache->Put(
-                    Gs2::SerialKey::Model::FCampaignModel::TypeName,
-                    ParentKey,
-                    Key,
-                    ResultModel->GetCampaignModel(),
-                    FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                    ResultModel->GetCampaignModel()->GetName(),
+                    TOptional<int32>(),
+                    ResultModel->GetCampaignModel()
                 );
             }
         }
@@ -352,12 +326,13 @@ namespace Gs2::SerialKey::Domain::Model
                     );
                     if (!Existing || ExistingObject != Value)
                     {
-                        Self->Gs2->Cache->Put(
-                            Gs2::SerialKey::Model::FSerialKey::TypeName,
-                            Self->ParentKey,
-                            CacheKey,
-                            Value,
-                            FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                        Gs2::SerialKey::Model::Cache::FSerialKeyCache::Put(
+                            Self->Gs2->Cache,
+                            Self->NamespaceName,
+                            Self->UserId,
+                            Self->SerialKeyCode,
+                            TOptional<int32>(),
+                            Value
                         );
                     }
                 }

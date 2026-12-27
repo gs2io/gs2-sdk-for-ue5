@@ -393,19 +393,12 @@ namespace Gs2::Account::Domain::Model
         Future->EnsureCompletion();
         if (ResultModel->GetItem() != nullptr)
         {
-            const auto ParentKey = Gs2::Account::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+            Gs2::Account::Model::Cache::FAccountCache::Put(
+                Self->Gs2->Cache,
                 Request->GetNamespaceName(),
-                "Account"
-            );
-            const auto Key = Gs2::Account::Domain::Model::FAccountDomain::CreateCacheKey(
-                ResultModel->GetItem()->GetUserId()
-            );
-            Self->Gs2->Cache->Put(
-                Gs2::Account::Model::FAccount::TypeName,
-                ParentKey,
-                Key,
-                ResultModel->GetItem(),
-                FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                ResultModel->GetItem()->GetUserId(),
+                TOptional<int32>(),
+                ResultModel->GetItem()
             );
         }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(

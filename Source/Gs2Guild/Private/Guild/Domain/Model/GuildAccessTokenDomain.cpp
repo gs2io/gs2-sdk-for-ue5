@@ -52,6 +52,7 @@
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"
 #include "Core/Domain/Transaction/InternalTransactionDomainFactory.h"
 #include "Core/Domain/Transaction/ManualTransactionAccessTokenDomain.h"
+#include "Guild/Model/Cache/LastGuildMasterActivity.h"
 
 namespace Gs2::Guild::Domain::Model
 {
@@ -627,20 +628,13 @@ namespace Gs2::Guild::Domain::Model
             
             if (ResultModel->GetItem() != nullptr)
             {
-                const auto ParentKey = Gs2::Guild::Domain::Model::FGuildDomain::CreateCacheParentKey(
+                Gs2::Guild::Model::Cache::FIgnoreUserCache::Put(
+                    Self->Gs2->Cache,
                     Self->NamespaceName,
                     Self->GuildModelName,
                     Self->AccessToken->GetUserId(),
-                    "IgnoreUser"
-                );
-                const auto Key = Gs2::Guild::Domain::Model::FIgnoreUserDomain::CreateCacheKey(
-                );
-                Self->Gs2->Cache->Put(
-                    Gs2::Guild::Model::FIgnoreUser::TypeName,
-                    ParentKey,
-                    Key,
-                    ResultModel->GetItem(),
-                    FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                    Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>(),
+                    ResultModel->GetItem()
                 );
             }
             if (ResultModel->GetGuild() != nullptr)
@@ -718,20 +712,13 @@ namespace Gs2::Guild::Domain::Model
             
             if (ResultModel->GetItem() != nullptr)
             {
-                const auto ParentKey = Gs2::Guild::Domain::Model::FGuildDomain::CreateCacheParentKey(
+                Gs2::Guild::Model::Cache::FLastGuildMasterActivityCache::Put(
+                    Self->Gs2->Cache,
                     Self->NamespaceName,
                     Self->GuildModelName,
                     Self->AccessToken->GetUserId(),
-                    "LastGuildMasterActivity"
-                );
-                const auto Key = Gs2::Guild::Domain::Model::FLastGuildMasterActivityDomain::CreateCacheKey(
-                );
-                Self->Gs2->Cache->Put(
-                    Gs2::Guild::Model::FLastGuildMasterActivity::TypeName,
-                    ParentKey,
-                    Key,
-                    ResultModel->GetItem(),
-                    FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                    Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>(),
+                    ResultModel->GetItem()
                 );
             }
             if (ResultModel->GetGuild() != nullptr)
@@ -801,20 +788,13 @@ namespace Gs2::Guild::Domain::Model
             
             if (ResultModel->GetItem() != nullptr)
             {
-                const auto ParentKey = Gs2::Guild::Domain::Model::FGuildDomain::CreateCacheParentKey(
+                Gs2::Guild::Model::Cache::FLastGuildMasterActivityCache::Put(
+                    Self->Gs2->Cache,
                     Self->NamespaceName,
                     Self->GuildModelName,
                     Self->AccessToken->GetUserId(),
-                    "LastGuildMasterActivity"
-                );
-                const auto Key = Gs2::Guild::Domain::Model::FLastGuildMasterActivityDomain::CreateCacheKey(
-                );
-                Self->Gs2->Cache->Put(
-                    Gs2::Guild::Model::FLastGuildMasterActivity::TypeName,
-                    ParentKey,
-                    Key,
-                    ResultModel->GetItem(),
-                    FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                    Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>(),
+                    ResultModel->GetItem()
                 );
             }
             if (ResultModel->GetGuild() != nullptr)

@@ -68,6 +68,7 @@
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"
 #include "Core/Domain/Transaction/InternalTransactionDomainFactory.h"
 #include "Core/Domain/Transaction/ManualTransactionAccessTokenDomain.h"
+#include "Ranking2/Model/Cache/GlobalRankingReceivedReward.h"
 
 namespace Gs2::Ranking2::Domain::Model
 {
@@ -88,11 +89,11 @@ namespace Gs2::Ranking2::Domain::Model
         RankingName(RankingName),
         Season(Season),
         AccessToken(AccessToken),
-        ParentKey(Gs2::Ranking2::Domain::Model::FGlobalRankingSeasonDomain::CreateCacheParentKey(
+        ParentKey(Gs2::Ranking2::Model::Cache::FGlobalRankingReceivedRewardCache::CreateCacheParentKey(
             NamespaceName,
+            UserId(),
             RankingName,
-            Season,
-            "GlobalRankingReceivedReward"
+            AccessToken.IsValid() ? AccessToken->GetTimeOffset() : TOptional<int32>()
         ))
     {
     }
@@ -385,12 +386,14 @@ namespace Gs2::Ranking2::Domain::Model
                     );
                     if (!Existing || ExistingObject != Value)
                     {
-                        Self->Gs2->Cache->Put(
-                            Gs2::Ranking2::Model::FGlobalRankingReceivedReward::TypeName,
-                            Self->ParentKey,
-                            CacheKey,
-                            Value,
-                            FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                        Gs2::Ranking2::Model::Cache::FGlobalRankingReceivedRewardCache::Put(
+                            Self->Gs2->Cache,
+                            Self->NamespaceName,
+                            Self->RankingName,
+                            Self->Season,
+                            Self->UserId(),
+                            Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>(),
+                            Value
                         );
                     }
                 }

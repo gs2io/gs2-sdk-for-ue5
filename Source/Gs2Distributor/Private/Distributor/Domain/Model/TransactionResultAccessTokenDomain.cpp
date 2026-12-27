@@ -38,6 +38,7 @@
 #include "Distributor/Domain/Model/StampSheetResultAccessToken.h"
 #include "Distributor/Domain/Model/TransactionResult.h"
 #include "Distributor/Domain/Model/TransactionResultAccessToken.h"
+#include "Distributor/Model/Cache/TransactionResult.h"
 
 #include "Core/Domain/Gs2.h"
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"
@@ -61,10 +62,10 @@ namespace Gs2::Distributor::Domain::Model
         NamespaceName(NamespaceName),
         AccessToken(AccessToken),
         TransactionId(TransactionId),
-        ParentKey(Gs2::Distributor::Domain::Model::FUserDomain::CreateCacheParentKey(
+        ParentKey(Gs2::Distributor::Model::Cache::FTransactionResultCache::CreateCacheParentKey(
             NamespaceName,
             UserId(),
-            "TransactionResult"
+            AccessToken.IsValid() ? AccessToken->GetTimeOffset() : TOptional<int32>()
         ))
     {
     }

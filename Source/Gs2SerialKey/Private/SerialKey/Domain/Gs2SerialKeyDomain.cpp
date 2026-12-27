@@ -546,19 +546,12 @@ namespace Gs2::SerialKey::Domain
             }
             if (ResultModel->GetCampaignModel() != nullptr)
             {
-                const auto ParentKey = Gs2::SerialKey::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+                Gs2::SerialKey::Model::Cache::FCampaignModelCache::Put(
+                    Gs2->Cache,
                     RequestModel->GetNamespaceName(),
-                    "CampaignModel"
-                );
-                const auto Key = Gs2::SerialKey::Domain::Model::FCampaignModelDomain::CreateCacheKey(
-                    ResultModel->GetCampaignModel()->GetName()
-                );
-                Gs2->Cache->Put(
-                    Gs2::SerialKey::Model::FCampaignModel::TypeName,
-                    ParentKey,
-                    Key,
-                    ResultModel->GetCampaignModel(),
-                    FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                    ResultModel->GetCampaignModel()->GetName(),
+                    TimeOffset,
+                    ResultModel->GetCampaignModel()
                 );
             }
         }
@@ -619,19 +612,12 @@ namespace Gs2::SerialKey::Domain
             }
             if (ResultModel->GetCampaignModel() != nullptr)
             {
-                const auto ParentKey = Gs2::SerialKey::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+                Gs2::SerialKey::Model::Cache::FCampaignModelCache::Put(
+                    Gs2->Cache,
                     RequestModel->GetNamespaceName(),
-                    "CampaignModel"
-                );
-                const auto Key = Gs2::SerialKey::Domain::Model::FCampaignModelDomain::CreateCacheKey(
-                    ResultModel->GetCampaignModel()->GetName()
-                );
-                Gs2->Cache->Put(
-                    Gs2::SerialKey::Model::FCampaignModel::TypeName,
-                    ParentKey,
-                    Key,
-                    ResultModel->GetCampaignModel(),
-                    FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                    ResultModel->GetCampaignModel()->GetName(),
+                    TimeOffset,
+                    ResultModel->GetCampaignModel()
                 );
             }
         }
@@ -736,19 +722,12 @@ namespace Gs2::SerialKey::Domain
             }
             if (ResultModel->GetCampaignModel() != nullptr)
             {
-                const auto ParentKey = Gs2::SerialKey::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+                Gs2::SerialKey::Model::Cache::FCampaignModelCache::Put(
+                    Gs2->Cache,
                     RequestModel->GetNamespaceName(),
-                    "CampaignModel"
-                );
-                const auto Key = Gs2::SerialKey::Domain::Model::FCampaignModelDomain::CreateCacheKey(
-                    ResultModel->GetCampaignModel()->GetName()
-                );
-                Gs2->Cache->Put(
-                    Gs2::SerialKey::Model::FCampaignModel::TypeName,
-                    ParentKey,
-                    Key,
-                    ResultModel->GetCampaignModel(),
-                    FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                    ResultModel->GetCampaignModel()->GetName(),
+                    TimeOffset,
+                    ResultModel->GetCampaignModel()
                 );
             }
         }

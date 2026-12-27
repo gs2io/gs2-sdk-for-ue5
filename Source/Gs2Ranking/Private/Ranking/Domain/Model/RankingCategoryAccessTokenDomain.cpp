@@ -49,6 +49,7 @@
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"
 #include "Core/Domain/Transaction/InternalTransactionDomainFactory.h"
 #include "Core/Domain/Transaction/ManualTransactionAccessTokenDomain.h"
+#include "Ranking/Model/Cache/Ranking.h"
 
 namespace Gs2::Ranking::Domain::Model
 {
@@ -327,12 +328,12 @@ namespace Gs2::Ranking::Domain::Model
     {
         return Gs2->Cache->ListSubscribe(
             Gs2::Ranking::Model::FRanking::TypeName,
-            Gs2::Ranking::Domain::Model::FRankingCategoryDomain::CreateCacheParentKey(
+            Gs2::Ranking::Model::Cache::FRankingCache::CreateCacheParentKey(
                 NamespaceName,
                 UserId(),
                 CategoryName,
                 AdditionalScopeName,
-                "Ranking"
+                AccessToken.IsValid() ? AccessToken->GetTimeOffset() : TOptional<int32>()
             ),
             Callback,
             Callback
@@ -345,12 +346,12 @@ namespace Gs2::Ranking::Domain::Model
     {
         Gs2->Cache->ListUnsubscribe(
             Gs2::Ranking::Model::FRanking::TypeName,
-            Gs2::Ranking::Domain::Model::FRankingCategoryDomain::CreateCacheParentKey(
+            Gs2::Ranking::Model::Cache::FRankingCache::CreateCacheParentKey(
                 NamespaceName,
                 UserId(),
                 CategoryName,
                 AdditionalScopeName,
-                "Ranking"
+                AccessToken.IsValid() ? AccessToken->GetTimeOffset() : TOptional<int32>()
             ),
             CallbackID
         );

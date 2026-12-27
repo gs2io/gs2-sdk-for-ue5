@@ -29,13 +29,8 @@ namespace Gs2::UE5::Util
     ):
         GuildSetting(GuildSetting),
         GatewaySetting(GatewaySetting == nullptr ? MakeShared<FGatewaySetting>() : GatewaySetting),
-        NeedReAuthenticationValue(false)
+        NeedReAuthenticationValue(MakeShared<TAtomic<bool>>(false))
     {
-    }
-
-    void FGs2GuildGuildAuthenticator::OnDisconnect()
-    {
-        NeedReAuthenticationValue = true;
     }
 
     Gs2::Core::Model::FGs2ErrorPtr FGs2GuildGuildAuthenticator::Authentication(
@@ -104,16 +99,17 @@ namespace Gs2::UE5::Util
             }
             Future->EnsureCompletion();
 
-            NeedReAuthenticationValue = false;
+            *NeedReAuthenticationValue = false;
             if (!Future->GetTask().IsError())
             {
                 if (OnDisconnectHandle.IsValid())
                 {
                     Connection->WebSocketSession()->OnDisconnect().Remove(OnDisconnectHandle);
                 }
-                OnDisconnectHandle = Connection->WebSocketSession()->OnDisconnect().AddLambda([this]
+                OnDisconnectHandle = Connection->WebSocketSession()->OnDisconnect().AddLambda([NeedReAuthentication = NeedReAuthenticationValue]
                 {
-                    OnDisconnect();
+                    // ログアウトなどで Authenticator が先に破棄されることがあるので、this は持たせない
+                    *NeedReAuthentication = true;
                 });
             }
         }
@@ -132,6 +128,6 @@ namespace Gs2::UE5::Util
         
     bool FGs2GuildGuildAuthenticator::NeedReAuthentication()
     {
-        return NeedReAuthenticationValue;
+        return NeedReAuthenticationValue->Load();
     }
 }

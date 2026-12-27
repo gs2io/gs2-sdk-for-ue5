@@ -107,28 +107,6 @@ namespace Gs2::Log::Domain::Iterator
         // 0 件のページ（手元で絞った・サーバーが返した）は読み飛ばす
         while (!RangeIteratorOpt || (!*RangeIteratorOpt && !bLast))
         {
-            const auto ListParentKey = Gs2::Log::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
-                Self->NamespaceName,
-                "AccessLogWithTelemetry"
-            );
-
-            if (!RangeIteratorOpt)
-            {
-                Range = Self->Gs2->Cache->TryGetList<Gs2::Log::Model::FAccessLogWithTelemetry>(ListParentKey);
-
-                if (Range)
-                {
-                    Range->RemoveAll([this](const Gs2::Log::Model::FAccessLogWithTelemetryPtr& Item) { return Self->UserId && Item->GetUserId() != Self->UserId; });
-                    Range->RemoveAll([this](const Gs2::Log::Model::FAccessLogWithTelemetryPtr& Item) { return Self->Begin && *Item->GetTimestamp() < *Self->Begin; });
-                    Range->RemoveAll([this](const Gs2::Log::Model::FAccessLogWithTelemetryPtr& Item) { return Self->End && *Item->GetTimestamp() > *Self->End; });
-                    bLast = true;
-                    RangeIteratorOpt = Range->CreateIterator();
-                    PageToken = TOptional<FString>();
-                    bEnd = !static_cast<bool>(*RangeIteratorOpt) && bLast;
-                    return *this;
-                }
-            }
-
             const auto Future = Self->Client->QueryAccessLogWithTelemetry(
                 MakeShared<Gs2::Log::Request::FQueryAccessLogWithTelemetryRequest>()
                     ->WithContextStack(Self->Gs2->DefaultContextStack)
@@ -158,12 +136,6 @@ namespace Gs2::Log::Domain::Iterator
             RangeIteratorOpt = Range->CreateIterator();
             PageToken = R->GetNextPageToken();
             bLast = !PageToken.IsSet();
-            if (bLast) {
-                Self->Gs2->Cache->SetListCached(
-                    Gs2::Log::Model::FAccessLogWithTelemetry::TypeName,
-                    ListParentKey
-                );
-            }
         }
 
         bEnd = bLast && !*RangeIteratorOpt;

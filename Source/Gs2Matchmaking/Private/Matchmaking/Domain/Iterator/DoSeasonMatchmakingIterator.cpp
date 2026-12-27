@@ -31,6 +31,7 @@
 #include "Matchmaking/Domain/Model/Season.h"
 
 #include "Core/Domain/Gs2.h"
+#include "Matchmaking/Model/Cache/SeasonGathering.h"
 
 namespace Gs2::Matchmaking::Domain::Iterator
 {
@@ -98,14 +99,6 @@ namespace Gs2::Matchmaking::Domain::Iterator
         // 0 件のページ（手元で絞った・サーバーが返した）は読み飛ばす
         while (!RangeIteratorOpt || (!*RangeIteratorOpt && !bLast))
         {
-            const auto ListParentKey = Gs2::Matchmaking::Domain::Model::FSeasonDomain::CreateCacheParentKey(
-                Self->NamespaceName,
-                TOptional<FString>("Singleton"),
-                Self->SeasonName,
-                TOptional<int64>(),
-                "SeasonGathering"
-            );
-
             const auto Future = Self->Client->DoSeasonMatchmaking(
                 MakeShared<Gs2::Matchmaking::Request::FDoSeasonMatchmakingRequest>()
                     ->WithContextStack(Self->Gs2->DefaultContextStack)
@@ -131,28 +124,26 @@ namespace Gs2::Matchmaking::Domain::Iterator
             Arr->Add(R->GetItem());
             Range = Arr;
             auto Item = R->GetItem();
-            Self->Gs2->Cache->Put(
-                Gs2::Matchmaking::Model::FSeasonGathering::TypeName,
-                ListParentKey,
-                Gs2::Matchmaking::Domain::Model::FSeasonGatheringDomain::CreateCacheKey(
+            if (Item.IsValid())
+            {
+                Gs2::Matchmaking::Model::Cache::FSeasonGatheringCache::Put(
+                    Self->Gs2->Cache,
+                    Self->NamespaceName,
+                    Self->AccessToken.IsValid() ? Self->AccessToken->GetUserId() : TOptional<FString>(),
+                    Self->SeasonName,
+                    Item->GetSeason(),
                     Item->GetTier(),
-                    Item->GetName()
-                ),
-                Item,
-                FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
-            );
+                    Item->GetName(),
+                    Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>(),
+                    Item
+                );
+            }
             if (Range)
             {
             }
             RangeIteratorOpt = Range->CreateIterator();
             MatchmakingContextToken = R->GetMatchmakingContextToken();
             bLast = !MatchmakingContextToken.IsSet();
-            if (bLast) {
-                Self->Gs2->Cache->SetListCached(
-                    Gs2::Matchmaking::Model::FSeasonGathering::TypeName,
-                    ListParentKey
-                );
-            }
         }
 
         bEnd = bLast && !*RangeIteratorOpt;

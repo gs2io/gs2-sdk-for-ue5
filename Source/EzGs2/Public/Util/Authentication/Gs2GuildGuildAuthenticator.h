@@ -30,10 +30,9 @@ namespace Gs2::UE5::Util
         FGuildSettingPtr GuildSetting;
         FGatewaySettingPtr GatewaySetting;
 
-        bool NeedReAuthenticationValue;
+        TSharedPtr<TAtomic<bool>> NeedReAuthenticationValue;
 
         FDelegateHandle OnDisconnectHandle;
-        void OnDisconnect();
     public:
         explicit FGs2GuildGuildAuthenticator(
             const FGuildSettingPtr& GuildSetting,

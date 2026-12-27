@@ -69,6 +69,27 @@ namespace Gs2::Inventory::Model::Cache
             const TSharedPtr<TArray<Gs2::Inventory::Model::FItemSetPtr>>& CacheOwnerArgumentItems
         );
 
+        // アイテムのスタックをまとめた値（ItemSetName を指定しない TryGet・Put が扱うもの）の変化を購読する
+        static Gs2::Core::Domain::CallbackID SubscribeItems(
+            const Gs2::Core::Domain::FCacheDatabasePtr& Cache,
+            TOptional<FString> NamespaceName,
+            TOptional<FString> UserId,
+            TOptional<FString> InventoryName,
+            TOptional<FString> ItemName,
+            TOptional<int32> TimeOffset,
+            const TFunction<void(const TArray<Gs2::Inventory::Model::FItemSetPtr>&)>& Callback
+        );
+
+        static void UnsubscribeItems(
+            const Gs2::Core::Domain::FCacheDatabasePtr& Cache,
+            TOptional<FString> NamespaceName,
+            TOptional<FString> UserId,
+            TOptional<FString> InventoryName,
+            TOptional<FString> ItemName,
+            TOptional<int32> TimeOffset,
+            Gs2::Core::Domain::CallbackID CallbackId
+        );
+
         /* diff +++ start */
         static FString PutUserData(
             const Gs2::Core::Domain::FCacheDatabasePtr& Cache,

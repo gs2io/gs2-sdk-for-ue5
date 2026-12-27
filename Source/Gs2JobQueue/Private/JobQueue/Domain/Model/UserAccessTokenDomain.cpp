@@ -38,6 +38,7 @@
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"
 #include "Core/Domain/Transaction/InternalTransactionDomainFactory.h"
 #include "Core/Domain/Transaction/ManualTransactionAccessTokenDomain.h"
+#include "JobQueue/Model/Cache/Job.h"
 
 namespace Gs2::JobQueue::Domain::Model
 {
@@ -115,19 +116,22 @@ namespace Gs2::JobQueue::Domain::Model
                     ResultModel->GetResult(),
                     Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
                 );
-                const auto Key = Gs2::JobQueue::Domain::Model::FJobDomain::CreateCacheKey(
-                    ResultModel->GetItem()->GetName()
-                );
-                Self->Gs2->Cache->Delete(
-                    Gs2::JobQueue::Model::FJob::TypeName,
-                    Self->ParentKey,
-                    Key
+                Gs2::JobQueue::Model::Cache::FJobCache::Delete(
+                    Self->Gs2->Cache,
+                    Self->NamespaceName,
+                    Self->UserId(),
+                    ResultModel->GetItem()->GetName(),
+                    Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
                 );
             }
         }
         Self->Gs2->Cache->ClearListCache(
             Gs2::JobQueue::Model::FJob::TypeName,
-            Self->ParentKey
+            Gs2::JobQueue::Model::Cache::FJobCache::CreateCacheParentKey(
+                Self->NamespaceName,
+                Self->UserId(),
+                Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
+            )
         );
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
             ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,

@@ -30,7 +30,8 @@ namespace Gs2::Core::Domain
 
         FTransactionDomainPtr HandleResult(
 	        const Gs2::JobQueue::Model::FJobPtr& Job,
-	        const Gs2::JobQueue::Model::FJobResultBodyPtr& Result
+	        const Gs2::JobQueue::Model::FJobResultBodyPtr& Result,
+	        Gs2::Core::Model::FGs2ErrorPtr& Error
         );
 
     public:

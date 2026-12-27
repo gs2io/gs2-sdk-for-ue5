@@ -38,6 +38,7 @@
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"
 #include "Core/Domain/Transaction/InternalTransactionDomainFactory.h"
 #include "Core/Domain/Transaction/ManualTransactionDomain.h"
+#include "Buff/Model/Cache/BuffEntryModel.h"
 
 namespace Gs2::Buff::Domain::Model
 {
@@ -112,19 +113,12 @@ namespace Gs2::Buff::Domain::Model
             {
                 for (auto Item : *ResultModel->GetItems())
                 {
-                    const auto ParentKey = Gs2::Buff::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+                    Gs2::Buff::Model::Cache::FBuffEntryModelCache::Put(
+                        Self->Gs2->Cache,
                         Self->NamespaceName,
-                        "BuffEntryModel"
-                    );
-                    const auto Key = Gs2::Buff::Domain::Model::FBuffEntryModelDomain::CreateCacheKey(
-                        Item->GetName()
-                    );
-                    Self->Gs2->Cache->Put(
-                        Gs2::Buff::Model::FBuffEntryModel::TypeName,
-                        ParentKey,
-                        Key,
-                        Item,
-                        FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                        Item->GetName(),
+                        TOptional<int32>(),
+                        Item
                     );
                 }
             }
@@ -147,19 +141,12 @@ namespace Gs2::Buff::Domain::Model
                     (*ResultModel->GetItems())[i]->GetName()
                 )
             );
-            const auto ParentKey = Gs2::Buff::Domain::Model::FNamespaceDomain::CreateCacheParentKey(
+            Gs2::Buff::Model::Cache::FBuffEntryModelCache::Put(
+                Self->Gs2->Cache,
                 Self->NamespaceName,
-                "BuffEntryModel"
-            );
-            const auto Key = Gs2::Buff::Domain::Model::FBuffEntryModelDomain::CreateCacheKey(
-                (*ResultModel->GetItems())[i]->GetName()
-            );
-            Self->Gs2->Cache->Put(
-                Gs2::Buff::Model::FBuffEntryModel::TypeName,
-                ParentKey,
-                Key,
-                (*ResultModel->GetItems())[i],
-                FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                (*ResultModel->GetItems())[i]->GetName(),
+                TOptional<int32>(),
+                (*ResultModel->GetItems())[i]
             );
         }
         Self->NewContextStack = *ResultModel->GetNewContextStack();

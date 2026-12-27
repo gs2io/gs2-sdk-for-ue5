@@ -67,6 +67,8 @@
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"
 #include "Core/Domain/Transaction/InternalTransactionDomainFactory.h"
 #include "Core/Domain/Transaction/ManualTransactionAccessTokenDomain.h"
+#include "Ranking2/Model/Cache/SubscribeRankingData.h"
+#include "Ranking2/Model/Cache/SubscribeRankingScore.h"
 
 namespace Gs2::Ranking2::Domain::Model
 {
@@ -145,17 +147,14 @@ namespace Gs2::Ranking2::Domain::Model
         Future->EnsureCompletion();
         if (ResultModel->GetItem() != nullptr)
         {
-            const auto Key = Gs2::Ranking2::Domain::Model::FSubscribeRankingScoreDomain::CreateCacheKey(
+            Gs2::Ranking2::Model::Cache::FSubscribeRankingScoreCache::Put(
+                Self->Gs2->Cache,
+                Self->NamespaceName,
                 ResultModel->GetItem()->GetRankingName(),
                 ResultModel->GetItem()->GetSeason(),
-                ResultModel->GetItem()->GetUserId()
-            );
-            Self->Gs2->Cache->Put(
-                Gs2::Ranking2::Model::FSubscribeRankingScore::TypeName,
-                Self->ParentKey,
-                Key,
-                ResultModel->GetItem(),
-                FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                ResultModel->GetItem()->GetUserId(),
+                Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>(),
+                ResultModel->GetItem()
             );
         }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
@@ -203,11 +202,11 @@ namespace Gs2::Ranking2::Domain::Model
     {
         return Gs2->Cache->ListSubscribe(
             Gs2::Ranking2::Model::FSubscribeRankingScore::TypeName,
-            Gs2::Ranking2::Domain::Model::FSubscribeRankingSeasonDomain::CreateCacheParentKey(
+            Gs2::Ranking2::Model::Cache::FSubscribeRankingScoreCache::CreateCacheParentKey(
                 NamespaceName,
+                UserId(),
                 RankingName,
-                Season,
-                "SubscribeRankingScore"
+                AccessToken.IsValid() ? AccessToken->GetTimeOffset() : TOptional<int32>()
             ),
             Callback,
             Callback
@@ -220,11 +219,11 @@ namespace Gs2::Ranking2::Domain::Model
     {
         Gs2->Cache->ListUnsubscribe(
             Gs2::Ranking2::Model::FSubscribeRankingScore::TypeName,
-            Gs2::Ranking2::Domain::Model::FSubscribeRankingSeasonDomain::CreateCacheParentKey(
+            Gs2::Ranking2::Model::Cache::FSubscribeRankingScoreCache::CreateCacheParentKey(
                 NamespaceName,
+                UserId(),
                 RankingName,
-                Season,
-                "SubscribeRankingScore"
+                AccessToken.IsValid() ? AccessToken->GetTimeOffset() : TOptional<int32>()
             ),
             CallbackID
         );
@@ -262,11 +261,11 @@ namespace Gs2::Ranking2::Domain::Model
     {
         return Gs2->Cache->ListSubscribe(
             Gs2::Ranking2::Model::FSubscribeRankingData::TypeName,
-            Gs2::Ranking2::Domain::Model::FSubscribeRankingSeasonDomain::CreateCacheParentKey(
+            Gs2::Ranking2::Model::Cache::FSubscribeRankingDataCache::CreateCacheParentKey(
                 NamespaceName,
                 RankingName,
                 Season,
-                "SubscribeRankingData"
+                AccessToken.IsValid() ? AccessToken->GetTimeOffset() : TOptional<int32>()
             ),
             Callback,
             Callback
@@ -279,11 +278,11 @@ namespace Gs2::Ranking2::Domain::Model
     {
         Gs2->Cache->ListUnsubscribe(
             Gs2::Ranking2::Model::FSubscribeRankingData::TypeName,
-            Gs2::Ranking2::Domain::Model::FSubscribeRankingSeasonDomain::CreateCacheParentKey(
+            Gs2::Ranking2::Model::Cache::FSubscribeRankingDataCache::CreateCacheParentKey(
                 NamespaceName,
                 RankingName,
                 Season,
-                "SubscribeRankingData"
+                AccessToken.IsValid() ? AccessToken->GetTimeOffset() : TOptional<int32>()
             ),
             CallbackID
         );

@@ -32,6 +32,7 @@
 #include "Account/Domain/Model/Account.h"
 
 #include "Core/Domain/Gs2.h"
+#include "Account/Model/Cache/PlatformId.h"
 
 namespace Gs2::Account::Domain::Iterator
 {
@@ -99,10 +100,10 @@ namespace Gs2::Account::Domain::Iterator
         // 0 件のページ（手元で絞った・サーバーが返した）は読み飛ばす
         while (!RangeIteratorOpt || (!*RangeIteratorOpt && !bLast))
         {
-            const auto ListParentKey = Gs2::Account::Domain::Model::FAccountDomain::CreateCacheParentKey(
+            const auto ListParentKey = Gs2::Account::Model::Cache::FPlatformIdCache::CreateCacheParentKey(
                 Self->NamespaceName,
                 Self->UserId,
-                "PlatformId"
+                TOptional<int32>()
             );
             if (!RangeIteratorOpt)
             {

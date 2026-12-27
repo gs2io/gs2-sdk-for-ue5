@@ -117,9 +117,12 @@ namespace Gs2::UE5::Inventory::Domain::Model
             [=](Gs2::Inventory::Model::FItemSetEntryPtr Item)
             {
                 TArray<Gs2::UE5::Inventory::Model::FEzItemSetPtr> Arr;
-                for (auto ItemSet : Item->Value)
+                if (Item.IsValid())
                 {
-                    Arr.Add(Gs2::UE5::Inventory::Model::FEzItemSet::FromModel(ItemSet));
+                    for (auto ItemSet : Item->Value)
+                    {
+                        Arr.Add(Gs2::UE5::Inventory::Model::FEzItemSet::FromModel(ItemSet));
+                    }
                 }
                 Callback(Arr);
             }

@@ -35,6 +35,7 @@
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"
 #include "Core/Domain/Transaction/InternalTransactionDomainFactory.h"
 #include "Core/Domain/Transaction/ManualTransactionDomain.h"
+#include "Identifier/Model/Cache/Identifier.h"
 
 namespace Gs2::Identifier::Domain::Model
 {
@@ -51,9 +52,9 @@ namespace Gs2::Identifier::Domain::Model
         Client(MakeShared<Gs2::Identifier::FGs2IdentifierRestClient>(Gs2->RestSession)),
         UserName(UserName),
         ClientId(ClientId),
-        ParentKey(Gs2::Identifier::Domain::Model::FUserDomain::CreateCacheParentKey(
+        ParentKey(Gs2::Identifier::Model::Cache::FIdentifierCache::CreateCacheParentKey(
             UserName,
-            "Identifier"
+            TOptional<int32>()
         ))
     {
     }
@@ -265,12 +266,12 @@ namespace Gs2::Identifier::Domain::Model
                     );
                     if (!Existing || ExistingObject != Value)
                     {
-                        Self->Gs2->Cache->Put(
-                            Gs2::Identifier::Model::FIdentifier::TypeName,
-                            Self->ParentKey,
-                            CacheKey,
-                            Value,
-                            FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                        Gs2::Identifier::Model::Cache::FIdentifierCache::Put(
+                            Self->Gs2->Cache,
+                            Self->UserName,
+                            Self->ClientId,
+                            TOptional<int32>(),
+                            Value
                         );
                     }
                 }

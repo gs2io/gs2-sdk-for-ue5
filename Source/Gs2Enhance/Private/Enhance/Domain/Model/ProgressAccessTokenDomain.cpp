@@ -45,6 +45,7 @@
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"
 #include "Core/Domain/Transaction/InternalTransactionDomainFactory.h"
 #include "Core/Domain/Transaction/ManualTransactionAccessTokenDomain.h"
+#include "Enhance/Model/Cache/Progress.h"
 
 namespace Gs2::Enhance::Domain::Model
 {
@@ -61,10 +62,10 @@ namespace Gs2::Enhance::Domain::Model
         Client(MakeShared<Gs2::Enhance::FGs2EnhanceRestClient>(Gs2->RestSession)),
         NamespaceName(NamespaceName),
         AccessToken(AccessToken),
-        ParentKey(Gs2::Enhance::Domain::Model::FUserDomain::CreateCacheParentKey(
+        ParentKey(Gs2::Enhance::Model::Cache::FProgressCache::CreateCacheParentKey(
             NamespaceName,
             UserId(),
-            "Progress"
+            AccessToken.IsValid() ? AccessToken->GetTimeOffset() : TOptional<int32>()
         ))
     {
     }
@@ -444,12 +445,12 @@ namespace Gs2::Enhance::Domain::Model
                     );
                     if (!Existing || ExistingObject != Value)
                     {
-                        Self->Gs2->Cache->Put(
-                            Gs2::Enhance::Model::FProgress::TypeName,
-                            Self->ParentKey,
-                            CacheKey,
-                            Value,
-                            FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                        Gs2::Enhance::Model::Cache::FProgressCache::Put(
+                            Self->Gs2->Cache,
+                            Self->NamespaceName,
+                            Self->UserId(),
+                            Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>(),
+                            Value
                         );
                     }
                 }

@@ -67,6 +67,7 @@
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"
 #include "Core/Domain/Transaction/InternalTransactionDomainFactory.h"
 #include "Core/Domain/Transaction/ManualTransactionAccessTokenDomain.h"
+#include "Ranking2/Model/Cache/SubscribeRankingData.h"
 
 namespace Gs2::Ranking2::Domain::Model
 {
@@ -89,11 +90,11 @@ namespace Gs2::Ranking2::Domain::Model
         Season(Season),
         AccessToken(AccessToken),
         ScorerUserId(ScorerUserId),
-        ParentKey(Gs2::Ranking2::Domain::Model::FSubscribeRankingSeasonDomain::CreateCacheParentKey(
+        ParentKey(Gs2::Ranking2::Model::Cache::FSubscribeRankingDataCache::CreateCacheParentKey(
             NamespaceName,
             RankingName,
             Season,
-            "SubscribeRankingData"
+            AccessToken.IsValid() ? AccessToken->GetTimeOffset() : TOptional<int32>()
         ))
     {
     }
@@ -151,16 +152,14 @@ namespace Gs2::Ranking2::Domain::Model
         Future->EnsureCompletion();
         if (ResultModel->GetItem() != nullptr)
         {
-            const auto Key = Gs2::Ranking2::Domain::Model::FSubscribeRankingDataDomain::CreateCacheKey(
+            Gs2::Ranking2::Model::Cache::FSubscribeRankingDataCache::Put(
+                Self->Gs2->Cache,
+                Self->NamespaceName,
                 ResultModel->GetItem()->GetRankingName(),
-                ResultModel->GetItem()->GetScorerUserId()
-            );
-            Self->Gs2->Cache->Put(
-                Gs2::Ranking2::Model::FSubscribeRankingData::TypeName,
-                Self->ParentKey,
-                Key,
-                ResultModel->GetItem(),
-                FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                Self->Season,
+                ResultModel->GetItem()->GetScorerUserId(),
+                Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>(),
+                ResultModel->GetItem()
             );
         }
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(

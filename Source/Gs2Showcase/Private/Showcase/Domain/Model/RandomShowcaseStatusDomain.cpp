@@ -45,6 +45,7 @@
 #include "Showcase/Domain/Model/RandomDisplayItemAccessToken.h"
 
 #include "Core/Domain/Gs2.h"
+#include "Showcase/Model/Cache/RandomDisplayItem.h"
 
 namespace Gs2::Showcase::Domain::Model
 {
@@ -243,21 +244,14 @@ namespace Gs2::Showcase::Domain::Model
             {
                 for (auto Item : *ResultModel->GetItems())
                 {
-                    const auto ParentKey = Gs2::Showcase::Domain::Model::FRandomShowcaseDomain::CreateCacheParentKey(
+                    Gs2::Showcase::Model::Cache::FRandomDisplayItemCache::Put(
+                        Self->Gs2->Cache,
                         Self->NamespaceName,
                         Self->UserId,
                         Self->ShowcaseName,
-                        "RandomDisplayItem"
-                    );
-                    const auto Key = Gs2::Showcase::Domain::Model::FRandomDisplayItemDomain::CreateCacheKey(
-                        Item->GetName()
-                    );
-                    Self->Gs2->Cache->Put(
-                        Gs2::Showcase::Model::FRandomDisplayItem::TypeName,
-                        ParentKey,
-                        Key,
-                        Item,
-                        FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                        Item->GetName(),
+                        TOptional<int32>(),
+                        Item
                     );
                 }
             }
@@ -282,21 +276,14 @@ namespace Gs2::Showcase::Domain::Model
                     (*ResultModel->GetItems())[i]->GetName()
                 )
             );
-            const auto ParentKey = Gs2::Showcase::Domain::Model::FRandomShowcaseDomain::CreateCacheParentKey(
+            Gs2::Showcase::Model::Cache::FRandomDisplayItemCache::Put(
+                Self->Gs2->Cache,
                 Self->NamespaceName,
                 Self->UserId,
                 Self->ShowcaseName,
-                "RandomDisplayItem"
-            );
-            const auto Key = Gs2::Showcase::Domain::Model::FRandomDisplayItemDomain::CreateCacheKey(
-                (*ResultModel->GetItems())[i]->GetName()
-            );
-            Self->Gs2->Cache->Put(
-                Gs2::Showcase::Model::FRandomDisplayItem::TypeName,
-                ParentKey,
-                Key,
-                (*ResultModel->GetItems())[i],
-                FDateTime::Now() + FTimespan::FromMinutes(Gs2::Core::Domain::DefaultCacheMinutes)
+                (*ResultModel->GetItems())[i]->GetName(),
+                TOptional<int32>(),
+                (*ResultModel->GetItems())[i]
             );
         }
         *Result = Domain;
