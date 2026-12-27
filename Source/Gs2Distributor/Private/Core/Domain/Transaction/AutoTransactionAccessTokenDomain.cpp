@@ -457,7 +457,8 @@ namespace Gs2::Core::Domain
 		Error = ValidateAccessTokenNestedTransactionResult(Result);
 		if (Error.IsValid()) return nullptr;
 
-		const bool SkipCallback = MarkTransactionResultHandled();
+		// 完了通知は毎回新しいオブジェクトで処理されるので、取引 ID でも反映済みかどうかを見る
+		const bool SkipCallback = MarkTransactionResultHandled() || MarkHandled();
 
 		if (!SkipCallback && Result->GetVerifyResults().IsValid())
 		{

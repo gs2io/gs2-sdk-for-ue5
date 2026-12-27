@@ -16,6 +16,7 @@
 
 #pragma once
 
+#include "HAL/CriticalSection.h"
 #include "Core/Domain/Transaction/TransactionDomain.h"
 #include "JobQueue/Model/Job.h"
 #include "JobQueue/Model/JobResultBody.h"
@@ -26,6 +27,7 @@ namespace Gs2::Core::Domain
 	{
 	private:
 		static TMap<FString, FDateTime> Handled;
+		static FCriticalSection HandledMutex;
 	    FString NamespaceName;
 	    FString JobName;
 
@@ -33,6 +35,8 @@ namespace Gs2::Core::Domain
 	        const Gs2::JobQueue::Model::FJobPtr& Job,
 	        const Gs2::JobQueue::Model::FJobResultBodyPtr& Result
         );
+
+        bool MarkHandled();
 
     public:
 	

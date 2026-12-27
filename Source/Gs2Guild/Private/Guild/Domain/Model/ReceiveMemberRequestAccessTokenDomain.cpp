@@ -44,6 +44,7 @@
 #include "Guild/Model/Cache/ReceiveMemberRequest.h"
 #include "Guild/Model/Cache/Guild.h"
 #include "Guild/Model/Cache/JoinedGuild.h"
+#include "Guild/Model/Cache/SendMemberRequest.h"
 
 #include "Core/Domain/Gs2.h"
 #include "Core/Domain/Transaction/JobQueueJobDomainFactory.h"
@@ -225,6 +226,14 @@ namespace Gs2::Guild::Domain::Model
                 Self->AccessToken->GetTimeOffset()
             )
         );
+        Gs2::Guild::Model::Cache::FSendMemberRequestCache::Delete(
+            Self->Gs2->Cache,
+            Request->GetNamespaceName(),
+            Request->GetFromUserId(),
+            Request->GetGuildModelName(),
+            Self->AccessToken->GetUserId(),
+            Self->AccessToken->GetTimeOffset()
+        );
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
             ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,
             Self->AccessToken.IsValid() ? Self->AccessToken->GetTimeOffset() : TOptional<int32>()
@@ -289,6 +298,14 @@ namespace Gs2::Guild::Domain::Model
             Self->AccessToken->GetUserId(),
             Request->GetFromUserId(),
             CacheOwnerSnapshotTimeOffset
+        );
+        Gs2::Guild::Model::Cache::FSendMemberRequestCache::Delete(
+            Self->Gs2->Cache,
+            Request->GetNamespaceName(),
+            Request->GetFromUserId(),
+            Request->GetGuildModelName(),
+            Self->AccessToken->GetUserId(),
+            Self->AccessToken->GetTimeOffset()
         );
         if (const auto ScriptTransactionError = Self->Gs2->UpdateCacheFromScriptTransactionResults(
             ResultModel.IsValid() ? ResultModel->GetMetadata() : nullptr,

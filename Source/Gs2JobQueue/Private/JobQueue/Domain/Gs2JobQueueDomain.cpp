@@ -895,80 +895,85 @@ namespace Gs2::JobQueue::Domain
         TSharedPtr<TSharedPtr<FGs2JobQueueDomain>> Result
     )
     {
-        if (Self->CopiedCompletedJobsMutex->TryLock())
+        if (!AccessToken.IsValid() || !AccessToken->GetUserId().IsSet())
         {
-            TArray CopiedCopiedCompletedJobsTemp(*Self->CopiedCompletedJobs);
+            return nullptr;
+        }
+        const FString TargetUserId = *AccessToken->GetUserId();
+        TArray<Gs2::JobQueue::Model::FRunNotificationPtr> CompletedJobs;
+        {
+            FScopeLock Lock(Self->CopiedCompletedJobsMutex.Get());
+            TArray<Gs2::JobQueue::Model::FRunNotificationPtr> Remaining;
+            for (const auto& Notification : *Self->CopiedCompletedJobs)
             {
-                if (Self->CopiedCompletedJobs->Num() == 0)
+                if (Notification.IsValid() && Notification->GetUserId().IsSet() && *Notification->GetUserId() == TargetUserId)
                 {
-                    return nullptr;
+                    CompletedJobs.Add(Notification);
                 }
-
-                const auto Client = MakeShared<Gs2::JobQueue::FGs2JobQueueRestClient>(
-                    Self->Gs2->RestSession
-                );
-                for (auto CompletedJob : CopiedCopiedCompletedJobsTemp)
+                else
                 {
-                    if (!CompletedJob.IsValid()) continue;
-                    {
-                        auto Future = Self->Namespace(
-                            *CompletedJob->GetNamespaceName()
-                        )->AccessToken(
-                            AccessToken
-                        )->Job(
-                            *CompletedJob->GetJobName()
-                        )->JobResult()->ModelNoCache();
-                        Future->StartSynchronousTask();
-                        if (Future->GetTask().IsError())
-                        {
-                            if (Future->GetTask().Error()->Type() == Gs2::Core::Model::FNotFoundError::TypeString)
-                            {
-                            }
-                            else
-                            {
-                                return Future->GetTask().Error();
-                            }
-                        }
-                        Future->EnsureCompletion();
-                    }
-                    {
-                        const auto AutoRun = Gs2::Core::Domain::FJobQueueJobDomainFactory::ToTransaction(
-                            Self->Gs2,
-                            [](
-                                bool bAutoRun,
-                                FString TransactionId,
-                                FString StampSheet,
-                                FString StampSheetEncryptionKeyId,
-                                bool bAtomicCommit,
-                                Gs2::Core::Model::FTransactionResultPtr TransactionResult
-                            ) -> TSharedPtr<Gs2::Core::Domain::FTransactionAccessTokenDomain>
-                            {
-                                return nullptr;
-                            },
-                            AccessToken,
-                            true,
-                            *CompletedJob->GetNamespaceName(),
-                            *CompletedJob->GetJobName()
-                        );
-                        const auto Future = AutoRun->Wait();
-                        Future->StartSynchronousTask();
-                        if (Future->GetTask().IsError())
-                        {
-                            if (Future->GetTask().Error()->Type() == Gs2::Core::Model::FNotFoundError::TypeString)
-                            {
-                            }
-                            else
-                            {
-                                return Future->GetTask().Error();
-                            }
-                        }
-                        Future->EnsureCompletion();
-                    }
+                    Remaining.Add(Notification);
                 }
-
-                Self->CopiedCompletedJobs->Reset();
             }
-            Self->CopiedCompletedJobsMutex->Unlock();
+            *Self->CopiedCompletedJobs = MoveTemp(Remaining);
+        }
+
+        for (const auto& CompletedJob : CompletedJobs)
+        {
+            if (!CompletedJob.IsValid() || !CompletedJob->GetNamespaceName().IsSet() || !CompletedJob->GetJobName().IsSet())
+            {
+                continue;
+            }
+            {
+                auto Future = Self->Namespace(
+                    *CompletedJob->GetNamespaceName()
+                )->AccessToken(
+                    AccessToken
+                )->Job(
+                    *CompletedJob->GetJobName()
+                )->JobResult()->ModelNoCache();
+                Future->StartSynchronousTask();
+                if (Future->GetTask().IsError())
+                {
+                    if (Future->GetTask().Error()->Type() == Gs2::Core::Model::FNotFoundError::TypeString)
+                    {
+                        continue;
+                    }
+                    return Future->GetTask().Error();
+                }
+                Future->EnsureCompletion();
+            }
+            {
+                const auto AutoRun = Gs2::Core::Domain::FJobQueueJobDomainFactory::ToTransaction(
+                    Self->Gs2,
+                    [](
+                        bool bAutoRun,
+                        FString TransactionId,
+                        FString StampSheet,
+                        FString StampSheetEncryptionKeyId,
+                        bool bAtomicCommit,
+                        Gs2::Core::Model::FTransactionResultPtr TransactionResult
+                    ) -> TSharedPtr<Gs2::Core::Domain::FTransactionAccessTokenDomain>
+                    {
+                        return nullptr;
+                    },
+                    AccessToken,
+                    true,
+                    *CompletedJob->GetNamespaceName(),
+                    *CompletedJob->GetJobName()
+                );
+                const auto Future = AutoRun->Wait();
+                Future->StartSynchronousTask();
+                if (Future->GetTask().IsError())
+                {
+                    if (Future->GetTask().Error()->Type() == Gs2::Core::Model::FNotFoundError::TypeString)
+                    {
+                        continue;
+                    }
+                    return Future->GetTask().Error();
+                }
+                Future->EnsureCompletion();
+            }
         }
         return nullptr;
     }
@@ -993,80 +998,80 @@ namespace Gs2::JobQueue::Domain
         TSharedPtr<TSharedPtr<FGs2JobQueueDomain>> Result
     )
     {
-        if (Self->CopiedCompletedJobsMutex->TryLock())
+        TArray<Gs2::JobQueue::Model::FRunNotificationPtr> CompletedJobs;
         {
-            TArray CopiedCopiedCompletedJobsTemp(*Self->CopiedCompletedJobs);
+            FScopeLock Lock(Self->CopiedCompletedJobsMutex.Get());
+            TArray<Gs2::JobQueue::Model::FRunNotificationPtr> Remaining;
+            for (const auto& Notification : *Self->CopiedCompletedJobs)
             {
-                if (Self->CopiedCompletedJobs->Num() == 0)
+                if (Notification.IsValid() && Notification->GetUserId().IsSet() && *Notification->GetUserId() == UserId)
                 {
-                    return nullptr;
+                    CompletedJobs.Add(Notification);
                 }
-
-                const auto Client = MakeShared<Gs2::JobQueue::FGs2JobQueueRestClient>(
-                    Self->Gs2->RestSession
-                );
-                for (auto CompletedJob : CopiedCopiedCompletedJobsTemp)
+                else
                 {
-                    if (!CompletedJob.IsValid()) continue;
-                    {
-                        auto Future = Self->Namespace(
-                            *CompletedJob->GetNamespaceName()
-                        )->User(
-                            UserId
-                        )->Job(
-                            *CompletedJob->GetJobName()
-                        )->JobResult()->ModelNoCache();
-                        Future->StartSynchronousTask();
-                        if (Future->GetTask().IsError())
-                        {
-                            if (Future->GetTask().Error()->Type() == Gs2::Core::Model::FNotFoundError::TypeString)
-                            {
-                            }
-                            else
-                            {
-                                return Future->GetTask().Error();
-                            }
-                        }
-                        Future->EnsureCompletion();
-                    }
-                    {
-                        const auto AutoRun = Gs2::Core::Domain::FJobQueueJobDomainFactory::ToTransaction(
-                            Self->Gs2,
-                            [](
-                                bool bAutoRun,
-                                FString TransactionId,
-                                FString StampSheet,
-                                FString StampSheetEncryptionKeyId,
-                                bool bAtomicCommit,
-                                Gs2::Core::Model::FTransactionResultPtr TransactionResult
-                            ) -> TSharedPtr<Gs2::Core::Domain::FTransactionDomain>
-                            {
-                                return nullptr;
-                            },
-                            UserId,
-                            true,
-                            *CompletedJob->GetNamespaceName(),
-                            *CompletedJob->GetJobName()
-                        );
-                        const auto Future = AutoRun->Wait();
-                        Future->StartSynchronousTask();
-                        if (Future->GetTask().IsError())
-                        {
-                            if (Future->GetTask().Error()->Type() == Gs2::Core::Model::FNotFoundError::TypeString)
-                            {
-                            }
-                            else
-                            {
-                                return Future->GetTask().Error();
-                            }
-                        }
-                        Future->EnsureCompletion();
-                    }
+                    Remaining.Add(Notification);
                 }
-
-                Self->CopiedCompletedJobs->Reset();
             }
-            Self->CopiedCompletedJobsMutex->Unlock();
+            *Self->CopiedCompletedJobs = MoveTemp(Remaining);
+        }
+
+        for (const auto& CompletedJob : CompletedJobs)
+        {
+            if (!CompletedJob.IsValid() || !CompletedJob->GetNamespaceName().IsSet() || !CompletedJob->GetJobName().IsSet())
+            {
+                continue;
+            }
+            {
+                auto Future = Self->Namespace(
+                    *CompletedJob->GetNamespaceName()
+                )->User(
+                    UserId
+                )->Job(
+                    *CompletedJob->GetJobName()
+                )->JobResult()->ModelNoCache();
+                Future->StartSynchronousTask();
+                if (Future->GetTask().IsError())
+                {
+                    if (Future->GetTask().Error()->Type() == Gs2::Core::Model::FNotFoundError::TypeString)
+                    {
+                        continue;
+                    }
+                    return Future->GetTask().Error();
+                }
+                Future->EnsureCompletion();
+            }
+            {
+                const auto AutoRun = Gs2::Core::Domain::FJobQueueJobDomainFactory::ToTransaction(
+                    Self->Gs2,
+                    [](
+                        bool bAutoRun,
+                        FString TransactionId,
+                        FString StampSheet,
+                        FString StampSheetEncryptionKeyId,
+                        bool bAtomicCommit,
+                        Gs2::Core::Model::FTransactionResultPtr TransactionResult
+                    ) -> TSharedPtr<Gs2::Core::Domain::FTransactionDomain>
+                    {
+                        return nullptr;
+                    },
+                    UserId,
+                    true,
+                    *CompletedJob->GetNamespaceName(),
+                    *CompletedJob->GetJobName()
+                );
+                const auto Future = AutoRun->Wait();
+                Future->StartSynchronousTask();
+                if (Future->GetTask().IsError())
+                {
+                    if (Future->GetTask().Error()->Type() == Gs2::Core::Model::FNotFoundError::TypeString)
+                    {
+                        continue;
+                    }
+                    return Future->GetTask().Error();
+                }
+                Future->EnsureCompletion();
+            }
         }
         return nullptr;
     }

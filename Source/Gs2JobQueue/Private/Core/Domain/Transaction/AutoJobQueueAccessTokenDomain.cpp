@@ -19,24 +19,39 @@
 #include "Core/Domain/Gs2.h"
 #include "JobQueue/Domain/Gs2JobQueue.h"
 #include "Core/Model/Gs2ErrorResolver.h"
+#include "Misc/ScopeLock.h"
 
 namespace Gs2::Core::Domain
 {
 	TMap<FString, FDateTime> FAutoJobQueueAccessTokenDomain::Handled;
+	FCriticalSection FAutoJobQueueAccessTokenDomain::HandledMutex;
+
+	bool FAutoJobQueueAccessTokenDomain::MarkHandled()
+	{
+		FScopeLock Lock(&HandledMutex);
+		const auto Now = FDateTime::Now();
+		for (auto It = Handled.CreateIterator(); It; ++It)
+		{
+			if (It.Value() <= Now)
+			{
+				It.RemoveCurrent();
+			}
+		}
+		if (Handled.Contains(JobName))
+		{
+			return true;
+		}
+		Handled.Add(JobName, Now + FTimespan::FromMinutes(3));
+		return false;
+	}
 	
 	FTransactionAccessTokenDomainPtr FAutoJobQueueAccessTokenDomain::HandleResult(
 		const Gs2::JobQueue::Model::FJobPtr& Job,
 		const Gs2::JobQueue::Model::FJobResultBodyPtr& Result
 	)
 	{
-		auto bSkipCallback = false;
-		if (Handled.Contains(JobName)) {
-			// TODO: expire handled
-		}
-		else {
-			Handled.Add(JobName, FDateTime::Now() + FTimespan::FromMinutes(3));
-		}
-            
+		const bool bSkipCallback = MarkHandled();
+
 		if (!bSkipCallback) {
 			Gs2->JobQueueDomain->JobQueueExecutedEventHandler(
 				Job,
