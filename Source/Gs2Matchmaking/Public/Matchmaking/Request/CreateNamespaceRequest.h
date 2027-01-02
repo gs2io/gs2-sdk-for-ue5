@@ -47,6 +47,7 @@ namespace Gs2::Matchmaking::Request
         TOptional<FString> EnableCollaborateSeasonRatingValue;
         TOptional<FString> CollaborateSeasonRatingNamespaceIdValue;
         TOptional<int32> CollaborateSeasonRatingTtlValue;
+        TOptional<FString> CollaborateSeasonRatingRestrictPlayersValue;
         TOptional<FString> EnableCollaborateChatValue;
         TOptional<FString> CollaborateChatNamespaceIdValue;
         TSharedPtr<Model::FScriptSetting> ChangeRatingScriptValue;
@@ -81,6 +82,7 @@ namespace Gs2::Matchmaking::Request
         TSharedPtr<FCreateNamespaceRequest> WithEnableCollaborateSeasonRating(const TOptional<FString> EnableCollaborateSeasonRating);
         TSharedPtr<FCreateNamespaceRequest> WithCollaborateSeasonRatingNamespaceId(const TOptional<FString> CollaborateSeasonRatingNamespaceId);
         TSharedPtr<FCreateNamespaceRequest> WithCollaborateSeasonRatingTtl(const TOptional<int32> CollaborateSeasonRatingTtl);
+        TSharedPtr<FCreateNamespaceRequest> WithCollaborateSeasonRatingRestrictPlayers(const TOptional<FString> CollaborateSeasonRatingRestrictPlayers);
         TSharedPtr<FCreateNamespaceRequest> WithEnableCollaborateChat(const TOptional<FString> EnableCollaborateChat);
         TSharedPtr<FCreateNamespaceRequest> WithCollaborateChatNamespaceId(const TOptional<FString> CollaborateChatNamespaceId);
         TSharedPtr<FCreateNamespaceRequest> WithChangeRatingScript(const TSharedPtr<Model::FScriptSetting> ChangeRatingScript);
@@ -110,6 +112,7 @@ namespace Gs2::Matchmaking::Request
         TOptional<FString> GetCollaborateSeasonRatingNamespaceId() const;
         TOptional<int32> GetCollaborateSeasonRatingTtl() const;
         FString GetCollaborateSeasonRatingTtlString() const;
+        TOptional<FString> GetCollaborateSeasonRatingRestrictPlayers() const;
         TOptional<FString> GetEnableCollaborateChat() const;
         TOptional<FString> GetCollaborateChatNamespaceId() const;
         TSharedPtr<Model::FScriptSetting> GetChangeRatingScript() const;

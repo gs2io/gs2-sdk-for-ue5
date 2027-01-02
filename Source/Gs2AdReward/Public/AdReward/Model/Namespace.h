@@ -23,6 +23,7 @@
 #include "AdMob.h"
 #include "UnityAd.h"
 #include "AppLovinMax.h"
+#include "LevelPlay.h"
 #include "ScriptSetting.h"
 #include "NotificationSetting.h"
 #include "LogSetting.h"
@@ -39,6 +40,7 @@ namespace Gs2::AdReward::Model
         TSharedPtr<FAdMob> AdmobValue;
         TSharedPtr<FUnityAd> UnityAdValue;
         TSharedPtr<TArray<TSharedPtr<FAppLovinMax>>> AppLovinMaxesValue;
+        TSharedPtr<FLevelPlay> LevelPlayValue;
         TSharedPtr<FScriptSetting> AcquirePointScriptValue;
         TSharedPtr<FScriptSetting> ConsumePointScriptValue;
         TSharedPtr<FNotificationSetting> ChangePointNotificationValue;
@@ -62,6 +64,7 @@ namespace Gs2::AdReward::Model
         TSharedPtr<FNamespace> WithAdmob(const TSharedPtr<FAdMob> Admob);
         TSharedPtr<FNamespace> WithUnityAd(const TSharedPtr<FUnityAd> UnityAd);
         TSharedPtr<FNamespace> WithAppLovinMaxes(const TSharedPtr<TArray<TSharedPtr<FAppLovinMax>>> AppLovinMaxes);
+        TSharedPtr<FNamespace> WithLevelPlay(const TSharedPtr<FLevelPlay> LevelPlay);
         TSharedPtr<FNamespace> WithAcquirePointScript(const TSharedPtr<FScriptSetting> AcquirePointScript);
         TSharedPtr<FNamespace> WithConsumePointScript(const TSharedPtr<FScriptSetting> ConsumePointScript);
         TSharedPtr<FNamespace> WithChangePointNotification(const TSharedPtr<FNotificationSetting> ChangePointNotification);
@@ -78,6 +81,7 @@ namespace Gs2::AdReward::Model
         TSharedPtr<FAdMob> GetAdmob() const;
         TSharedPtr<FUnityAd> GetUnityAd() const;
         TSharedPtr<TArray<TSharedPtr<FAppLovinMax>>> GetAppLovinMaxes() const;
+        TSharedPtr<FLevelPlay> GetLevelPlay() const;
         TSharedPtr<FScriptSetting> GetAcquirePointScript() const;
         TSharedPtr<FScriptSetting> GetConsumePointScript() const;
         TSharedPtr<FNotificationSetting> GetChangePointNotification() const;

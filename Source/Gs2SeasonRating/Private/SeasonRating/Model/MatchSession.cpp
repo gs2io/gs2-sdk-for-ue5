@@ -21,6 +21,7 @@ namespace Gs2::SeasonRating::Model
     FMatchSession::FMatchSession():
         SessionIdValue(TOptional<FString>()),
         NameValue(TOptional<FString>()),
+        PlayerUserIdsValue(nullptr),
         CreatedAtValue(TOptional<int64>()),
         RevisionValue(TOptional<int64>())
     {
@@ -31,6 +32,7 @@ namespace Gs2::SeasonRating::Model
     ):
         SessionIdValue(From.SessionIdValue),
         NameValue(From.NameValue),
+        PlayerUserIdsValue(From.PlayerUserIdsValue),
         CreatedAtValue(From.CreatedAtValue),
         RevisionValue(From.RevisionValue)
     {
@@ -49,6 +51,14 @@ namespace Gs2::SeasonRating::Model
     )
     {
         this->NameValue = Name;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FMatchSession> FMatchSession::WithPlayerUserIds(
+        const TSharedPtr<TArray<FString>> PlayerUserIds
+    )
+    {
+        this->PlayerUserIdsValue = PlayerUserIds;
         return SharedThis(this);
     }
 
@@ -74,6 +84,10 @@ namespace Gs2::SeasonRating::Model
     TOptional<FString> FMatchSession::GetName() const
     {
         return NameValue;
+    }
+    TSharedPtr<TArray<FString>> FMatchSession::GetPlayerUserIds() const
+    {
+        return PlayerUserIdsValue;
     }
     TOptional<int64> FMatchSession::GetCreatedAt() const
     {
@@ -170,6 +184,19 @@ namespace Gs2::SeasonRating::Model
                     }
                     return TOptional<FString>();
                 }() : TOptional<FString>())
+            ->WithPlayerUserIds(Data->HasField(ANSI_TO_TCHAR("playerUserIds")) ? [Data]() -> TSharedPtr<TArray<FString>>
+                {
+                    if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("playerUserIds")))
+                    {
+                        return nullptr;
+                    }
+                    auto v = MakeShared<TArray<FString>>();
+                    for (auto JsonObjectValue : Data->GetArrayField(ANSI_TO_TCHAR("playerUserIds")))
+                    {
+                        v->Add(JsonObjectValue->AsString());
+                    }
+                    return v;
+                 }() : nullptr)
             ->WithCreatedAt(Data->HasField(ANSI_TO_TCHAR("createdAt")) ? [Data]() -> TOptional<int64>
                 {
                     int64 v;
@@ -200,6 +227,15 @@ namespace Gs2::SeasonRating::Model
         if (NameValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("name"), NameValue.GetValue());
+        }
+        if (PlayerUserIdsValue != nullptr && PlayerUserIdsValue.IsValid())
+        {
+            TArray<TSharedPtr<FJsonValue>> v;
+            for (auto JsonObjectValue : *PlayerUserIdsValue)
+            {
+                v.Add(MakeShared<FJsonValueString>(JsonObjectValue));
+            }
+            JsonRootObject->SetArrayField(TEXT("playerUserIds"), v);
         }
         if (CreatedAtValue.IsSet())
         {

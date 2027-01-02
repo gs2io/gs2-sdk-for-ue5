@@ -51,7 +51,12 @@ namespace Gs2::AdReward::Domain::Model
         const Gs2::AdReward::FGs2AdRewardRestClientPtr Client;
 
         public:
+        TOptional<FString> Status;
         TSharedPtr<TArray<TSharedPtr<Gs2::AdReward::Model::FAcquireAction>>> RevertAcquireActions;
+        TOptional<FString> GetStatus() const
+        {
+            return Status;
+        }
         TSharedPtr<TArray<TSharedPtr<Gs2::AdReward::Model::FAcquireAction>>> GetRevertAcquireActions() const
         {
             return RevertAcquireActions;

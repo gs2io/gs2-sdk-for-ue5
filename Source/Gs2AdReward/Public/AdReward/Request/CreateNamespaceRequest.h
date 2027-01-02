@@ -23,6 +23,7 @@
 #include "../Model/AdMob.h"
 #include "../Model/UnityAd.h"
 #include "../Model/AppLovinMax.h"
+#include "../Model/LevelPlay.h"
 #include "../Model/ScriptSetting.h"
 #include "../Model/NotificationSetting.h"
 #include "../Model/LogSetting.h"
@@ -41,6 +42,7 @@ namespace Gs2::AdReward::Request
         TSharedPtr<Model::FAdMob> AdmobValue;
         TSharedPtr<Model::FUnityAd> UnityAdValue;
         TSharedPtr<TArray<TSharedPtr<Model::FAppLovinMax>>> AppLovinMaxesValue;
+        TSharedPtr<Model::FLevelPlay> LevelPlayValue;
         TSharedPtr<Model::FScriptSetting> AcquirePointScriptValue;
         TSharedPtr<Model::FScriptSetting> ConsumePointScriptValue;
         TSharedPtr<Model::FNotificationSetting> ChangePointNotificationValue;
@@ -62,6 +64,7 @@ namespace Gs2::AdReward::Request
         TSharedPtr<FCreateNamespaceRequest> WithAdmob(const TSharedPtr<Model::FAdMob> Admob);
         TSharedPtr<FCreateNamespaceRequest> WithUnityAd(const TSharedPtr<Model::FUnityAd> UnityAd);
         TSharedPtr<FCreateNamespaceRequest> WithAppLovinMaxes(const TSharedPtr<TArray<TSharedPtr<Model::FAppLovinMax>>> AppLovinMaxes);
+        TSharedPtr<FCreateNamespaceRequest> WithLevelPlay(const TSharedPtr<Model::FLevelPlay> LevelPlay);
         TSharedPtr<FCreateNamespaceRequest> WithAcquirePointScript(const TSharedPtr<Model::FScriptSetting> AcquirePointScript);
         TSharedPtr<FCreateNamespaceRequest> WithConsumePointScript(const TSharedPtr<Model::FScriptSetting> ConsumePointScript);
         TSharedPtr<FCreateNamespaceRequest> WithChangePointNotification(const TSharedPtr<Model::FNotificationSetting> ChangePointNotification);
@@ -74,6 +77,7 @@ namespace Gs2::AdReward::Request
         TSharedPtr<Model::FTransactionSettingV2> GetTransactionSettingV2() const;
         TSharedPtr<Model::FAdMob> GetAdmob() const;
         TSharedPtr<Model::FUnityAd> GetUnityAd() const;TSharedPtr<TArray<TSharedPtr<Model::FAppLovinMax>>> GetAppLovinMaxes() const;
+        TSharedPtr<Model::FLevelPlay> GetLevelPlay() const;
         TSharedPtr<Model::FScriptSetting> GetAcquirePointScript() const;
         TSharedPtr<Model::FScriptSetting> GetConsumePointScript() const;
         TSharedPtr<Model::FNotificationSetting> GetChangePointNotification() const;

@@ -26,6 +26,7 @@ namespace Gs2::AdReward::Request
         AdmobValue(nullptr),
         UnityAdValue(nullptr),
         AppLovinMaxesValue(nullptr),
+        LevelPlayValue(nullptr),
         AcquirePointScriptValue(nullptr),
         ConsumePointScriptValue(nullptr),
         ChangePointNotificationValue(nullptr),
@@ -43,6 +44,7 @@ namespace Gs2::AdReward::Request
         AdmobValue(From.AdmobValue),
         UnityAdValue(From.UnityAdValue),
         AppLovinMaxesValue(From.AppLovinMaxesValue),
+        LevelPlayValue(From.LevelPlayValue),
         AcquirePointScriptValue(From.AcquirePointScriptValue),
         ConsumePointScriptValue(From.ConsumePointScriptValue),
         ChangePointNotificationValue(From.ChangePointNotificationValue),
@@ -111,6 +113,14 @@ namespace Gs2::AdReward::Request
     )
     {
         this->AppLovinMaxesValue = AppLovinMaxes;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FCreateNamespaceRequest> FCreateNamespaceRequest::WithLevelPlay(
+        const TSharedPtr<Model::FLevelPlay> LevelPlay
+    )
+    {
+        this->LevelPlayValue = LevelPlay;
         return SharedThis(this);
     }
 
@@ -204,6 +214,15 @@ namespace Gs2::AdReward::Request
             return nullptr;
         }
         return AppLovinMaxesValue;
+    }
+
+    TSharedPtr<Model::FLevelPlay> FCreateNamespaceRequest::GetLevelPlay() const
+    {
+        if (!LevelPlayValue.IsValid())
+        {
+            return nullptr;
+        }
+        return LevelPlayValue;
     }
 
     TSharedPtr<Model::FScriptSetting> FCreateNamespaceRequest::GetAcquirePointScript() const
@@ -312,6 +331,14 @@ namespace Gs2::AdReward::Request
                       }
                   return v;
               }() : nullptr)
+          ->WithLevelPlay(Data->HasField(ANSI_TO_TCHAR("levelPlay")) ? [Data]() -> Model::FLevelPlayPtr
+              {
+                  if (Data->HasTypedField<EJson::Null>(ANSI_TO_TCHAR("levelPlay")))
+                  {
+                      return nullptr;
+                  }
+                  return Model::FLevelPlay::FromJson(Data->GetObjectField(ANSI_TO_TCHAR("levelPlay")));
+              }() : nullptr)
           ->WithAcquirePointScript(Data->HasField(ANSI_TO_TCHAR("acquirePointScript")) ? [Data]() -> Model::FScriptSettingPtr
               {
                   if (Data->HasTypedField<EJson::Null>(ANSI_TO_TCHAR("acquirePointScript")))
@@ -385,6 +412,10 @@ namespace Gs2::AdReward::Request
                 v.Add(MakeShared<FJsonValueObject>(JsonObjectValue->ToJson()));
             }
             JsonRootObject->SetArrayField(TEXT("appLovinMaxes"), v);
+        }
+        if (LevelPlayValue != nullptr && LevelPlayValue.IsValid())
+        {
+            JsonRootObject->SetObjectField(TEXT("levelPlay"), LevelPlayValue->ToJson());
         }
         if (AcquirePointScriptValue != nullptr && AcquirePointScriptValue.IsValid())
         {

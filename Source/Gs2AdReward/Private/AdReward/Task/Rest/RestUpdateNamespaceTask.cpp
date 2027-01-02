@@ -113,6 +113,10 @@ namespace Gs2::AdReward::Task::Rest
                 }
                 JsonRootObject->SetArrayField(TEXT("appLovinMaxes"), v);
             }
+            if (this->Request->GetLevelPlay() != nullptr && this->Request->GetLevelPlay().IsValid())
+            {
+                JsonRootObject->SetObjectField(TEXT("levelPlay"), this->Request->GetLevelPlay()->ToJson());
+            }
             if (this->Request->GetAcquirePointScript() != nullptr && this->Request->GetAcquirePointScript().IsValid())
             {
                 JsonRootObject->SetObjectField(TEXT("acquirePointScript"), this->Request->GetAcquirePointScript()->ToJson());

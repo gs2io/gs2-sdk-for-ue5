@@ -36,6 +36,7 @@ namespace Gs2::Matchmaking::Model
         EnableCollaborateSeasonRatingValue(TOptional<FString>()),
         CollaborateSeasonRatingNamespaceIdValue(TOptional<FString>()),
         CollaborateSeasonRatingTtlValue(TOptional<int32>()),
+        CollaborateSeasonRatingRestrictPlayersValue(TOptional<FString>()),
         EnableCollaborateChatValue(TOptional<FString>()),
         CollaborateChatNamespaceIdValue(TOptional<FString>()),
         ChangeRatingScriptValue(nullptr),
@@ -70,6 +71,7 @@ namespace Gs2::Matchmaking::Model
         EnableCollaborateSeasonRatingValue(From.EnableCollaborateSeasonRatingValue),
         CollaborateSeasonRatingNamespaceIdValue(From.CollaborateSeasonRatingNamespaceIdValue),
         CollaborateSeasonRatingTtlValue(From.CollaborateSeasonRatingTtlValue),
+        CollaborateSeasonRatingRestrictPlayersValue(From.CollaborateSeasonRatingRestrictPlayersValue),
         EnableCollaborateChatValue(From.EnableCollaborateChatValue),
         CollaborateChatNamespaceIdValue(From.CollaborateChatNamespaceIdValue),
         ChangeRatingScriptValue(From.ChangeRatingScriptValue),
@@ -217,6 +219,14 @@ namespace Gs2::Matchmaking::Model
     )
     {
         this->CollaborateSeasonRatingTtlValue = CollaborateSeasonRatingTtl;
+        return SharedThis(this);
+    }
+
+    TSharedPtr<FNamespace> FNamespace::WithCollaborateSeasonRatingRestrictPlayers(
+        const TOptional<FString> CollaborateSeasonRatingRestrictPlayers
+    )
+    {
+        this->CollaborateSeasonRatingRestrictPlayersValue = CollaborateSeasonRatingRestrictPlayers;
         return SharedThis(this);
     }
 
@@ -401,6 +411,10 @@ namespace Gs2::Matchmaking::Model
             return FString("null");
         }
         return FString::Printf(TEXT("%d"), CollaborateSeasonRatingTtlValue.GetValue());
+    }
+    TOptional<FString> FNamespace::GetCollaborateSeasonRatingRestrictPlayers() const
+    {
+        return CollaborateSeasonRatingRestrictPlayersValue;
     }
     TOptional<FString> FNamespace::GetEnableCollaborateChat() const
     {
@@ -664,6 +678,15 @@ namespace Gs2::Matchmaking::Model
                     }
                     return TOptional<int32>();
                 }() : TOptional<int32>())
+            ->WithCollaborateSeasonRatingRestrictPlayers(Data->HasField(ANSI_TO_TCHAR("collaborateSeasonRatingRestrictPlayers")) ? [Data]() -> TOptional<FString>
+                {
+                    FString v("");
+                    if (Data->TryGetStringField(ANSI_TO_TCHAR("collaborateSeasonRatingRestrictPlayers"), v))
+                    {
+                        return TOptional(v);
+                    }
+                    return TOptional<FString>();
+                }() : TOptional<FString>())
             ->WithEnableCollaborateChat(Data->HasField(ANSI_TO_TCHAR("enableCollaborateChat")) ? [Data]() -> TOptional<FString>
                 {
                     FString v("");
@@ -829,6 +852,10 @@ namespace Gs2::Matchmaking::Model
         if (CollaborateSeasonRatingTtlValue.IsSet())
         {
             JsonRootObject->SetNumberField(TEXT("collaborateSeasonRatingTtl"), CollaborateSeasonRatingTtlValue.GetValue());
+        }
+        if (CollaborateSeasonRatingRestrictPlayersValue.IsSet())
+        {
+            JsonRootObject->SetStringField(TEXT("collaborateSeasonRatingRestrictPlayers"), CollaborateSeasonRatingRestrictPlayersValue.GetValue());
         }
         if (EnableCollaborateChatValue.IsSet())
         {

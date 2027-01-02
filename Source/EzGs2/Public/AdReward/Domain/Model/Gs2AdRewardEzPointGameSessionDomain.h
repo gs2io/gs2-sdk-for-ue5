@@ -36,6 +36,7 @@ namespace Gs2::UE5::AdReward::Domain::Model
         Gs2::UE5::Util::FGs2ConnectionPtr ConnectionValue;
 
         public:
+        TOptional<FString> Status() const;
         TSharedPtr<TArray<TSharedPtr<Gs2::UE5::AdReward::Model::FEzAcquireAction>>> RevertAcquireActions() const;
         TOptional<FString> NamespaceName() const;
         TOptional<FString> UserId() const;

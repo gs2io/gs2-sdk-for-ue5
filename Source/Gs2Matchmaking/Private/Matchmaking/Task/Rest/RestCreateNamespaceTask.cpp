@@ -142,6 +142,10 @@ namespace Gs2::Matchmaking::Task::Rest
             {
                 JsonRootObject->SetNumberField(TEXT("collaborateSeasonRatingTtl"), this->Request->GetCollaborateSeasonRatingTtl().GetValue());
             }
+            if (this->Request->GetCollaborateSeasonRatingRestrictPlayers().IsSet())
+            {
+                JsonRootObject->SetStringField(TEXT("collaborateSeasonRatingRestrictPlayers"), this->Request->GetCollaborateSeasonRatingRestrictPlayers().GetValue());
+            }
             if (this->Request->GetEnableCollaborateChat().IsSet())
             {
                 JsonRootObject->SetStringField(TEXT("enableCollaborateChat"), this->Request->GetEnableCollaborateChat().GetValue());

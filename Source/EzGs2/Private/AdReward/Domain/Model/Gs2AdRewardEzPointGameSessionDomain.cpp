@@ -19,6 +19,11 @@
 namespace Gs2::UE5::AdReward::Domain::Model
 {
 
+    TOptional<FString> FEzPointGameSessionDomain::Status() const
+    {
+        return Domain->Status;
+    }
+
     TSharedPtr<TArray<TSharedPtr<Gs2::UE5::AdReward::Model::FEzAcquireAction>>> FEzPointGameSessionDomain::RevertAcquireActions() const
     {
         if (!Domain->RevertAcquireActions.IsValid())

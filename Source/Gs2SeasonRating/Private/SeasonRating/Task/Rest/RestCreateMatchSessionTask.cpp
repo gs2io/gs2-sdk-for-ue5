@@ -88,6 +88,15 @@ namespace Gs2::SeasonRating::Task::Rest
             {
                 JsonRootObject->SetStringField(TEXT("sessionName"), this->Request->GetSessionName().GetValue());
             }
+            if (this->Request->GetPlayerUserIds() != nullptr && this->Request->GetPlayerUserIds().IsValid())
+            {
+                TArray<TSharedPtr<FJsonValue>> v;
+                for (auto JsonObjectValue : *this->Request->GetPlayerUserIds())
+                {
+                    v.Add(MakeShared<FJsonValueString>(JsonObjectValue));
+                }
+                JsonRootObject->SetArrayField(TEXT("playerUserIds"), v);
+            }
             if (this->Request->GetTtlSeconds().IsSet())
             {
                 JsonRootObject->SetNumberField(TEXT("ttlSeconds"), this->Request->GetTtlSeconds().GetValue());

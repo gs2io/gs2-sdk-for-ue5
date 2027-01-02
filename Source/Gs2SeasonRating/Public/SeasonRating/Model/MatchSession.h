@@ -25,6 +25,7 @@ namespace Gs2::SeasonRating::Model
     {
         TOptional<FString> SessionIdValue;
         TOptional<FString> NameValue;
+        TSharedPtr<TArray<FString>> PlayerUserIdsValue;
         TOptional<int64> CreatedAtValue;
         TOptional<int64> RevisionValue;
 
@@ -37,11 +38,13 @@ namespace Gs2::SeasonRating::Model
 
         TSharedPtr<FMatchSession> WithSessionId(const TOptional<FString> SessionId);
         TSharedPtr<FMatchSession> WithName(const TOptional<FString> Name);
+        TSharedPtr<FMatchSession> WithPlayerUserIds(const TSharedPtr<TArray<FString>> PlayerUserIds);
         TSharedPtr<FMatchSession> WithCreatedAt(const TOptional<int64> CreatedAt);
         TSharedPtr<FMatchSession> WithRevision(const TOptional<int64> Revision);
 
         TOptional<FString> GetSessionId() const;
         TOptional<FString> GetName() const;
+        TSharedPtr<TArray<FString>> GetPlayerUserIds() const;
         TOptional<int64> GetCreatedAt() const;
         FString GetCreatedAtString() const;
         TOptional<int64> GetRevision() const;

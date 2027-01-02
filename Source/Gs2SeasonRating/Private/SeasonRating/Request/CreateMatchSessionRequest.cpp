@@ -21,6 +21,7 @@ namespace Gs2::SeasonRating::Request
     FCreateMatchSessionRequest::FCreateMatchSessionRequest():
         NamespaceNameValue(TOptional<FString>()),
         SessionNameValue(TOptional<FString>()),
+        PlayerUserIdsValue(nullptr),
         TtlSecondsValue(TOptional<int32>())
     {
     }
@@ -30,6 +31,7 @@ namespace Gs2::SeasonRating::Request
     ):
         NamespaceNameValue(From.NamespaceNameValue),
         SessionNameValue(From.SessionNameValue),
+        PlayerUserIdsValue(From.PlayerUserIdsValue),
         TtlSecondsValue(From.TtlSecondsValue)
     {
     }
@@ -58,6 +60,14 @@ namespace Gs2::SeasonRating::Request
         return SharedThis(this);
     }
 
+    TSharedPtr<FCreateMatchSessionRequest> FCreateMatchSessionRequest::WithPlayerUserIds(
+        const TSharedPtr<TArray<FString>> PlayerUserIds
+    )
+    {
+        this->PlayerUserIdsValue = PlayerUserIds;
+        return SharedThis(this);
+    }
+
     TSharedPtr<FCreateMatchSessionRequest> FCreateMatchSessionRequest::WithTtlSeconds(
         const TOptional<int32> TtlSeconds
     )
@@ -79,6 +89,15 @@ namespace Gs2::SeasonRating::Request
     TOptional<FString> FCreateMatchSessionRequest::GetSessionName() const
     {
         return SessionNameValue;
+    }
+
+    TSharedPtr<TArray<FString>> FCreateMatchSessionRequest::GetPlayerUserIds() const
+    {
+        if (!PlayerUserIdsValue.IsValid())
+        {
+            return nullptr;
+        }
+        return PlayerUserIdsValue;
     }
 
     TOptional<int32> FCreateMatchSessionRequest::GetTtlSeconds() const
@@ -120,6 +139,19 @@ namespace Gs2::SeasonRating::Request
                   }
                   return TOptional<FString>();
               }() : TOptional<FString>())
+          ->WithPlayerUserIds(Data->HasField(ANSI_TO_TCHAR("playerUserIds")) ? [Data]() -> TSharedPtr<TArray<FString>>
+              {
+                  if (!Data->HasTypedField<EJson::Array>(ANSI_TO_TCHAR("playerUserIds")))
+                  {
+                      return nullptr;
+                  }
+                  auto v = MakeShared<TArray<FString>>();
+                  for (auto JsonObjectValue : Data->GetArrayField(ANSI_TO_TCHAR("playerUserIds")))
+                      {
+                      v->Add(JsonObjectValue->AsString());
+                      }
+                  return v;
+              }() : nullptr)
             ->WithTtlSeconds(Data->HasField(ANSI_TO_TCHAR("ttlSeconds")) ? [Data]() -> TOptional<int32>
               {
                   int32 v;
@@ -145,6 +177,15 @@ namespace Gs2::SeasonRating::Request
         if (SessionNameValue.IsSet())
         {
             JsonRootObject->SetStringField(TEXT("sessionName"), SessionNameValue.GetValue());
+        }
+        if (PlayerUserIdsValue != nullptr && PlayerUserIdsValue.IsValid())
+        {
+            TArray<TSharedPtr<FJsonValue>> v;
+            for (auto JsonObjectValue : *PlayerUserIdsValue)
+            {
+                v.Add(MakeShared<FJsonValueString>(JsonObjectValue));
+            }
+            JsonRootObject->SetArrayField(TEXT("playerUserIds"), v);
         }
         if (TtlSecondsValue.IsSet())
         {

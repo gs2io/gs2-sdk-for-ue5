@@ -28,6 +28,7 @@ namespace Gs2::SeasonRating::Request
         TOptional<FString> ContextStackValue;
         TOptional<FString> NamespaceNameValue;
         TOptional<FString> SessionNameValue;
+        TSharedPtr<TArray<FString>> PlayerUserIdsValue;
         TOptional<int32> TtlSecondsValue;
         
     public:
@@ -41,11 +42,14 @@ namespace Gs2::SeasonRating::Request
         TSharedPtr<FCreateMatchSessionRequest> WithContextStack(const TOptional<FString> ContextStack);
         TSharedPtr<FCreateMatchSessionRequest> WithNamespaceName(const TOptional<FString> NamespaceName);
         TSharedPtr<FCreateMatchSessionRequest> WithSessionName(const TOptional<FString> SessionName);
+        TSharedPtr<FCreateMatchSessionRequest> WithPlayerUserIds(
+            const TSharedPtr<TArray<FString>> PlayerUserIds);
         TSharedPtr<FCreateMatchSessionRequest> WithTtlSeconds(const TOptional<int32> TtlSeconds);
 
         TOptional<FString> GetContextStack() const;
         TOptional<FString> GetNamespaceName() const;
         TOptional<FString> GetSessionName() const;
+        TSharedPtr<TArray<FString>> GetPlayerUserIds() const;
         TOptional<int32> GetTtlSeconds() const;
         FString GetTtlSecondsString() const;
 
